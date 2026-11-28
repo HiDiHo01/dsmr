@@ -3,8 +3,8 @@
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 import pytest
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
 from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription
 
