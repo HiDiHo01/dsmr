@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
+from dsmr import sensor as sensor_module
 from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
