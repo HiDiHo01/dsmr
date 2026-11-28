@@ -268,9 +268,10 @@ exposing credentials or unnecessary identifying information.
 after passing both through Home Assistant's `async_redact_data` helper. The
 config-entry unique ID is replaced with `**REDACTED**`. The redaction set covers
 the configured host and port, the electricity and gas meter serial IDs, and
-the parser's electricity and M-Bus equipment-identifier fields. Home Assistant's
-helper also applies these key-based redactions recursively to nested dictionaries
-and lists.
+the parser's standard electricity and M-Bus equipment-identifier fields,
+the Q3D equipment serial number, and the EON Hungary COSEM logical device name
+and equipment serial number. Home Assistant's helper also applies these key-based
+redactions recursively to nested dictionaries and lists.
 
 Review the diagnostics output whenever configuration data or parser telegram
 content changes. If a parser version introduces another identifying field, add
