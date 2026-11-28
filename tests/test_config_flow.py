@@ -8,8 +8,9 @@ from unittest.mock import MagicMock
 
 import pytest
 from dsmr import config_flow
-from dsmr.const import CONF_DSMR_VERSION, CONF_PORT, DSMR_PROTOCOL
+from dsmr.const import CONF_DSMR_VERSION, DSMR_PROTOCOL
 from dsmr_parser import obis_references as obis_ref
+from homeassistant.const import CONF_PORT
 from homeassistant.core import HomeAssistant
 
 
