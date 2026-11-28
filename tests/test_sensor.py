@@ -86,8 +86,6 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
 
     assert sensor.native_value is None
 
-
-
 TOTAL_KEYS = (
     "electricity_imported_total",
     "electricity_exported_total",
