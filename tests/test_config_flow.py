@@ -4,6 +4,7 @@ import asyncio
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from typing import Any
+from unittest.mock import MagicMock
 
 import pytest
 from dsmr import config_flow
@@ -35,7 +36,7 @@ def test_validate_dsmr_5s_accepts_timestamp_without_equipment_identifier(
 
     result = asyncio.run(
         config_flow._validate_dsmr_connection(
-            None,  # type: ignore[arg-type]
+            MagicMock(),
             {CONF_PORT: "/dev/ttyUSB0", CONF_DSMR_VERSION: "5S"},
             DSMR_PROTOCOL,
         )
@@ -50,8 +51,14 @@ def test_validate_dsmr_5s_accepts_timestamp_without_equipment_identifier(
         {},
         {obis_ref.P1_MESSAGE_TIMESTAMP: SimpleNamespace(value=None)},
         {obis_ref.P1_MESSAGE_TIMESTAMP: SimpleNamespace(value="")},
+        {obis_ref.P1_MESSAGE_TIMESTAMP: SimpleNamespace(value="not-a-timestamp")},
     ],
-    ids=["missing-timestamp", "null-timestamp", "empty-timestamp"],
+    ids=[
+        "missing-timestamp",
+        "null-timestamp",
+        "empty-timestamp",
+        "malformed-timestamp",
+    ],
 )
 def test_validate_dsmr_5s_rejects_missing_or_invalid_telegram(
     monkeypatch: pytest.MonkeyPatch,
