@@ -1,0 +1,272 @@
+# Home Assistant integration guide
+
+This document describes the Home Assistant-specific architecture and engineering
+contracts of the DSMR integration. It complements `AGENTS.md`:
+
+- `AI_POLICY.md` defines the policy and authorization boundaries for AI-assisted work.
+- `AGENTS.md` defines the repository-wide development workflow and quality standards.
+- This document describes the integration's Home Assistant behavior, data model, and
+  compatibility requirements.
+
+The implementation is the source of truth for current behavior. Update this document
+when an intentional architectural or behavioral change is made.
+
+## Integration overview
+
+The integration is a local-push hub named **DSMR Smart Meter**, with domain
+`dsmr`. It receives DSMR telegrams through a serial P1 connection or a TCP
+connection and exposes their measurements as Home Assistant sensor entities.
+
+The current manifest declares:
+
+- Integration type: `hub`
+- IoT class: `local_push`
+- Config flow: enabled
+- Sensor platform: the only forwarded entity platform
+- Parser dependency: `dsmr-parser==1.6.0`
+
+Do not infer supported Home Assistant or Python versions from the integration
+version. Use the repository metadata and the CI matrix when available.
+
+## Data flow and runtime lifecycle
+
+The runtime data path is:
+
+1. The config flow collects the connection settings and DSMR version.
+2. The integration creates a serial or TCP DSMR reader using `dsmr-parser`.
+3. Each received telegram updates the runtime state and existing sensor entities.
+4. The first valid telegram is used to discover which OBIS objects are actually
+   present and to create the corresponding entities.
+5. The sensor platform publishes state changes to Home Assistant.
+
+`DsmrState` is stored in `ConfigEntry.runtime_data`. It holds the active reader
+task and the latest telegram. Keep runtime state attached to the config entry;
+do not introduce module-level mutable state for individual meters.
+
+### Setup and unload
+
+During `async_setup_entry`, the integration migrates legacy entity registry
+unique IDs, initializes runtime data, forwards the sensor platform, and registers
+the options update listener.
+
+During unload, cancel and await the reconnect task before unloading platforms.
+Any added listener, task, transport, or other resource must be tied to the config
+entry lifecycle and cleaned up on unload and Home Assistant shutdown.
+
+The serial/TCP reader runs as an asynchronous task. On connection errors or an
+unexpected disconnect, entities are marked unavailable and the reader retries
+after the configured reconnect delay. Preserve cancellation handling: unloading
+or stopping Home Assistant must not leave a reader task or transport running.
+
+The sensor update throttle is configured by the `time_between_update` option.
+Its default is 30 seconds. A value of zero disables the minimum interval; do not
+silently replace a user-selected value with another interval.
+
+## Configuration flow and connection behavior
+
+The config flow supports two connection types:
+
+- **Serial:** select a detected serial port or enter its path manually.
+- **Network:** enter a host and TCP port.
+
+The user must select the DSMR version. The currently supported version identifiers
+are:
+
+`2.2`, `4`, `5`, `5B`, `5L`, `5S`, `Q3D`, and `5EONHU`.
+
+The config flow validates the connection by waiting for a telegram. The current
+validation timeout is 30 seconds. It tries the regular DSMR protocol first and
+falls back to the RFXtrx protocol when the regular protocol cannot communicate.
+Do not broaden that fallback to unrelated connection errors without evidence that
+the selected protocol is the cause.
+
+The serial port discovery and path lookup must remain outside the event loop when
+they perform blocking operating-system calls. Use Home Assistant's executor
+helpers for such operations.
+
+The options flow currently exposes the minimum interval between entity updates.
+Add new options through the config-entry options flow, provide defaults for
+existing entries, and reload the entry through its update listener when an option
+changes.
+
+## Sensor discovery and entity model
+
+`sensor.py` contains the sensor descriptions and is the source of truth for
+entity metadata. Each description defines the OBIS reference, stable entity key,
+translation key, device class, state class, unit-related behavior, and optional
+DSMR-version restrictions.
+
+An entity is created only when:
+
+- The selected DSMR version is allowed by the description, when a version
+  restriction is defined; and
+- The received telegram contains the required OBIS object.
+
+Do not create entities for unsupported or absent OBIS objects. DSMR variants can
+differ in the registers they provide, even when the displayed measurement has
+the same meaning.
+
+The integration also discovers supported M-Bus devices from the telegram.
+Currently recognized device types are gas, heat, and water. Keep their entities
+associated with the correct meter/device and channel; do not attach all M-Bus
+measurements to the electricity meter.
+
+### Entity metadata
+
+Choose metadata according to the physical meaning and cumulative behavior of the
+register, not merely its name.
+
+| Measurement | Typical Home Assistant metadata |
+|---|---|
+| Instantaneous electricity consumption or delivery | `device_class: power`, `state_class: measurement` |
+| Cumulative electricity import or export | `device_class: energy`, `state_class: total_increasing` |
+| Cumulative gas consumption | `device_class: gas`, `state_class: total_increasing` |
+| Cumulative water consumption | `device_class: water`, `state_class: total_increasing` |
+| Cumulative heat energy | `device_class: energy`, `state_class: total_increasing` |
+| Active electricity tariff | `device_class: enum` with the declared tariff options |
+
+Use valid Home Assistant units for the selected device class. Where the meter
+provides a unit dynamically, preserve that unit or apply an explicit, tested
+conversion. Do not label a value with a unit that does not match the underlying
+register.
+
+Some phase-level and diagnostic entities are disabled by default. Preserve that
+choice unless there is a clear user-facing reason to change it.
+
+### Precision and state validity
+
+The current implementation rounds numeric values using `DEFAULT_PRECISION`,
+which is set to three decimal places. Keep internal values and state metadata
+consistent with the meter's actual resolution. If changing display precision,
+set or update the appropriate entity metadata and test representative telegram
+values; display precision must not be confused with calculation precision.
+
+Missing, malformed, or invalid telegram values must not be converted to zero.
+Zero is a measurement value, not a generic representation of unavailable data.
+Preserve the distinction between an unavailable entity, an absent OBIS object,
+and a valid numeric reading. Tests should cover these cases.
+
+## Electricity import, export, and Energy Dashboard
+
+Import and export are separate cumulative quantities. They must remain separate
+Home Assistant energy sensors so the Energy Dashboard can distinguish energy
+drawn from the grid from energy returned to the grid.
+
+For canonical cumulative totals, apply these rules when implementing or changing
+the total sensors:
+
+1. Prefer a native total import/export register when the selected DSMR version
+   and telegram provide it.
+2. Do not create a second calculated total when the native total is available.
+3. When no native total is available, calculate the applicable total from the
+   tariff registers defined for that DSMR version. Two-tariff variants use
+   tariffs 1 and 2; `5EONHU` uses tariffs 1 through 4 when a native total is
+   unavailable.
+4. Do not include registers that are not applicable to the selected DSMR version.
+5. A calculated total is valid only when every required tariff value is present
+   and valid. If a required value is missing or invalid, the calculated total
+   must be unavailable rather than treating that value as zero.
+6. Expose one canonical import total and one canonical export total per meter.
+   Preserve the separate tariff sensors.
+7. Do not use a net balance or a combined import-plus-export value as an
+   Energy Dashboard import or export source.
+
+The current sensor descriptions expose native total-register entities for
+`5L`, `5S`, `Q3D`, and `5EONHU`. Tariff-register descriptions are version
+specific; consult `SENSORS` in `sensor.py` before changing the version mapping.
+Calculated tariff totals must not be described as already implemented until the
+corresponding entities and tests exist.
+
+For Energy Dashboard compatibility, verify the device class, state class, unit,
+monotonic behavior, reset behavior, and availability of every cumulative energy
+entity. Never combine import and export into a single energy source.
+
+## Stable entity and device identity
+
+Entity unique IDs are built from the meter/device identifier and the stable
+entity-description key. M-Bus entities additionally account for their channel
+or device identifier. These identifiers are persisted by Home Assistant.
+
+Treat entity keys and unique-ID construction as compatibility contracts:
+
+- Do not rename an entity key or change its unique-ID format casually.
+- If a change is necessary, add an explicit, idempotent entity registry
+  migration.
+- Preserve existing entity IDs where possible; changing a translation or display
+  name must not needlessly change the unique ID.
+- Keep electricity, gas, water, and heat devices correctly separated.
+- Test migrations against existing registry entries, including already-migrated
+  entries and collisions.
+
+The migration logic in `__init__.py` and the M-Bus migration logic in
+`sensor.py` must be reviewed together whenever device or entity identity changes.
+
+## DSMR-specific behavior
+
+Do not assume tariff numbering or register availability is identical for every
+DSMR version. In particular, tariff translation has version-specific handling
+for `5B` and `5EONHU`, and the sensor descriptions restrict several registers
+to particular versions.
+
+When adding an OBIS register:
+
+1. Confirm its meaning and unit for each supported DSMR version.
+2. Add or update the entity description with the correct version restrictions.
+3. Confirm the parser exposes the expected attribute for the relevant telegram.
+4. Add or update translations for every supported language.
+5. Add tests for presence, absence, invalid values, units, and version-specific
+   behavior.
+
+Do not infer register compatibility from another country's DSMR implementation
+or from a similar OBIS label alone.
+
+## Translations and naming
+
+Use `translation_key` for user-facing entity names and states. Keep the source
+translation structure in `strings.json` aligned with the files in
+`translations/`. When adding or renaming a key, update the applicable
+translations together.
+
+Do not hard-code translated display names in Python. Entity keys and translation
+keys serve different purposes: the entity key is part of the stable entity
+identity, while the translation key controls localized presentation.
+
+## Diagnostics and privacy
+
+Diagnostics must help identify parser, connection, and meter issues without
+exposing credentials or unnecessary identifying information.
+
+Review `diagnostics.py` whenever configuration data or telegram content changes.
+The current diagnostics implementation includes config-entry data, the config
+entry unique ID, and serialized telegram content. Treat these values as
+potentially sensitive: sanitize host details, meter/equipment serial numbers,
+account identifiers, and any personal data before exposing diagnostics. Never
+add passwords, tokens, or other secrets to diagnostic output or logs.
+
+## Tests and verification
+
+For Home Assistant behavior changes, tests should cover the relevant layers:
+
+- Config flow validation, serial/network setup, and protocol fallback.
+- Config-entry setup, reload, unload, cancellation, and reconnect behavior.
+- Telegram parsing and entity discovery by DSMR version.
+- OBIS objects that are missing, malformed, zero, or valid.
+- Sensor device classes, state classes, units, precision, and availability.
+- Import/export totals, tariff aggregation, and Energy Dashboard semantics.
+- M-Bus device discovery, identity, and entity migrations.
+- Translation keys and diagnostics redaction.
+
+Inspect the repository's actual test and CI configuration before selecting
+commands. Do not assume a test framework or claim that a test has run unless
+the corresponding result is available.
+
+## Official Home Assistant references
+
+Use current official developer documentation when implementing or reviewing
+Home Assistant behavior:
+
+- [Integration manifest](https://developers.home-assistant.io/docs/creating_integration_manifest/)
+- [Config entries](https://developers.home-assistant.io/docs/config_entries_index/)
+- [Entity model](https://developers.home-assistant.io/docs/core/entity/)
+- [Sensor entities](https://developers.home-assistant.io/docs/core/entity/sensor/)
+- [Integration quality scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
