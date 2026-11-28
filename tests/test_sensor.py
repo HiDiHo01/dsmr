@@ -136,3 +136,17 @@ def test_electricity_device_info_shows_configured_dsmr_version() -> None:
     sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
 
     assert sensor.device_info["model"] == "DSMR 5 (configured)"
+
+
+def test_device_model_updates_when_new_telegram_version_arrives() -> None:
+    """Refresh device metadata when a later telegram reports a version."""
+    sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value="50")
+    )
+
+    sensor.update_data(telegram)
+
+    assert sensor.device_info["model"] == (
+        "DSMR 5 (configured; telegram reports 5.0)"
+    )
