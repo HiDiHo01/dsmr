@@ -80,6 +80,16 @@ falls back to the RFXtrx protocol when the regular protocol cannot communicate.
 Do not broaden that fallback to unrelated connection errors without evidence that
 the selected protocol is the cause.
 
+There is an important `5S` exception: Swedish meters do not provide the usual
+equipment identifier, so the connection callback accepts a telegram containing
+`P1_MESSAGE_TIMESTAMP` instead. The subsequent missing-equipment-identifier
+check also exempts `5S`. Because the reader's timeout path closes the transport
+and returns success even when no telegram was received, a `5S` config flow can
+therefore complete without confirming telegram receipt. A successful `5S`
+setup alone is not proof that the meter has delivered a telegram; when sensors
+remain empty or unavailable, verify that telegrams are arriving on the selected
+serial port or TCP endpoint.
+
 The serial port discovery and path lookup must remain outside the event loop when
 they perform blocking operating-system calls. Use Home Assistant's executor
 helpers for such operations.
@@ -195,9 +205,15 @@ entity. Never combine import and export into a single energy source.
 
 ## Stable entity and device identity
 
-Entity unique IDs are built from the meter/device identifier and the stable
-entity-description key. M-Bus entities additionally account for their channel
-or device identifier. These identifiers are persisted by Home Assistant.
+For non-M-Bus entities, unique IDs are built from the meter/device identifier
+and the stable entity-description key:
+`{device_serial}_{entity_description.key}`.
+
+M-Bus entities use a distinct format and do not include the entity-description
+key: when the M-Bus device has a serial identifier, the unique ID is the serial
+identifier alone (`{device_serial}`); when it has no serial identifier, the
+unique ID combines the parent device identifier and channel
+(`{device_serial}_{mbus_id}`). These identifiers are persisted by Home Assistant.
 
 Treat entity keys and unique-ID construction as compatibility contracts:
 
