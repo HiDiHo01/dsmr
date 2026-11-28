@@ -94,6 +94,7 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
     ("version_value", "configured_version", "expected"),
     [
         ("22", "2.2", "DSMR 2.2 (configured; telegram reports 2.2)"),
+        ("40", "4", "DSMR 4 (configured; telegram reports 4.0)"),
         ("42", "5", "DSMR 5 (configured; telegram reports 4.2)"),
         ("50", "5B", "DSMR 5B (configured; telegram reports 5.0)"),
     ],
