@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 from enum import IntEnum
 from functools import partial
+import math
 
 import serial
 from dsmr_parser.clients.protocol import create_dsmr_reader, create_tcp_dsmr_reader
@@ -984,12 +985,17 @@ class DSMREntity(SensorEntity):
         if self.entity_description.obis_reference == "ELECTRICITY_ACTIVE_TARIFF":
             return self.translate_tariff(value, self._entry.data[CONF_DSMR_VERSION])
 
-        with suppress(TypeError):
+        try:
             value = round(float(value), DEFAULT_PRECISION)
-
-        # Make sure we do not return a zero value for an energy sensor
-        if not value and self.state_class == SensorStateClass.TOTAL_INCREASING:
-            return None
+        except (OverflowError, TypeError, ValueError):
+            if self.state_class == SensorStateClass.TOTAL_INCREASING:
+                return None
+        else:
+            if (
+                self.state_class == SensorStateClass.TOTAL_INCREASING
+                and not math.isfinite(value)
+            ):
+                return None
 
         return value
 
