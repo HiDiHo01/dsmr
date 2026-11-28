@@ -210,10 +210,19 @@ and the stable entity-description key:
 `{device_serial}_{entity_description.key}`.
 
 M-Bus entities use a distinct format and do not include the entity-description
-key: when the M-Bus device has a serial identifier, the unique ID is the serial
-identifier alone (`{device_serial}`); when it has no serial identifier, the
-unique ID combines the parent device identifier and channel
-(`{device_serial}_{mbus_id}`). These identifiers are persisted by Home Assistant.
+key:
+
+- When the M-Bus device has a serial identifier, the unique ID is that serial
+  identifier alone (`{device_serial}`).
+- When it has no serial identifier, the unique ID combines the selected
+  `device_serial` and channel (`{device_serial}_{mbus_id}`). The selected
+  `device_serial` follows the entity type: gas entities use the configured gas
+  meter serial (`CONF_SERIAL_ID_GAS`); water and heat entities retain the
+  configured electricity meter serial (`CONF_SERIAL_ID`). If the selected
+  value is `None`, the implementation falls back to the config-entry ID
+  (`entry.entry_id`).
+
+These identifiers are persisted by Home Assistant.
 
 Treat entity keys and unique-ID construction as compatibility contracts:
 
