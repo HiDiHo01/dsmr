@@ -167,6 +167,8 @@ def test_canonical_electricity_totals_use_meter_icon(entity_key: str) -> None:
     )
 
     assert description.icon == "mdi:meter-electric"
+
+
 TARIFF_REFERENCES = {
     "electricity_imported_total": (
         "ELECTRICITY_USED_TARIFF_1",
