@@ -10,7 +10,6 @@ from typing import Any
 import serial
 import serial.tools.list_ports
 import voluptuous as vol
-
 from dsmr_parser import obis_references as obis_ref
 from dsmr_parser.clients.protocol import create_dsmr_reader, create_tcp_dsmr_reader
 from dsmr_parser.clients.rfxtrx_protocol import (
@@ -18,7 +17,6 @@ from dsmr_parser.clients.rfxtrx_protocol import (
     create_rfxtrx_tcp_dsmr_reader,
 )
 from dsmr_parser.objects import DSMRObject
-
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
