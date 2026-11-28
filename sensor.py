@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 from asyncio import CancelledError
 from collections.abc import Callable, Generator
 from contextlib import suppress
@@ -10,7 +11,6 @@ from dataclasses import dataclass
 from datetime import timedelta
 from enum import IntEnum
 from functools import partial
-import math
 
 import serial
 from dsmr_parser.clients.protocol import create_dsmr_reader, create_tcp_dsmr_reader
