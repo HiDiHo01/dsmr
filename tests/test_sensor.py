@@ -75,3 +75,13 @@ def test_total_increasing_sensor_rounds_valid_reading(
     monkeypatch.setattr(sensor, "get_dsmr_object_attr", lambda _: "123.4567")
 
     assert sensor.native_value == 123.457
+
+
+def test_total_increasing_sensor_rejects_float_conversion_overflow(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Return unavailable when converting an oversized integer overflows."""
+    sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
+    monkeypatch.setattr(sensor, "get_dsmr_object_attr", lambda _: 10**10000)
+
+    assert sensor.native_value is None
