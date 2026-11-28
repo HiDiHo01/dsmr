@@ -19,8 +19,13 @@ actual compatibility metadata take precedence over assumptions based on version 
 
 ## Home Assistant integration standards
 
-- Target the Home Assistant versions and Python versions explicitly supported by the integration's
-  metadata and CI. Check current Home Assistant developer documentation for API changes.
+- Target the Home Assistant and Python versions explicitly declared by repository metadata
+  and CI. If neither source declares a compatibility baseline, treat the baseline as unknown:
+  do not infer it from the integration version, dependencies, or the locally installed runtime.
+  Before making a version-dependent compatibility claim or intentionally raising the syntax/API
+  floor, obtain and record a maintainer-approved baseline in project metadata or CI. Until then,
+  preserve the existing compatibility surface, verify against current official documentation,
+  and report the exact versions used for validation without claiming a supported minimum.
 - Follow current Home Assistant patterns for config entries, entity platforms, device/entity
   registries, translations, diagnostics, and lifecycle cleanup.
 - Keep I/O asynchronous and non-blocking. Use Home Assistant's shared client session for HTTP
@@ -47,6 +52,10 @@ actual compatibility metadata take precedence over assumptions based on version 
 ## Python standards
 
 - Use modern Python syntax compatible with the repository's declared minimum Python version.
+  If no minimum is declared in repository metadata or CI, treat the Python baseline as unknown;
+  do not guess a minimum or introduce syntax that deliberately raises the compatibility floor.
+  Record the interpreter version used for local validation and request an explicit maintainer
+  decision before making changes that depend on a new Python minimum.
 - Add precise type hints to functions, methods, and public interfaces. Prefer built-in
   `list`, `dict`, and `tuple` types over legacy `typing.List` and `typing.Dict`.
 - Use consistent `snake_case` for variables and functions. Prefix class-internal implementation
