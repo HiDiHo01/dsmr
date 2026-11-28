@@ -82,6 +82,7 @@ def get_dsmr_device_model(telegram: Telegram | None, configured_version: str) ->
     if (
         isinstance(version_value, str)
         and len(version_value) == 2
+        and version_value.isascii()
         and version_value.isdecimal()
     ):
         detected_version = f"{version_value[0]}.{version_value[1]}"
@@ -954,14 +955,22 @@ class DSMREntity(SensorEntity):
 
         self._device_serial = device_serial
         self._device_name = device_name
-        self._device_model = get_dsmr_device_model(
-            telegram, entry.data[CONF_DSMR_VERSION]
+        self._device_model = (
+            get_dsmr_device_model(telegram, entry.data[CONF_DSMR_VERSION])
+            if not (
+                entity_description.is_gas
+                or entity_description.is_water
+                or entity_description.is_heat
+            )
+            else None
         )
-        self._attr_device_info = DeviceInfo(
+        device_info = DeviceInfo(
             identifiers={(DOMAIN, device_serial)},
             name=device_name,
-            model=self._device_model,
         )
+        if self._device_model is not None:
+            device_info["model"] = self._device_model
+        self._attr_device_info = device_info
         self._mbus_id = mbus_id
         if mbus_id != 0:
             if serial_id:
@@ -975,7 +984,7 @@ class DSMREntity(SensorEntity):
     def update_data(self, telegram: Telegram | None) -> None:
         """Update data and refresh DSMR version metadata when it changes."""
         self.telegram = telegram
-        if telegram is not None:
+        if telegram is not None and self._device_model is not None:
             device_model = get_dsmr_device_model(
                 telegram, self._entry.data[CONF_DSMR_VERSION]
             )
