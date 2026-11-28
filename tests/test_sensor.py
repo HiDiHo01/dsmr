@@ -84,3 +84,265 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
     monkeypatch.setattr(sensor, "get_dsmr_object_attr", lambda _: 10**10000)
 
     assert sensor.native_value is None
+
+
+from dsmr import sensor as sensor_module
+
+
+TOTAL_KEYS = (
+    "electricity_imported_total",
+    "electricity_exported_total",
+)
+TARIFF_REFERENCES = {
+    "electricity_imported_total": (
+        "ELECTRICITY_USED_TARIFF_1",
+        "ELECTRICITY_USED_TARIFF_2",
+        "ELECTRICITY_USED_TARIFF_3",
+        "ELECTRICITY_USED_TARIFF_4",
+    ),
+    "electricity_exported_total": (
+        "ELECTRICITY_DELIVERED_TARIFF_1",
+        "ELECTRICITY_DELIVERED_TARIFF_2",
+        "ELECTRICITY_DELIVERED_TARIFF_3",
+        "ELECTRICITY_DELIVERED_TARIFF_4",
+    ),
+}
+
+
+def create_total_sensor(
+    entity_key: str,
+    dsmr_version: str,
+    telegram: SimpleNamespace,
+) -> DSMREntity:
+    """Create a canonical electricity total sensor for tests."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == entity_key
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": dsmr_version},
+        entry_id="test-entry",
+    )
+    return DSMREntity(
+        description,
+        entry,
+        telegram,
+        SensorDeviceClass.ENERGY,
+        "kWh",
+    )
+
+
+@pytest.mark.parametrize(
+    ("dsmr_version", "tariff_count"),
+    [
+        ("2.2", 2),
+        ("4", 2),
+        ("5", 2),
+        ("5B", 2),
+        ("5L", 2),
+        ("5EONHU", 4),
+    ],
+)
+@pytest.mark.parametrize("entity_key", TOTAL_KEYS)
+def test_electricity_total_tariff_references_by_version(
+    dsmr_version: str,
+    tariff_count: int,
+    entity_key: str,
+) -> None:
+    """Select the supported tariff registers for each DSMR variant."""
+    assert sensor_module.electricity_total_tariff_references(
+        entity_key, dsmr_version
+    ) == TARIFF_REFERENCES[entity_key][:tariff_count]
+
+
+@pytest.mark.parametrize("dsmr_version", ["5S", "Q3D"])
+@pytest.mark.parametrize("entity_key", TOTAL_KEYS)
+def test_native_only_versions_do_not_define_tariff_fallback(
+    dsmr_version: str,
+    entity_key: str,
+) -> None:
+    """Do not calculate totals from tariffs for native-only DSMR variants."""
+    assert (
+        sensor_module.electricity_total_tariff_references(
+            entity_key, dsmr_version
+        )
+        is None
+    )
+
+
+@pytest.mark.parametrize("dsmr_version", ["2.2", "4", "5", "5B", "5L", "5EONHU"])
+def test_create_electricity_total_entities_uses_tariff_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    dsmr_version: str,
+) -> None:
+    """Create both canonical totals when the version supports tariff fallback."""
+    monkeypatch.setattr(
+        sensor_module,
+        "device_class_and_uom",
+        lambda *_: (SensorDeviceClass.ENERGY, "kWh"),
+    )
+    telegram = SimpleNamespace()
+
+    entities = list(
+        sensor_module.create_electricity_total_entities(
+            telegram, SimpleNamespace(data={"serial_id": "test-meter"}), dsmr_version
+        )
+    )
+
+    assert [entity.entity_description.key for entity in entities] == list(TOTAL_KEYS)
+    assert all(entity.native_value is None for entity in entities)
+
+
+@pytest.mark.parametrize("dsmr_version", ["5S", "Q3D"])
+def test_create_electricity_total_entities_requires_native_register(
+    monkeypatch: pytest.MonkeyPatch,
+    dsmr_version: str,
+) -> None:
+    """Create native-only totals only when their native registers are present."""
+    monkeypatch.setattr(
+        sensor_module,
+        "device_class_and_uom",
+        lambda *_: (SensorDeviceClass.ENERGY, "kWh"),
+    )
+    entry = SimpleNamespace(data={"serial_id": "test-meter"})
+    telegram = SimpleNamespace()
+
+    assert list(
+        sensor_module.create_electricity_total_entities(
+            telegram, entry, dsmr_version
+        )
+    ) == []
+
+    telegram.ELECTRICITY_IMPORTED_TOTAL = SimpleNamespace(value="12.5")
+    entities = list(
+        sensor_module.create_electricity_total_entities(
+            telegram, entry, dsmr_version
+        )
+    )
+
+    assert [entity.entity_description.key for entity in entities] == [
+        "electricity_imported_total"
+    ]
+
+
+def test_electricity_total_prefers_native_register(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Prefer a present native total over the sum of tariff registers."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value="99.25"),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor("electricity_imported_total", "5L", telegram)
+
+    assert entity.native_value == 99.25
+    assert entity.available
+
+
+@pytest.mark.parametrize(
+    "invalid_value",
+    ["invalid", float("nan"), float("inf"), float("-inf")],
+)
+def test_invalid_native_total_does_not_fall_back_to_tariffs(
+    monkeypatch: pytest.MonkeyPatch,
+    invalid_value: str | float,
+) -> None:
+    """Keep the total unavailable instead of hiding an invalid native register."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value=invalid_value),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor("electricity_imported_total", "5L", telegram)
+
+    assert entity.native_value is None
+    assert not entity.available
+
+
+@pytest.mark.parametrize(
+    "invalid_value",
+    [None, "invalid", float("nan"), float("inf"), float("-inf")],
+)
+def test_tariff_fallback_requires_every_valid_finite_register(
+    monkeypatch: pytest.MonkeyPatch,
+    invalid_value: str | float | None,
+) -> None:
+    """Reject missing, malformed, and non-finite tariff readings."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+    )
+    if invalid_value is not None:
+        telegram.ELECTRICITY_USED_TARIFF_2.value = invalid_value
+    else:
+        del telegram.ELECTRICITY_USED_TARIFF_2
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor("electricity_imported_total", "5L", telegram)
+
+    assert entity.native_value is None
+    assert not entity.available
+
+
+def test_tariff_fallback_preserves_zero(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Treat zero tariff values as valid cumulative readings."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="0"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="0.000"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor("electricity_imported_total", "5L", telegram)
+
+    assert entity.native_value == 0.0
+    assert entity.available
+
+
+def test_import_and_export_totals_are_calculated_independently(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Keep import and export tariff sums separate."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+        ELECTRICITY_DELIVERED_TARIFF_1=SimpleNamespace(value="3"),
+        ELECTRICITY_DELIVERED_TARIFF_2=SimpleNamespace(value="4"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    imported = create_total_sensor("electricity_imported_total", "5L", telegram)
+    exported = create_total_sensor("electricity_exported_total", "5L", telegram)
+
+    assert imported.native_value == 30.0
+    assert exported.native_value == 7.0
+
+
+@pytest.mark.parametrize("entity_key", TOTAL_KEYS)
+def test_electricity_total_unique_id_remains_stable(
+    entity_key: str,
+) -> None:
+    """Preserve the established unique ID for canonical electricity totals."""
+    entity = create_total_sensor(entity_key, "5L", SimpleNamespace())
+
+    assert entity.unique_id == f"test-meter_{entity_key}"
