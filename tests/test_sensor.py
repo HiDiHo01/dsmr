@@ -343,3 +343,36 @@ def test_electricity_total_unique_id_remains_stable(
     entity = create_total_sensor(entity_key, "5L", SimpleNamespace())
 
     assert entity.unique_id == f"test-meter_{entity_key}"
+
+
+@pytest.mark.parametrize(
+    ("entity_key", "expected_total"),
+    [
+        ("electricity_imported_total", 100.0),
+        ("electricity_exported_total", 10.0),
+    ],
+)
+def test_eon_hu_total_sums_all_four_tariffs(
+    monkeypatch: pytest.MonkeyPatch,
+    entity_key: str,
+    expected_total: float,
+) -> None:
+    """Sum all four tariff registers for EON Hungary meters."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+        ELECTRICITY_USED_TARIFF_3=SimpleNamespace(value="30"),
+        ELECTRICITY_USED_TARIFF_4=SimpleNamespace(value="40"),
+        ELECTRICITY_DELIVERED_TARIFF_1=SimpleNamespace(value="1"),
+        ELECTRICITY_DELIVERED_TARIFF_2=SimpleNamespace(value="2"),
+        ELECTRICITY_DELIVERED_TARIFF_3=SimpleNamespace(value="3"),
+        ELECTRICITY_DELIVERED_TARIFF_4=SimpleNamespace(value="4"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor(entity_key, "5EONHU", telegram)
+
+    assert entity.native_value == expected_total
