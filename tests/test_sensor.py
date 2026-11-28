@@ -87,8 +87,6 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
     assert sensor.native_value is None
 
 
-from dsmr import sensor as sensor_module
-
 
 TOTAL_KEYS = (
     "electricity_imported_total",
