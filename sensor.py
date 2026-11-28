@@ -73,7 +73,7 @@ EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 
 
-def __get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
+def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
     """Return configured DSMR version and a validated version from the telegram."""
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
     version_value = getattr(version_object, "value", None)
@@ -954,7 +954,7 @@ class DSMREntity(SensorEntity):
         self._device_serial = device_serial
         self._device_name = device_name
         self._device_model = (
-            get_dsmr_device_model(telegram, entry.data[CONF_DSMR_VERSION])
+            _get_dsmr_device_model(telegram, entry.data[CONF_DSMR_VERSION])
             if not (
                 entity_description.is_gas
                 or entity_description.is_water
@@ -983,7 +983,7 @@ class DSMREntity(SensorEntity):
         """Update data and refresh DSMR version metadata when it changes."""
         self.telegram = telegram
         if telegram is not None and self._device_model is not None:
-            device_model = get_dsmr_device_model(
+            device_model = _get_dsmr_device_model(
                 telegram, self._entry.data[CONF_DSMR_VERSION]
             )
             if device_model != self._device_model:
