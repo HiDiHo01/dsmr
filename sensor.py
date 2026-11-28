@@ -9,8 +9,8 @@ from contextlib import suppress
 from dataclasses import dataclass
 from datetime import timedelta
 from enum import IntEnum
-from functools import partial
 import math
+from functools import partial
 
 import serial
 from dsmr_parser.clients.protocol import create_dsmr_reader, create_tcp_dsmr_reader
