@@ -79,6 +79,11 @@ class DSMRConnection:
             return identifier
         return None
 
+    def has_valid_telegram(self) -> bool:
+        """Return whether a DSMR 5S telegram contains a message timestamp."""
+        timestamp = self._telegram.get(obis_ref.P1_MESSAGE_TIMESTAMP)
+        return bool(getattr(timestamp, "value", None))
+
     async def validate_connect(self, hass: HomeAssistant) -> bool:
         """Test if we can validate connection with the device."""
 
@@ -87,7 +92,8 @@ class DSMRConnection:
                 self._telegram = telegram
                 transport.close()
             # Swedish meters have no equipment identifier
-            if self._dsmr_version == "5S" and obis_ref.P1_MESSAGE_TIMESTAMP in telegram:
+            timestamp = telegram.get(obis_ref.P1_MESSAGE_TIMESTAMP)
+            if self._dsmr_version == "5S" and getattr(timestamp, "value", None):
                 self._telegram = telegram
                 transport.close()
 
@@ -128,7 +134,7 @@ class DSMRConnection:
                 async with asyncio.timeout(30):
                     await protocol.wait_closed()
             except TimeoutError:
-                # Timeout (no data received), close transport and return True (if telegram is empty, will result in CannotCommunicate error)
+                # Close the transport after the connection timeout.
                 transport.close()
                 await protocol.wait_closed()
         return True
@@ -150,6 +156,9 @@ async def _validate_dsmr_connection(
 
     equipment_identifier = conn.equipment_identifier()
     equipment_identifier_gas = conn.equipment_identifier_gas()
+
+    if data[CONF_DSMR_VERSION] == "5S" and not conn.has_valid_telegram():
+        raise CannotCommunicate
 
     # Check only for equipment identifier in case no gas meter is connected
     if equipment_identifier is None and data[CONF_DSMR_VERSION] != "5S":
