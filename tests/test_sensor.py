@@ -245,10 +245,14 @@ def test_create_electricity_total_entities_uses_tariff_fallback(
         lambda *_: (SensorDeviceClass.ENERGY, "kWh"),
     )
     telegram = SimpleNamespace()
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": dsmr_version},
+        entry_id="test-entry",
+    )
 
     entities = list(
         sensor_module.create_electricity_total_entities(
-            telegram, SimpleNamespace(data={"serial_id": "test-meter"}), dsmr_version
+            telegram, entry, dsmr_version
         )
     )
 
@@ -267,7 +271,10 @@ def test_create_electricity_total_entities_requires_native_register(
         "device_class_and_uom",
         lambda *_: (SensorDeviceClass.ENERGY, "kWh"),
     )
-    entry = SimpleNamespace(data={"serial_id": "test-meter"})
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": dsmr_version},
+        entry_id="test-entry",
+    )
     telegram = SimpleNamespace()
 
     assert list(
