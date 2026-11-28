@@ -97,6 +97,7 @@ ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
 }
 ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
 
+
 def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
     """Return configured DSMR version and a validated version from the telegram."""
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
@@ -114,7 +115,6 @@ def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -
         )
 
     return f"DSMR {configured_version} (configured)"
-
 
 
 @dataclass(frozen=True, kw_only=True)
