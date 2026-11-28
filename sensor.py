@@ -71,6 +71,7 @@ from .const import (
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
+_DSMR_VERSION_CODES = {"22": "2.2", "42": "4.2", "50": "5.0"}
 
 
 def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
@@ -78,11 +79,7 @@ def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
     version_value = getattr(version_object, "value", None)
 
-    detected_version = {
-        "22": "2.2",
-        "42": "4.2",
-        "50": "5.0",
-    }.get(version_value) if isinstance(version_value, str) else None
+    detected_version = (\n        _DSMR_VERSION_CODES.get(version_value)\n        if isinstance(version_value, str)\n        else None\n    )
     if detected_version is not None:
         return (
             f"DSMR {configured_version} (configured; "
