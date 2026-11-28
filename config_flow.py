@@ -277,13 +277,13 @@ class DSMRFlowHandler(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Select path manually."""
+        errors: dict[str, str] = {}
         if user_input is not None:
             validate_data = {
                 CONF_PORT: user_input[CONF_PORT],
                 CONF_DSMR_VERSION: self._dsmr_version,
             }
 
-            errors: dict[str, str] = {}
             data = await self.async_validate_dsmr(validate_data, errors)
             if not errors:
                 return self.async_create_entry(title=data[CONF_PORT], data=data)
@@ -292,6 +292,7 @@ class DSMRFlowHandler(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="setup_serial_manual_path",
             data_schema=schema,
+            errors=errors,
         )
 
     async def async_validate_dsmr(
