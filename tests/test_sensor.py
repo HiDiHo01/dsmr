@@ -7,7 +7,7 @@ import pytest
 from dsmr.sensor import (
     DSMREntity,
     DSMRSensorEntityDescription,
-    get_dsmr_device_model,
+    _get_dsmr_device_model,
 )
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
@@ -108,7 +108,7 @@ def test_device_model_includes_validated_telegram_version(
         P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
     )
 
-    assert get_dsmr_device_model(telegram, configured_version) == expected
+    assert _get_dsmr_device_model(telegram, configured_version) == expected
 
 
 @pytest.mark.parametrize(
@@ -123,12 +123,12 @@ def test_device_model_falls_back_to_configured_version(
         P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
     )
 
-    assert get_dsmr_device_model(telegram, "5B") == "DSMR 5B (configured)"
+    assert _get_dsmr_device_model(telegram, "5B") == "DSMR 5B (configured)"
 
 
 def test_device_model_falls_back_when_telegram_is_missing() -> None:
     """Use the configured version when no telegram has been received."""
-    assert get_dsmr_device_model(None, "5") == "DSMR 5 (configured)"
+    assert _get_dsmr_device_model(None, "5") == "DSMR 5 (configured)"
 
 
 def test_electricity_device_info_shows_configured_dsmr_version() -> None:
