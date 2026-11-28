@@ -73,19 +73,17 @@ EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 
 
-
-def get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
+def __get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
     """Return configured DSMR version and a validated version from the telegram."""
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
     version_value = getattr(version_object, "value", None)
 
-    if (
-        isinstance(version_value, str)
-        and len(version_value) == 2
-        and version_value.isascii()
-        and version_value.isdecimal()
-    ):
-        detected_version = f"{version_value[0]}.{version_value[1]}"
+    detected_version = {
+        "22": "2.2",
+        "42": "4.2",
+        "50": "5.0",
+    }.get(version_value) if isinstance(version_value, str) else None
+    if detected_version is not None:
         return (
             f"DSMR {configured_version} (configured; "
             f"telegram reports {detected_version})"
