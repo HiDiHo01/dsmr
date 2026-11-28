@@ -4,7 +4,11 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription
+from dsmr.sensor import (
+    DSMREntity,
+    DSMRSensorEntityDescription,
+    _get_dsmr_device_model,
+)
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
 
@@ -17,7 +21,7 @@ def create_sensor(state_class: SensorStateClass) -> DSMREntity:
         state_class=state_class,
     )
     entry = SimpleNamespace(
-        data={"serial_id": "test-meter"},
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
         entry_id="test-entry",
     )
     return DSMREntity(
@@ -84,3 +88,66 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
     monkeypatch.setattr(sensor, "get_dsmr_object_attr", lambda _: 10**10000)
 
     assert sensor.native_value is None
+
+
+@pytest.mark.parametrize(
+    ("version_value", "configured_version", "expected"),
+    [
+        ("22", "2.2", "DSMR 2.2 (configured; telegram reports 2.2)"),
+        ("40", "4", "DSMR 4 (configured; telegram reports 4.0)"),
+        ("42", "5", "DSMR 5 (configured; telegram reports 4.2)"),
+        ("50", "5B", "DSMR 5B (configured; telegram reports 5.0)"),
+    ],
+)
+def test_device_model_includes_validated_telegram_version(
+    version_value: str,
+    configured_version: str,
+    expected: str,
+) -> None:
+    """Show the telegram version separately from the configured variant."""
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
+    )
+
+    assert _get_dsmr_device_model(telegram, configured_version) == expected
+
+
+@pytest.mark.parametrize(
+    "version_value",
+    [None, "", "5", "500", "unknown", "5.0", "99", "５０"],
+)
+def test_device_model_falls_back_to_configured_version(
+    version_value: str | None,
+) -> None:
+    """Use the configured version when telegram metadata is unavailable or invalid."""
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
+    )
+
+    assert _get_dsmr_device_model(telegram, "5B") == "DSMR 5B (configured)"
+
+
+def test_device_model_falls_back_when_telegram_is_missing() -> None:
+    """Use the configured version when no telegram has been received."""
+    assert _get_dsmr_device_model(None, "5") == "DSMR 5 (configured)"
+
+
+def test_electricity_device_info_shows_configured_dsmr_version() -> None:
+    """Expose the configured DSMR version as electricity meter metadata."""
+    sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
+
+    assert sensor.device_info["model"] == "DSMR 5 (configured)"
+
+
+def test_device_model_updates_when_new_telegram_version_arrives() -> None:
+    """Refresh device metadata when a later telegram reports a version."""
+    sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value="50")
+    )
+
+    sensor.update_data(telegram)
+
+    assert sensor.device_info["model"] == (
+        "DSMR 5 (configured; telegram reports 5.0)"
+    )
