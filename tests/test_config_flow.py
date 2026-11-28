@@ -4,7 +4,7 @@ import asyncio
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from typing import Any
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from dsmr import config_flow
@@ -86,3 +86,28 @@ def test_validate_dsmr_5s_rejects_missing_or_invalid_telegram(
                 DSMR_PROTOCOL,
             )
         )
+
+
+def test_manual_serial_path_displays_validation_errors() -> None:
+    """Display validation errors and keep the config entry uncreated."""
+    flow = MagicMock()
+    flow._dsmr_version = "5S"
+    flow.async_validate_dsmr = AsyncMock(
+        side_effect=lambda data, errors: errors.update({"base": "cannot_communicate"})
+        or data
+    )
+    flow.async_show_form = MagicMock(return_value={"type": "form"})
+    flow.async_create_entry = MagicMock()
+
+    result = asyncio.run(
+        config_flow.DSMRFlowHandler.async_step_setup_serial_manual_path(
+            flow, {CONF_PORT: "/dev/ttyUSB0"}
+        )
+    )
+
+    assert result == {"type": "form"}
+    flow.async_show_form.assert_called_once()
+    assert flow.async_show_form.call_args.kwargs["errors"] == {
+        "base": "cannot_communicate"
+    }
+    flow.async_create_entry.assert_not_called()
