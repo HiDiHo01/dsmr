@@ -21,7 +21,7 @@ def create_sensor(state_class: SensorStateClass) -> DSMREntity:
         state_class=state_class,
     )
     entry = SimpleNamespace(
-        data={"serial_id": "test-meter"},
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
         entry_id="test-entry",
     )
     return DSMREntity(
@@ -129,3 +129,10 @@ def test_device_model_falls_back_to_configured_version(
 def test_device_model_falls_back_when_telegram_is_missing() -> None:
     """Use the configured version when no telegram has been received."""
     assert get_dsmr_device_model(None, "5") == "DSMR 5 (configured)"
+
+
+def test_electricity_device_info_shows_configured_dsmr_version() -> None:
+    """Expose the configured DSMR version as electricity meter metadata."""
+    sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
+
+    assert sensor.device_info["model"] == "DSMR 5 (configured)"
