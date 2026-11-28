@@ -71,7 +71,7 @@ from .const import (
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
-_DSMR_VERSION_CODES = {"22": "2.2", "42": "4.2", "50": "5.0"}
+_DSMR_VERSION_CODES = {"22": "2.2", "40": "4.0", "42": "4.2", "50": "5.0"}
 
 
 def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
