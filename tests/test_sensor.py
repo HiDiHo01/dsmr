@@ -113,7 +113,7 @@ def test_device_model_includes_validated_telegram_version(
 
 @pytest.mark.parametrize(
     "version_value",
-    [None, "", "5", "500", "unknown", "5.0", "５０"],
+    [None, "", "5", "500", "unknown", "5.0", "99", "５０"],
 )
 def test_device_model_falls_back_to_configured_version(
     version_value: str | None,
