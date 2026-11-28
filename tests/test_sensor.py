@@ -153,6 +153,7 @@ def test_device_model_updates_when_new_telegram_version_arrives() -> None:
         "DSMR 5 (configured; telegram reports 5.0)"
     )
 
+
 TOTAL_KEYS = (
     "electricity_imported_total",
     "electricity_exported_total",
