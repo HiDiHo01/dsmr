@@ -79,7 +79,11 @@ def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
     version_value = getattr(version_object, "value", None)
 
-    detected_version = (\n        _DSMR_VERSION_CODES.get(version_value)\n        if isinstance(version_value, str)\n        else None\n    )
+    detected_version = (
+        _DSMR_VERSION_CODES.get(version_value)
+        if isinstance(version_value, str)
+        else None
+    )
     if detected_version is not None:
         return (
             f"DSMR {configured_version} (configured; "
