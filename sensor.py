@@ -444,6 +444,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
         suggested_display_precision=3,
+        icon="mdi:meter-electric",
     ),
     DSMRSensorEntityDescription(
         key="electricity_exported_total",
@@ -453,6 +454,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
         suggested_display_precision=3,
+        icon="mdi:meter-electric",
     ),
     DSMRSensorEntityDescription(
         key="belgium_current_average_demand",
