@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+from datetime import datetime
 from functools import partial
 from typing import Any
 
@@ -82,7 +83,7 @@ class DSMRConnection:
     def has_valid_telegram(self) -> bool:
         """Return whether a DSMR 5S telegram contains a message timestamp."""
         timestamp = self._telegram.get(obis_ref.P1_MESSAGE_TIMESTAMP)
-        return bool(getattr(timestamp, "value", None))
+        return isinstance(getattr(timestamp, "value", None), datetime)
 
     async def validate_connect(self, hass: HomeAssistant) -> bool:
         """Test if we can validate connection with the device."""
@@ -93,7 +94,9 @@ class DSMRConnection:
                 transport.close()
             # Swedish meters have no equipment identifier
             timestamp = telegram.get(obis_ref.P1_MESSAGE_TIMESTAMP)
-            if self._dsmr_version == "5S" and getattr(timestamp, "value", None):
+            if self._dsmr_version == "5S" and isinstance(
+                getattr(timestamp, "value", None), datetime
+            ):
                 self._telegram = telegram
                 transport.close()
 
