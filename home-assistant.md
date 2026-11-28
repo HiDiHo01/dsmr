@@ -141,10 +141,12 @@ consistent with the meter's actual resolution. If changing display precision,
 set or update the appropriate entity metadata and test representative telegram
 values; display precision must not be confused with calculation precision.
 
-Missing, malformed, or invalid telegram values must not be converted to zero.
-Zero is a measurement value, not a generic representation of unavailable data.
-Preserve the distinction between an unavailable entity, an absent OBIS object,
-and a valid numeric reading. Tests should cover these cases.
+The current `native_value` implementation returns `None` for a falsy value on
+`TOTAL_INCREASING` entities. Preserve this existing behavior unless a register-
+specific change is justified by parser semantics and tests. In all cases, do not
+replace missing or malformed data with zero. Keep unavailable entities, absent
+OBIS objects, invalid values, and valid readings distinguishable; explicitly
+test zero-value handling before changing it.
 
 ## Electricity import, export, and Energy Dashboard
 
@@ -172,10 +174,20 @@ the total sensors:
    Energy Dashboard import or export source.
 
 The current sensor descriptions expose native total-register entities for
-`5L`, `5S`, `Q3D`, and `5EONHU`. Tariff-register descriptions are version
-specific; consult `SENSORS` in `sensor.py` before changing the version mapping.
-Calculated tariff totals must not be described as already implemented until the
-corresponding entities and tests exist.
+`5L`, `5S`, `Q3D`, and `5EONHU`. The current tariff-register mapping is:
+
+| DSMR version | Import/export tariff registers | Native import/export total registers |
+|---|---|---|
+| `2.2`, `4`, `5`, `5B` | Tariffs 1 and 2 | Not defined |
+| `5L` | Tariffs 1 and 2 | Defined |
+| `5S`, `Q3D` | Not defined | Defined |
+| `5EONHU` | Tariffs 1 through 4 | Defined |
+
+This table reflects the entity descriptions in `sensor.py`; a register is still
+created only when it is present in the received telegram. Consult `SENSORS`
+before changing the version mapping. Calculated tariff totals must not be
+described as already implemented until the corresponding entities and tests
+exist.
 
 For Energy Dashboard compatibility, verify the device class, state class, unit,
 monotonic behavior, reset behavior, and availability of every cumulative energy
