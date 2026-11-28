@@ -157,6 +157,16 @@ TOTAL_KEYS = (
     "electricity_imported_total",
     "electricity_exported_total",
 )
+
+
+@pytest.mark.parametrize("entity_key", TOTAL_KEYS)
+def test_canonical_electricity_totals_use_meter_icon(entity_key: str) -> None:
+    """Use the electricity meter icon for canonical import and export totals."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == entity_key
+    )
+
+    assert description.icon == "mdi:meter-electric"
 TARIFF_REFERENCES = {
     "electricity_imported_total": (
         "ELECTRICITY_USED_TARIFF_1",
