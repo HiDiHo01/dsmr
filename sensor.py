@@ -73,6 +73,26 @@ EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 
 
+
+def get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
+    """Return configured DSMR version and a validated version from the telegram."""
+    version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
+    version_value = getattr(version_object, "value", None)
+
+    if (
+        isinstance(version_value, str)
+        and len(version_value) == 2
+        and version_value.isdecimal()
+    ):
+        detected_version = f"{version_value[0]}.{version_value[1]}"
+        return (
+            f"DSMR {configured_version} (configured; "
+            f"telegram reports {detected_version})"
+        )
+
+    return f"DSMR {configured_version} (configured)"
+
+
 @dataclass(frozen=True, kw_only=True)
 class DSMRSensorEntityDescription(SensorEntityDescription):
     """Represents an DSMR Sensor."""
@@ -932,9 +952,15 @@ class DSMREntity(SensorEntity):
         if device_serial is None:
             device_serial = entry.entry_id
 
+        self._device_serial = device_serial
+        self._device_name = device_name
+        self._device_model = get_dsmr_device_model(
+            telegram, entry.data[CONF_DSMR_VERSION]
+        )
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_serial)},
             name=device_name,
+            model=self._device_model,
         )
         self._mbus_id = mbus_id
         if mbus_id != 0:
@@ -947,8 +973,29 @@ class DSMREntity(SensorEntity):
 
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
-        """Update data."""
+        """Update data and refresh DSMR version metadata when it changes."""
         self.telegram = telegram
+        if telegram is not None:
+            device_model = get_dsmr_device_model(
+                telegram, self._entry.data[CONF_DSMR_VERSION]
+            )
+            if device_model != self._device_model:
+                self._device_model = device_model
+                self._attr_device_info = DeviceInfo(
+                    identifiers={(DOMAIN, self._device_serial)},
+                    name=self._device_name,
+                    model=device_model,
+                )
+                if self.hass:
+                    device_registry = dr.async_get(self.hass)
+                    if device := device_registry.async_get_device(
+                        identifiers={(DOMAIN, self._device_serial)}
+                    ):
+                        if device.model != device_model:
+                            device_registry.async_update_device(
+                                device.id, model=device_model
+                            )
+
         if self.hass and (
             telegram is None
             or get_dsmr_object(
