@@ -4,7 +4,11 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription
+from dsmr.sensor import (
+    DSMREntity,
+    DSMRSensorEntityDescription,
+    get_dsmr_device_model,
+)
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
 
@@ -84,3 +88,44 @@ def test_total_increasing_sensor_rejects_float_conversion_overflow(
     monkeypatch.setattr(sensor, "get_dsmr_object_attr", lambda _: 10**10000)
 
     assert sensor.native_value is None
+
+
+@pytest.mark.parametrize(
+    ("version_value", "configured_version", "expected"),
+    [
+        ("22", "2.2", "DSMR 2.2 (configured; telegram reports 2.2)"),
+        ("42", "5", "DSMR 5 (configured; telegram reports 4.2)"),
+        ("50", "5B", "DSMR 5B (configured; telegram reports 5.0)"),
+    ],
+)
+def test_device_model_includes_validated_telegram_version(
+    version_value: str,
+    configured_version: str,
+    expected: str,
+) -> None:
+    """Show the telegram version separately from the configured variant."""
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
+    )
+
+    assert get_dsmr_device_model(telegram, configured_version) == expected
+
+
+@pytest.mark.parametrize(
+    "version_value",
+    [None, "", "5", "500", "unknown", "5.0", "５０"],
+)
+def test_device_model_falls_back_to_configured_version(
+    version_value: str | None,
+) -> None:
+    """Use the configured version when telegram metadata is unavailable or invalid."""
+    telegram = SimpleNamespace(
+        P1_MESSAGE_HEADER=SimpleNamespace(value=version_value)
+    )
+
+    assert get_dsmr_device_model(telegram, "5B") == "DSMR 5B (configured)"
+
+
+def test_device_model_falls_back_when_telegram_is_missing() -> None:
+    """Use the configured version when no telegram has been received."""
+    assert get_dsmr_device_model(None, "5") == "DSMR 5 (configured)"
