@@ -80,7 +80,7 @@ def test_validate_dsmr_5s_rejects_missing_or_invalid_telegram(
     with pytest.raises(config_flow.CannotCommunicate):
         asyncio.run(
             config_flow._validate_dsmr_connection(
-                None,  # type: ignore[arg-type]
+                MagicMock(),
                 {CONF_PORT: "/dev/ttyUSB0", CONF_DSMR_VERSION: "5S"},
                 DSMR_PROTOCOL,
             )
