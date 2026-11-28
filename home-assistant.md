@@ -248,12 +248,18 @@ identity, while the translation key controls localized presentation.
 Diagnostics must help identify parser, connection, and meter issues without
 exposing credentials or unnecessary identifying information.
 
-Review `diagnostics.py` whenever configuration data or telegram content changes.
-The current diagnostics implementation includes config-entry data, the config
-entry unique ID, and serialized telegram content. Treat these values as
-potentially sensitive: sanitize host details, meter/equipment serial numbers,
-account identifiers, and any personal data before exposing diagnostics. Never
-add passwords, tokens, or other secrets to diagnostic output or logs.
+`diagnostics.py` returns the config-entry data and serialized telegram content
+after passing both through Home Assistant's `async_redact_data` helper. The
+config-entry unique ID is replaced with `**REDACTED**`. The redaction set covers
+the configured host and port, the electricity and gas meter serial IDs, and
+the parser's electricity and M-Bus equipment-identifier fields. Home Assistant's
+helper also applies these key-based redactions recursively to nested dictionaries
+and lists.
+
+Review the diagnostics output whenever configuration data or parser telegram
+content changes. If a parser version introduces another identifying field, add
+its key to `TO_REDACT` and cover it in verification. Never add passwords,
+tokens, or other secrets to diagnostic output or logs.
 
 ## Tests and verification
 
