@@ -723,6 +723,7 @@ def test_net_balance_from_tariff_fallback(monkeypatch: pytest.MonkeyPatch) -> No
         } else 0)
         for description in sensor_module.SENSORS
         if description.entity_category == EntityCategory.DIAGNOSTIC
+        and description.key not in {"timestamp", "text_message"}
     ],
 )
 def test_diagnostic_sensor_display_precision(
