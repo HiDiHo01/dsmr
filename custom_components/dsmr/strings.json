@@ -71,7 +71,7 @@
         "name": "Energy production (total)"
       },
       "electricity_imported_total": {
-        "name": "Energy consumption (total)"
+        "name": "Energy meter (total)"
       },
       "electricity_used_tariff_1": {
         "name": "Energy consumption (tarif 1)"
