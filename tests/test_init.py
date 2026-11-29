@@ -6,6 +6,7 @@ from typing import cast
 
 import pytest
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntry
 
 from dsmr import async_remove_config_entry_device
 from dsmr import DsmrConfigEntry
@@ -37,7 +38,7 @@ def test_only_gas_meter_device_can_be_removed(
         async_remove_config_entry_device(
             cast(HomeAssistant, None),
             cast(DsmrConfigEntry, None),
-            cast("DeviceEntry", device_entry),
+            cast(DeviceEntry, device_entry),
         )
     )
 
