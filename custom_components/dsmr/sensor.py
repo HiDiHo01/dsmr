@@ -597,8 +597,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         key="fuse_threshold_l3",
         translation_key="fuse_threshold_l3",
         obis_reference="FUSE_THRESHOLD_L3",
-        dsmr_versions={"5EONHU"},
-        device_class=SensorDeviceClass.CURRENT,
+        dsmr_versions={"5EONHU"},        device_class=SensorDeviceClass.CURRENT,
         entity_registry_enabled_default=False,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -1197,8 +1196,7 @@ class DSMREntity(SensorEntity):
         }
         imported = totals.get("electricity_imported_total")
         exported = totals.get("electricity_exported_total")
-        if imported is None or exported is None:
-            return None
+        if imported is None or exported is None:            return None
         balance = imported - exported
         return round(balance, DEFAULT_PRECISION) if math.isfinite(balance) else None
 
@@ -1227,6 +1225,8 @@ class DSMREntity(SensorEntity):
         """Return the state of sensor, if available, translate if needed."""
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value()
+        if self.entity_description.key == "net_electricity_balance":
+            return self._net_electricity_balance()
 
         if self.entity_description.obis_reference == "TEXT_MESSAGE":
             value = self.get_dsmr_object_attr("value")
