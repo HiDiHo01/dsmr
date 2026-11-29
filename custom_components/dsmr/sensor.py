@@ -631,6 +631,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         key="text_message",
         translation_key="text_message",
         obis_reference="TEXT_MESSAGE",
+        icon="mdi:card-text-outline",
         entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
     ),
