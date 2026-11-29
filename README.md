@@ -284,6 +284,14 @@ The Python version shown here describes the current CI workflow; it is not a dec
 
 For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md), [AI_POLICY.md](AI_POLICY.md), and [home-assistant.md](home-assistant.md).
 
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Sensor reference](docs/sensors.md)
+- [Development guide](docs/development.md)
+- [Home Assistant integration architecture](home-assistant.md)
+- [DSMR maintainer AI skill](.github/skills/dsmr-maintainer/SKILL.md)
+
 ## Links
 
 - [Repository](https://github.com/HiDiHo01/dsmr)
