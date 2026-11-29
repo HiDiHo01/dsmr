@@ -1,0 +1,149 @@
+# Development guide
+
+This document describes the local workflow for changes to the DSMR Home
+Assistant integration. The repository's [AI policy](../AI_POLICY.md) and
+[engineering guidance](../AGENTS.md) are authoritative when contributing.
+
+## Repository layout
+
+```text
+.
+├── .github/
+│   ├── skills/
+│   │   └── dsmr-maintainer/
+│   │       └── SKILL.md
+│   └── workflows/
+│       └── tests.yml
+├── custom_components/
+│   └── dsmr/
+│       ├── translations/
+│       ├── __init__.py
+│       ├── config_flow.py
+│       ├── const.py
+│       ├── diagnostics.py
+│       ├── manifest.json
+│       └── sensor.py
+├── docs/
+├── tests/
+├── AGENTS.md
+├── AI_POLICY.md
+├── home-assistant.md
+├── pyproject.toml
+└── requirements_test.txt
+```
+
+## Requirements and dependency source
+
+The integration manifest pins the runtime parser dependency:
+
+```json
+"requirements": ["dsmr-parser==1.11.3"]
+```
+
+When changing parser usage:
+
+1. Verify the public API and behavior against the exact pinned parser release.
+2. Add parser-facing tests using synthetic telegram data.
+3. Do not rely on undocumented fields, guessed identifiers, or external
+   identification lookups.
+4. Update the manifest only when the required parser release is available and
+   the integration has been tested against it.
+5. Keep diagnostics redaction aligned with any new identifying parser fields.
+
+The manifest currently does not declare a minimum Home Assistant or Python
+version. Do not invent a supported minimum or raise the compatibility floor
+without an explicit maintainer decision and corresponding metadata/CI changes.
+
+## Set up a local environment
+
+Use a virtual environment and install the repository's test requirements:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment using the command appropriate for your operating
+system, then run:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements_test.txt
+```
+
+The CI workflow currently runs on Python 3.14. That is the CI interpreter
+version, not a declaration of the integration's minimum supported Python
+version.
+
+## Run quality checks
+
+The commands below match `.github/workflows/tests.yml` and
+`pyproject.toml`:
+
+```bash
+ruff check .
+PYTHONPATH=custom_components python -m pytest
+```
+
+Run the narrowest relevant test module while iterating, for example:
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_sensor.py
+```
+
+Run the complete test suite and Ruff before submitting a change. Report failed
+and skipped checks accurately. A local pass does not imply that GitHub Actions
+has passed.
+
+## Change workflow
+
+1. Read `AI_POLICY.md` and `AGENTS.md`.
+2. Inspect the implementation, tests, translations, and relevant workflows.
+3. Identify the affected DSMR variants and the exact parser objects involved.
+4. Make the smallest change that preserves existing entity identity and
+   config-entry lifecycle behavior.
+5. Add regression tests for valid, zero, missing, malformed, and version-specific
+   telegram values as applicable.
+6. Update `strings.json` and every maintained translation when user-facing
+   names or config-flow text changes.
+7. Update the root README or the relevant document in `docs/` when behavior
+   or configuration changes.
+8. Run Ruff and the complete pytest suite.
+9. Inspect the final diff for unrelated changes, secrets, identifying meter
+   data, and generated files.
+
+## Home Assistant lifecycle
+
+The config entry owns its runtime state. Reader tasks, transports, listeners,
+and callbacks must be cleaned up on unload and shutdown. Preserve cancellation
+semantics and do not introduce blocking I/O in the event loop.
+
+The sensor platform discovers entities from the first received telegram.
+Preserve the distinction between an absent OBIS object, an invalid value, a
+valid zero, and a valid non-zero measurement.
+
+Before changing entity keys, unique IDs, or M-Bus device association, read the
+[identity and migration guidance](../home-assistant.md#stable-entity-and-device-identity)
+and add migration tests where required.
+
+## Tests and fixtures
+
+Tests must not contain real meter serial numbers, equipment identifiers,
+addresses, or complete personal telegrams. Use synthetic values that cannot be
+mistaken for actual customer identifiers.
+
+Prefer focused fixtures that demonstrate the exact parser behavior under test.
+Do not assume that a parser object exists for every DSMR version; verify the
+exact dependency release and telegram format first.
+
+## Pull requests
+
+A pull request should describe:
+
+- The user-visible problem and the intended behavior.
+- Supported DSMR variants and any parser dependency implications.
+- Entity/device identity or migration impact.
+- Tests and quality checks actually run.
+- Any known limitations or follow-up work.
+
+Keep changes focused. Do not merge a pull request or close an issue unless that
+action was explicitly requested.
