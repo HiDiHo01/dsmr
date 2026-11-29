@@ -80,7 +80,7 @@
                 "name": "Energieproductie (totaal)"
             },
             "electricity_imported_total": {
-                "name": "Energieverbruik (totaal)"
+                "name": "Energiemeter (totaal)"
             },
             "electricity_reactive_exported_total": {
                 "name": "Geëxporteerde reactieve energie (totaal)"
