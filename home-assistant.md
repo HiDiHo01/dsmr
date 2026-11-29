@@ -106,15 +106,20 @@ entity metadata. Each description defines the OBIS reference, stable entity key,
 translation key, device class, state class, unit-related behavior, and optional
 DSMR-version restrictions.
 
-An entity is created only when:
+Most entities are created only when:
 
 - The selected DSMR version is allowed by the description, when a version
   restriction is defined; and
 - The received telegram contains the required OBIS object.
 
-Do not create entities for unsupported or absent OBIS objects. DSMR variants can
-differ in the registers they provide, even when the displayed measurement has
-the same meaning.
+Canonical electricity import/export totals are the exception: the integration
+creates one total when a native total register is present, or a tariff-based
+fallback for supported versions when that register is absent. A fallback remains
+unavailable until every applicable tariff value is present and valid.
+
+Do not create other entities for unsupported or absent OBIS objects. DSMR
+variants can differ in the registers they provide, even when the displayed
+measurement has the same meaning.
 
 The integration also discovers supported M-Bus devices from the telegram.
 Currently recognized device types are gas, heat, and water. Keep their entities
@@ -145,18 +150,16 @@ choice unless there is a clear user-facing reason to change it.
 
 ### Precision and state validity
 
-The current implementation rounds numeric values using `DEFAULT_PRECISION`,
-which is set to three decimal places. Keep internal values and state metadata
-consistent with the meter's actual resolution. If changing display precision,
-set or update the appropriate entity metadata and test representative telegram
-values; display precision must not be confused with calculation precision.
+Cumulative electricity tariff and total sensors, plus cumulative gas, water,
+and heat sensors, set `suggested_display_precision=3`. Home Assistant uses this
+metadata for presentation; it does not change the entity's native value. The
+integration continues to round native numeric values using `DEFAULT_PRECISION`,
+which is also three decimal places.
 
-The current `native_value` implementation returns `None` for a falsy value on
-`TOTAL_INCREASING` entities. Preserve this existing behavior unless a register-
-specific change is justified by parser semantics and tests. In all cases, do not
-replace missing or malformed data with zero. Keep unavailable entities, absent
-OBIS objects, invalid values, and valid readings distinguishable; explicitly
-test zero-value handling before changing it.
+For `TOTAL_INCREASING` values, preserve valid zero readings and return `None`
+for missing, malformed, or non-finite readings. Do not replace missing or
+invalid data with zero. Keep unavailable entities, absent OBIS objects, invalid
+values, and valid readings distinguishable.
 
 ## Electricity import, export, and Energy Dashboard
 
@@ -183,21 +186,29 @@ the total sensors:
 7. Do not use a net balance or a combined import-plus-export value as an
    Energy Dashboard import or export source.
 
-The current sensor descriptions expose native total-register entities for
-`5L`, `5S`, `Q3D`, and `5EONHU`. The current tariff-register mapping is:
+Canonical import/export totals prefer their native registers. When the native
+register is absent, the integration sums the tariff registers for versions with
+a supported fallback. Import and export are handled independently.
 
-| DSMR version | Import/export tariff registers | Native import/export total registers |
-|---|---|---|
-| `2.2`, `4`, `5`, `5B` | Tariffs 1 and 2 | Not defined |
-| `5L` | Tariffs 1 and 2 | Defined |
-| `5S`, `Q3D` | Not defined | Defined |
-| `5EONHU` | Tariffs 1 through 4 | Defined |
+| DSMR version | Import/export tariff registers | Native total registers | Canonical total |
+|---|---|---|---|
+| `2.2`, `4`, `5`, `5B` | Tariffs 1 and 2 | Not defined | Sum tariffs 1 and 2 |
+| `5L` | Tariffs 1 and 2 | Defined | Native when present; otherwise sum tariffs 1 and 2 |
+| `5S`, `Q3D` | Not defined | Defined | Native register only |
+| `5EONHU` | Tariffs 1 through 4 | Defined | Native when present; otherwise sum tariffs 1 through 4 |
 
-This table reflects the entity descriptions in `sensor.py`; a register is still
-created only when it is present in the received telegram. Consult `SENSORS`
-before changing the version mapping. Calculated tariff totals must not be
-described as already implemented until the corresponding entities and tests
-exist.
+The native total takes precedence whenever its OBIS object is present. If that
+object is present with an invalid value, the entity is unavailable; it does not
+silently switch to tariff data. A tariff fallback is unavailable until all
+applicable values are present, numeric, and finite. Zero is a valid reading.
+Each config entry exposes at most one canonical import total and one canonical
+export total, keeping the existing total entity keys and unique IDs. The
+calculated totals use kWh and retain the same electricity device association as
+the tariff sensors.
+
+The tariff mapping follows the entity descriptions and supported DSMR versions
+in `sensor.py`. Keep this table synchronized with that mapping when changing
+register support.
 
 For Energy Dashboard compatibility, verify the device class, state class, unit,
 monotonic behavior, reset behavior, and availability of every cumulative energy

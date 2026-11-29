@@ -73,6 +73,30 @@ EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 _DSMR_VERSION_CODES = {"22": "2.2", "40": "4.0", "42": "4.2", "50": "5.0"}
 
+ELECTRICITY_TOTAL_TARIFF_REFERENCES: dict[str, tuple[str, ...]] = {
+    "electricity_imported_total": (
+        "ELECTRICITY_USED_TARIFF_1",
+        "ELECTRICITY_USED_TARIFF_2",
+        "ELECTRICITY_USED_TARIFF_3",
+        "ELECTRICITY_USED_TARIFF_4",
+    ),
+    "electricity_exported_total": (
+        "ELECTRICITY_DELIVERED_TARIFF_1",
+        "ELECTRICITY_DELIVERED_TARIFF_2",
+        "ELECTRICITY_DELIVERED_TARIFF_3",
+        "ELECTRICITY_DELIVERED_TARIFF_4",
+    ),
+}
+ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
+    "2.2": 2,
+    "4": 2,
+    "5": 2,
+    "5B": 2,
+    "5L": 2,
+    "5EONHU": 4,
+}
+ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
+
 
 def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
     """Return configured DSMR version and a validated version from the telegram."""
@@ -149,6 +173,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"2.2", "4", "5", "5B", "5L", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_used_tariff_2",
@@ -157,6 +182,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"2.2", "4", "5", "5B", "5L", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_used_tariff_3",
@@ -166,6 +192,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         force_update=True,
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_used_tariff_4",
@@ -175,6 +202,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         force_update=True,
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_delivered_tariff_1",
@@ -183,6 +211,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"2.2", "4", "5", "5B", "5L", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_delivered_tariff_2",
@@ -191,6 +220,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"2.2", "4", "5", "5B", "5L", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_delivered_tariff_3",
@@ -200,6 +230,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         force_update=True,
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="electricity_delivered_tariff_4",
@@ -209,6 +240,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         force_update=True,
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="instantaneous_active_power_l1_positive",
@@ -411,6 +443,8 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"5L", "5S", "Q3D", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
+        icon="mdi:meter-electric",
     ),
     DSMRSensorEntityDescription(
         key="electricity_exported_total",
@@ -419,6 +453,8 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"5L", "5S", "Q3D", "5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
+        icon="mdi:meter-electric",
     ),
     DSMRSensorEntityDescription(
         key="belgium_current_average_demand",
@@ -444,6 +480,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         is_gas=True,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="gas_meter_reading",
@@ -453,6 +490,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         is_gas=True,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="actual_threshold_electricity",
@@ -471,6 +509,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         dsmr_versions={"5EONHU"},
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=3,
     ),
     DSMRSensorEntityDescription(
         key="eon_hu_instantaneous_power_factor_total",
@@ -572,6 +611,7 @@ SENSORS_MBUS_DEVICE_TYPE: dict[int, tuple[DSMRSensorEntityDescription, ...]] = {
             is_gas=True,
             device_class=SensorDeviceClass.GAS,
             state_class=SensorStateClass.TOTAL_INCREASING,
+            suggested_display_precision=3,
         ),
     ),
     MbusDeviceType.HEAT: (
@@ -582,6 +622,7 @@ SENSORS_MBUS_DEVICE_TYPE: dict[int, tuple[DSMRSensorEntityDescription, ...]] = {
             is_heat=True,
             device_class=SensorDeviceClass.ENERGY,
             state_class=SensorStateClass.TOTAL_INCREASING,
+            suggested_display_precision=3,
         ),
     ),
     MbusDeviceType.WATER: (
@@ -592,6 +633,7 @@ SENSORS_MBUS_DEVICE_TYPE: dict[int, tuple[DSMRSensorEntityDescription, ...]] = {
             is_water=True,
             device_class=SensorDeviceClass.WATER,
             state_class=SensorStateClass.TOTAL_INCREASING,
+            suggested_display_precision=3,
         ),
     ),
 }
@@ -668,9 +710,60 @@ def is_supported_description(
     dsmr_version: str,
 ) -> bool:
     """Check if this is a supported description for this telegram."""
-    return hasattr(data, description.obis_reference) and (
+    return getattr(data, description.obis_reference, None) is not None and (
         description.dsmr_versions is None or dsmr_version in description.dsmr_versions
     )
+
+
+def electricity_total_tariff_references(
+    entity_key: str, dsmr_version: str
+) -> tuple[str, ...] | None:
+    """Return the tariff registers used when a native total is absent."""
+    tariff_references = ELECTRICITY_TOTAL_TARIFF_REFERENCES.get(entity_key)
+    tariff_count = ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION.get(dsmr_version)
+    if tariff_references is None or tariff_count is None:
+        return None
+    return tariff_references[:tariff_count]
+
+
+def create_electricity_total_entities(
+    telegram: Telegram, entry: DsmrConfigEntry, dsmr_version: str
+) -> Generator[DSMREntity]:
+    """Create one canonical import and export total for the meter."""
+    for description in SENSORS:
+        if description.key not in ELECTRICITY_TOTAL_KEYS:
+            continue
+
+        native_total_supported = (
+            description.dsmr_versions is None
+            or dsmr_version in description.dsmr_versions
+        )
+        native_total = (
+            getattr(telegram, description.obis_reference, None)
+            if native_total_supported
+            else None
+        )
+        tariff_references = electricity_total_tariff_references(
+            description.key, dsmr_version
+        )
+        if native_total is None and tariff_references is None:
+            continue
+
+        if native_total is None:
+            device_class = SensorDeviceClass.ENERGY
+            native_unit_of_measurement = UnitOfEnergy.KILO_WATT_HOUR
+        else:
+            device_class, native_unit_of_measurement = device_class_and_uom(
+                telegram, description
+            )
+
+        yield DSMREntity(
+            description,
+            entry,
+            telegram,
+            device_class or SensorDeviceClass.ENERGY,
+            native_unit_of_measurement,
+        )
 
 
 def create_mbus_entities(
@@ -742,6 +835,7 @@ async def async_setup_entry(
         add_entities_handler = None
 
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
+        entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
 
         entities.extend(
             [
@@ -752,7 +846,8 @@ async def async_setup_entry(
                     *device_class_and_uom(telegram, description),  # type: ignore[arg-type]
                 )
                 for description in SENSORS
-                if is_supported_description(telegram, description, dsmr_version)
+                if description.key not in ELECTRICITY_TOTAL_KEYS
+                and is_supported_description(telegram, description, dsmr_version)
                 and (
                     (not description.is_gas and not description.is_heat)
                     or CONF_SERIAL_ID_GAS in entry.data
@@ -971,6 +1066,14 @@ class DSMREntity(SensorEntity):
             device_info["model"] = self._device_model
         self._attr_device_info = device_info
         self._mbus_id = mbus_id
+        dsmr_version = entry.data.get(CONF_DSMR_VERSION, "")
+        self._native_electricity_total_supported = (
+            entity_description.dsmr_versions is None
+            or dsmr_version in entity_description.dsmr_versions
+        )
+        self._electricity_total_tariff_references = electricity_total_tariff_references(
+            entity_description.key, dsmr_version
+        )
         if mbus_id != 0:
             if serial_id:
                 self._attr_unique_id = f"{device_serial}"
@@ -1006,6 +1109,7 @@ class DSMREntity(SensorEntity):
 
         if self.hass and (
             telegram is None
+            or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
             or get_dsmr_object(
                 telegram, self._mbus_id, self.entity_description.obis_reference
             )
@@ -1025,14 +1129,60 @@ class DSMREntity(SensorEntity):
         attr: str | None = getattr(dsmr_object, attribute)
         return attr
 
+    @staticmethod
+    def _finite_number(value: object) -> float | None:
+        """Return a finite numeric reading, or None for invalid data."""
+        try:
+            numeric_value = float(value)
+        except (OverflowError, TypeError, ValueError):
+            return None
+        return numeric_value if math.isfinite(numeric_value) else None
+
+    def _electricity_total_value(self) -> float | None:
+        """Read a native total or sum every required tariff register."""
+        native_total = (
+            get_dsmr_object(
+                self.telegram, self._mbus_id, self.entity_description.obis_reference
+            )
+            if self._native_electricity_total_supported
+            else None
+        )
+        if native_total is not None:
+            value = self._finite_number(getattr(native_total, "value", None))
+            return round(value, DEFAULT_PRECISION) if value is not None else None
+
+        if self._electricity_total_tariff_references is None:
+            return None
+
+        total = 0.0
+        for obis_reference in self._electricity_total_tariff_references:
+            tariff = get_dsmr_object(self.telegram, self._mbus_id, obis_reference)
+            if tariff is None:
+                return None
+            value = self._finite_number(getattr(tariff, "value", None))
+            if value is None:
+                return None
+            total += value
+            if not math.isfinite(total):
+                return None
+
+        return round(total, DEFAULT_PRECISION)
+
     @property
     def available(self) -> bool:
-        """Entity is only available if there is a telegram."""
-        return self.telegram is not None
+        """Return whether the entity has usable data."""
+        if self.telegram is None:
+            return False
+        if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
+            return self._electricity_total_value() is not None
+        return True
 
     @property
     def native_value(self) -> StateType:
         """Return the state of sensor, if available, translate if needed."""
+        if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
+            return self._electricity_total_value()
+
         value: StateType
         if (value := self.get_dsmr_object_attr("value")) is None:
             return None

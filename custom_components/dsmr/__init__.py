@@ -11,8 +11,9 @@ from dsmr_parser.objects import Telegram
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.device_registry import DeviceEntry
 
-from .const import CONF_DSMR_VERSION, PLATFORMS
+from .const import CONF_DSMR_VERSION, DEVICE_NAME_GAS, PLATFORMS
 
 
 @dataclass
@@ -133,3 +134,12 @@ def async_migrate_entity_entry(
 
     # No migration needed
     return None
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    config_entry: DsmrConfigEntry,
+    device_entry: DeviceEntry,
+) -> bool:
+    """Allow users to remove a gas meter device from Home Assistant."""
+    return device_entry.name == DEVICE_NAME_GAS
