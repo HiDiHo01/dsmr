@@ -587,3 +587,45 @@ def test_text_message_sensor_preserves_text_value() -> None:
     )
 
     assert entity.native_value == "Meter message"
+
+
+def test_text_message_sensor_preserves_numeric_looking_text() -> None:
+    """Preserve numeric-looking text and leading zeroes."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="00123")),
+        None,
+        None,
+    )
+
+    assert entity.native_value == "00123"
+
+
+def test_text_message_sensor_limits_state_and_preserves_full_attribute() -> None:
+    """Limit the state to 255 characters while retaining the complete message."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    message = "A" * 1024
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value=message)),
+        None,
+        None,
+    )
+
+    assert entity.native_value == message[:255]
+    assert entity.extra_state_attributes == {"text_message": message}
