@@ -595,9 +595,6 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         key="text_message",
         translation_key="text_message",
         obis_reference="TEXT_MESSAGE",
-        dsmr_versions={"5EONHU"},
-        entity_registry_enabled_default=False,
-        state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
 )
