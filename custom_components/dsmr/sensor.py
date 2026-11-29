@@ -1235,6 +1235,8 @@ class DSMREntity(SensorEntity):
             return self._electricity_total_value() is not None
         if self.entity_description.key == "net_electricity_balance":
             return self._net_electricity_balance() is not None
+        if self.entity_description.obis_reference == "TEXT_MESSAGE":
+            return self.get_dsmr_object_attr("value") is not None
         return True
 
     @property
