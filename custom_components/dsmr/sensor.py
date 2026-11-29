@@ -596,6 +596,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         translation_key="text_message",
         obis_reference="TEXT_MESSAGE",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
 )
 
