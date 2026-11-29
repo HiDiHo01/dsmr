@@ -716,11 +716,14 @@ def test_net_balance_from_tariff_fallback(monkeypatch: pytest.MonkeyPatch) -> No
 @pytest.mark.parametrize(
     ("entity_key", "expected_precision"),
     [
-        (description.key, 1 if description.key in {
-            "instantaneous_voltage_l1",
-            "instantaneous_voltage_l2",
-            "instantaneous_voltage_l3",
-        } else 0)
+        (
+            description.key,
+            1
+            if description.device_class == SensorDeviceClass.VOLTAGE
+            else 3
+            if description.device_class == SensorDeviceClass.POWER_FACTOR
+            else 0,
+        )
         for description in sensor_module.SENSORS
         if description.entity_category == EntityCategory.DIAGNOSTIC
         and description.key not in {"timestamp", "text_message"}
@@ -730,7 +733,7 @@ def test_diagnostic_sensor_display_precision(
     entity_key: str,
     expected_precision: int,
 ) -> None:
-    """Use one decimal for phase voltage and integers for other diagnostics."""
+    """Preserve precision for voltage and power factor diagnostic sensors."""
     description = next(
         item for item in sensor_module.SENSORS if item.key == entity_key
     )
