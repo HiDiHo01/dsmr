@@ -483,3 +483,66 @@ def test_eon_hu_total_sums_all_four_tariffs(
     entity = create_total_sensor(entity_key, "5EONHU", telegram)
 
     assert entity.native_value == expected_total
+
+
+@pytest.mark.parametrize("dsmr_version", ["2.2", "4", "5", "5B"])
+def test_unsupported_native_total_uses_tariff_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    dsmr_version: str,
+) -> None:
+    """Ignore native totals for versions whose descriptions do not support them."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value="999"),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "device_class_and_uom",
+        lambda *_: (SensorDeviceClass.ENERGY, "kWh"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": dsmr_version},
+        entry_id="test-entry",
+    )
+
+    entities = list(
+        sensor_module.create_electricity_total_entities(
+            telegram, entry, dsmr_version
+        )
+    )
+    imported = next(
+        entity
+        for entity in entities
+        if entity.entity_description.key == "electricity_imported_total"
+    )
+
+    assert imported.native_value == 30.0
+    assert imported.available
+
+
+@pytest.mark.parametrize("dsmr_version", ["2.2", "4", "5", "5B"])
+def test_invalid_unsupported_native_total_does_not_block_tariff_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    dsmr_version: str,
+) -> None:
+    """Ignore invalid native totals when the configured version excludes them."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value="invalid"),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+    )
+    monkeypatch.setattr(
+        sensor_module,
+        "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    entity = create_total_sensor("electricity_imported_total", dsmr_version, telegram)
+
+    assert entity.native_value == 30.0
+    assert entity.available
