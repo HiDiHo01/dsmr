@@ -449,6 +449,16 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         icon="mdi:meter-electric",
     ),
     DSMRSensorEntityDescription(
+        key="net_electricity_balance",
+        translation_key="net_electricity_balance",
+        obis_reference="NET_ELECTRICITY_BALANCE",
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=3,
+        entity_registry_enabled_default=False,
+        icon="mdi:meter-electric",
+    ),
+    DSMRSensorEntityDescription(
         key="electricity_exported_total",
         translation_key="electricity_exported_total",
         obis_reference="ELECTRICITY_EXPORTED_TOTAL",
@@ -587,8 +597,7 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         key="fuse_threshold_l3",
         translation_key="fuse_threshold_l3",
         obis_reference="FUSE_THRESHOLD_L3",
-        dsmr_versions={"5EONHU"},
-        device_class=SensorDeviceClass.CURRENT,
+        dsmr_versions={"5EONHU"},        device_class=SensorDeviceClass.CURRENT,
         entity_registry_enabled_default=False,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -836,6 +845,14 @@ async def async_setup_entry(
 
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
+        balance_description = next(
+            description for description in SENSORS
+            if description.key == "net_electricity_balance"
+        )
+        entities.append(DSMREntity(
+            balance_description, entry, telegram, SensorDeviceClass.ENERGY,
+            UnitOfEnergy.KILO_WATT_HOUR,
+        ))
 
         entities.extend(
             [
@@ -1110,6 +1127,7 @@ class DSMREntity(SensorEntity):
         if self.hass and (
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
+            or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
                 telegram, self._mbus_id, self.entity_description.obis_reference
             )
@@ -1168,6 +1186,21 @@ class DSMREntity(SensorEntity):
 
         return round(total, DEFAULT_PRECISION)
 
+    def _net_electricity_balance(self) -> float | None:
+        """Calculate net energy from the canonical import and export totals."""
+        totals = {
+            entity.entity_description.key: entity.native_value
+            for entity in create_electricity_total_entities(
+                self.telegram, self._entry, self._entry.data[CONF_DSMR_VERSION]
+            )
+        }
+        imported = totals.get("electricity_imported_total")
+        exported = totals.get("electricity_exported_total")
+        if imported is None or exported is None:
+            return None
+        balance = imported - exported
+        return round(balance, DEFAULT_PRECISION) if math.isfinite(balance) else None
+
     @property
     def available(self) -> bool:
         """Return whether the entity has usable data."""
@@ -1175,6 +1208,8 @@ class DSMREntity(SensorEntity):
             return False
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value() is not None
+        if self.entity_description.key == "net_electricity_balance":
+            return self._net_electricity_balance() is not None
         return True
 
     @property
@@ -1191,6 +1226,8 @@ class DSMREntity(SensorEntity):
         """Return the state of sensor, if available, translate if needed."""
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value()
+        if self.entity_description.key == "net_electricity_balance":
+            return self._net_electricity_balance()
 
         if self.entity_description.obis_reference == "TEXT_MESSAGE":
             value = self.get_dsmr_object_attr("value")

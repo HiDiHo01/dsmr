@@ -67,6 +67,9 @@
       "electricity_delivered_tariff_4": {
         "name": "Energy production (tarif 4)"
       },
+      "net_electricity_balance": {
+        "name": "Net electricity balance"
+      },
       "electricity_exported_total": {
         "name": "Energy production (total)"
       },

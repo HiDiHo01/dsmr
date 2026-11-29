@@ -629,3 +629,83 @@ def test_text_message_sensor_limits_state_and_preserves_full_attribute() -> None
 
     assert entity.native_value == message[:255]
     assert entity.extra_state_attributes == {"text_message": message}
+
+
+@pytest.mark.parametrize(
+    ("imported", "exported", "expected"),
+    [(100.0, 20.0, 80.0), (20.0, 100.0, -80.0), (20.0, 20.0, 0.0)],
+)
+def test_net_electricity_balance_from_native_totals(
+    monkeypatch: pytest.MonkeyPatch,
+    imported: float,
+    exported: float,
+    expected: float,
+) -> None:
+    """Calculate positive, negative, and zero balances from canonical totals."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value=str(imported)),
+        ELECTRICITY_EXPORTED_TOTAL=SimpleNamespace(value=str(exported)),
+    )
+    monkeypatch.setattr(
+        sensor_module, "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None),
+    )
+    monkeypatch.setattr(sensor_module, "device_class_and_uom",
+        lambda *_: (SensorDeviceClass.ENERGY, "kWh"))
+    description = next(item for item in sensor_module.SENSORS
+        if item.key == "net_electricity_balance")
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": "5L"},
+        entry_id="test-entry")
+    entity = DSMREntity(description, entry, telegram, SensorDeviceClass.ENERGY, "kWh")
+
+    assert entity.native_value == expected
+    assert entity.available
+
+
+def test_net_balance_unavailable_when_export_total_missing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Return unavailable if either canonical input is missing."""
+    telegram = SimpleNamespace(ELECTRICITY_IMPORTED_TOTAL=SimpleNamespace(value="12"))
+    monkeypatch.setattr(sensor_module, "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None))
+    monkeypatch.setattr(sensor_module, "device_class_and_uom",
+        lambda *_: (SensorDeviceClass.ENERGY, "kWh"))
+    description = next(item for item in sensor_module.SENSORS
+        if item.key == "net_electricity_balance")
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": "5L"},
+        entry_id="test-entry")
+    entity = DSMREntity(description, entry, telegram, SensorDeviceClass.ENERGY, "kWh")
+
+    assert entity.native_value is None
+    assert not entity.available
+
+
+def test_net_balance_metadata_and_default_disabled() -> None:
+    """Verify net balance sensor metadata and disabled-by-default registry setting."""
+    description = next(item for item in sensor_module.SENSORS
+        if item.key == "net_electricity_balance")
+    assert description.device_class == SensorDeviceClass.ENERGY
+    assert description.state_class == SensorStateClass.TOTAL
+    assert description.entity_registry_enabled_default is False
+    assert description.icon == "mdi:meter-electric"
+
+
+def test_net_balance_from_tariff_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Calculate net balance through the canonical tariff-fallback totals."""
+    telegram = SimpleNamespace(
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value="30"),
+        ELECTRICITY_USED_TARIFF_2=SimpleNamespace(value="20"),
+        ELECTRICITY_DELIVERED_TARIFF_1=SimpleNamespace(value="10"),
+        ELECTRICITY_DELIVERED_TARIFF_2=SimpleNamespace(value="5"),
+    )
+    monkeypatch.setattr(sensor_module, "get_dsmr_object",
+        lambda data, _mbus_id, reference: getattr(data, reference, None))
+    description = next(item for item in sensor_module.SENSORS
+        if item.key == "net_electricity_balance")
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry")
+    entity = DSMREntity(description, entry, telegram, SensorDeviceClass.ENERGY, "kWh")
+
+    assert entity.native_value == 35.0
+    assert entity.available
