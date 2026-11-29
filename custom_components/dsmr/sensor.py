@@ -710,7 +710,7 @@ def is_supported_description(
     dsmr_version: str,
 ) -> bool:
     """Check if this is a supported description for this telegram."""
-    return hasattr(data, description.obis_reference) and (
+    return getattr(data, description.obis_reference, None) is not None and (
         description.dsmr_versions is None or dsmr_version in description.dsmr_versions
     )
 
