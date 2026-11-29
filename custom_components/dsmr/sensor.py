@@ -734,7 +734,15 @@ def create_electricity_total_entities(
         if description.key not in ELECTRICITY_TOTAL_KEYS:
             continue
 
-        native_total = getattr(telegram, description.obis_reference, None)
+        native_total_supported = (
+            description.dsmr_versions is None
+            or dsmr_version in description.dsmr_versions
+        )
+        native_total = (
+            getattr(telegram, description.obis_reference, None)
+            if native_total_supported
+            else None
+        )
         tariff_references = electricity_total_tariff_references(
             description.key, dsmr_version
         )
@@ -1058,8 +1066,13 @@ class DSMREntity(SensorEntity):
             device_info["model"] = self._device_model
         self._attr_device_info = device_info
         self._mbus_id = mbus_id
+        dsmr_version = entry.data.get(CONF_DSMR_VERSION, "")
+        self._native_electricity_total_supported = (
+            entity_description.dsmr_versions is None
+            or dsmr_version in entity_description.dsmr_versions
+        )
         self._electricity_total_tariff_references = electricity_total_tariff_references(
-            entity_description.key, entry.data.get(CONF_DSMR_VERSION, "")
+            entity_description.key, dsmr_version
         )
         if mbus_id != 0:
             if serial_id:
@@ -1127,8 +1140,12 @@ class DSMREntity(SensorEntity):
 
     def _electricity_total_value(self) -> float | None:
         """Read a native total or sum every required tariff register."""
-        native_total = get_dsmr_object(
-            self.telegram, self._mbus_id, self.entity_description.obis_reference
+        native_total = (
+            get_dsmr_object(
+                self.telegram, self._mbus_id, self.entity_description.obis_reference
+            )
+            if self._native_electricity_total_supported
+            else None
         )
         if native_total is not None:
             value = self._finite_number(getattr(native_total, "value", None))
