@@ -13,6 +13,26 @@ from dsmr.sensor import (
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 
 
+@pytest.mark.parametrize(
+    ("telegram", "expected"),
+    [
+        (SimpleNamespace(), False),
+        (SimpleNamespace(GAS_METER_READING=None), False),
+        (SimpleNamespace(GAS_METER_READING=SimpleNamespace(value="1.234")), True),
+    ],
+)
+def test_gas_sensor_requires_reported_register(
+    telegram: SimpleNamespace,
+    expected: bool,
+) -> None:
+    """Create gas sensors only when the telegram reports a gas register."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "gas_meter_reading"
+    )
+
+    assert sensor_module.is_supported_description(telegram, description, "2.2") is expected
+
+
 def create_sensor(state_class: SensorStateClass) -> DSMREntity:
     """Create a DSMR sensor with the requested state class."""
     description = DSMRSensorEntityDescription(
