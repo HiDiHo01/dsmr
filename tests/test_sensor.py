@@ -11,6 +11,7 @@ from dsmr.sensor import (
     _get_dsmr_device_model,
 )
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import EntityCategory
 
 
 @pytest.mark.parametrize(
@@ -709,3 +710,28 @@ def test_net_balance_from_tariff_fallback(monkeypatch: pytest.MonkeyPatch) -> No
 
     assert entity.native_value == 35.0
     assert entity.available
+
+
+
+@pytest.mark.parametrize(
+    ("entity_key", "expected_precision"),
+    [
+        (description.key, 1 if description.key in {
+            "instantaneous_voltage_l1",
+            "instantaneous_voltage_l2",
+            "instantaneous_voltage_l3",
+        } else 0)
+        for description in sensor_module.SENSORS
+        if description.entity_category == EntityCategory.DIAGNOSTIC
+    ],
+)
+def test_diagnostic_sensor_display_precision(
+    entity_key: str,
+    expected_precision: int,
+) -> None:
+    """Use one decimal for phase voltage and integers for other diagnostics."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == entity_key
+    )
+
+    assert description.suggested_display_precision == expected_precision
