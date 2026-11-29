@@ -570,6 +570,48 @@ def test_text_message_sensor_is_created_when_register_is_present(
     )
 
 
+def test_text_message_sensor_is_unavailable_when_value_is_null() -> None:
+    """Mark the text message sensor unavailable when the telegram value is null."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value=None)),
+        None,
+        None,
+    )
+
+    assert entity.native_value is None
+    assert not entity.available
+
+
+def test_text_message_sensor_is_available_when_value_is_present() -> None:
+    """Keep the text message sensor available when the telegram has text."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="Meter message")),
+        None,
+        None,
+    )
+
+    assert entity.native_value == "Meter message"
+    assert entity.available
+
+
 def test_text_message_sensor_preserves_text_value() -> None:
     """Return the telegram text without numeric conversion."""
     description = next(
