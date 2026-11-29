@@ -1192,12 +1192,13 @@ class DSMREntity(SensorEntity):
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value()
 
+        if self.entity_description.obis_reference == "TEXT_MESSAGE":
+            value = self.get_dsmr_object_attr("value")
+            return value[:_MAX_TEXT_MESSAGE_STATE_LENGTH] if value is not None else None
+
         value: StateType
         if (value := self.get_dsmr_object_attr("value")) is None:
             return None
-
-        if self.entity_description.obis_reference == "TEXT_MESSAGE":
-            return value[:_MAX_TEXT_MESSAGE_STATE_LENGTH]
 
         if self.entity_description.obis_reference == "ELECTRICITY_ACTIVE_TARIFF":
             return self.translate_tariff(value, self._entry.data[CONF_DSMR_VERSION])
