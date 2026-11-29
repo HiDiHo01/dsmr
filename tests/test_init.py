@@ -8,8 +8,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntry
 
-from dsmr import async_remove_config_entry_device
-from dsmr import DsmrConfigEntry
+from dsmr import DsmrConfigEntry, async_remove_config_entry_device
 from dsmr.const import (
     DEVICE_NAME_ELECTRICITY,
     DEVICE_NAME_GAS,
