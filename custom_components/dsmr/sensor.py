@@ -1196,7 +1196,8 @@ class DSMREntity(SensorEntity):
         }
         imported = totals.get("electricity_imported_total")
         exported = totals.get("electricity_exported_total")
-        if imported is None or exported is None:            return None
+        if imported is None or exported is None:
+            return None
         balance = imported - exported
         return round(balance, DEFAULT_PRECISION) if math.isfinite(balance) else None
 
