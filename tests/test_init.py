@@ -5,7 +5,6 @@ from types import SimpleNamespace
 from typing import cast
 
 import pytest
-
 from dsmr import DsmrConfigEntry, async_remove_config_entry_device
 from dsmr.const import (
     DEVICE_NAME_ELECTRICITY,
