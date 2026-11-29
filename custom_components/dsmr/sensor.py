@@ -70,6 +70,8 @@ from .const import (
 
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 
+_MAX_TEXT_MESSAGE_STATE_LENGTH = 255
+
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 _DSMR_VERSION_CODES = {"22": "2.2", "40": "4.0", "42": "4.2", "50": "5.0"}
 
@@ -595,10 +597,8 @@ SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         key="text_message",
         translation_key="text_message",
         obis_reference="TEXT_MESSAGE",
-        dsmr_versions={"5EONHU"},
-        entity_registry_enabled_default=False,
-        state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
 )
 
@@ -1178,10 +1178,23 @@ class DSMREntity(SensorEntity):
         return True
 
     @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        """Return the complete text message without the entity-state length limit."""
+        if self.entity_description.obis_reference != "TEXT_MESSAGE":
+            return None
+
+        value = self.get_dsmr_object_attr("value")
+        return {"text_message": value} if value is not None else None
+
+    @property
     def native_value(self) -> StateType:
         """Return the state of sensor, if available, translate if needed."""
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value()
+
+        if self.entity_description.obis_reference == "TEXT_MESSAGE":
+            value = self.get_dsmr_object_attr("value")
+            return value[:_MAX_TEXT_MESSAGE_STATE_LENGTH] if value is not None else None
 
         value: StateType
         if (value := self.get_dsmr_object_attr("value")) is None:

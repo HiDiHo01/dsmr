@@ -546,3 +546,86 @@ def test_invalid_unsupported_native_total_does_not_block_tariff_fallback(
 
     assert entity.native_value == 30.0
     assert entity.available
+
+
+
+@pytest.mark.parametrize("dsmr_version", ["2.2", "4", "5", "5B", "5L", "5EONHU"])
+def test_text_message_sensor_is_created_when_register_is_present(
+    dsmr_version: str,
+) -> None:
+    """Expose TEXT_MESSAGE whenever the telegram contains the register."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+
+    assert description.obis_reference == "TEXT_MESSAGE"
+    assert description.entity_category.value == "diagnostic"
+    assert description.entity_registry_enabled_default is False
+    assert description.state_class is None
+    assert sensor_module.is_supported_description(
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="Meter message")),
+        description,
+        dsmr_version,
+    )
+
+
+def test_text_message_sensor_preserves_text_value() -> None:
+    """Return the telegram text without numeric conversion."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="Meter message")),
+        None,
+        None,
+    )
+
+    assert entity.native_value == "Meter message"
+
+
+def test_text_message_sensor_preserves_numeric_looking_text() -> None:
+    """Preserve numeric-looking text and leading zeroes."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="00123")),
+        None,
+        None,
+    )
+
+    assert entity.native_value == "00123"
+
+
+def test_text_message_sensor_limits_state_and_preserves_full_attribute() -> None:
+    """Limit the state to 255 characters while retaining the complete message."""
+    description = next(
+        item for item in sensor_module.SENSORS if item.key == "text_message"
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    message = "A" * 1024
+    entity = DSMREntity(
+        description,
+        entry,
+        SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value=message)),
+        None,
+        None,
+    )
+
+    assert entity.native_value == message[:255]
+    assert entity.extra_state_attributes == {"text_message": message}
