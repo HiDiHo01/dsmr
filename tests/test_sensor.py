@@ -560,6 +560,7 @@ def test_text_message_sensor_is_created_when_register_is_present(
 
     assert description.obis_reference == "TEXT_MESSAGE"
     assert description.entity_category.value == "diagnostic"
+    assert description.entity_registry_enabled_default is False
     assert description.state_class is None
     assert sensor_module.is_supported_description(
         SimpleNamespace(TEXT_MESSAGE=SimpleNamespace(value="Meter message")),
