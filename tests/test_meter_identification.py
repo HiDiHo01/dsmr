@@ -14,6 +14,7 @@ from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
+from homeassistant.helpers.entity_platform import EntityPlatform
 
 _SYNTHETIC_NUMBER = "E0054" + "0" * 12
 _SYNTHETIC_HEX = _SYNTHETIC_NUMBER.encode("ascii").hex()
@@ -43,6 +44,7 @@ def _telegram(encoded: object = None, version: str = "50") -> SimpleNamespace:
     return SimpleNamespace(
         EQUIPMENT_IDENTIFIER=SimpleNamespace(value=encoded),
         P1_MESSAGE_HEADER=SimpleNamespace(value=version),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value=1.0, unit="kWh"),
     )
 
 
@@ -82,10 +84,17 @@ class _DeviceRegistry:
         self.updates: list[dict[str, str]] = []
         self.fail_next_update = False
 
-    def async_get_device(self, *, identifiers: set[tuple[str, str]]) -> SimpleNamespace:
-        """Return the existing electricity device for its original identifier."""
-        assert identifiers == {("dsmr", "synthetic-config-id")}
+    def async_get_device_by_identifier(
+        self, *, identifier: tuple[str, str], config_entry_id: str
+    ) -> SimpleNamespace:
+        """Require the modern lookup scoped to the owning config entry."""
+        assert identifier == ("dsmr", "synthetic-config-id")
+        assert config_entry_id == "synthetic-entry"
         return self.device
+
+    def async_get_device(self, **kwargs: object) -> None:
+        """Fail if production code calls the deprecated API on a modern registry."""
+        raise AssertionError("Deprecated global device lookup must not be used")
 
     def async_update_device(self, device_id: str, **changes: str) -> None:
         """Record actual metadata writes and update the simulated device."""
@@ -248,14 +257,16 @@ def test_registry_update_retries_after_a_failure(
     sensor.async_write_ha_state = MagicMock()
     valid_telegram = _telegram(_SYNTHETIC_HEX)
 
-    with pytest.raises(RuntimeError, match="Synthetic registry update failure"):
-        sensor.update_data(valid_telegram)
+    sensor.update_data(valid_telegram)
     assert registry.updates == []
+    sensor.async_write_ha_state.assert_called_once()
+    assert sensor.native_value == 1.0
 
     sensor.update_data(valid_telegram)
     sensor.update_data(valid_telegram)
     assert len(registry.updates) == 1
     assert registry.device.model == "AM550-TD2.04"
+    assert sensor.async_write_ha_state.call_count == 3
 
 
 def test_missing_identifier_does_not_clear_verified_metadata(
@@ -371,3 +382,91 @@ def test_mbus_devices_are_untouched_by_electricity_mapping(meter_type: str) -> N
     assert "manufacturer" not in sensor.device_info
     assert "model" not in sensor.device_info
     assert "serial_number" not in sensor.device_info
+
+
+def test_entity_platform_device_registration_uses_scoped_lookup(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Exercise the actual HA device-registration hook for both sensor classes."""
+    registry = _DeviceRegistry()
+    register_device = MagicMock(return_value=registry.device)
+    registry.async_get_or_create_from_info = register_device
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    hass = SimpleNamespace()
+    platform = SimpleNamespace(hass=hass)
+    telegram = _telegram(_SYNTHETIC_HEX)
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": "5"},
+        entry_id="synthetic-entry",
+    )
+    entities = [
+        DSMREntity(description, entry, telegram, description.device_class, None)
+        for description in sensor_module.SENSORS
+        if not (description.is_gas or description.is_water or description.is_heat)
+    ]
+    entities.append(DSMRVersionSensor(entry, telegram))
+    assert len(entities) > 1
+
+    for entity in entities:
+        entity.hass = hass
+        device = EntityPlatform._async_get_entity_device(
+            platform, entity, entry.entry_id, None
+        )
+        assert device is registry.device
+        assert entity.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
+        assert entity.unique_id.startswith("synthetic-config-id_")
+
+    assert register_device.call_count == len(entities)
+
+
+def test_scoped_lookup_does_not_fall_back_for_missing_device() -> None:
+    """A missing entry-owned device must not match another config entry."""
+    lookup = MagicMock(return_value=None)
+    legacy_lookup = MagicMock(side_effect=AssertionError("Deprecated lookup"))
+    registry = SimpleNamespace(
+        async_get_device_by_identifier=lookup, async_get_device=legacy_lookup
+    )
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+
+    assert sensor_module._get_entry_device(registry, entry, "shared-id") is None
+    lookup.assert_called_once_with(
+        identifier=("dsmr", "shared-id"), config_entry_id="synthetic-entry"
+    )
+    legacy_lookup.assert_not_called()
+
+
+@pytest.mark.parametrize("owned", [True, False])
+def test_legacy_lookup_requires_entry_ownership(owned: bool) -> None:
+    """Preserve compatibility without attaching a different entry's device."""
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+    device = SimpleNamespace(
+        config_entries={entry.entry_id} if owned else {"other-entry"}
+    )
+    lookup = MagicMock(return_value=device)
+    registry = SimpleNamespace(async_get_device=lookup)
+
+    assert sensor_module._get_entry_device(registry, entry, "shared-id") is (
+        device if owned else None
+    )
+    lookup.assert_called_once_with(identifiers={("dsmr", "shared-id")})
+
+
+def test_mbus_migration_uses_entry_scoped_lookup(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The migration must not use a deprecated or cross-entry device lookup."""
+    lookup = MagicMock(return_value=None)
+    registry = SimpleNamespace(
+        async_get_device_by_identifier=lookup,
+        async_get_device=MagicMock(side_effect=AssertionError("Deprecated lookup")),
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+
+    sensor_module.rename_old_gas_to_mbus(SimpleNamespace(), entry, "synthetic-mbus")
+
+    assert [call.kwargs for call in lookup.call_args_list] == [
+        {"identifier": ("dsmr", "synthetic-mbus"), "config_entry_id": entry.entry_id},
+        {"identifier": ("dsmr", entry.entry_id), "config_entry_id": entry.entry_id},
+    ]
+    registry.async_get_device.assert_not_called()

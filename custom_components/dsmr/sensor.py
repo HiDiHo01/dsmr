@@ -39,6 +39,7 @@ from homeassistant.const import (
     UnitOfVolume,
 )
 from homeassistant.core import CoreState, Event, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -696,13 +697,32 @@ def device_class_and_uom(
     return (entity_description.device_class, uom)
 
 
+@callback
+def _get_entry_device(
+    registry: dr.DeviceRegistry, entry: ConfigEntry, device_serial: str
+) -> dr.DeviceEntry | None:
+    """Find a main device in its owning config entry across registry API versions."""
+    lookup = getattr(registry, "async_get_device_by_identifier", None)
+    if callable(lookup):
+        return lookup(
+            identifier=(DOMAIN, device_serial), config_entry_id=entry.entry_id
+        )
+
+    # Older Home Assistant versions expose only the global identifier lookup.
+    # Never call this deprecated API when the entry-scoped lookup exists.
+    device = registry.async_get_device(identifiers={(DOMAIN, device_serial)})
+    if device is not None and entry.entry_id in device.config_entries:
+        return device
+    return None
+
+
 def rename_old_gas_to_mbus(
     hass: HomeAssistant, entry: ConfigEntry, mbus_device_id: str
 ) -> None:
     """Rename old gas sensor to mbus variant."""
     dev_reg = dr.async_get(hass)
     for dev_id in (mbus_device_id, entry.entry_id):
-        device_entry_v1 = dev_reg.async_get_device(identifiers={(DOMAIN, dev_id)})
+        device_entry_v1 = _get_entry_device(dev_reg, entry, dev_id)
         if device_entry_v1 is not None:
             device_id = device_entry_v1.id
 
@@ -1201,9 +1221,7 @@ class DSMREntity(SensorEntity):
             return self._attr_device_info
 
         registry = dr.async_get(self.hass)
-        existing = registry.async_get_device(
-            identifiers={(DOMAIN, self._device_serial)}
-        )
+        existing = _get_entry_device(registry, self._entry, self._device_serial)
         if existing is None:
             return self._attr_device_info
 
@@ -1240,9 +1258,7 @@ class DSMREntity(SensorEntity):
         """Apply changed metadata, returning whether the device was found."""
         assert self.hass is not None
         device_registry = dr.async_get(self.hass)
-        device = device_registry.async_get_device(
-            identifiers={(DOMAIN, self._device_serial)}
-        )
+        device = _get_entry_device(device_registry, self._entry, self._device_serial)
         if device is None:
             return False
 
@@ -1283,7 +1299,13 @@ class DSMREntity(SensorEntity):
                 self._attr_device_info = new_device_info
                 self._device_info_needs_sync = True
             if self.hass is not None and self._device_info_needs_sync:
-                self._device_info_needs_sync = not self._sync_device_info()
+                try:
+                    self._device_info_needs_sync = not self._sync_device_info()
+                except (HomeAssistantError, RuntimeError):
+                    LOGGER.warning(
+                        "Unable to synchronize DSMR device metadata; "
+                        "will retry on the next telegram"
+                    )
 
         if self.hass and (
             telegram is None
