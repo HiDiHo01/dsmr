@@ -11,6 +11,7 @@ The integration receives meter data over a directly connected serial interface o
 - **Electricity monitoring** — instantaneous import and export power, tariff registers, and cumulative import/export totals when the meter provides the relevant data.
 - **Automatic cumulative totals** — where native total registers are not available, supported DSMR variants get totals calculated from their applicable tariff registers.
 - **M-Bus meters** — discover supported gas, water, and heat meter channels when they are present in the telegram.
+- **Electricity meter identification** — show a verified Dutch meter's manufacturer and model from a locally documented meter-type code.
 - **Diagnostic measurements** — optional phase, voltage, current, power-quality, and meter diagnostic sensors where supported by the meter.
 - **Home Assistant Energy Dashboard** — separate cumulative electricity import and export sensors with energy metadata.
 - **Configurable update interval** — control the minimum interval between entity updates.
@@ -109,6 +110,22 @@ During setup, the integration attempts to establish communication and validate a
 ## Sensors and devices
 
 The integration creates entities from the OBIS objects available in the telegram. Depending on the meter and selected DSMR variant, entities can include the following.
+
+### Electricity meter identification
+
+When a complete Dutch electricity equipment identifier contains the supported
+meter code `E0054`, the electricity device shows **Iskraemeco** as manufacturer,
+**AM550-TD2.04** as model and the complete decoded meter number as its serial
+number. Other codes and unsupported formats are not identified. Without verified
+identification, the device retains the DSMR protocol information in its model
+field, as before. The configured and validated telegram-reported DSMR protocol
+versions remain visible on the electricity device through the new **DSMR protocol
+version** diagnostic sensor. No firmware or hardware version is inferred.
+
+The decoded equipment identifier is private: it contains the serial portion of
+the meter number. Do not share screenshots of device details or unredacted
+telegrams. The integration performs no online lookup and does not send the
+identifier to a third party. See [supported code and sources](docs/sensors.md#electricity-meter-identification).
 
 ### Electricity meter
 

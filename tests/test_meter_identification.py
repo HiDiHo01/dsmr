@@ -1,0 +1,472 @@
+"""Regression tests for private Dutch electricity meter identification."""
+
+import subprocess
+import sys
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+from dsmr import sensor as sensor_module
+from dsmr.meter_identification import identify_electricity_meter
+from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription, DSMRVersionSensor
+from dsmr_parser import telegram_specifications
+from dsmr_parser.objects import Telegram
+from dsmr_parser.parsers import TelegramParser
+from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.const import EntityCategory
+from homeassistant.helpers.entity_platform import EntityPlatform
+
+_SYNTHETIC_NUMBER = "E0054" + "0" * 12
+_SYNTHETIC_HEX = _SYNTHETIC_NUMBER.encode("ascii").hex()
+
+
+def test_sensor_import_without_typing_undefined() -> None:
+    """Start the platform when the Home Assistant typing module lacks Undefined."""
+    process = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import homeassistant.components.sensor; "
+            "import homeassistant.helpers.device_registry; "
+            "from homeassistant.helpers import typing as ha_typing; "
+            "ha_typing.__dict__.pop('Undefined', None); "
+            "import dsmr.sensor",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert process.returncode == 0, process.stderr
+
+
+def _telegram(encoded: object = None, version: str = "50") -> SimpleNamespace:
+    """Return a synthetic P1 telegram with optional meter identification."""
+    return SimpleNamespace(
+        EQUIPMENT_IDENTIFIER=SimpleNamespace(value=encoded),
+        P1_MESSAGE_HEADER=SimpleNamespace(value=version),
+        ELECTRICITY_USED_TARIFF_1=SimpleNamespace(value=1.0, unit="kWh"),
+    )
+
+
+def _electricity_sensor(
+    telegram: SimpleNamespace, dsmr_version: str = "5"
+) -> DSMREntity:
+    """Create a sensor sharing the existing electricity meter identity."""
+    description = DSMRSensorEntityDescription(
+        key="electricity_used_tariff_1",
+        obis_reference="ELECTRICITY_USED_TARIFF_1",
+        device_class=SensorDeviceClass.ENERGY,
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": dsmr_version},
+        entry_id="synthetic-entry",
+    )
+    return DSMREntity(
+        description, entry, telegram, SensorDeviceClass.ENERGY, "kWh"
+    )
+
+
+class _DeviceRegistry:
+    """Simulate a persisted Home Assistant device registry entry."""
+
+    def __init__(
+        self,
+        *,
+        model: str = "DSMR 5 (configured)",
+        manufacturer: str | None = None,
+        serial_number: str | None = None,
+    ) -> None:
+        """Create a device whose registry identifier must remain stable."""
+        self.device = SimpleNamespace(
+            id="synthetic-device", model=model,
+            manufacturer=manufacturer, serial_number=serial_number,
+        )
+        self.updates: list[dict[str, str]] = []
+        self.fail_next_update = False
+
+    def async_get_device_by_identifier(
+        self, *, identifier: tuple[str, str], config_entry_id: str
+    ) -> SimpleNamespace:
+        """Require the modern lookup scoped to the owning config entry."""
+        assert identifier == ("dsmr", "synthetic-config-id")
+        assert config_entry_id == "synthetic-entry"
+        return self.device
+
+    def async_get_device(self, **kwargs: object) -> None:
+        """Fail if production code calls the deprecated API on a modern registry."""
+        raise AssertionError("Deprecated global device lookup must not be used")
+
+    def async_update_device(self, device_id: str, **changes: str) -> None:
+        """Record actual metadata writes and update the simulated device."""
+        assert device_id == self.device.id
+        if self.fail_next_update:
+            self.fail_next_update = False
+            raise RuntimeError("Synthetic registry update failure")
+        self.updates.append(changes)
+        for field, value in changes.items():
+            setattr(self.device, field, value)
+
+
+@pytest.mark.parametrize("specification_name", ["V2_2", "V4", "V5"])
+def test_pinned_parser_exposes_hex_identifier(specification_name: str) -> None:
+    """Use the real pinned parser's EQUIPMENT_IDENTIFIER.value contract."""
+    specification_variant = getattr(telegram_specifications, specification_name)
+    specification = next(
+        item for item in specification_variant["objects"]
+        if item.get("value_name") == "EQUIPMENT_IDENTIFIER"
+    )
+    obis_object = specification["value_parser"].parse(
+        f"0-0:96.1.1({_SYNTHETIC_HEX})"
+    )
+    telegram = Telegram()
+    telegram.add(specification["obis_reference"], obis_object, "EQUIPMENT_IDENTIFIER")
+
+    assert telegram.EQUIPMENT_IDENTIFIER.value == _SYNTHETIC_HEX
+    assert identify_electricity_meter(telegram).model == "AM550-TD2.04"
+
+
+def test_full_synthetic_iskra_telegram_is_identified() -> None:
+    """Parse the supplied header format with a synthetic meter number."""
+    telegram_text = (
+        "/ISK5\\2M550T-1013\r\n\r\n"
+        "1-3:0.2.8(50)\r\n"
+        f"0-0:96.1.1({_SYNTHETIC_HEX})\r\n"
+        "1-0:1.8.1(000000.000*kWh)\r\n"
+        "!0000\r\n"
+    )
+    telegram = TelegramParser(
+        telegram_specifications.V5, apply_checksum_validation=False
+    ).parse(telegram_text)
+
+    identification = identify_electricity_meter(telegram)
+    assert identification is not None
+    assert identification.manufacturer == "Iskraemeco"
+    assert identification.model == "AM550-TD2.04"
+    assert telegram.P1_MESSAGE_HEADER.value == "50"
+
+
+def test_known_meter_populates_device_info_without_changing_identity() -> None:
+    """Expose the verified physical model and complete meter number locally."""
+    sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX))
+    metadata = sensor.device_info
+
+    assert metadata["identifiers"] == {("dsmr", "synthetic-config-id")}
+    assert sensor.unique_id == "synthetic-config-id_electricity_used_tariff_1"
+    assert metadata["manufacturer"] == "Iskraemeco"
+    assert metadata["model"] == "AM550-TD2.04"
+    assert metadata["serial_number"] == _SYNTHETIC_NUMBER
+    assert "sw_version" not in metadata and "hw_version" not in metadata
+
+
+@pytest.mark.parametrize("dsmr_version", ["5B", "5L", "5S", "Q3D", "5EONHU"])
+def test_non_dutch_variants_do_not_use_the_mapping(dsmr_version: str) -> None:
+    """Reject an E0054-shaped value in a non-Dutch configuration."""
+    sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX), dsmr_version)
+
+    assert sensor.device_info["model"].startswith(f"DSMR {dsmr_version} ")
+    assert "manufacturer" not in sensor.device_info
+    assert "serial_number" not in sensor.device_info
+
+
+@pytest.mark.parametrize(
+    "encoded",
+    [
+        None, "", "0", "z" * 34, _SYNTHETIC_HEX[:-1],
+        _SYNTHETIC_HEX + "00", " " + _SYNTHETIC_HEX,
+        "４" * 34,
+        (b"\xff" * 17).hex(),
+        ("E0054" + "0" * 11).encode().hex(),
+        ("E0054" + "0" * 11 + "X").encode().hex(),
+        ("E9999" + "0" * 12).encode().hex(),
+        ("A0054" + "0" * 12).encode().hex(),
+        123,
+    ],
+)
+def test_unrecognized_or_invalid_identifiers_keep_protocol_fallback(
+    encoded: object,
+) -> None:
+    """Reject non-Dutch, malformed, missing and unknown meter identifiers."""
+    telegram = _telegram(encoded)
+    assert identify_electricity_meter(telegram) is None
+    sensor = _electricity_sensor(telegram)
+    assert sensor.device_info["model"] == (
+        "DSMR 5 (configured; telegram reports 5.0)"
+    )
+    assert "manufacturer" not in sensor.device_info
+    assert "serial_number" not in sensor.device_info
+
+
+def test_missing_telegram_has_no_identification() -> None:
+    """Keep meter setup safe when no telegram has arrived."""
+    assert identify_electricity_meter(None) is None
+
+
+def test_late_identification_updates_registry_only_once(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Update the existing device on a later valid telegram, once per change."""
+    registry = _DeviceRegistry()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    first_sensor = _electricity_sensor(_telegram())
+    other_sensor = _electricity_sensor(_telegram())
+    for entity in (first_sensor, other_sensor):
+        entity.hass = SimpleNamespace()
+        entity.async_write_ha_state = MagicMock()
+
+    valid_telegram = _telegram(_SYNTHETIC_HEX)
+    first_sensor.update_data(valid_telegram)
+    other_sensor.update_data(valid_telegram)
+    first_sensor.update_data(valid_telegram)
+
+    assert registry.updates == [{
+        "manufacturer": "Iskraemeco", "model": "AM550-TD2.04",
+        "serial_number": _SYNTHETIC_NUMBER,
+    }]
+    assert first_sensor.device_info["model"] == "AM550-TD2.04"
+
+
+def test_legacy_mapping_device_info_updates_registry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Handle older Home Assistant versions with dict-like DeviceInfo."""
+    registry = _DeviceRegistry()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module, "DeviceInfo", lambda **fields: fields)
+    sensor = _electricity_sensor(_telegram())
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+
+    sensor.update_data(_telegram(_SYNTHETIC_HEX))
+
+    assert registry.updates == [{
+        "manufacturer": "Iskraemeco", "model": "AM550-TD2.04",
+        "serial_number": _SYNTHETIC_NUMBER,
+    }]
+    assert sensor.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
+
+
+def test_registry_update_retries_after_a_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Retry the same metadata on the next telegram after a registry error."""
+    registry = _DeviceRegistry()
+    registry.fail_next_update = True
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    sensor = _electricity_sensor(_telegram())
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+    valid_telegram = _telegram(_SYNTHETIC_HEX)
+
+    sensor.update_data(valid_telegram)
+    assert registry.updates == []
+    sensor.async_write_ha_state.assert_called_once()
+    assert sensor.native_value == 1.0
+
+    sensor.update_data(valid_telegram)
+    sensor.update_data(valid_telegram)
+    assert len(registry.updates) == 1
+    assert registry.device.model == "AM550-TD2.04"
+    assert sensor.async_write_ha_state.call_count == 3
+
+
+def test_missing_identifier_does_not_clear_verified_metadata(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Retain verified information during missing data and on reload."""
+    registry = _DeviceRegistry(
+        model="AM550-TD2.04", manufacturer="Iskraemeco",
+        serial_number=_SYNTHETIC_NUMBER,
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    sensor = _electricity_sensor(_telegram())
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+
+    assert sensor.device_info["model"] == "AM550-TD2.04"
+    sensor.update_data(_telegram())
+
+    assert registry.updates == []
+    assert sensor.device_info["serial_number"] == _SYNTHETIC_NUMBER
+
+
+@pytest.mark.parametrize(
+    ("manufacturer", "model", "serial_number"),
+    [
+        ("Another maker", "DSMR 5 (configured)", None),
+        (None, "Directly reported model", None),
+        (None, "DSMR 5 (configured)", "another-meter"),
+    ],
+)
+def test_conflicting_registered_identification_takes_precedence(
+    monkeypatch: pytest.MonkeyPatch,
+    manufacturer: str | None,
+    model: str,
+    serial_number: str | None,
+) -> None:
+    """Avoid replacing direct or previously verified device information."""
+    registry = _DeviceRegistry(
+        model=model, manufacturer=manufacturer, serial_number=serial_number
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX))
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+
+    assert sensor.device_info["model"] == model
+    sensor.update_data(_telegram(_SYNTHETIC_HEX))
+    assert registry.updates == []
+
+
+def test_conflicting_later_identifier_is_ignored(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Do not swap a known meter number on a contradictory telegram."""
+    registry = _DeviceRegistry(
+        model="AM550-TD2.04", manufacturer="Iskraemeco",
+        serial_number=_SYNTHETIC_NUMBER,
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX))
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+    different_number = ("E0054" + "1" * 12).encode().hex()
+
+    sensor.update_data(_telegram(different_number))
+
+    assert registry.updates == []
+    assert sensor.device_info["serial_number"] == _SYNTHETIC_NUMBER
+
+
+def test_protocol_version_remains_on_existing_electricity_device() -> None:
+    """Keep the DSMR version accessible without misusing hardware or firmware."""
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": "5"},
+        entry_id="synthetic-entry",
+    )
+    version_sensor = DSMRVersionSensor(entry, _telegram(_SYNTHETIC_HEX))
+
+    assert version_sensor.entity_category == EntityCategory.DIAGNOSTIC
+    assert version_sensor.device_info["identifiers"] == {
+        ("dsmr", "synthetic-config-id")
+    }
+    assert version_sensor.unique_id == "synthetic-config-id_dsmr_version"
+    assert version_sensor.native_value == (
+        "DSMR 5 (configured; telegram reports 5.0)"
+    )
+    version_sensor.update_data(_telegram(version="42"))
+    assert version_sensor.native_value == (
+        "DSMR 5 (configured; telegram reports 4.2)"
+    )
+
+
+@pytest.mark.parametrize("meter_type", ["is_gas", "is_water", "is_heat"])
+def test_mbus_devices_are_untouched_by_electricity_mapping(meter_type: str) -> None:
+    """Keep each M-Bus meter's unique ID and metadata separate."""
+    description = DSMRSensorEntityDescription(
+        key="mbus_reading", obis_reference="MBUS_METER_READING",
+        device_class=SensorDeviceClass.GAS,
+        **{meter_type: True},
+    )
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": "5",
+              "serial_id_gas": "synthetic-gas-id"},
+        entry_id="synthetic-entry",
+    )
+    sensor = DSMREntity(
+        description, entry, _telegram(_SYNTHETIC_HEX), SensorDeviceClass.GAS,
+        "m³", serial_id="synthetic-mbus-id", mbus_id=1,
+    )
+
+    assert sensor.unique_id == "synthetic-mbus-id"
+    assert sensor.device_info["identifiers"] == {("dsmr", "synthetic-mbus-id")}
+    assert "manufacturer" not in sensor.device_info
+    assert "model" not in sensor.device_info
+    assert "serial_number" not in sensor.device_info
+
+
+def test_entity_platform_device_registration_uses_scoped_lookup(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Exercise the actual HA device-registration hook for both sensor classes."""
+    registry = _DeviceRegistry()
+    register_device = MagicMock(return_value=registry.device)
+    registry.async_get_or_create_from_info = register_device
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    hass = SimpleNamespace()
+    platform = SimpleNamespace(hass=hass)
+    telegram = _telegram(_SYNTHETIC_HEX)
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": "5"},
+        entry_id="synthetic-entry",
+    )
+    entities = [
+        DSMREntity(description, entry, telegram, description.device_class, None)
+        for description in sensor_module.SENSORS
+        if not (description.is_gas or description.is_water or description.is_heat)
+    ]
+    entities.append(DSMRVersionSensor(entry, telegram))
+    assert len(entities) > 1
+
+    for entity in entities:
+        entity.hass = hass
+        device = EntityPlatform._async_get_entity_device(
+            platform, entity, entry.entry_id, None
+        )
+        assert device is registry.device
+        assert entity.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
+        assert entity.unique_id.startswith("synthetic-config-id_")
+
+    assert register_device.call_count == len(entities)
+
+
+def test_scoped_lookup_does_not_fall_back_for_missing_device() -> None:
+    """A missing entry-owned device must not match another config entry."""
+    lookup = MagicMock(return_value=None)
+    legacy_lookup = MagicMock(side_effect=AssertionError("Deprecated lookup"))
+    registry = SimpleNamespace(
+        async_get_device_by_identifier=lookup, async_get_device=legacy_lookup
+    )
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+
+    assert sensor_module._get_entry_device(registry, entry, "shared-id") is None
+    lookup.assert_called_once_with(
+        identifier=("dsmr", "shared-id"), config_entry_id="synthetic-entry"
+    )
+    legacy_lookup.assert_not_called()
+
+
+@pytest.mark.parametrize("owned", [True, False])
+def test_legacy_lookup_requires_entry_ownership(owned: bool) -> None:
+    """Preserve compatibility without attaching a different entry's device."""
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+    device = SimpleNamespace(
+        config_entries={entry.entry_id} if owned else {"other-entry"}
+    )
+    lookup = MagicMock(return_value=device)
+    registry = SimpleNamespace(async_get_device=lookup)
+
+    assert sensor_module._get_entry_device(registry, entry, "shared-id") is (
+        device if owned else None
+    )
+    lookup.assert_called_once_with(identifiers={("dsmr", "shared-id")})
+
+
+def test_mbus_migration_uses_entry_scoped_lookup(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The migration must not use a deprecated or cross-entry device lookup."""
+    lookup = MagicMock(return_value=None)
+    registry = SimpleNamespace(
+        async_get_device_by_identifier=lookup,
+        async_get_device=MagicMock(side_effect=AssertionError("Deprecated lookup")),
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+
+    sensor_module.rename_old_gas_to_mbus(SimpleNamespace(), entry, "synthetic-mbus")
+
+    assert [call.kwargs for call in lookup.call_args_list] == [
+        {"identifier": ("dsmr", "synthetic-mbus"), "config_entry_id": entry.entry_id},
+        {"identifier": ("dsmr", entry.entry_id), "config_entry_id": entry.entry_id},
+    ]
+    registry.async_get_device.assert_not_called()

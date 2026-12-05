@@ -126,6 +126,15 @@ Currently recognized device types are gas, heat, and water. Keep their entities
 associated with the correct meter/device and channel; do not attach all M-Bus
 measurements to the electricity meter.
 
+For a complete, validated Dutch electricity equipment identifier, the local
+`E0054` mapping can populate manufacturer, physical model and decoded equipment
+identifier (serial number) on the existing electricity device. Unidentified
+meters keep their configured/reported DSMR protocol information in the model
+field. When the physical model is known, the same protocol information is
+available through a diagnostic sensor on that device. The device identifier
+and existing sensor unique IDs remain unchanged; M-Bus identification remains
+independent. See [meter code provenance and privacy](docs/sensors.md#electricity-meter-identification).
+
 ### Entity metadata
 
 Choose metadata according to the physical meaning and cumulative behavior of the

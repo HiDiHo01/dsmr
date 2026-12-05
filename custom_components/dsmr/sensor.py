@@ -39,6 +39,7 @@ from homeassistant.const import (
     UnitOfVolume,
 )
 from homeassistant.core import CoreState, Event, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -67,6 +68,10 @@ from .const import (
     DSMR_PROTOCOL,
     LOGGER,
 )
+from .meter_identification import (
+    ElectricityMeterIdentification,
+    identify_electricity_meter,
+)
 
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 
@@ -74,6 +79,7 @@ _MAX_TEXT_MESSAGE_STATE_LENGTH = 255
 
 UNIT_CONVERSION = {"m3": UnitOfVolume.CUBIC_METERS}
 _DSMR_VERSION_CODES = {"22": "2.2", "40": "4.0", "42": "4.2", "50": "5.0"}
+_DUTCH_DSMR_VERSIONS = frozenset({"2.2", "4", "5"})
 
 ELECTRICITY_TOTAL_TARIFF_REFERENCES: dict[str, tuple[str, ...]] = {
     "electricity_imported_total": (
@@ -691,13 +697,32 @@ def device_class_and_uom(
     return (entity_description.device_class, uom)
 
 
+@callback
+def _get_entry_device(
+    registry: dr.DeviceRegistry, entry: ConfigEntry, device_serial: str
+) -> dr.DeviceEntry | None:
+    """Find a main device in its owning config entry across registry API versions."""
+    lookup = getattr(registry, "async_get_device_by_identifier", None)
+    if callable(lookup):
+        return lookup(
+            identifier=(DOMAIN, device_serial), config_entry_id=entry.entry_id
+        )
+
+    # Older Home Assistant versions expose only the global identifier lookup.
+    # Never call this deprecated API when the entry-scoped lookup exists.
+    device = registry.async_get_device(identifiers={(DOMAIN, device_serial)})
+    if device is not None and entry.entry_id in device.config_entries:
+        return device
+    return None
+
+
 def rename_old_gas_to_mbus(
     hass: HomeAssistant, entry: ConfigEntry, mbus_device_id: str
 ) -> None:
     """Rename old gas sensor to mbus variant."""
     dev_reg = dr.async_get(hass)
     for dev_id in (mbus_device_id, entry.entry_id):
-        device_entry_v1 = dev_reg.async_get_device(identifiers={(DOMAIN, dev_id)})
+        device_entry_v1 = _get_entry_device(dev_reg, entry, dev_id)
         if device_entry_v1 is not None:
             device_id = device_entry_v1.id
 
@@ -857,7 +882,7 @@ async def async_setup_entry(
 ) -> None:
     """Set up the DSMR sensor."""
     dsmr_version = entry.data[CONF_DSMR_VERSION]
-    entities: list[DSMREntity] = []
+    entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     add_entities_handler: Callable[[], None] | None
 
@@ -897,6 +922,7 @@ async def async_setup_entry(
                 )
             ]
         )
+        entities.append(DSMRVersionSensor(entry, telegram))
         async_add_entities(entities)
 
     add_entities_handler = async_dispatcher_connect(
@@ -1047,6 +1073,41 @@ async def async_setup_entry(
     entry.runtime_data.task = task
 
 
+class DSMRVersionSensor(SensorEntity):
+    """Expose protocol metadata separately from a verified physical model."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_translation_key = "dsmr_version"
+
+    def __init__(self, entry: ConfigEntry, telegram: Telegram) -> None:
+        """Associate the protocol version with the existing electricity device."""
+        self._entry = entry
+        self._telegram: Telegram | None = telegram
+        device_serial = entry.data[CONF_SERIAL_ID]
+        if device_serial is None:
+            device_serial = entry.entry_id
+        self._attr_unique_id = f"{device_serial}_dsmr_version"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, device_serial)}, name=DEVICE_NAME_ELECTRICITY
+        )
+
+    @property
+    def native_value(self) -> str:
+        """Return the configured and, if valid, reported DSMR version."""
+        return _get_dsmr_device_model(
+            self._telegram, self._entry.data[CONF_DSMR_VERSION]
+        )
+
+    @callback
+    def update_data(self, telegram: Telegram | None) -> None:
+        """Refresh the reported protocol version after each telegram."""
+        self._telegram = telegram
+        if self.hass is not None:
+            self.async_write_ha_state()
+
+
 class DSMREntity(SensorEntity):
     """Entity reading values from DSMR telegram."""
 
@@ -1092,6 +1153,14 @@ class DSMREntity(SensorEntity):
 
         self._device_serial = device_serial
         self._device_name = device_name
+        self._dutch_electricity_meter = (
+            not (
+                entity_description.is_gas
+                or entity_description.is_water
+                or entity_description.is_heat
+            )
+            and entry.data[CONF_DSMR_VERSION] in _DUTCH_DSMR_VERSIONS
+        )
         self._device_model = (
             _get_dsmr_device_model(telegram, entry.data[CONF_DSMR_VERSION])
             if not (
@@ -1101,13 +1170,13 @@ class DSMREntity(SensorEntity):
             )
             else None
         )
-        device_info = DeviceInfo(
-            identifiers={(DOMAIN, device_serial)},
-            name=device_name,
+        self._identified_meter: ElectricityMeterIdentification | None = (
+            identify_electricity_meter(telegram)
+            if self._dutch_electricity_meter
+            else None
         )
-        if self._device_model is not None:
-            device_info["model"] = self._device_model
-        self._attr_device_info = device_info
+        self._attr_device_info = self._build_device_info()
+        self._device_info_needs_sync = False
         self._mbus_id = mbus_id
         dsmr_version = entry.data.get(CONF_DSMR_VERSION, "")
         self._native_electricity_total_supported = (
@@ -1125,30 +1194,118 @@ class DSMREntity(SensorEntity):
         else:
             self._attr_unique_id = f"{device_serial}_{entity_description.key}"
 
+    def _build_device_info(self) -> DeviceInfo:
+        """Build meter metadata without changing its registry identifier."""
+        if self._identified_meter is not None:
+            return DeviceInfo(
+                identifiers={(DOMAIN, self._device_serial)},
+                name=self._device_name,
+                manufacturer=self._identified_meter.manufacturer,
+                model=self._identified_meter.model,
+                serial_number=self._identified_meter.equipment_identifier,
+            )
+        if self._device_model is not None:
+            return DeviceInfo(
+                identifiers={(DOMAIN, self._device_serial)},
+                name=self._device_name,
+                model=self._device_model,
+            )
+        return DeviceInfo(
+            identifiers={(DOMAIN, self._device_serial)}, name=self._device_name
+        )
+
+    @property
+    def device_info(self) -> DeviceInfo:
+        """Preserve verified registry metadata across reloads or conflicting data."""
+        if self._device_model is None or self.hass is None:
+            return self._attr_device_info
+
+        registry = dr.async_get(self.hass)
+        existing = _get_entry_device(registry, self._entry, self._device_serial)
+        if existing is None:
+            return self._attr_device_info
+
+        candidate = self._identified_meter
+        if candidate is not None:
+            conflicts = (
+                (existing.manufacturer not in (None, candidate.manufacturer))
+                or (
+                    existing.model is not None
+                    and not existing.model.startswith("DSMR ")
+                    and existing.model != candidate.model
+                )
+                or (existing.serial_number not in (None, candidate.equipment_identifier))
+            )
+            if not conflicts:
+                return self._attr_device_info
+        elif (
+            existing.manufacturer is None
+            and existing.serial_number is None
+            and (existing.model is None or existing.model.startswith("DSMR "))
+        ):
+            return self._attr_device_info
+
+        return DeviceInfo(
+            identifiers={(DOMAIN, self._device_serial)},
+            name=self._device_name,
+            manufacturer=existing.manufacturer,
+            model=existing.model,
+            serial_number=existing.serial_number,
+        )
+
+    @callback
+    def _sync_device_info(self) -> bool:
+        """Apply changed metadata, returning whether the device was found."""
+        assert self.hass is not None
+        device_registry = dr.async_get(self.hass)
+        device = _get_entry_device(device_registry, self._entry, self._device_serial)
+        if device is None:
+            return False
+
+        device_info = self.device_info
+        as_dict = getattr(device_info, "as_dict", None)
+        device_fields = as_dict() if callable(as_dict) else device_info
+        changes = {
+            field: device_fields[field]
+            for field in ("manufacturer", "model", "serial_number")
+            if field in device_fields
+            and getattr(device, field) != device_fields[field]
+        }
+        if changes:
+            device_registry.async_update_device(device.id, **changes)
+        return True
+
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
-        """Update data and refresh DSMR version metadata when it changes."""
+        """Refresh version and verified meter metadata without redundant writes."""
         self.telegram = telegram
         if telegram is not None and self._device_model is not None:
-            device_model = _get_dsmr_device_model(
+            self._device_model = _get_dsmr_device_model(
                 telegram, self._entry.data[CONF_DSMR_VERSION]
             )
-            if device_model != self._device_model:
-                self._device_model = device_model
-                self._attr_device_info = DeviceInfo(
-                    identifiers={(DOMAIN, self._device_serial)},
-                    name=self._device_name,
-                    model=device_model,
-                )
-                if self.hass:
-                    device_registry = dr.async_get(self.hass)
-                    if device := device_registry.async_get_device(
-                        identifiers={(DOMAIN, self._device_serial)}
-                    ):
-                        if device.model != device_model:
-                            device_registry.async_update_device(
-                                device.id, model=device_model
-                            )
+            identification = (
+                identify_electricity_meter(telegram)
+                if self._dutch_electricity_meter
+                else None
+            )
+            if identification is not None and (
+                self._identified_meter is None
+                or identification.equipment_identifier
+                == self._identified_meter.equipment_identifier
+            ):
+                self._identified_meter = identification
+            new_device_info = self._build_device_info()
+            if new_device_info != self._attr_device_info:
+                self._attr_device_info = new_device_info
+                self._device_info_needs_sync = True
+            if self.hass is not None and self._device_info_needs_sync:
+                try:
+                    self._device_info_needs_sync = not self._sync_device_info()
+                except (HomeAssistantError, RuntimeError):
+                    LOGGER.warning(
+                        "Unable to synchronize DSMR device metadata; "
+                        "will retry on the next telegram"
+                    )
 
         if self.hass and (
             telegram is None
@@ -1159,6 +1316,7 @@ class DSMREntity(SensorEntity):
             )
         ):
             self.async_write_ha_state()
+
 
     def get_dsmr_object_attr(self, attribute: str) -> str | None:
         """Read attribute from last received telegram for this DSMR object."""

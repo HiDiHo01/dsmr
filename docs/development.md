@@ -44,8 +44,9 @@ When changing parser usage:
 
 1. Verify the public API and behavior against the exact pinned parser release.
 2. Add parser-facing tests using synthetic telegram data.
-3. Do not rely on undocumented fields, guessed identifiers, or external
-   identification lookups.
+3. Do not rely on undocumented fields, guessed identifiers, or runtime external
+   identification lookups. A separately approved offline mapping must validate
+   the complete identifier and document independently checked type-code sources.
 4. Update the manifest only when the required parser release is available and
    the integration has been tested against it.
 5. Keep diagnostics redaction aligned with any new identifying parser fields.
