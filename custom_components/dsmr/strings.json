@@ -216,6 +216,9 @@
       },
       "text_message": {
         "name": "Text message"
+      },
+      "dsmr_version": {
+        "name": "DSMR protocol version"
       }
     }
   },

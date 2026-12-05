@@ -125,6 +125,35 @@ identity and migration rules are compatibility-sensitive; see the
 [Home Assistant integration guide](../home-assistant.md#stable-entity-and-device-identity)
 before changing entity keys, unique IDs, or device identifiers.
 
+### Electricity meter identification
+
+The offline mapping currently recognizes exactly one Dutch electricity meter
+type. The complete `EQUIPMENT_IDENTIFIER.value` must be 34 hexadecimal characters
+encoding 17 ASCII characters: `E`, four type-code digits, ten numeric serial
+characters and two year digits. Only the Dutch `2.2`, `4` and `5` configuration
+variants are eligible. Unknown codes, other national formats and malformed
+values leave the model's existing DSMR protocol fallback in place.
+
+| Dutch type code | Manufacturer shown | Model shown | Provenance |
+| --- | --- | --- | --- |
+| `E0054` | Iskraemeco | AM550-TD2.04 | [Windesheim meter catalogue](https://github.com/energietransitie/dsmr-info/blob/main/dsmr-e-meters.csv) and [survey](https://github.com/energietransitie/twomes-windesheim-assendorp2021-dataset/blob/main/data_management/recruitment/QualtricsSurvey_Twomes_v10.qsf); [manufacturer's Netherlands overview](https://iskraemeco.com/company/success-stories/fair-and-dual-fuel-solution-for-the-netherlands/) confirms the full manufacturer name. |
+
+The [Dutch meter requirements](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_v4.2.3_final_main.pdf)
+define the equipment identifier's parts. The code-to-model association above
+comes from research data rather than an operator's or manufacturer's definitive
+type-code registry. Additional types need independent verification before they
+are included.
+
+For a verified meter, Home Assistant displays the **complete decoded equipment
+identifier** in the device's serial-number field; it is not truncated to `E0054`.
+That identifier can be used to identify an installation, so keep device-info
+screenshots and raw telegrams private. Diagnostics redact the identifier, and
+no lookup or identifier transmission takes place at runtime. A conflicting
+previously registered identification is retained instead of guessing a model.
+The protocol version is exposed by a separate diagnostic sensor on the same
+electricity device; it is never labelled as firmware or hardware. M-Bus devices
+do not use this electricity meter mapping.
+
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.

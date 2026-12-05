@@ -54,6 +54,9 @@
             "current_electricity_usage": {
                 "name": "Power consumption"
             },
+            "dsmr_version": {
+                "name": "DSMR protocol version"
+            },
             "electricity_active_tariff": {
                 "name": "Active tariff",
                 "state": {
