@@ -9,6 +9,7 @@ from dsmr.meter_identification import identify_electricity_meter
 from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription, DSMRVersionSensor
 from dsmr_parser import telegram_specifications
 from dsmr_parser.objects import Telegram
+from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
 
@@ -58,6 +59,7 @@ class _DeviceRegistry:
             manufacturer=manufacturer, serial_number=serial_number,
         )
         self.updates: list[dict[str, str]] = []
+        self.fail_next_update = False
 
     def async_get_device(self, *, identifiers: set[tuple[str, str]]) -> SimpleNamespace:
         """Return the existing electricity device for its original identifier."""
@@ -67,6 +69,9 @@ class _DeviceRegistry:
     def async_update_device(self, device_id: str, **changes: str) -> None:
         """Record actual metadata writes and update the simulated device."""
         assert device_id == self.device.id
+        if self.fail_next_update:
+            self.fail_next_update = False
+            raise RuntimeError("Synthetic registry update failure")
         self.updates.append(changes)
         for field, value in changes.items():
             setattr(self.device, field, value)
@@ -88,6 +93,26 @@ def test_pinned_parser_exposes_hex_identifier(specification_name: str) -> None:
 
     assert telegram.EQUIPMENT_IDENTIFIER.value == _SYNTHETIC_HEX
     assert identify_electricity_meter(telegram).model == "AM550-TD2.04"
+
+
+def test_full_synthetic_iskra_telegram_is_identified() -> None:
+    """Parse the supplied header format with a synthetic meter number."""
+    telegram_text = (
+        "/ISK5\\2M550T-1013\r\n\r\n"
+        "1-3:0.2.8(50)\r\n"
+        f"0-0:96.1.1({_SYNTHETIC_HEX})\r\n"
+        "1-0:1.8.1(000000.000*kWh)\r\n"
+        "!0000\r\n"
+    )
+    telegram = TelegramParser(
+        telegram_specifications.V5, apply_checksum_validation=False
+    ).parse(telegram_text)
+
+    identification = identify_electricity_meter(telegram)
+    assert identification is not None
+    assert identification.manufacturer == "Iskraemeco"
+    assert identification.model == "AM550-TD2.04"
+    assert telegram.P1_MESSAGE_HEADER.value == "50"
 
 
 def test_known_meter_populates_device_info_without_changing_identity() -> None:
@@ -168,6 +193,28 @@ def test_late_identification_updates_registry_only_once(
         "serial_number": _SYNTHETIC_NUMBER,
     }]
     assert first_sensor.device_info["model"] == "AM550-TD2.04"
+
+
+def test_registry_update_retries_after_a_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Retry the same metadata on the next telegram after a registry error."""
+    registry = _DeviceRegistry()
+    registry.fail_next_update = True
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    sensor = _electricity_sensor(_telegram())
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+    valid_telegram = _telegram(_SYNTHETIC_HEX)
+
+    with pytest.raises(RuntimeError, match="Synthetic registry update failure"):
+        sensor.update_data(valid_telegram)
+    assert registry.updates == []
+
+    sensor.update_data(valid_telegram)
+    sensor.update_data(valid_telegram)
+    assert len(registry.updates) == 1
+    assert registry.device.model == "AM550-TD2.04"
 
 
 def test_missing_identifier_does_not_clear_verified_metadata(

@@ -47,7 +47,7 @@ from homeassistant.helpers.dispatcher import (
     async_dispatcher_send,
 )
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.typing import StateType
+from homeassistant.helpers.typing import StateType, Undefined
 from homeassistant.util import Throttle
 
 from . import DsmrConfigEntry
@@ -1156,6 +1156,7 @@ class DSMREntity(SensorEntity):
             else None
         )
         self._attr_device_info = self._build_device_info()
+        self._device_info_needs_sync = False
         self._mbus_id = mbus_id
         dsmr_version = entry.data.get(CONF_DSMR_VERSION, "")
         self._native_electricity_total_supported = (
@@ -1175,17 +1176,23 @@ class DSMREntity(SensorEntity):
 
     def _build_device_info(self) -> DeviceInfo:
         """Build meter metadata without changing its registry identifier."""
-        device_info = DeviceInfo(
-            identifiers={(DOMAIN, self._device_serial)},
-            name=self._device_name,
-        )
         if self._identified_meter is not None:
-            device_info["manufacturer"] = self._identified_meter.manufacturer
-            device_info["model"] = self._identified_meter.model
-            device_info["serial_number"] = self._identified_meter.equipment_identifier
-        elif self._device_model is not None:
-            device_info["model"] = self._device_model
-        return device_info
+            return DeviceInfo(
+                identifiers={(DOMAIN, self._device_serial)},
+                name=self._device_name,
+                manufacturer=self._identified_meter.manufacturer,
+                model=self._identified_meter.model,
+                serial_number=self._identified_meter.equipment_identifier,
+            )
+        if self._device_model is not None:
+            return DeviceInfo(
+                identifiers={(DOMAIN, self._device_serial)},
+                name=self._device_name,
+                model=self._device_model,
+            )
+        return DeviceInfo(
+            identifiers={(DOMAIN, self._device_serial)}, name=self._device_name
+        )
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -1229,24 +1236,26 @@ class DSMREntity(SensorEntity):
         )
 
     @callback
-    def _sync_device_info(self) -> None:
-        """Apply changed metadata only to the already registered device."""
+    def _sync_device_info(self) -> bool:
+        """Apply changed metadata, returning whether the device was found."""
         assert self.hass is not None
         device_registry = dr.async_get(self.hass)
         device = device_registry.async_get_device(
             identifiers={(DOMAIN, self._device_serial)}
         )
         if device is None:
-            return
+            return False
 
-        device_info = self.device_info.as_dict()
+        device_info = self.device_info
         changes = {
-            field: device_info[field]
+            field: value
             for field in ("manufacturer", "model", "serial_number")
-            if field in device_info and getattr(device, field) != device_info[field]
+            if (value := getattr(device_info, field)) is not Undefined
+            and getattr(device, field) != value
         }
         if changes:
             device_registry.async_update_device(device.id, **changes)
+        return True
 
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
@@ -1268,10 +1277,11 @@ class DSMREntity(SensorEntity):
             ):
                 self._identified_meter = identification
             new_device_info = self._build_device_info()
-            if new_device_info.as_dict() != self._attr_device_info.as_dict():
+            if new_device_info != self._attr_device_info:
                 self._attr_device_info = new_device_info
-                if self.hass is not None:
-                    self._sync_device_info()
+                self._device_info_needs_sync = True
+            if self.hass is not None and self._device_info_needs_sync:
+                self._device_info_needs_sync = not self._sync_device_info()
 
         if self.hass and (
             telegram is None
