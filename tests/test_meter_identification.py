@@ -1,5 +1,7 @@
 """Regression tests for private Dutch electricity meter identification."""
 
+import subprocess
+import sys
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -15,6 +17,25 @@ from homeassistant.const import EntityCategory
 
 _SYNTHETIC_NUMBER = "E0054" + "0" * 12
 _SYNTHETIC_HEX = _SYNTHETIC_NUMBER.encode("ascii").hex()
+
+
+def test_sensor_import_without_typing_undefined() -> None:
+    """Start the platform when the Home Assistant typing module lacks Undefined."""
+    process = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import homeassistant.components.sensor; "
+            "import homeassistant.helpers.device_registry; "
+            "from homeassistant.helpers import typing as ha_typing; "
+            "ha_typing.__dict__.pop('Undefined', None); "
+            "import dsmr.sensor",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert process.returncode == 0, process.stderr
 
 
 def _telegram(encoded: object = None, version: str = "50") -> SimpleNamespace:
@@ -193,6 +214,26 @@ def test_late_identification_updates_registry_only_once(
         "serial_number": _SYNTHETIC_NUMBER,
     }]
     assert first_sensor.device_info["model"] == "AM550-TD2.04"
+
+
+def test_legacy_mapping_device_info_updates_registry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Handle older Home Assistant versions with dict-like DeviceInfo."""
+    registry = _DeviceRegistry()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module, "DeviceInfo", lambda **fields: fields)
+    sensor = _electricity_sensor(_telegram())
+    sensor.hass = SimpleNamespace()
+    sensor.async_write_ha_state = MagicMock()
+
+    sensor.update_data(_telegram(_SYNTHETIC_HEX))
+
+    assert registry.updates == [{
+        "manufacturer": "Iskraemeco", "model": "AM550-TD2.04",
+        "serial_number": _SYNTHETIC_NUMBER,
+    }]
+    assert sensor.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
 
 
 def test_registry_update_retries_after_a_failure(

@@ -47,7 +47,7 @@ from homeassistant.helpers.dispatcher import (
     async_dispatcher_send,
 )
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.typing import StateType, Undefined
+from homeassistant.helpers.typing import StateType
 from homeassistant.util import Throttle
 
 from . import DsmrConfigEntry
@@ -1247,11 +1247,13 @@ class DSMREntity(SensorEntity):
             return False
 
         device_info = self.device_info
+        as_dict = getattr(device_info, "as_dict", None)
+        device_fields = as_dict() if callable(as_dict) else device_info
         changes = {
-            field: value
+            field: device_fields[field]
             for field in ("manufacturer", "model", "serial_number")
-            if (value := getattr(device_info, field)) is not Undefined
-            and getattr(device, field) != value
+            if field in device_fields
+            and getattr(device, field) != device_fields[field]
         }
         if changes:
             device_registry.async_update_device(device.id, **changes)
