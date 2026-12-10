@@ -65,40 +65,40 @@
                 "name": "Teachtaireacht t\u00e9acs"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Sruth r\u00edofa ch\u00e9im L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Sruth r\u00edofa ch\u00e9im L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Sruth r\u00edofa ch\u00e9im L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Sruth r\u00edofa (ioml\u00e1n)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Sruth iomp\u00f3rt\u00e1la r\u00edofa (ioml\u00e1n)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Sruth easp\u00f3rt\u00e1la r\u00edofa (ioml\u00e1n)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Sruth (ioml\u00e1n) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Sruth iomp\u00f3rt\u00e1la (ioml\u00e1n) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Sruth easp\u00f3rt\u00e1la (ioml\u00e1n) (RMS)"
             },
             "instantaneous_current_l1": {
-                "name": "Current phase L1 (RMS)"
+                "name": "Sruth ch\u00e9im L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Current phase L2 (RMS)"
+                "name": "Sruth ch\u00e9im L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Current phase L3 (RMS)"
+                "name": "Sruth ch\u00e9im L3 (RMS)"
             }
         }
     }

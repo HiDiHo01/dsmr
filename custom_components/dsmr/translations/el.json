@@ -182,31 +182,31 @@
                 "name": "\u039a\u03b1\u03c4\u03b1\u03bd\u03ac\u03bb\u03c9\u03c3\u03b7 \u03bd\u03b5\u03c1\u03bf\u03cd"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03c6\u03ac\u03c3\u03b7\u03c2 L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03c6\u03ac\u03c3\u03b7\u03c2 L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03c6\u03ac\u03c3\u03b7\u03c2 L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03b1\u03c0\u03bf\u03c1\u03c1\u03cc\u03c6\u03b7\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03ad\u03b3\u03c7\u03c5\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03b1\u03c0\u03bf\u03c1\u03c1\u03cc\u03c6\u03b7\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03ad\u03b3\u03c7\u03c5\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
             }
         }
     },

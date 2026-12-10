@@ -215,31 +215,31 @@
                 "name": "Veetarbimine"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Arvutatud vool faasis L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Arvutatud vool faasis L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Arvutatud vool faasis L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Arvutatud vool (kokku)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Arvutatud tarbimisvool (kokku)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Arvutatud v\u00f5rku antav vool (kokku)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Vool (kokku) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Tarbimisvool (kokku) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "V\u00f5rku antav vool (kokku) (RMS)"
             }
         }
     },

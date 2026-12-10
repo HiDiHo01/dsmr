@@ -131,6 +131,9 @@ temporary loss of voltage or a missing phase reading cannot silently reduce
 the total. A new complete report can add a newly energized phase. A
 contradictory 0 V phase or evidence of an unconfirmed active phase in an
 incomplete report invalidates totals without erasing confirmed topology.
+Evidence of an unconfirmed phase persists through subsequent incomplete
+reports and reconnects until a complete, nonconflicting voltage report
+resolves it. Only topology evidence is retained, never earlier measurements.
 Confirmed topology belongs to the meter, not to an individual sensor.
 Later accepted telegrams discover phase sensors and totals when the required
 objects first appear, without duplicating existing sensors. Totals are

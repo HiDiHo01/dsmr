@@ -8,40 +8,40 @@
                 }
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Berekkene stroom faze L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Berekkene stroom faze L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Berekkene stroom faze L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Berekkene stroom (totaal)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Berekkene stroom \u00fat it net (totaal)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Berekkene stroom nei it net (totaal)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Stroom (totaal) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Stroom \u00fat it net (totaal) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Stroom nei it net (totaal) (RMS)"
             },
             "instantaneous_current_l1": {
-                "name": "Current phase L1 (RMS)"
+                "name": "Stroom faze L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Current phase L2 (RMS)"
+                "name": "Stroom faze L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Current phase L3 (RMS)"
+                "name": "Stroom faze L3 (RMS)"
             }
         }
     },

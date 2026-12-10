@@ -135,31 +135,31 @@
                 "name": "Cre\u0219teri de tensiune pe faza L3"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Curent calculat pe faza L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Curent calculat pe faza L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Curent calculat pe faza L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Curent calculat (total)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Curent calculat absorbit din re\u021bea (total)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Curent calculat injectat \u00een re\u021bea (total)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Curent (total) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Curent absorbit din re\u021bea (total) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Curent injectat \u00een re\u021bea (total) (RMS)"
             }
         }
     },

@@ -215,31 +215,31 @@
                 "name": "\u81ea\u4f86\u6c34\u7528\u91cf"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "L1 \u76f8\u8a08\u7b97\u96fb\u6d41"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "L2 \u76f8\u8a08\u7b97\u96fb\u6d41"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "L3 \u76f8\u8a08\u7b97\u96fb\u6d41"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "\u8a08\u7b97\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "\u8a08\u7b97\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "\u8a08\u7b97\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
             }
         }
     },

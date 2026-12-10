@@ -146,31 +146,31 @@
                 "name": "Konsumsi air"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Arus terhitung fase L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Arus terhitung fase L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Arus terhitung fase L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Arus terhitung (total)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Arus impor terhitung (total)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Arus ekspor terhitung (total)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Arus (total) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Arus impor (total) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Arus ekspor (total) (RMS)"
             }
         }
     },

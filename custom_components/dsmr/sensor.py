@@ -985,9 +985,10 @@ class _CurrentTopology:
 
     confirmed_phases: tuple[int, ...] | None = None
     phases: tuple[int, ...] | None = None
+    unresolved_phase_evidence: bool = False
 
     def update(self, telegram: Telegram | None) -> None:
-        """Invalidate conflicting reports without losing confirmed phases."""
+        """Retain unresolved phase evidence until a complete consistent report."""
         self.phases = None
         if not telegram:
             return
@@ -998,11 +999,10 @@ class _CurrentTopology:
             )
             for phase in CURRENT_PHASES
         }
-        if any(
+        conflicting = any(
             voltage == 0 and _phase_has_nonzero_or_invalid_reading(telegram, phase)
             for phase, voltage in voltages.items()
-        ):
-            return
+        )
 
         active = {
             phase
@@ -1010,25 +1010,33 @@ class _CurrentTopology:
             if voltage is not None and voltage > 0
         }
         confirmed = set(self.confirmed_phases or ())
-        if all(voltage is not None for voltage in voltages.values()):
+        if not conflicting and all(
+            voltage is not None for voltage in voltages.values()
+        ):
             confirmed.update(active)
             self.confirmed_phases = tuple(sorted(confirmed)) or None
-        elif any(
-            phase not in confirmed
-            and (
-                phase in active
-                or (
-                    voltage is None
-                    and _phase_has_nonzero_or_invalid_reading(telegram, phase)
-                )
-            )
-            for phase, voltage in voltages.items()
-        ):
-            # A partial report cannot establish new phases or justify omitting
-            # their contributions from an otherwise valid total.
-            return
+            self.unresolved_phase_evidence = False
+        elif self._has_unconfirmed_phase_evidence(telegram, voltages, confirmed):
+            self.unresolved_phase_evidence = True
 
-        self.phases = self.confirmed_phases
+        # A later incomplete report (or reconnect) must not erase evidence
+        # of an additional phase or allow a partial total.
+        if not conflicting and not self.unresolved_phase_evidence:
+            self.phases = self.confirmed_phases
+
+    @staticmethod
+    def _has_unconfirmed_phase_evidence(
+        telegram: Telegram, voltages: dict[int, float | None], confirmed: set[int]
+    ) -> bool:
+        """Detect evidence of phases not yet confirmed by a complete report."""
+        for phase, voltage in voltages.items():
+            if phase in confirmed:
+                continue
+            if voltage is not None and voltage > 0:
+                return True
+            if _phase_has_nonzero_or_invalid_reading(telegram, phase):
+                return True
+        return False
 
 
 def _calculated_phase_currents(

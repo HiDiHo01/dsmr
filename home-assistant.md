@@ -130,7 +130,10 @@ active topology. Subsequent reports can add phases, but a missing or zero
 voltage cannot silently remove a previously active phase. The sensor platform
 retains confirmed topology per config entry and shares it with entities
 discovered later. A contradictory report invalidates totals for that telegram
-without erasing the confirmed phases. Total discovery requires established,
+without erasing the confirmed phases. Evidence of an additional unconfirmed
+phase persists across incomplete reports and reconnects until a complete,
+nonconflicting report resolves it; no previous measurement values are reused.
+Total discovery requires established,
 usable topology and the required objects for every confirmed active phase.
 Derived keys are synthetic, so the
 update callback publishes both invalidation and recovery on every accepted

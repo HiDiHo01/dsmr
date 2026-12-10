@@ -215,31 +215,31 @@
                 "name": "Consumo de agua"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Corriente calculada de la fase L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Corriente calculada de la fase L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Corriente calculada de la fase L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Corriente calculada (total)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Corriente calculada de importaci\u00f3n (total)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Corriente calculada de exportaci\u00f3n (total)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Corriente (total) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Corriente de importaci\u00f3n (total) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Corriente de exportaci\u00f3n (total) (RMS)"
             }
         }
     },

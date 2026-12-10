@@ -115,31 +115,31 @@
                 "name": "Sprieguma palielin\u0101\u0161an\u0101s f\u0101ze L3"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 str\u0101va L1 f\u0101z\u0113"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 str\u0101va L2 f\u0101z\u0113"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 str\u0101va L3 f\u0101z\u0113"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 str\u0101va (kop\u0101)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 no t\u012bkla pat\u0113r\u0113t\u0101 str\u0101va (kop\u0101)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Apr\u0113\u0137in\u0101t\u0101 t\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Str\u0101va (kop\u0101) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "No t\u012bkla pat\u0113r\u0113t\u0101 str\u0101va (kop\u0101) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "T\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101) (RMS)"
             }
         }
     }

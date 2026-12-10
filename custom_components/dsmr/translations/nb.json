@@ -53,40 +53,40 @@
     "entity": {
         "sensor": {
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Beregnet str\u00f8m fase L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Beregnet str\u00f8m fase L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Beregnet str\u00f8m fase L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Beregnet str\u00f8m (totalt)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Beregnet str\u00f8m fra str\u00f8mnettet (totalt)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Beregnet str\u00f8m til str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Str\u00f8m (totalt) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Str\u00f8m fra str\u00f8mnettet (totalt) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Str\u00f8m til str\u00f8mnettet (totalt) (RMS)"
             },
             "instantaneous_current_l1": {
-                "name": "Current phase L1 (RMS)"
+                "name": "Str\u00f8m fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Current phase L2 (RMS)"
+                "name": "Str\u00f8m fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Current phase L3 (RMS)"
+                "name": "Str\u00f8m fase L3 (RMS)"
             }
         }
     }

@@ -215,31 +215,31 @@
                 "name": "Spot\u0159eba vody"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Vypo\u010dten\u00fd proud f\u00e1ze L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Vypo\u010dten\u00fd proud f\u00e1ze L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Vypo\u010dten\u00fd proud f\u00e1ze L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Vypo\u010dten\u00fd proud (celkem)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Vypo\u010dten\u00fd proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Vypo\u010dten\u00fd proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Proud (celkem) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem) (RMS)"
             }
         }
     },

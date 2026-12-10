@@ -215,31 +215,31 @@
                 "name": "Spotreba vody"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad (celkom)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Vypo\u010d\u00edtan\u00fd odberov\u00fd pr\u00fad (celkom)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Pr\u00fad (celkom) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Odberov\u00fd pr\u00fad (celkom) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom) (RMS)"
             }
         }
     },

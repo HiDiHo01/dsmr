@@ -377,6 +377,115 @@ def test_partial_new_phase_cannot_be_ignored() -> None:
     assert entity.native_value == 10
 
 
+@pytest.mark.parametrize("disconnect", [False, True])
+@pytest.mark.parametrize("confirm_additional_phase", [False, True])
+@pytest.mark.parametrize("evidence_from_power_only", [False, True])
+def test_unresolved_phase_evidence_survives_incomplete_reports(
+    disconnect: bool,
+    confirm_additional_phase: bool,
+    evidence_from_power_only: bool,
+) -> None:
+    """Never publish partial totals while additional phase evidence is unresolved."""
+    first = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 0, 0),
+        imported=(690, 0, 0),
+        exported=(0, 0, 0),
+    )
+    topology = sensor_module._CurrentTopology()
+    topology.update(first)
+    entry = _entry()
+    entities = list(
+        sensor_module.create_derived_current_entities(
+            first, entry, "5", topology=topology
+        )
+    )
+    totals = [
+        entity for entity in entities if entity.entity_description.key.endswith("_total")
+    ]
+    assert len(totals) == 6
+
+    def update(telegram: SimpleNamespace | None) -> None:
+        """Apply one telegram to the shared topology and all existing entities."""
+        topology.update(telegram)
+        for current_entity in entities:
+            current_entity.update_data(telegram)
+
+    partial = _telegram(
+        voltages=(230, 230, 0),
+        currents=(3, 2, 0),
+        imported=(690, 460, 0),
+        exported=(0, 0, 0),
+    )
+    del partial.INSTANTANEOUS_VOLTAGE_L3
+    if evidence_from_power_only:
+        del partial.INSTANTANEOUS_VOLTAGE_L2
+        del partial.INSTANTANEOUS_CURRENT_L2
+    update(partial)
+    assert all(not entity.available for entity in totals)
+
+    if disconnect:
+        update(None)
+
+    incomplete = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 0, 0),
+        imported=(690, 0, 0),
+        exported=(0, 0, 0),
+    )
+    for reference in (
+        "INSTANTANEOUS_VOLTAGE_L2",
+        "INSTANTANEOUS_CURRENT_L2",
+        "INSTANTANEOUS_ACTIVE_POWER_L2_POSITIVE",
+        "INSTANTANEOUS_ACTIVE_POWER_L2_NEGATIVE",
+    ):
+        delattr(incomplete, reference)
+    update(incomplete)
+    assert all(not entity.available for entity in totals)
+    assert not any(
+        entity.entity_description.key.endswith("_total")
+        for entity in sensor_module.create_derived_current_entities(
+            incomplete, entry, "5", topology=topology
+        )
+    )
+    conflicting = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 2, 0),
+        imported=(690, 460, 0),
+        exported=(0, 0, 0),
+    )
+    update(conflicting)
+    assert all(not entity.available for entity in totals)
+    update(incomplete)
+    assert all(not entity.available for entity in totals)
+    # A different meter is unaffected by this entry's pending evidence.
+    assert _sensor("instantaneous_current_total", first).native_value == 3
+
+    resolved = (
+        _telegram(
+            voltages=(230, 230, 0),
+            currents=(1, 4, 0),
+            imported=(230, 920, 0),
+            exported=(0, 0, 0),
+        )
+        if confirm_additional_phase
+        else first
+    )
+    update(resolved)
+    expected = 5 if confirm_additional_phase else 3
+    for entity in totals:
+        assert entity.available
+        assert entity.native_value == (
+            0 if entity.entity_description.key.endswith("_export_total") else expected
+        )
+
+    # Confirmed phases remain required, and no earlier reading can fill a gap.
+    update(incomplete)
+    assert all(
+        entity.available is not confirm_additional_phase for entity in totals
+    )
+
+
 def test_total_discovery_requires_all_active_phase_inputs() -> None:
     """Inactive objects cannot satisfy discovery of any total."""
     telegram = _telegram(
@@ -742,3 +851,25 @@ def test_discovery_and_translation_coverage() -> None:
     for path in (source / "strings.json", *(source / "translations").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))["entity"]["sensor"]
         assert names <= data.keys(), path
+
+
+def test_current_sensor_names_are_localized() -> None:
+    """Reject English placeholders in non-English current sensor catalogs."""
+    source = Path(__file__).parents[1] / "custom_components" / "dsmr"
+    english = json.loads((source / "strings.json").read_text(encoding="utf-8"))[
+        "entity"
+    ]["sensor"]
+    names = set(sensor_module.DERIVED_CURRENT_KEYS)
+    native_keys = sensor_module.NATIVE_CURRENT_TOTAL_KEYS | {
+        f"instantaneous_current_l{phase}" for phase in (1, 2, 3)
+    }
+    names.update(native_keys)
+    for path in (source / "translations").glob("*.json"):
+        sensors = json.loads(path.read_text(encoding="utf-8"))["entity"]["sensor"]
+        for key in names:
+            name = sensors[key]["name"]
+            assert name.strip(), (path, key)
+            if path.stem not in {"en", "en-GB"}:
+                assert name != english[key]["name"], (path, key)
+            if key in native_keys:
+                assert name.endswith("(RMS)"), (path, key)

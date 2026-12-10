@@ -215,31 +215,31 @@
                 "name": "Vattenf\u00f6rbrukning"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Ber\u00e4knad str\u00f6m fas L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Ber\u00e4knad str\u00f6m fas L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Ber\u00e4knad str\u00f6m fas L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Ber\u00e4knad str\u00f6m (totalt)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Ber\u00e4knad str\u00f6m fr\u00e5n eln\u00e4tet (totalt)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Ber\u00e4knad str\u00f6m till eln\u00e4tet (totalt)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Str\u00f6m (totalt) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Str\u00f6m fr\u00e5n eln\u00e4tet (totalt) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Str\u00f6m till eln\u00e4tet (totalt) (RMS)"
             }
         }
     },

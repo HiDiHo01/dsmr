@@ -215,31 +215,31 @@
                 "name": "Vandens suvartojimas"
             },
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Apskai\u010diuota L1 faz\u0117s srov\u0117"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Apskai\u010diuota L2 faz\u0117s srov\u0117"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Apskai\u010diuota L3 faz\u0117s srov\u0117"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Apskai\u010diuota srov\u0117 (bendra)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Apskai\u010diuota i\u0161 tinklo imama srov\u0117 (bendra)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Apskai\u010diuota \u012f tinkl\u0105 tiekiama srov\u0117 (bendra)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Srov\u0117 (bendra) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "I\u0161 tinklo imama srov\u0117 (bendra) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "\u012e tinkl\u0105 tiekiama srov\u0117 (bendra) (RMS)"
             }
         }
     },

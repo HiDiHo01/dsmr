@@ -29,40 +29,40 @@
     "entity": {
         "sensor": {
             "calculated_current_l1": {
-                "name": "Calculated current phase L1"
+                "name": "Izra\u010dunani tok faze L1"
             },
             "calculated_current_l2": {
-                "name": "Calculated current phase L2"
+                "name": "Izra\u010dunani tok faze L2"
             },
             "calculated_current_l3": {
-                "name": "Calculated current phase L3"
+                "name": "Izra\u010dunani tok faze L3"
             },
             "calculated_current_total": {
-                "name": "Calculated current (total)"
+                "name": "Izra\u010dunani tok (skupaj)"
             },
             "calculated_current_import_total": {
-                "name": "Calculated import current (total)"
+                "name": "Izra\u010dunani tok iz omre\u017eja (skupaj)"
             },
             "calculated_current_export_total": {
-                "name": "Calculated export current (total)"
+                "name": "Izra\u010dunani tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total) (RMS)"
+                "name": "Tok (skupaj) (RMS)"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total) (RMS)"
+                "name": "Tok iz omre\u017eja (skupaj) (RMS)"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total) (RMS)"
+                "name": "Tok v omre\u017eje (skupaj) (RMS)"
             },
             "instantaneous_current_l1": {
-                "name": "Current phase L1 (RMS)"
+                "name": "Tok faze L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Current phase L2 (RMS)"
+                "name": "Tok faze L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Current phase L3 (RMS)"
+                "name": "Tok faze L3 (RMS)"
             }
         }
     }
