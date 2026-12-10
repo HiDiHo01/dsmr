@@ -128,9 +128,14 @@ energized: positive V means connected, explicit `0 V` means inactive. Missing
 or invalid voltage is not treated as an inactive phase. Once a phase has been
 confirmed active, it remains required through subsequent telegrams; a
 temporary loss of voltage or a missing phase reading cannot silently reduce
-the total. A new complete report can add a newly energized phase. Later
-accepted telegrams also discover phase sensors whose inputs first appear
-after setup, without duplicating existing sensors. Individual
+the total. A new complete report can add a newly energized phase. A
+contradictory 0 V phase or evidence of an unconfirmed active phase in an
+incomplete report invalidates totals without erasing confirmed topology.
+Confirmed topology belongs to the meter, not to an individual sensor.
+Later accepted telegrams discover phase sensors and totals when the required
+objects first appear, without duplicating existing sensors. Totals are
+discovered only after topology is confirmed and the required objects are
+present for every confirmed phase. Individual
 calculated phase sensors need their own voltage and both power registers.
 Totals need every required phase input in the *same* accepted telegram. After
 topology is established, native-current totals do not depend on later voltage

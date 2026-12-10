@@ -124,8 +124,12 @@ Each accepted telegram then updates these entities using parser objects from
 that same telegram; source entities may remain disabled. A complete valid
 three-voltage report with explicit zeroes for inactive phases establishes
 active topology. Subsequent reports can add phases, but a missing or zero
-voltage cannot silently remove a previously active phase. Current totals stay
-unavailable until topology is established. Derived keys are synthetic, so the
+voltage cannot silently remove a previously active phase. The sensor platform
+retains confirmed topology per config entry and shares it with entities
+discovered later. A contradictory report invalidates totals for that telegram
+without erasing the confirmed phases. Total discovery requires established,
+usable topology and the required objects for every confirmed active phase.
+Derived keys are synthetic, so the
 update callback publishes both invalidation and recovery on every accepted
 telegram and on disconnect. See [current sensor calculations](docs/sensors.md#phase-current-and-derived-totals).
 

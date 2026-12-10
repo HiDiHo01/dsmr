@@ -963,32 +963,72 @@ def _phase_power(telegram: Telegram | None, phase: int) -> tuple[float, float] |
     return imported, exported
 
 
-def _reported_active_phases(telegram: Telegram | None) -> tuple[int, ...] | None:
-    """Identify energized phases only from a complete three-voltage report."""
-    voltages = tuple(
-        _current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1})
-        for phase in CURRENT_PHASES
-    )
-    if any(voltage is None for voltage in voltages):
-        return None
-    for phase, voltage in zip(CURRENT_PHASES, voltages):
-        if voltage != 0:
-            continue
-        for reference, units in (
-            (f"INSTANTANEOUS_CURRENT_L{phase}", {"A": 1}),
-            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", {"W": 1, "kW": 1000}),
-            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", {"W": 1, "kW": 1000}),
+def _phase_has_nonzero_or_invalid_reading(
+    telegram: Telegram | None, phase: int
+) -> bool:
+    """Check whether reported current or power contradicts an inactive phase."""
+    for reference, units in (
+        (f"INSTANTANEOUS_CURRENT_L{phase}", {"A": 1}),
+        (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", {"W": 1, "kW": 1000}),
+        (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", {"W": 1, "kW": 1000}),
+    ):
+        if get_dsmr_object(telegram, 0, reference) is not None and (
+            _current_reading(telegram, reference, units) != 0
         ):
-            if get_dsmr_object(telegram, 0, reference) is not None and (
-                _current_reading(telegram, reference, units) != 0
-            ):
-                return None
-    active = tuple(
-        phase
-        for phase, voltage in zip(CURRENT_PHASES, voltages)
-        if voltage is not None and voltage > 0
-    )
-    return active or None
+            return True
+    return False
+
+
+@dataclass
+class _CurrentTopology:
+    """Track confirmed phases and usable topology for the current meter report."""
+
+    confirmed_phases: tuple[int, ...] | None = None
+    phases: tuple[int, ...] | None = None
+
+    def update(self, telegram: Telegram | None) -> None:
+        """Invalidate conflicting reports without losing confirmed phases."""
+        self.phases = None
+        if not telegram:
+            return
+
+        voltages = {
+            phase: _current_reading(
+                telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
+            )
+            for phase in CURRENT_PHASES
+        }
+        if any(
+            voltage == 0 and _phase_has_nonzero_or_invalid_reading(telegram, phase)
+            for phase, voltage in voltages.items()
+        ):
+            return
+
+        active = {
+            phase
+            for phase, voltage in voltages.items()
+            if voltage is not None and voltage > 0
+        }
+        confirmed = set(self.confirmed_phases or ())
+        if all(voltage is not None for voltage in voltages.values()):
+            confirmed.update(active)
+            self.confirmed_phases = tuple(sorted(confirmed)) or None
+        elif any(
+            phase not in confirmed
+            and (
+                phase in active
+                or (
+                    voltage is None
+                    and _phase_has_nonzero_or_invalid_reading(telegram, phase)
+                )
+            )
+            for phase, voltage in voltages.items()
+        ):
+            # A partial report cannot establish new phases or justify omitting
+            # their contributions from an otherwise valid total.
+            return
+
+        self.phases = self.confirmed_phases
 
 
 def _calculated_phase_currents(
@@ -1063,46 +1103,58 @@ def _derived_current_value(
     return _current_sum(value for item in components for value in item)
 
 
+def _has_current_references(telegram: Telegram, key: str, phase: int) -> bool:
+    """Check the input objects required by one current sensor on one phase."""
+    references = (
+        (f"INSTANTANEOUS_VOLTAGE_L{phase}",)
+        if key in CALCULATED_CURRENT_KEYS
+        else (f"INSTANTANEOUS_CURRENT_L{phase}",)
+    )
+    if key != "instantaneous_current_total":
+        references += (
+            f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE",
+            f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE",
+        )
+    return all(get_dsmr_object(telegram, 0, ref) is not None for ref in references)
+
+
 def create_derived_current_entities(
     telegram: Telegram,
     entry: DsmrConfigEntry,
     dsmr_version: str,
     known_keys: set[str] | None = None,
+    *,
+    topology: _CurrentTopology | None = None,
 ) -> Generator[DSMRDerivedCurrentSensor]:
-    """Discover newly supported current entities from an accepted telegram."""
+    """Discover current sensors only when all their required objects exist."""
     if dsmr_version != DERIVED_CURRENT_VERSION:
         return
+    if topology is None:
+        current_topology = _CurrentTopology()
+        current_topology.update(telegram)
+    else:
+        current_topology = topology
+
     for description in DERIVED_CURRENT_SENSORS:
         key = description.key
         if known_keys is not None and key in known_keys:
             continue
-        candidate_phases = (
-            (int(key[-1]),)
-            if key.startswith("calculated_current_l")
-            else CURRENT_PHASES
-        )
-        for phase in candidate_phases:
-            if (
-                key.startswith("calculated_current_l")
-                and _current_reading(
-                    telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
-                )
-                == 0
-            ):
+        if key.startswith("calculated_current_l"):
+            phase = int(key[-1])
+            if _current_reading(
+                telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
+            ) == 0:
                 continue
-            references = (
-                (f"INSTANTANEOUS_VOLTAGE_L{phase}",)
-                if key in CALCULATED_CURRENT_KEYS
-                else (f"INSTANTANEOUS_CURRENT_L{phase}",)
+            candidate_phases = (phase,)
+        else:
+            candidate_phases = current_topology.phases
+        if candidate_phases and all(
+            _has_current_references(telegram, key, phase)
+            for phase in candidate_phases
+        ):
+            yield DSMRDerivedCurrentSensor(
+                description, entry, telegram, topology=topology
             )
-            if key != "instantaneous_current_total":
-                references += (
-                    f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE",
-                    f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE",
-                )
-            if all(get_dsmr_object(telegram, 0, ref) is not None for ref in references):
-                yield DSMRDerivedCurrentSensor(description, entry, telegram)
-                break
 
 
 async def async_setup_entry(
@@ -1115,6 +1167,7 @@ async def async_setup_entry(
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     force_next_telegram = False
+    current_topology = _CurrentTopology()
     add_entities_handler: Callable[[], None] | None
 
     @callback
@@ -1127,7 +1180,11 @@ async def async_setup_entry(
 
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
-        entities.extend(create_derived_current_entities(telegram, entry, dsmr_version))
+        entities.extend(
+            create_derived_current_entities(
+                telegram, entry, dsmr_version, topology=current_topology
+            )
+        )
         balance_description = next(
             description for description in SENSORS
             if description.key == "net_electricity_balance"
@@ -1168,6 +1225,8 @@ async def async_setup_entry(
     def _apply_telegram(telegram: Telegram | None) -> None:
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
+        if dsmr_version == DERIVED_CURRENT_VERSION:
+            current_topology.update(telegram)
         # Make all device entities aware of new telegram
         for entity in entities:
             entity.update_data(telegram)
@@ -1187,7 +1246,11 @@ async def async_setup_entry(
             }
             discovered = list(
                 create_derived_current_entities(
-                    telegram, entry, dsmr_version, known_keys
+                    telegram,
+                    entry,
+                    dsmr_version,
+                    known_keys,
+                    topology=current_topology,
                 )
             )
             if discovered:
@@ -1732,8 +1795,10 @@ class DSMRDerivedCurrentSensor(DSMREntity):
         description: DSMRSensorEntityDescription,
         entry: ConfigEntry,
         telegram: Telegram,
+        *,
+        topology: _CurrentTopology | None = None,
     ) -> None:
-        """Retain verified topology independently of later missing readings."""
+        """Use the meter's topology, including phases confirmed before discovery."""
         super().__init__(
             description,
             entry,
@@ -1741,24 +1806,23 @@ class DSMRDerivedCurrentSensor(DSMREntity):
             SensorDeviceClass.CURRENT,
             UnitOfElectricCurrent.AMPERE,
         )
-        self._confirmed_phases = _reported_active_phases(telegram)
+        self._owns_topology = topology is None
+        self._topology = topology if topology is not None else _CurrentTopology()
+        if self._owns_topology:
+            self._topology.update(telegram)
 
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
-        """Promote topology on a complete telegram; never downgrade on gaps."""
-        if (active := _reported_active_phases(telegram)) is not None:
-            self._confirmed_phases = tuple(
-                phase
-                for phase in CURRENT_PHASES
-                if phase in active or phase in (self._confirmed_phases or ())
-            )
+        """Update standalone topology and publish the current telegram."""
+        if self._owns_topology:
+            self._topology.update(telegram)
         super().update_data(telegram)
 
     @property
     def native_value(self) -> StateType:
         """Return the unrounded estimate or scalar sum for this telegram."""
         return _derived_current_value(
-            self.telegram, self.entity_description.key, self._confirmed_phases
+            self.telegram, self.entity_description.key, self._topology.phases
         )
 
     @property

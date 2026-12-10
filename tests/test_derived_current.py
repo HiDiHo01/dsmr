@@ -248,6 +248,126 @@ def test_inactive_phase_requires_explicit_noncontradictory_zero() -> None:
     assert _sensor("calculated_current_total", telegram).native_value is None
 
 
+@pytest.mark.parametrize("missing_voltage", [False, True])
+def test_conflicting_update_invalidates_all_totals(missing_voltage: bool) -> None:
+    """Do not reuse cached phases when an inactive phase reports a conflict."""
+    valid = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 0, 0),
+        imported=(690, 0, 0),
+        exported=(0, 0, 0),
+    )
+    entities = list(sensor_module.create_derived_current_entities(valid, _entry(), "5"))
+    totals = [
+        entity for entity in entities if entity.entity_description.key.endswith("_total")
+    ]
+    assert len(totals) == 6
+
+    conflict = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 2, 0),
+        imported=(690, 460, 0),
+        exported=(0, 0, 0),
+    )
+    if missing_voltage:
+        del conflict.INSTANTANEOUS_VOLTAGE_L3
+    for entity in totals:
+        entity.update_data(conflict)
+        assert not entity.available
+        assert entity.native_value is None
+        entity.update_data(valid)
+        assert entity.available
+
+
+def test_partial_new_phase_cannot_be_ignored() -> None:
+    """Keep totals unavailable until additional energized phases are confirmed."""
+    first = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 0, 0),
+        imported=(690, 0, 0),
+        exported=(0, 0, 0),
+    )
+    entity = _sensor("instantaneous_current_total", first)
+    partial = _telegram()
+    del partial.INSTANTANEOUS_VOLTAGE_L3
+    entity.update_data(partial)
+    assert entity.native_value is None
+    entity.update_data(_telegram())
+    assert entity.native_value == 10
+
+
+def test_total_discovery_requires_all_active_phase_inputs() -> None:
+    """Inactive objects cannot satisfy discovery of any total."""
+    telegram = _telegram(
+        voltages=(230, 0, 0),
+        currents=(3, 0, 0),
+        imported=(690, 0, 0),
+        exported=(0, 0, 0),
+    )
+    del telegram.INSTANTANEOUS_CURRENT_L1
+    del telegram.INSTANTANEOUS_ACTIVE_POWER_L1_POSITIVE
+    del telegram.INSTANTANEOUS_ACTIVE_POWER_L1_NEGATIVE
+    assert not list(
+        sensor_module.create_derived_current_entities(telegram, _entry(), "5")
+    )
+
+    telegram = _telegram()
+    del telegram.INSTANTANEOUS_CURRENT_L2
+    entities = list(
+        sensor_module.create_derived_current_entities(telegram, _entry(), "5")
+    )
+    keys = {entity.entity_description.key for entity in entities}
+    assert not keys & sensor_module.NATIVE_CURRENT_TOTAL_KEYS
+    assert keys == sensor_module.CALCULATED_CURRENT_KEYS
+
+
+def test_late_three_phase_totals_use_meter_topology() -> None:
+    """Discover native totals after a voltage gap without borrowing readings."""
+    topology = sensor_module._CurrentTopology()
+    first = _telegram()
+    for phase in (1, 2, 3):
+        delattr(first, f"INSTANTANEOUS_CURRENT_L{phase}")
+    topology.update(first)
+    entry = _entry()
+    initial = list(
+        sensor_module.create_derived_current_entities(
+            first, entry, "5", topology=topology
+        )
+    )
+    known_keys = {entity.entity_description.key for entity in initial}
+    assert known_keys == sensor_module.CALCULATED_CURRENT_KEYS
+
+    later = _telegram()
+    del later.INSTANTANEOUS_VOLTAGE_L2
+    topology.update(later)
+    discovered = {
+        entity.entity_description.key: entity
+        for entity in sensor_module.create_derived_current_entities(
+            later, entry, "5", known_keys, topology=topology
+        )
+    }
+    assert discovered.keys() == sensor_module.NATIVE_CURRENT_TOTAL_KEYS
+    assert discovered["instantaneous_current_total"].native_value == 10
+    assert discovered["instantaneous_current_import_total"].native_value == 5
+    assert discovered["instantaneous_current_export_total"].native_value == 5
+    for entity in initial:
+        entity.update_data(later)
+        if entity.entity_description.key not in {
+            "calculated_current_l1",
+            "calculated_current_l3",
+        }:
+            assert not entity.available
+
+    # Without the earlier topology, this report must not create totals.
+    independent = list(
+        sensor_module.create_derived_current_entities(later, _entry(), "5")
+    )
+    assert all(
+        not entity.entity_description.key.endswith("_total")
+        for entity in independent
+    )
+
+
 def test_independent_inputs_and_ambiguous_direction() -> None:
     """Bad power cannot spoil the native sum; bad current cannot spoil P/U."""
     telegram = _telegram(imported=(690, 1, 460), exported=(1, 1150, 0))
@@ -354,27 +474,48 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             await asyncio.sleep(0)
             await asyncio.sleep(0)
             callback = received["callback"]
-            callback(
-                _telegram(
-                    voltages=(230, 0, 0),
-                    currents=(3, 0, 0),
-                    imported=(690, 0, 0),
-                    exported=(0, 0, 0),
-                )
+            first = _telegram(
+                voltages=(230, 0, 0),
+                currents=(3, 0, 0),
+                imported=(690, 0, 0),
+                exported=(0, 0, 0),
             )
-            entities = add_entities.call_args.args[0]
-            target = next(
-                entity
-                for entity in entities
-                if entity.entity_description.key == "instantaneous_current_total"
+            del first.INSTANTANEOUS_CURRENT_L1
+            callback(first)
+            assert not any(
+                isinstance(entity, sensor_module.DSMRDerivedCurrentSensor)
+                and entity.entity_description.key
+                in sensor_module.NATIVE_CURRENT_TOTAL_KEYS
+                for entity in add_entities.call_args.args[0]
             )
+
+            # The first later report has no L2 voltage, but supplies the
+            # previously missing current input for the confirmed L1 phase.
+            later = _telegram(
+                voltages=(230, 0, 0),
+                currents=(3, 0, 0),
+                imported=(690, 0, 0),
+                exported=(0, 0, 0),
+            )
+            del later.INSTANTANEOUS_VOLTAGE_L2
+            callback(None)
+            callback(later)
+            assert add_entities.call_count == 2
+            native_totals = {
+                entity.entity_description.key: entity
+                for entity in add_entities.call_args.args[0]
+            }
+            assert native_totals.keys() == sensor_module.NATIVE_CURRENT_TOTAL_KEYS
+            target = native_totals["instantaneous_current_total"]
+            assert native_totals["instantaneous_current_import_total"].native_value == 3
+            assert native_totals["instantaneous_current_export_total"].native_value == 0
             assert target.native_value == 3
             callback(None)
             assert not target.available
             callback({})
             callback(_telegram())
             assert target.native_value == 10
-            assert add_entities.call_count == 2
+            assert add_entities.call_count == 3
             late_entities = add_entities.call_args.args[0]
             assert {item.entity_description.key for item in late_entities} == {
                 "calculated_current_l2",
@@ -382,7 +523,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             }
             callback({})
             callback(_telegram())
-            assert add_entities.call_count == 2
+            assert add_entities.call_count == 3
         finally:
             entry.runtime_data.task.cancel()
             await entry.runtime_data.task
