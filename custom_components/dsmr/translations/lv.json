@@ -67,13 +67,13 @@
                 "name": "Ener\u0123ijas pat\u0113ri\u0146\u0161 f\u0101z\u0113 L3"
             },
             "instantaneous_current_l1": {
-                "name": "Str\u0101va f\u0101z\u0113 L1"
+                "name": "Str\u0101va f\u0101z\u0113 L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Str\u0101va f\u0101z\u0113 L2"
+                "name": "Str\u0101va f\u0101z\u0113 L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Str\u0101va f\u0101z\u0113 L3"
+                "name": "Str\u0101va f\u0101z\u0113 L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
                 "name": "Sprieguma f\u0101z\u0113 L1"
@@ -113,6 +113,33 @@
             },
             "voltage_swell_l3_count": {
                 "name": "Sprieguma palielin\u0101\u0161an\u0101s f\u0101ze L3"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
             }
         }
     }

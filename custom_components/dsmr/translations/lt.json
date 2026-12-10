@@ -146,13 +146,13 @@
                 "name": "Energijos suvartojimo faz\u0117 L3"
             },
             "instantaneous_current_l1": {
-                "name": "Srov\u0117s faz\u0117 L1"
+                "name": "Srov\u0117s faz\u0117 L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Srov\u0117s faz\u0117 L2"
+                "name": "Srov\u0117s faz\u0117 L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Srov\u0117s faz\u0117 L3"
+                "name": "Srov\u0117s faz\u0117 L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
                 "name": "Momentin\u0117s galios koeficientas L1"
@@ -213,6 +213,33 @@
             },
             "water_meter_reading": {
                 "name": "Vandens suvartojimas"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
             }
         }
     },

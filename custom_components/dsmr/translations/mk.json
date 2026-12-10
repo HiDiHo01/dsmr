@@ -45,6 +45,42 @@
             },
             "instantaneous_active_power_l3_positive": {
                 "name": "\u041f\u043e\u0442\u0440\u043e\u0448\u0443\u0432\u0430\u0447\u043a\u0430 \u043d\u0430 \u0435\u043d\u0435\u0440\u0433\u0438\u0458\u0430 \u0444\u0430\u0437\u0430 L3"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
+            },
+            "instantaneous_current_l1": {
+                "name": "Current phase L1 (RMS)"
+            },
+            "instantaneous_current_l2": {
+                "name": "Current phase L2 (RMS)"
+            },
+            "instantaneous_current_l3": {
+                "name": "Current phase L3 (RMS)"
             }
         }
     }

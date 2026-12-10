@@ -130,13 +130,13 @@
                 "name": "Consum d'energia de la fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Corrent de la fase L1"
+                "name": "Corrent de la fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Corrent de la fase L2"
+                "name": "Corrent de la fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Corrent de fase L3"
+                "name": "Corrent de fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
                 "name": "Factor de pot\u00e8ncia instant\u00e0nia (L1)"
@@ -197,6 +197,33 @@
             },
             "water_meter_reading": {
                 "name": "Consum d'aigua"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
             }
         }
     },

@@ -87,13 +87,13 @@
                 "name": "\u0421\u043f\u043e\u0436\u0438\u0432\u0430\u043d\u043d\u044f \u0435\u043d\u0435\u0440\u0433\u0456\u0457 \u0444\u0430\u0437\u0438 L3"
             },
             "instantaneous_current_l1": {
-                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L1"
+                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L2"
+                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L3"
+                "name": "\u0421\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
                 "name": "\u041d\u0430\u043f\u0440\u0443\u0433\u0430 \u0444\u0430\u0437\u0438 L1"
@@ -133,6 +133,33 @@
             },
             "voltage_swell_l3_count": {
                 "name": "\u041d\u0430\u043f\u0440\u0443\u0433\u0430 \u0437\u0440\u043e\u0441\u0442\u0430\u0454 \u043d\u0430 \u0444\u0430\u0437\u0456 L3"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
             }
         }
     },

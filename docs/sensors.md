@@ -100,6 +100,57 @@ The timestamp and text-message entities have different semantics from numeric
 diagnostics and must not be treated as ordinary integer-valued diagnostic
 measurements.
 
+### Phase current and derived totals
+
+On DSMR `5` telegrams containing the phase voltage, current and directional
+power registers, the integration can create six optional calculated current
+sensors and three optional totals of native phase current. All are disabled by
+default and belong to the existing electricity meter. The existing L1/L2/L3
+current entity keys, IDs, native values and display precision are unchanged;
+their translated names now include `(RMS)` to distinguish them from estimates.
+The three new native-current totals are diagnostics. All nine new sensors
+suggest three display decimals; this affects presentation only. None of their
+native values is rounded.
+
+The phase calculation converts each directional power reading from kW to W
+(or accepts W), checks both directions, and uses
+`abs(import_W - export_W) / voltage_V`. Import and export calculated totals add
+their corresponding per-phase `power_W / voltage_V` contributions. Opposite
+directions on different phases are added as magnitudes, without cancellation.
+The native combined total adds the reported phase currents in A. The native
+directional totals allocate each reported magnitude to import or export based
+on the *same phase's* power registers; the current registers themselves do not
+report a direction. When both powers are zero but the native current is not,
+or both are positive, both directional native totals are unavailable.
+
+A complete set of three valid voltage registers confirms which phases are
+energized: positive V means connected, explicit `0 V` means inactive. Missing
+or invalid voltage is not treated as an inactive phase. Once a phase has been
+confirmed active, it remains required through subsequent telegrams; a
+temporary loss of voltage or a missing phase reading cannot silently reduce
+the total. A new complete report can add a newly energized phase. Later
+accepted telegrams also discover phase sensors whose inputs first appear
+after setup, without duplicating existing sensors. Individual
+calculated phase sensors need their own voltage and both power registers.
+Totals need every required phase input in the *same* accepted telegram. After
+topology is established, native-current totals do not depend on later voltage
+readings, and calculated sensors do not depend on reported current readings.
+Invalid inputs, unsupported units, conflicts, nonfinite results and disconnects
+make the affected measurements unavailable until valid data returns.
+
+The [AM550 user manual](https://pdfcoffee.com/am550-um-v300-eng-pdf-free.html)
+describes the AM550 phase-current measurement as instantaneous RMS. The
+[Iskraemeco product sheet](https://iskraemeco.com/wp-content/uploads/2023/06/Smart-energy-product-portfolio_june23.pdf)
+also notes that an AM550-T can have fewer than three phases connected. The
+[Dutch P1 companion standard](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf)
+labels the native registers instantaneous current but does not mandate the
+measurement algorithm for every supported meter. Thus `(RMS)` follows the
+documented AM550 behavior, and must be checked against other meter models.
+Reported current can have only whole-ampere resolution. A calculated current
+uses active power and assumes unity power factor; it is **not** a measurement
+of RMS current. Scalar totals are not neutral current, a single conductor's
+current, a fuse rating or suitable for safety-critical overload monitoring.
+
 ## Entity metadata and history
 
 When adding or changing a sensor, verify all of the following against the

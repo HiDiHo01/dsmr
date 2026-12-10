@@ -6,6 +6,42 @@
             },
             "maximum_demand_current_month": {
                 "name": "Demanda m\u00e1xima do mes actual"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
+            },
+            "instantaneous_current_l1": {
+                "name": "Current phase L1 (RMS)"
+            },
+            "instantaneous_current_l2": {
+                "name": "Current phase L2 (RMS)"
+            },
+            "instantaneous_current_l3": {
+                "name": "Current phase L3 (RMS)"
             }
         }
     }

@@ -152,13 +152,13 @@
                 "name": "Energieverbruik Fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Stroom fase L1"
+                "name": "Stroom fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Stroom fase L2"
+                "name": "Stroom fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Stroom fase L3"
+                "name": "Stroom fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
                 "name": "Momentane arbeidsfactor fase L1"
@@ -219,6 +219,33 @@
             },
             "water_meter_reading": {
                 "name": "Waterverbruik"
+            },
+            "calculated_current_l1": {
+                "name": "Berekende stroom fase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Berekende stroom fase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Berekende stroom fase L3"
+            },
+            "calculated_current_total": {
+                "name": "Berekende stroom (totaal)"
+            },
+            "calculated_current_import_total": {
+                "name": "Berekende stroom afname (totaal)"
+            },
+            "calculated_current_export_total": {
+                "name": "Berekende stroom teruglevering (totaal)"
+            },
+            "instantaneous_current_total": {
+                "name": "Stroom (totaal) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Stroom afname (totaal) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Stroom teruglevering (totaal) (RMS)"
             }
         }
     },

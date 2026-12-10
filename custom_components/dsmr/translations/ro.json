@@ -87,13 +87,13 @@
                 "name": "Consumul de energie pe faza L3"
             },
             "instantaneous_current_l1": {
-                "name": "Curent pe faza L1"
+                "name": "Curent pe faza L1 (RMS)"
             },
             "instantaneous_current_l2": {
-                "name": "Curent pe faza L2"
+                "name": "Curent pe faza L2 (RMS)"
             },
             "instantaneous_current_l3": {
-                "name": "Curent pe faza L3"
+                "name": "Curent pe faza L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
                 "name": "Tensiune pe faza L1"
@@ -133,6 +133,33 @@
             },
             "voltage_swell_l3_count": {
                 "name": "Cre\u0219teri de tensiune pe faza L3"
+            },
+            "calculated_current_l1": {
+                "name": "Calculated current phase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Calculated current phase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Calculated current phase L3"
+            },
+            "calculated_current_total": {
+                "name": "Calculated current (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Calculated import current (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Calculated export current (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Current (total) (RMS)"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Import current (total) (RMS)"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Export current (total) (RMS)"
             }
         }
     },
