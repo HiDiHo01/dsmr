@@ -1140,12 +1140,7 @@ def create_derived_current_entities(
         if known_keys is not None and key in known_keys:
             continue
         if key.startswith("calculated_current_l"):
-            phase = int(key[-1])
-            if _current_reading(
-                telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
-            ) == 0:
-                continue
-            candidate_phases = (phase,)
+            candidate_phases = (int(key[-1]),)
         else:
             candidate_phases = current_topology.phases
         if candidate_phases and all(

@@ -119,7 +119,10 @@ unavailable until every applicable tariff value is present and valid.
 
 DSMR `5` phase current has a second, independent derived path. The first and
 subsequent accepted telegrams discover optional derived entities when their
-input objects appear, without adding duplicate entities.
+input objects appear, without adding duplicate entities. Individual phase
+entities are discovered from object presence even at 0 V; calculation is
+unavailable until positive valid voltage and valid directional power arrive.
+This does not change the active phases required for totals.
 Each accepted telegram then updates these entities using parser objects from
 that same telegram; source entities may remain disabled. A complete valid
 three-voltage report with explicit zeroes for inactive phases establishes

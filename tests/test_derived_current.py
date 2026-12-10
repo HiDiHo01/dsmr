@@ -203,11 +203,92 @@ def test_only_l2_is_connected_and_discovered() -> None:
         sensor_module.create_derived_current_entities(telegram, _entry(), "5")
     )
     by_key = {entity.entity_description.key: entity for entity in entities}
-    assert len(entities) == 7
+    assert len(entities) == 8
     assert "calculated_current_l1" not in by_key
+    assert not by_key["calculated_current_l3"].available
     assert by_key["calculated_current_l2"].native_value == 2
     assert by_key["calculated_current_total"].native_value == 2
     assert by_key["instantaneous_current_total"].native_value == 2
+
+
+@pytest.mark.parametrize("inactive_phase", [1, 2, 3])
+def test_zero_voltage_phase_is_discovered_and_recovers(inactive_phase: int) -> None:
+    """Discover phases by register presence, independently of live voltage."""
+    phases = (1, 2, 3)
+    voltages = tuple(0 if phase == inactive_phase else 230 for phase in phases)
+    currents = tuple(0 if phase == inactive_phase else 3 for phase in phases)
+    imported = tuple(0 if phase == inactive_phase else 690 for phase in phases)
+    telegram = _telegram(
+        voltages=voltages,
+        currents=currents,
+        imported=imported,
+        exported=(0, 0, 0),
+    )
+    entry = _entry()
+    entities = list(
+        sensor_module.create_derived_current_entities(telegram, entry, "5")
+    )
+    by_key = {entity.entity_description.key: entity for entity in entities}
+    assert by_key.keys() == sensor_module.DERIVED_CURRENT_KEYS
+    target = by_key[f"calculated_current_l{inactive_phase}"]
+    unique_id = target.unique_id
+    assert target.native_value is None
+    assert not target.available
+    assert target.entity_description.entity_registry_enabled_default is False
+    assert by_key["calculated_current_total"].native_value == 6
+    assert by_key["instantaneous_current_total"].native_value == 6
+
+    restored = _telegram(
+        imported=(100, 100, 100), exported=(0, 0, 0), currents=(1, 1, 1)
+    )
+    target.update_data(restored)
+    assert target.native_value == 100 / 230
+    assert target.available
+    assert target.unique_id == unique_id
+    assert not list(
+        sensor_module.create_derived_current_entities(
+            restored, entry, "5", set(by_key)
+        )
+    )
+    target.update_data(telegram)
+    assert target.native_value is None
+    assert not target.available
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "INSTANTANEOUS_VOLTAGE_L3",
+        "INSTANTANEOUS_ACTIVE_POWER_L3_POSITIVE",
+        "INSTANTANEOUS_ACTIVE_POWER_L3_NEGATIVE",
+    ],
+)
+def test_zero_voltage_phase_waits_for_missing_register(reference: str) -> None:
+    """Do not invent missing registers; discover L3 later even at 0 V."""
+    telegram = _telegram(
+        voltages=(230, 230, 0),
+        currents=(3, 5, 0),
+        imported=(690, 0, 0),
+        exported=(0, 1150, 0),
+    )
+    reading = getattr(telegram, reference)
+    delattr(telegram, reference)
+    entry = _entry()
+    entities = list(
+        sensor_module.create_derived_current_entities(telegram, entry, "5")
+    )
+    known_keys = {entity.entity_description.key for entity in entities}
+    assert "calculated_current_l3" not in known_keys
+
+    setattr(telegram, reference, reading)
+    discovered = {
+        entity.entity_description.key: entity
+        for entity in sensor_module.create_derived_current_entities(
+            telegram, entry, "5", known_keys
+        )
+    }
+    assert "calculated_current_l3" in discovered
+    assert not discovered["calculated_current_l3"].available
 
 
 def test_missing_voltage_cannot_establish_one_phase() -> None:
@@ -307,9 +388,14 @@ def test_total_discovery_requires_all_active_phase_inputs() -> None:
     del telegram.INSTANTANEOUS_CURRENT_L1
     del telegram.INSTANTANEOUS_ACTIVE_POWER_L1_POSITIVE
     del telegram.INSTANTANEOUS_ACTIVE_POWER_L1_NEGATIVE
-    assert not list(
+    inactive_entities = list(
         sensor_module.create_derived_current_entities(telegram, _entry(), "5")
     )
+    assert {entity.entity_description.key for entity in inactive_entities} == {
+        "calculated_current_l2",
+        "calculated_current_l3",
+    }
+    assert all(not entity.available for entity in inactive_entities)
 
     telegram = _telegram()
     del telegram.INSTANTANEOUS_CURRENT_L2
@@ -481,6 +567,8 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
                 exported=(0, 0, 0),
             )
             del first.INSTANTANEOUS_CURRENT_L1
+            del first.INSTANTANEOUS_ACTIVE_POWER_L2_POSITIVE
+            del first.INSTANTANEOUS_ACTIVE_POWER_L3_POSITIVE
             callback(first)
             assert not any(
                 isinstance(entity, sensor_module.DSMRDerivedCurrentSensor)
@@ -498,6 +586,8 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
                 exported=(0, 0, 0),
             )
             del later.INSTANTANEOUS_VOLTAGE_L2
+            del later.INSTANTANEOUS_ACTIVE_POWER_L2_POSITIVE
+            del later.INSTANTANEOUS_ACTIVE_POWER_L3_POSITIVE
             callback(None)
             callback(later)
             assert add_entities.call_count == 2

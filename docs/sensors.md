@@ -135,11 +135,17 @@ Confirmed topology belongs to the meter, not to an individual sensor.
 Later accepted telegrams discover phase sensors and totals when the required
 objects first appear, without duplicating existing sensors. Totals are
 discovered only after topology is confirmed and the required objects are
-present for every confirmed phase. Individual
-calculated phase sensors need their own voltage and both power registers.
-Totals need every required phase input in the *same* accepted telegram. After
-topology is established, native-current totals do not depend on later voltage
-readings, and calculated sensors do not depend on reported current readings.
+present for every confirmed phase. Individual calculated phase sensors are
+discovered whenever their voltage and both power objects exist, including
+at 0 V. They remain unavailable until valid positive voltage and valid
+directional power values are received. The same entity recovers when its
+voltage returns, without duplicate discovery. Discovery does not imply
+that the phase is electrically active or should be included in a total.
+Totals need every required phase input in the *same* accepted telegram.
+Native current magnitudes are calculated independently of voltage, and
+P/U estimates independently of reported current magnitudes. However, the
+shared topology validation can invalidate totals of either kind if a
+0 V phase reports contradictory current or power.
 Invalid inputs, unsupported units, conflicts, nonfinite results and disconnects
 make the affected measurements unavailable until valid data returns.
 

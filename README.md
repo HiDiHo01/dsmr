@@ -190,7 +190,9 @@ Where supported by the meter, additional entities can expose information such as
 - Instantaneous current on phases L1, L2, and L3.
 - Per-phase instantaneous power consumption and delivery.
 - Optional calculated phase, import, export, and combined current for DSMR 5
-  telegrams with the required voltage and directional power readings.
+  telegrams with the required voltage and directional power registers.
+  Individual phase entities are discovered even at 0 V and remain unavailable
+  until valid positive voltage and power readings arrive.
 - Optional sums of native phase currents, including totals classified by
   import or export power direction, on supported DSMR 5 meters.
 - Short and long power-failure counts.
