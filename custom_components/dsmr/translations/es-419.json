@@ -20,6 +20,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Límite de corriente superado"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Límite de corriente superado L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Límite de corriente superado L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Límite de corriente superado L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Fases con corriente medida"},
             "installed_phase_count": {"name": "Fases instaladas"},

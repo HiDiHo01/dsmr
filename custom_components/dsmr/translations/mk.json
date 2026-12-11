@@ -1,5 +1,19 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Надмината граница на струја"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Надмината граница на струја L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Надмината граница на струја L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Надмината граница на струја L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Фази со измерена струја"},
             "installed_phase_count": {"name": "Инсталирани фази"},

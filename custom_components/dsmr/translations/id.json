@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Batas arus terlampaui"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Batas arus terlampaui L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Batas arus terlampaui L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Batas arus terlampaui L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Fase dengan arus terukur"},
             "installed_phase_count": {"name": "Fase terpasang"},

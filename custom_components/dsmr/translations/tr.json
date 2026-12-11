@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Akım sınırı aşıldı"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Akım sınırı aşıldı L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Akım sınırı aşıldı L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Akım sınırı aşıldı L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
             "installed_phase_count": {"name": "Kurulu fazlar"},

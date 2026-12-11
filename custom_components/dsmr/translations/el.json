@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Υπέρβαση ορίου ρεύματος"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Υπέρβαση ορίου ρεύματος L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Υπέρβαση ορίου ρεύματος L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Υπέρβαση ορίου ρεύματος L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Φάσεις με μετρημένο ρεύμα"},
             "installed_phase_count": {"name": "Εγκατεστημένες φάσεις"},

@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "전류 한도 초과"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "전류 한도 초과 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "전류 한도 초과 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "전류 한도 초과 L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "전류가 측정된 상"},
             "installed_phase_count": {"name": "설치된 상"},

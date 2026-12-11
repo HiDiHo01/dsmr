@@ -1,5 +1,19 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Sáraíodh teorainn an tsrutha"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Sáraíodh teorainn an tsrutha L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Sáraíodh teorainn an tsrutha L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Sáraíodh teorainn an tsrutha L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Pasanna le sruth tomhaiste"},
             "installed_phase_count": {"name": "Pasanna suiteáilte"},

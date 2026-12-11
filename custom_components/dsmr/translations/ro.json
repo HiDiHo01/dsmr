@@ -37,6 +37,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Limită de curent depășită"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Limită de curent depășită L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Limită de curent depășită L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Limită de curent depășită L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
             "installed_phase_count": {"name": "Faze instalate"},

@@ -21,6 +21,8 @@ Physical connection ratings require verified fuse data. See [electronic supervis
 
 The sensors created for a particular installation depend on the DSMR version and on the OBIS objects actually present in the received telegram. The integration does not create entities for measurements that the meter does not provide.
 
+Independent meter supervision warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
+
 ## Requirements
 
 - A running Home Assistant installation.

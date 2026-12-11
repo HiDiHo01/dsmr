@@ -10,7 +10,8 @@ DOMAIN = "dsmr"
 
 LOGGER = logging.getLogger(__package__)
 
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
+EVENT_TELEGRAM = "dsmr_accepted_telegram_{}"
 CONF_DSMR_VERSION = "dsmr_version"
 CONF_TIME_BETWEEN_UPDATE = "time_between_update"
 

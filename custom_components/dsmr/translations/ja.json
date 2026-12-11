@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "電流上限超過"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "電流上限超過 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "電流上限超過 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "電流上限超過 L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "電流が測定された相"},
             "installed_phase_count": {"name": "設置されている相"},

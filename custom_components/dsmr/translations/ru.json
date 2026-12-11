@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Превышение предела тока"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Превышение предела тока L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Превышение предела тока L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Превышение предела тока L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Фазы с измеренным током"},
             "installed_phase_count": {"name": "Установленные фазы"},

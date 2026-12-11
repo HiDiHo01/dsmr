@@ -697,7 +697,8 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
 
         def send(_hass: object, _signal: str, telegram: object) -> None:
             """Deliver a telegram to the captured discovery callback."""
-            listener["handler"](telegram)
+            if _signal == sensor_module.EVENT_FIRST_TELEGRAM.format(entry.entry_id):
+                listener["handler"](telegram)
 
         async def fake_reader(*args: object, **_kwargs: object) -> None:
             """Hold the reader open while its callback receives telegrams."""

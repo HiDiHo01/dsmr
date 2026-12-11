@@ -1,5 +1,19 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Vượt giới hạn dòng điện"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Vượt giới hạn dòng điện L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Vượt giới hạn dòng điện L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Vượt giới hạn dòng điện L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Các pha có dòng điện đo được"},
             "installed_phase_count": {"name": "Các pha đã lắp"},

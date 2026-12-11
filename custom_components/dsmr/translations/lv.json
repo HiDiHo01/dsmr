@@ -17,6 +17,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Pārsniegta strāvas robeža"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Pārsniegta strāvas robeža L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Pārsniegta strāvas robeža L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Pārsniegta strāvas robeža L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Fāzes ar izmērītu strāvu"},
             "installed_phase_count": {"name": "Uzstādītās fāzes"},

@@ -15,6 +15,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Stroumgrenz iwwerschratt"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Stroumgrenz iwwerschratt L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Stroumgrenz iwwerschratt L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Stroumgrenz iwwerschratt L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Phase mat gemoossenem Stroum"},
             "installed_phase_count": {"name": "Installéiert Phasen"},

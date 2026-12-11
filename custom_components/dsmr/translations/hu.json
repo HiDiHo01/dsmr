@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Áramhatár túllépve"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Áramhatár túllépve L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Áramhatár túllépve L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Áramhatár túllépve L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Mért áramú fázisok"},
             "installed_phase_count": {"name": "Telepített fázisok"},

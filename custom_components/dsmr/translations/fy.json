@@ -1,5 +1,19 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Stroomgrins oerskreaun"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Stroomgrins oerskreaun L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Stroomgrins oerskreaun L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Stroomgrins oerskreaun L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Fazen mei mjitten stroom"},
             "installed_phase_count": {"name": "Ynstallearre fazen"},

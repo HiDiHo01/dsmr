@@ -23,6 +23,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Strømgrænse overskredet"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Strømgrænse overskredet L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Strømgrænse overskredet L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Strømgrænse overskredet L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Faser med målt strøm"},
             "installed_phase_count": {"name": "Installerede faser"},

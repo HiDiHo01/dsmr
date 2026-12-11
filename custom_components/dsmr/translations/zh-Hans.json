@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "电流超限"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "电流超限 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "电流超限 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "电流超限 L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "测得电流的相数"},
             "installed_phase_count": {"name": "已安装相数"},

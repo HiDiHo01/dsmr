@@ -37,6 +37,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Перевищено межу струму"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Перевищено межу струму L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Перевищено межу струму L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Перевищено межу струму L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Фази з виміряним струмом"},
             "installed_phase_count": {"name": "Встановлені фази"},

@@ -101,6 +101,23 @@ Depending on the meter and DSMR variant, entities can include:
 M-Bus discovery and entity availability depend on the actual telegram. Do not
 assume that every P1 installation has all three types of secondary meter.
 
+## Overload warnings
+
+Each installed phase compares its reported RMS current against its live electronic supervision threshold. Equality is within the limit. The overall warning activates on any proven exceedance, even with missing readings elsewhere. Incomplete comparisons otherwise produce unavailable. Attributes report currents and limits in A, exceeded phases and the aggregate comparison. The meter resolution, telegram interval and configured update throttle can delay or miss overloads. These entities are informational and cannot replace electrical protection.
+
+Example automation trigger (replace the entity ID with yours):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.electricity_meter_current_limit_exceeded
+    to: "on"
+actions:
+  - action: persistent_notification.create
+    data:
+      message: A measured current exceeds the meter supervision threshold.
+```
+
 ## Diagnostic entities
 
 Diagnostic entities are optional and many are disabled by default. Depending on

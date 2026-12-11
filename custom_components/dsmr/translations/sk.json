@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Prekročený prúdový limit"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Prekročený prúdový limit L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Prekročený prúdový limit L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Prekročený prúdový limit L3"
+      }
+    },
         "sensor": {
             "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
             "installed_phase_count": {"name": "Inštalované fázy"},
