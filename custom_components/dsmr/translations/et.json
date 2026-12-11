@@ -151,23 +151,17 @@
                 "name": "Energiatarbimine faas L3"
             },
             "instantaneous_current_l1": {
-                "name": "Vool faas L1"
+                "name": "Vool faas L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Vool faas L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Vool faas L2"
+                "name": "Vool faas L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Vool faas L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Vool faas L3"
+                "name": "Vool faas L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Vool faas L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Hetkeline v\u00f5imsustegur L1"
             },
@@ -247,13 +241,13 @@
                 "name": "Arvutatud v\u00f5rku antav vool (kokku)"
             },
             "instantaneous_current_total": {
-                "name": "Vool (kokku)"
+                "name": "Vool (kokku){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Tarbimisvool (kokku)"
+                "name": "Tarbimisvool (kokku){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "V\u00f5rku antav vool (kokku)"
+                "name": "V\u00f5rku antav vool (kokku){measurement_type}"
             }
         }
     },
