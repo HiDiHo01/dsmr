@@ -52,6 +52,8 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Phases avec courant mesuré"},
+            "installed_phase_count": {"name": "Phases installées"},
             "electricity_phase_count": {
               "name": "Nombre de phases"
             },
@@ -74,21 +76,30 @@
                 "name": "Courant calcul\u00e9 inject\u00e9 dans le r\u00e9seau (total)"
             },
             "instantaneous_current_total": {
-                "name": "Courant (total) (RMS)"
+                "name": "Courant (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Courant soutir\u00e9 du r\u00e9seau (total) (RMS)"
+                "name": "Courant soutir\u00e9 du r\u00e9seau (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Courant inject\u00e9 dans le r\u00e9seau (total) (RMS)"
+                "name": "Courant inject\u00e9 dans le r\u00e9seau (total)"
             },
             "instantaneous_current_l1": {
+                "name": "Courant de la phase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Courant de la phase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Courant de la phase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Courant de la phase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Courant de la phase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Courant de la phase L3 (RMS)"
             }
         }
