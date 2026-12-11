@@ -42,6 +42,10 @@
     },
     "entity": {
     "binary_sensor": {
+      "current_limit_pre_warning": {"name": "Voorwaarschuwing maximale stroom"},
+      "current_limit_pre_warning_l1": {"name": "Voorwaarschuwing maximale stroom fase L1"},
+      "current_limit_pre_warning_l2": {"name": "Voorwaarschuwing maximale stroom fase L2"},
+      "current_limit_pre_warning_l3": {"name": "Voorwaarschuwing maximale stroom fase L3"},
       "current_limit_exceeded": {
         "name": "Maximale stroom overschreden"
       },
@@ -56,12 +60,20 @@
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Hoogst belaste fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fasebelasting L1"},
+      "available_current_l1": {"name": "Beschikbare stroom fase L1"},
+      "phase_load_l2": {"name": "Fasebelasting L2"},
+      "available_current_l2": {"name": "Beschikbare stroom fase L2"},
+      "phase_load_l3": {"name": "Fasebelasting L3"},
+      "available_current_l3": {"name": "Beschikbare stroom fase L3"},
+
             "current_carrying_phase_count": {"name": "Fasen met gemeten stroom"},
             "installed_phase_count": {"name": "Geïnstalleerde fasen"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Totale elektronische stroombewakingsdrempel"},
+      "electricity_phase_count": {
               "name": "Aantal fasen"
             },
-            "supervision_current_total": {"name": "Totale elektronische stroombewakingsdrempel"},
             "actual_threshold_electricity": {
                 "name": "Actuele drempelwaarde elektriciteit"
             },
@@ -273,13 +285,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimumtijd tussen entiteitsupdates [s]"
-                },
-                "title": "DSMR-opties"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimumtijd tussen entiteitsupdates [s]",
+        "pre_warning_threshold": "Activeringsdrempel (%)",
+        "pre_warning_hysteresis": "Hysterese (procentpunten)"
+      },
+      "title": "DSMR-opties"
     }
+  },
+  "error": {
+    "invalid_thresholds": "Kies een drempel boven 0 tot en met 100 en een hysterese vanaf 0 tot onder de drempel."
+  }
+}
 }

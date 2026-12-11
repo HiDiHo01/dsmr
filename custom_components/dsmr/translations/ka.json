@@ -1,14 +1,19 @@
 {
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "\u10dd\u10d1\u10d8\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8\u10e1 \u10d2\u10d0\u10dc\u10d0\u10ee\u10da\u10d4\u10d1\u10d4\u10d1\u10e1 \u10e8\u10dd\u10e0\u10d8\u10e1 \u10db\u10d8\u10dc\u10d8\u10db\u10d0\u10da\u10e3\u10e0\u10d8 \u10d3\u10e0\u10dd"
-                },
-                "title": "DSMR \u10de\u10d0\u10e0\u10d0\u10db\u10d4\u10e2\u10e0\u10d4\u10d1\u10d8"
-            }
-        }
-    },
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "ობიექტების განახლებებს შორის მინიმალური დრო",
+        "pre_warning_threshold": "გააქტიურების ზღვარი (%)",
+        "pre_warning_hysteresis": "ჰისტერეზისი (Δ%)"
+      },
+      "title": "DSMR პარამეტრები"
+    }
+  },
+  "error": {
+    "invalid_thresholds": "0 < გააქტიურების ზღვარი ≤ 100; 0 ≤ ჰისტერეზისი < გააქტიურების ზღვარი."
+  }
+},
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -22,15 +27,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "დენის ზღვარი გადაჭარბებულია L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "ყველაზე დატვირთული ფაზა", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "ფაზის დატვირთვა L1"},
+      "available_current_l1": {"name": "ხელმისაწვდომი დენი L1"},
+      "phase_load_l2": {"name": "ფაზის დატვირთვა L2"},
+      "available_current_l2": {"name": "ხელმისაწვდომი დენი L2"},
+      "phase_load_l3": {"name": "ფაზის დატვირთვა L3"},
+      "available_current_l3": {"name": "ხელმისაწვდომი დენი L3"},
             "current_carrying_phase_count": {"name": "ფაზები გაზომილი დენით"},
             "installed_phase_count": {"name": "დაყენებული ფაზები"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "დენის ელექტრონული ზედამხედველობის ჯამური ზღვარი"},
+      "electricity_phase_count": {
               "name": "ფაზების რაოდენობა"
             },
-            "supervision_current_total": {"name": "დენის ელექტრონული ზედამხედველობის ჯამური ზღვარი"},
             "calculated_current_l1": {
                 "name": "L1 \u10e4\u10d0\u10d6\u10d8\u10e1 \u10d2\u10d0\u10db\u10dd\u10d7\u10d5\u10da\u10d8\u10da\u10d8 \u10d3\u10d4\u10dc\u10d8"
             },

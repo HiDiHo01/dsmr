@@ -32,6 +32,8 @@ Independent meter supervision warnings can [trigger Home Assistant automations](
 
 The integration requires `dsmr-parser>=1.12.0` to decode telegrams.
 
+At 20 A on a 25 A phase the default [pre-warning](docs/sensors.md#phase-load-and-pre-warnings) activates at 80% with 5 A theoretical headroom.
+
 ## Installation
 
 ### HACS

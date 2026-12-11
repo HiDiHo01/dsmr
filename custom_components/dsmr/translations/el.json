@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Υπέρβαση ορίου ρεύματος L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Προειδοποίηση ορίου ρεύματος"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Προειδοποίηση ορίου ρεύματος L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Προειδοποίηση ορίου ρεύματος L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Προειδοποίηση ορίου ρεύματος L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Φάση με το μεγαλύτερο φορτίο", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Φορτίο φάσης L1"},
+      "available_current_l1": {"name": "Διαθέσιμο ρεύμα L1"},
+      "phase_load_l2": {"name": "Φορτίο φάσης L2"},
+      "available_current_l2": {"name": "Διαθέσιμο ρεύμα L2"},
+      "phase_load_l3": {"name": "Φορτίο φάσης L3"},
+      "available_current_l3": {"name": "Διαθέσιμο ρεύμα L3"},
             "current_carrying_phase_count": {"name": "Φάσεις με μετρημένο ρεύμα"},
             "installed_phase_count": {"name": "Εγκατεστημένες φάσεις"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Συνολικό όριο ηλεκτρονικής επιτήρησης ρεύματος"},
+      "electricity_phase_count": {
               "name": "Αριθμός φάσεων"
             },
-            "supervision_current_total": {"name": "Συνολικό όριο ηλεκτρονικής επιτήρησης ρεύματος"},
             "current_electricity_delivery": {
                 "name": "\u03a0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae \u03b5\u03bd\u03ad\u03c1\u03b3\u03b5\u03b9\u03b1\u03c2"
             },
@@ -234,13 +253,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "\u0395\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf\u03c2 \u03c7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03b5\u03bd\u03b7\u03bc\u03b5\u03c1\u03ce\u03c3\u03b5\u03c9\u03bd \u03bf\u03bd\u03c4\u03bf\u03c4\u03ae\u03c4\u03c9\u03bd [s]"
-                },
-                "title": "\u0395\u03c0\u03b9\u03bb\u03bf\u03b3\u03ad\u03c2 DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Ελάχιστος χρόνος μεταξύ ενημερώσεων οντοτήτων [s]",
+        "pre_warning_threshold": "Όριο ενεργοποίησης (%)",
+        "pre_warning_hysteresis": "Υστέρηση (Δ%)"
+      },
+      "title": "Επιλογές DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Όριο ενεργοποίησης ≤ 100; 0 ≤ Υστέρηση < Όριο ενεργοποίησης."
+  }
+}
 }

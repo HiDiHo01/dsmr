@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Viršyta srovės riba L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Išankstinis srovės įspėjimas"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Išankstinis srovės įspėjimas L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Išankstinis srovės įspėjimas L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Išankstinis srovės įspėjimas L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Labiausiai apkrauta fazė", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fazės apkrova L1"},
+      "available_current_l1": {"name": "Galima srovė L1"},
+      "phase_load_l2": {"name": "Fazės apkrova L2"},
+      "available_current_l2": {"name": "Galima srovė L2"},
+      "phase_load_l3": {"name": "Fazės apkrova L3"},
+      "available_current_l3": {"name": "Galima srovė L3"},
             "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
             "installed_phase_count": {"name": "Įrengtos fazės"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
+      "electricity_phase_count": {
               "name": "Fazių skaičius"
             },
-            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
             "actual_threshold_electricity": {
                 "name": "Faktin\u0117 elektros energijos riba"
             },
@@ -267,13 +286,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimalus laikas tarp subjekto atnaujinim\u0173 [s]"
-                },
-                "title": "DSMR parinktys"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimalus laikas tarp subjekto atnaujinimų [s]",
+        "pre_warning_threshold": "Aktyvinimo slenkstis (%)",
+        "pre_warning_hysteresis": "Histerezė (Δ%)"
+      },
+      "title": "DSMR parinktys"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktyvinimo slenkstis ≤ 100; 0 ≤ Histerezė < Aktyvinimo slenkstis."
+  }
+}
 }

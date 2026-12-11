@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Akım sınırı aşıldı L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Akım sınırı ön uyarısı"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Akım sınırı ön uyarısı L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Akım sınırı ön uyarısı L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Akım sınırı ön uyarısı L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "En yüklü faz", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Faz yükü L1"},
+      "available_current_l1": {"name": "Kullanılabilir akım L1"},
+      "phase_load_l2": {"name": "Faz yükü L2"},
+      "available_current_l2": {"name": "Kullanılabilir akım L2"},
+      "phase_load_l3": {"name": "Faz yükü L3"},
+      "available_current_l3": {"name": "Kullanılabilir akım L3"},
             "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
             "installed_phase_count": {"name": "Kurulu fazlar"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
+      "electricity_phase_count": {
               "name": "Faz sayısı"
             },
-            "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
             "actual_threshold_electricity": {
                 "name": "Ger\u00e7ek e\u015fik elektri\u011fi"
             },
@@ -263,13 +282,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Varl\u0131k g\u00fcncellemeleri [ler] aras\u0131ndaki minimum s\u00fcre"
-                },
-                "title": "DSMR Se\u00e7enekleri"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Varlık güncellemeleri [ler] arasındaki minimum süre",
+        "pre_warning_threshold": "Etkinleştirme eşiği (%)",
+        "pre_warning_hysteresis": "Histerezis (Δ%)"
+      },
+      "title": "DSMR Seçenekleri"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Etkinleştirme eşiği ≤ 100; 0 ≤ Histerezis < Etkinleştirme eşiği."
+  }
+}
 }

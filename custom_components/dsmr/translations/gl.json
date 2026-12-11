@@ -12,15 +12,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Límite de corrente superado L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preaviso de corrente"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preaviso de corrente L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preaviso de corrente L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preaviso de corrente L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Fase con maior carga", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Carga da fase L1"},
+      "available_current_l1": {"name": "Corrente dispoñible L1"},
+      "phase_load_l2": {"name": "Carga da fase L2"},
+      "available_current_l2": {"name": "Corrente dispoñible L2"},
+      "phase_load_l3": {"name": "Carga da fase L3"},
+      "available_current_l3": {"name": "Corrente dispoñible L3"},
             "current_carrying_phase_count": {"name": "Fases con corrente medida"},
             "installed_phase_count": {"name": "Fases instaladas"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Limiar total de supervisión electrónica da corrente"},
+      "electricity_phase_count": {
               "name": "Número de fases"
             },
-            "supervision_current_total": {"name": "Limiar total de supervisión electrónica da corrente"},
             "current_average_demand": {
                 "name": "Demanda media actual"
             },
@@ -69,5 +88,18 @@
                 "name": "Corrente da fase L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Limiar de activación (%)",
+        "pre_warning_hysteresis": "Histérese (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Limiar de activación ≤ 100; 0 ≤ Histérese < Limiar de activación."
+  }
+}
 }

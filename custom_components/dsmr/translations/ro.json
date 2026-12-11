@@ -49,15 +49,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Limită de curent depășită L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preavertizare limită de curent"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preavertizare limită de curent L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preavertizare limită de curent L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preavertizare limită de curent L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Faza cu sarcina maximă", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Încărcarea fazei L1"},
+      "available_current_l1": {"name": "Curent disponibil L1"},
+      "phase_load_l2": {"name": "Încărcarea fazei L2"},
+      "available_current_l2": {"name": "Curent disponibil L2"},
+      "phase_load_l3": {"name": "Încărcarea fazei L3"},
+      "available_current_l3": {"name": "Curent disponibil L3"},
             "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
             "installed_phase_count": {"name": "Faze instalate"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},
+      "electricity_phase_count": {
               "name": "Număr de faze"
             },
-            "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},
             "current_electricity_delivery": {
                 "name": "Produc\u021bia de energie"
             },
@@ -187,13 +206,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Interval minim \u00eentre actualiz\u0103ri de entit\u0103\u021bi [s]"
-                },
-                "title": "Op\u021biuni DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Interval minim între actualizări de entități [s]",
+        "pre_warning_threshold": "Prag de activare (%)",
+        "pre_warning_hysteresis": "Histerezis (Δ%)"
+      },
+      "title": "Opțiuni DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Prag de activare ≤ 100; 0 ≤ Histerezis < Prag de activare."
+  }
+}
 }

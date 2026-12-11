@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Prekročený prúdový limit L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Predbežné upozornenie na prúd"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Predbežné upozornenie na prúd L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Predbežné upozornenie na prúd L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Predbežné upozornenie na prúd L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Najviac zaťažená fáza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Zaťaženie fázy L1"},
+      "available_current_l1": {"name": "Dostupný prúd L1"},
+      "phase_load_l2": {"name": "Zaťaženie fázy L2"},
+      "available_current_l2": {"name": "Dostupný prúd L2"},
+      "phase_load_l3": {"name": "Zaťaženie fázy L3"},
+      "available_current_l3": {"name": "Dostupný prúd L3"},
             "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
             "installed_phase_count": {"name": "Inštalované fázy"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Celkový prah elektronického dohľadu nad prúdom"},
+      "electricity_phase_count": {
               "name": "Počet fáz"
             },
-            "supervision_current_total": {"name": "Celkový prah elektronického dohľadu nad prúdom"},
             "actual_threshold_electricity": {
                 "name": "Skuto\u010dn\u00e1 prahov\u00e1 hodnota elektriny"
             },
@@ -267,13 +286,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minim\u00e1lny \u010das medzi aktualiz\u00e1ciami entity [s]"
-                },
-                "title": "Mo\u017enosti DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimálny čas medzi aktualizáciami entity [s]",
+        "pre_warning_threshold": "Prah aktivácie (%)",
+        "pre_warning_hysteresis": "Hysterézia (Δ%)"
+      },
+      "title": "Možnosti DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Prah aktivácie ≤ 100; 0 ≤ Hysterézia < Prah aktivácie."
+  }
+}
 }

@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Virtaraja ylitetty L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Virtarajan ennakkovaroitus"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Virtarajan ennakkovaroitus L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Virtarajan ennakkovaroitus L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Virtarajan ennakkovaroitus L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Kuormitetuin vaihe", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Vaiheen kuormitus L1"},
+      "available_current_l1": {"name": "Käytettävissä oleva virta L1"},
+      "phase_load_l2": {"name": "Vaiheen kuormitus L2"},
+      "available_current_l2": {"name": "Käytettävissä oleva virta L2"},
+      "phase_load_l3": {"name": "Vaiheen kuormitus L3"},
+      "available_current_l3": {"name": "Käytettävissä oleva virta L3"},
             "current_carrying_phase_count": {"name": "Vaiheet, joissa on mitattu virtaa"},
             "installed_phase_count": {"name": "Asennetut vaiheet"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
+      "electricity_phase_count": {
               "name": "Vaiheiden määrä"
             },
-            "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
             "current_average_demand": {
                 "name": "Nykyinen keskim\u00e4\u00e4r\u00e4inen kysynt\u00e4"
             },
@@ -200,13 +219,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Entiteettip\u00e4ivitysten v\u00e4linen v\u00e4himm\u00e4isaika [s]"
-                },
-                "title": "DSMR-asetukset"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Entiteettipäivitysten välinen vähimmäisaika [s]",
+        "pre_warning_threshold": "Aktivointikynnys (%)",
+        "pre_warning_hysteresis": "Hystereesi (Δ%)"
+      },
+      "title": "DSMR-asetukset"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktivointikynnys ≤ 100; 0 ≤ Hystereesi < Aktivointikynnys."
+  }
+}
 }

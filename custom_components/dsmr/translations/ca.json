@@ -53,15 +53,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Límit de corrent superat L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preavís de corrent"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preavís de corrent L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preavís de corrent L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preavís de corrent L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Fase més carregada", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Càrrega de fase L1"},
+      "available_current_l1": {"name": "Corrent disponible L1"},
+      "phase_load_l2": {"name": "Càrrega de fase L2"},
+      "available_current_l2": {"name": "Corrent disponible L2"},
+      "phase_load_l3": {"name": "Càrrega de fase L3"},
+      "available_current_l3": {"name": "Corrent disponible L3"},
             "current_carrying_phase_count": {"name": "Fases amb corrent mesurat"},
             "installed_phase_count": {"name": "Fases instal·lades"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
+      "electricity_phase_count": {
               "name": "Nombre de fases"
             },
-            "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
             "current_average_demand": {
                 "name": "Demanda mitjana actual"
             },
@@ -251,13 +270,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Temps m\u00ednim entre actualitzacions d'entitats [s]"
-                },
-                "title": "Opcions de DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Temps mínim entre actualitzacions d'entitats [s]",
+        "pre_warning_threshold": "Llindar d’activació (%)",
+        "pre_warning_hysteresis": "Histèresi (Δ%)"
+      },
+      "title": "Opcions de DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Llindar d’activació ≤ 100; 0 ≤ Histèresi < Llindar d’activació."
+  }
+}
 }

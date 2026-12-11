@@ -41,15 +41,20 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Temps minimum entre les mises \u00e0 jour des entit\u00e9s"
-                },
-                "title": "Options DSMR"
-            }
-        }
-    },
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Temps minimum entre les mises à jour des entités",
+        "pre_warning_threshold": "Seuil d’activation (%)",
+        "pre_warning_hysteresis": "Hystérésis (Δ%)"
+      },
+      "title": "Options DSMR"
+    }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Seuil d’activation ≤ 100; 0 ≤ Hystérésis < Seuil d’activation."
+  }
+},
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -63,15 +68,34 @@
       },
       "current_limit_exceeded_l3": {
         "name": "Limite de courant dépassée L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Préalerte de courant"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Préalerte de courant L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Préalerte de courant L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Préalerte de courant L3"
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Phase la plus chargée", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Charge de la phase L1"},
+      "available_current_l1": {"name": "Courant disponible L1"},
+      "phase_load_l2": {"name": "Charge de la phase L2"},
+      "available_current_l2": {"name": "Courant disponible L2"},
+      "phase_load_l3": {"name": "Charge de la phase L3"},
+      "available_current_l3": {"name": "Courant disponible L3"},
             "current_carrying_phase_count": {"name": "Phases avec courant mesuré"},
             "installed_phase_count": {"name": "Phases installées"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Seuil total de surveillance électronique du courant"},
+      "electricity_phase_count": {
               "name": "Nombre de phases"
             },
-            "supervision_current_total": {"name": "Seuil total de surveillance électronique du courant"},
             "calculated_current_l1": {
                 "name": "Courant calcul\u00e9 de la phase L1"
             },

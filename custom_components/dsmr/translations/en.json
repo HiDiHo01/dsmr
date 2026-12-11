@@ -42,6 +42,10 @@
     },
     "entity": {
     "binary_sensor": {
+      "current_limit_pre_warning": {"name": "Current limit pre-warning"},
+      "current_limit_pre_warning_l1": {"name": "Current limit pre-warning L1"},
+      "current_limit_pre_warning_l2": {"name": "Current limit pre-warning L2"},
+      "current_limit_pre_warning_l3": {"name": "Current limit pre-warning L3"},
       "current_limit_exceeded": {
         "name": "Current limit exceeded (overall)"
       },
@@ -56,12 +60,20 @@
       }
     },
         "sensor": {
+      "highest_loaded_phase": {"name": "Highest-loaded phase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Phase load L1"},
+      "available_current_l1": {"name": "Available current L1"},
+      "phase_load_l2": {"name": "Phase load L2"},
+      "available_current_l2": {"name": "Available current L2"},
+      "phase_load_l3": {"name": "Phase load L3"},
+      "available_current_l3": {"name": "Available current L3"},
+
             "current_carrying_phase_count": {"name": "Phases with measured current"},
             "installed_phase_count": {"name": "Installed phases"},
-            "electricity_phase_count": {
+            "supervision_current_total": {"name": "Total electronic current supervision threshold"},
+      "electricity_phase_count": {
               "name": "Number of phases"
             },
-            "supervision_current_total": {"name": "Total electronic current supervision threshold"},
             "actual_threshold_electricity": {
                 "name": "Actual threshold electricity"
             },
@@ -270,13 +282,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimum time between entity updates [s]"
-                },
-                "title": "DSMR Options"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimum time between entity updates [s]",
+        "pre_warning_threshold": "Activation threshold (%)",
+        "pre_warning_hysteresis": "Hysteresis (percentage points)"
+      },
+      "title": "DSMR Options"
     }
+  },
+  "error": {
+    "invalid_thresholds": "Choose an activation above 0 up to 100 and hysteresis from 0 to less than activation."
+  }
+}
 }

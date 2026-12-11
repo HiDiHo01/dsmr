@@ -692,19 +692,20 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
 
         def listen(_hass: object, _signal: str, handler: object) -> object:
             """Capture first-telegram discovery without a full HA registry."""
-            listener["handler"] = handler
+            listener[_signal] = handler
             return MagicMock()
 
         def send(_hass: object, _signal: str, telegram: object) -> None:
             """Deliver a telegram to the captured discovery callback."""
-            if _signal == sensor_module.EVENT_FIRST_TELEGRAM.format(entry.entry_id):
-                listener["handler"](telegram)
+            if _signal in listener:
+                listener[_signal](telegram)
 
         async def fake_reader(*args: object, **_kwargs: object) -> None:
             """Hold the reader open while its callback receives telegrams."""
             received["callback"] = args[3]
             await reader_wait.wait()
 
+        monkeypatch.setattr("dsmr.load_sensor.async_dispatcher_connect", listen)
         monkeypatch.setattr(sensor_module, "async_dispatcher_connect", listen)
         monkeypatch.setattr(sensor_module, "async_dispatcher_send", send)
         monkeypatch.setattr(sensor_module, "create_tcp_dsmr_reader", fake_reader)

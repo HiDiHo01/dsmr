@@ -1483,6 +1483,10 @@ async def async_setup_entry(
         hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, _async_stop)
     )
 
+    from .load_sensor import setup_load_sensors
+
+    setup_load_sensors(hass, entry, async_add_entities)
+
     # Save the task to be able to cancel it when unloading
     entry.runtime_data.task = task
 
