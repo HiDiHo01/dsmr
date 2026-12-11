@@ -53,6 +53,7 @@ from homeassistant.helpers.typing import StateType
 from homeassistant.util import Throttle
 
 from . import DsmrConfigEntry
+from .connection import MANUAL_LIMIT, phase_limit
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -1195,6 +1196,7 @@ async def async_setup_entry(
         add_entities_handler()
         add_entities_handler = None
 
+        entities.extend(create_limit_entities(entry, telegram))
         entities.extend(discover_phase_count(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
@@ -1221,7 +1223,8 @@ async def async_setup_entry(
                     *device_class_and_uom(telegram, description),  # type: ignore[arg-type]
                 )
                 for description in SENSORS
-                if description.key not in ELECTRICITY_TOTAL_KEYS
+                if description.key not in LIMIT_KEYS
+                and description.key not in ELECTRICITY_TOTAL_KEYS
                 and is_supported_description(telegram, description, dsmr_version)
                 and (
                     (not description.is_gas and not description.is_heat)
@@ -1879,3 +1882,44 @@ class DSMRPhaseCountSensor(DSMREntity):
     def available(self) -> bool:
         """Require a complete valid report with an energized phase."""
         return self.native_value is not None
+
+LIMIT_KEYS = {"belgium_max_current_per_phase", *(f"fuse_threshold_l{i}" for i in CURRENT_PHASES)}
+
+
+def create_limit_entities(entry: ConfigEntry, telegram: Telegram) -> list[DSMREntity]:
+    """Retain established regional identities for equivalent limits."""
+    version = entry.data[CONF_DSMR_VERSION]
+    descriptions = [d for d in SENSORS if d.key in LIMIT_KEYS and version in d.dsmr_versions]
+    if not descriptions:
+        descriptions = [DSMRSensorEntityDescription(
+            key=MANUAL_LIMIT, translation_key=MANUAL_LIMIT, obis_reference="",
+            entity_category=EntityCategory.DIAGNOSTIC, suggested_display_precision=0,
+            device_class=SensorDeviceClass.CURRENT,
+        )]
+    return [
+        DSMRLimitSensor(d, entry, telegram, SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE)
+        for d in descriptions
+    ]
+
+
+class DSMRLimitSensor(DSMREntity):
+    """Display a meter limit or a per-entry static fallback."""
+
+    @property
+    def _limit(self) -> tuple[float | None, str | None]:
+        key = self.entity_description.key
+        phase = int(key[-1]) if key.startswith("fuse_threshold_l") else 1
+        return phase_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION],
+                           self._entry.options.get(MANUAL_LIMIT), phase)
+
+    @property
+    def native_value(self) -> float | None:
+        return self._limit[0]
+
+    @property
+    def available(self) -> bool:
+        return self.native_value is not None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str | None]:
+        return {"limit_source": self._limit[1]}

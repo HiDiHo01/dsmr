@@ -246,6 +246,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Faz başına maksimum akım (A)",
                     "time_between_update": "Varl\u0131k g\u00fcncellemeleri [ler] aras\u0131ndaki minimum s\u00fcre"
                 },
                 "title": "DSMR Se\u00e7enekleri"

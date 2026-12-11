@@ -250,6 +250,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Maksimali srovė fazei (A)",
                     "time_between_update": "Minimalus laikas tarp subjekto atnaujinim\u0173 [s]"
                 },
                 "title": "DSMR parinktys"

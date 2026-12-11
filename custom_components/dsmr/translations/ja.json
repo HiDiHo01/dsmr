@@ -246,6 +246,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "フェーズごとの最大電流 (A)",
                     "time_between_update": "\u30a8\u30f3\u30c6\u30a3\u30c6\u30a3\u66f4\u65b0\u306e\u6700\u5c0f\u6642\u9593[\u79d2]"
                 },
                 "title": "DSMR\u30aa\u30d7\u30b7\u30e7\u30f3"

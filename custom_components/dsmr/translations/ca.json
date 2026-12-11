@@ -234,6 +234,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Intensitat màxima de fase (A)",
                     "time_between_update": "Temps m\u00ednim entre actualitzacions d'entitats [s]"
                 },
                 "title": "Opcions de DSMR"

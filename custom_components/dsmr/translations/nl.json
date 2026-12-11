@@ -253,9 +253,11 @@
         }
     },
     "options": {
+    "error": {"invalid_limit": "Voer een positief, eindig getal in."},
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Maximale stroom per fase (A)",
                     "time_between_update": "Minimumtijd tussen entiteitsupdates [s]"
                 },
                 "title": "DSMR-opties"

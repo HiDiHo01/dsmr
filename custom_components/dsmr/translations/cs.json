@@ -250,6 +250,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Maximální proud na fázi (A)",
                     "time_between_update": "Minim\u00e1ln\u00ed doba mezi aktualizacemi entit [s]"
                 },
                 "title": "Volby DSMR"

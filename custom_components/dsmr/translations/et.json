@@ -250,6 +250,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Maksimaalne vool faasi kohta (A)",
                     "time_between_update": "Minimaalne aeg olemi v\u00e4rskenduste vahel [s]"
                 },
                 "title": "DSMR-i valikud"

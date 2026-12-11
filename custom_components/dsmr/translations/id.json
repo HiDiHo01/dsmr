@@ -181,6 +181,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "Arus maksimum per fase (A)",
                     "time_between_update": "Interval minimum pembaruan entitas (dalam detik)"
                 },
                 "title": "Opsi DSMR"

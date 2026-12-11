@@ -226,3 +226,7 @@ documentation, test fixtures, examples, or issue reports.
 ## Number of phases
 
 The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
+
+## Maximum current per phase
+
+Set an optional positive limit in the integration options. Clear the field to remove it. The Belgian meter reports a shared electronic supervision threshold (999 means disabled). Hungarian meters report independent thresholds. A valid live reading takes precedence. During disconnection only a configured fallback is available. The attribute `limit_source` is `meter`, `manual`, or null. These limits describe monitoring settings and do not change the fuses or provide certified protection.

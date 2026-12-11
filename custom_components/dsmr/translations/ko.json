@@ -183,6 +183,7 @@
         "step": {
             "init": {
                 "data": {
+                    "max_current_per_phase": "위상당 최대 전류 (A)",
                     "time_between_update": "\uad6c\uc131\uc694\uc18c \uc5c6\ub370\uc774\ud2b8 \uac04 \ucd5c\uc18c \uc2dc\uac04 (\ucd08)"
                 },
                 "title": "DSMR \uc635\uc158"
