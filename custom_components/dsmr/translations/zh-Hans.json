@@ -58,7 +58,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "测得电流的相数"},
             "installed_phase_count": {"name": "已安装相数"},
-            "supervision_current_total": {"name": "每相最大电流 (Σ)"},
+            "supervision_current_total": {"name": "电子电流监控阈值总和"},
       "electricity_phase_count": {
               "name": "相数"
             },

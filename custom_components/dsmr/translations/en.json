@@ -59,7 +59,7 @@
 
             "current_carrying_phase_count": {"name": "Phases with measured current"},
             "installed_phase_count": {"name": "Installed phases"},
-            "supervision_current_total": {"name": "Total electronic current threshold"},
+            "supervision_current_total": {"name": "Total electronic current supervision threshold"},
       "electricity_phase_count": {
               "name": "Number of phases"
             },

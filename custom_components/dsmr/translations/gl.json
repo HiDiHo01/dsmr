@@ -17,7 +17,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fases con corrente medida"},
             "installed_phase_count": {"name": "Fases instaladas"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "Limiar total de supervisión electrónica da corrente"},
       "electricity_phase_count": {
               "name": "Número de fases"
             },

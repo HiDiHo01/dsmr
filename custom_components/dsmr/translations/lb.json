@@ -32,7 +32,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Phase mat gemoossenem Stroum"},
             "installed_phase_count": {"name": "Installéiert Phasen"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "Gesamtschwell vun der elektronescher Stroumiwwerwaachung"},
       "electricity_phase_count": {
               "name": "Zuel vun de Phasen"
             },

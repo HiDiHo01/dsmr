@@ -58,7 +58,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Фазы с измеренным током"},
             "installed_phase_count": {"name": "Установленные фазы"},
-            "supervision_current_total": {"name": "Максимальный ток на фазу (Σ)"},
+            "supervision_current_total": {"name": "Суммарный порог электронного контроля тока"},
       "electricity_phase_count": {
               "name": "Количество фаз"
             },

@@ -59,7 +59,7 @@
 
             "current_carrying_phase_count": {"name": "Fasen met gemeten stroom"},
             "installed_phase_count": {"name": "Geïnstalleerde fasen"},
-            "supervision_current_total": {"name": "Totale elektronische stroomdrempel"},
+            "supervision_current_total": {"name": "Totale elektronische stroombewakingsdrempel"},
       "electricity_phase_count": {
               "name": "Aantal fasen"
             },

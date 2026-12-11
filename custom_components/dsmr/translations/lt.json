@@ -58,7 +58,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
             "installed_phase_count": {"name": "Įrengtos fazės"},
-            "supervision_current_total": {"name": "Maksimali srovė fazei (Σ)"},
+            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
       "electricity_phase_count": {
               "name": "Fazių skaičius"
             },

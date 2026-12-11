@@ -54,7 +54,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Фази з виміряним струмом"},
             "installed_phase_count": {"name": "Встановлені фази"},
-            "supervision_current_total": {"name": "Максимальний струм на фазу (Σ)"},
+            "supervision_current_total": {"name": "Сумарний поріг електронного контролю струму"},
       "electricity_phase_count": {
               "name": "Кількість фаз"
             },

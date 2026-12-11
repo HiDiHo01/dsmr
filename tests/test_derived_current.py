@@ -952,7 +952,16 @@ def test_supported_profiles_keep_native_measurements_independent() -> None:
     assert "instantaneous_current_total" not in entities("5B")
     for i in (1, 2, 3):
         delattr(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}")
-    assert entities("4")["instantaneous_current_total"].native_value == 4
+    assert "instantaneous_current_total" not in entities("4")
+    telegram.INSTANTANEOUS_CURRENT_L2.value = 2
+    native_total = entities("4")["instantaneous_current_total"]
+    assert native_total.native_value == 6
+    telegram.INSTANTANEOUS_CURRENT_L2.value = 0
+    native_total.update_data(telegram)
+    assert native_total.native_value == 4
+    del telegram.INSTANTANEOUS_CURRENT_L2
+    native_total.update_data(telegram)
+    assert not native_total.available
 
 
 def test_swedish_rms_requires_matching_telegram_profile() -> None:
