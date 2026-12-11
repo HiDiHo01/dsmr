@@ -17,8 +17,25 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Pārsniegta strāvas robeža"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Pārsniegta strāvas robeža L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Pārsniegta strāvas robeža L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Pārsniegta strāvas robeža L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Fāzes ar izmērītu strāvu"},
+            "installed_phase_count": {"name": "Uzstādītās fāzes"},
+            "supervision_current_total": {"name": "Maksimālā strāva katrā fāzē (Σ)"},
+      "electricity_phase_count": {
               "name": "Fāžu skaits"
             },
             "current_electricity_delivery": {
@@ -70,12 +87,21 @@
                 "name": "Ener\u0123ijas pat\u0113ri\u0146\u0161 f\u0101z\u0113 L3"
             },
             "instantaneous_current_l1": {
+                "name": "Str\u0101va f\u0101z\u0113 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Str\u0101va f\u0101z\u0113 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Str\u0101va f\u0101z\u0113 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Str\u0101va f\u0101z\u0113 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Str\u0101va f\u0101z\u0113 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Str\u0101va f\u0101z\u0113 L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
@@ -136,13 +162,13 @@
                 "name": "Apr\u0113\u0137in\u0101t\u0101 t\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101)"
             },
             "instantaneous_current_total": {
-                "name": "Str\u0101va (kop\u0101) (RMS)"
+                "name": "Str\u0101va (kop\u0101)"
             },
             "instantaneous_current_import_total": {
-                "name": "No t\u012bkla pat\u0113r\u0113t\u0101 str\u0101va (kop\u0101) (RMS)"
+                "name": "No t\u012bkla pat\u0113r\u0113t\u0101 str\u0101va (kop\u0101)"
             },
             "instantaneous_current_export_total": {
-                "name": "T\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101) (RMS)"
+                "name": "T\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101)"
             }
         }
     }

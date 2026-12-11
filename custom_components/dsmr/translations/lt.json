@@ -41,8 +41,25 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Viršyta srovės riba"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Viršyta srovės riba L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Viršyta srovės riba L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Viršyta srovės riba L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
+            "installed_phase_count": {"name": "Įrengtos fazės"},
+            "supervision_current_total": {"name": "Maksimali srovė fazei (Σ)"},
+      "electricity_phase_count": {
               "name": "Fazių skaičius"
             },
             "actual_threshold_electricity": {
@@ -149,12 +166,21 @@
                 "name": "Energijos suvartojimo faz\u0117 L3"
             },
             "instantaneous_current_l1": {
+                "name": "Srov\u0117s faz\u0117 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Srov\u0117s faz\u0117 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Srov\u0117s faz\u0117 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Srov\u0117s faz\u0117 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Srov\u0117s faz\u0117 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Srov\u0117s faz\u0117 L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +262,13 @@
                 "name": "Apskai\u010diuota \u012f tinkl\u0105 tiekiama srov\u0117 (bendra)"
             },
             "instantaneous_current_total": {
-                "name": "Srov\u0117 (bendra) (RMS)"
+                "name": "Srov\u0117 (bendra)"
             },
             "instantaneous_current_import_total": {
-                "name": "I\u0161 tinklo imama srov\u0117 (bendra) (RMS)"
+                "name": "I\u0161 tinklo imama srov\u0117 (bendra)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u012e tinkl\u0105 tiekiama srov\u0117 (bendra) (RMS)"
+                "name": "\u012e tinkl\u0105 tiekiama srov\u0117 (bendra)"
             }
         }
     },

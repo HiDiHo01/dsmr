@@ -1,7 +1,24 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Vượt giới hạn dòng điện"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Vượt giới hạn dòng điện L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Vượt giới hạn dòng điện L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Vượt giới hạn dòng điện L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Các pha có dòng điện đo được"},
+            "installed_phase_count": {"name": "Các pha đã lắp"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Số pha"
             },
             "electricity_active_tariff": {
@@ -29,21 +46,30 @@
                 "name": "D\u00f2ng \u0111i\u1ec7n t\u00ednh to\u00e1n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng)"
             },
             "instantaneous_current_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n (t\u1ed5ng) (RMS)"
+                "name": "D\u00f2ng \u0111i\u1ec7n (t\u1ed5ng)"
             },
             "instantaneous_current_import_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n l\u1ea5y t\u1eeb l\u01b0\u1edbi (t\u1ed5ng) (RMS)"
+                "name": "D\u00f2ng \u0111i\u1ec7n l\u1ea5y t\u1eeb l\u01b0\u1edbi (t\u1ed5ng)"
             },
             "instantaneous_current_export_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng) (RMS)"
+                "name": "D\u00f2ng \u0111i\u1ec7n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng)"
             },
             "instantaneous_current_l1": {
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "D\u00f2ng \u0111i\u1ec7n pha L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "D\u00f2ng \u0111i\u1ec7n pha L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "D\u00f2ng \u0111i\u1ec7n pha L3 (RMS)"
             }
         }

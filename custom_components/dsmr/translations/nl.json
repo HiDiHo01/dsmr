@@ -56,8 +56,11 @@
       }
     },
         "sensor": {
-            "max_current_total": {"name": "Maximale stroom (totaal)"},
-            "electricity_phase_count": {
+
+            "current_carrying_phase_count": {"name": "Fasen met gemeten stroom"},
+            "installed_phase_count": {"name": "Geïnstalleerde fasen"},
+            "supervision_current_total": {"name": "Totale elektronische stroomdrempel"},
+      "electricity_phase_count": {
               "name": "Aantal fasen"
             },
             "actual_threshold_electricity": {
@@ -170,12 +173,21 @@
                 "name": "Energieverbruik Fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Stroom fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Stroom fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Stroom fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Stroom fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Stroom fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Stroom fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -257,13 +269,13 @@
                 "name": "Berekende stroom teruglevering (totaal)"
             },
             "instantaneous_current_total": {
-                "name": "Stroom (totaal) (RMS)"
+                "name": "Stroom (totaal)"
             },
             "instantaneous_current_import_total": {
-                "name": "Stroom afname (totaal) (RMS)"
+                "name": "Stroom afname (totaal)"
             },
             "instantaneous_current_export_total": {
-                "name": "Stroom teruglevering (totaal) (RMS)"
+                "name": "Stroom teruglevering (totaal)"
             }
         }
     },

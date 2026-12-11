@@ -37,8 +37,25 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Limită de curent depășită"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Limită de curent depășită L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Limită de curent depășită L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Limită de curent depășită L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
+            "installed_phase_count": {"name": "Faze instalate"},
+            "supervision_current_total": {"name": "Curent maxim pe fază (Σ)"},
+      "electricity_phase_count": {
               "name": "Număr de faze"
             },
             "current_electricity_delivery": {
@@ -90,12 +107,21 @@
                 "name": "Consumul de energie pe faza L3"
             },
             "instantaneous_current_l1": {
+                "name": "Curent pe faza L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Curent pe faza L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Curent pe faza L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Curent pe faza L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Curent pe faza L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Curent pe faza L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
@@ -156,13 +182,13 @@
                 "name": "Curent calculat injectat \u00een re\u021bea (total)"
             },
             "instantaneous_current_total": {
-                "name": "Curent (total) (RMS)"
+                "name": "Curent (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Curent absorbit din re\u021bea (total) (RMS)"
+                "name": "Curent absorbit din re\u021bea (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Curent injectat \u00een re\u021bea (total) (RMS)"
+                "name": "Curent injectat \u00een re\u021bea (total)"
             }
         }
     },

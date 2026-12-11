@@ -41,8 +41,25 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Límit de corrent superat"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Límit de corrent superat L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Límit de corrent superat L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Límit de corrent superat L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Fases amb corrent mesurat"},
+            "installed_phase_count": {"name": "Fases instal·lades"},
+            "supervision_current_total": {"name": "Intensitat màxima de fase (Σ)"},
+      "electricity_phase_count": {
               "name": "Nombre de fases"
             },
             "current_average_demand": {
@@ -133,12 +150,21 @@
                 "name": "Consum d'energia de la fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Corrent de la fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Corrent de la fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Corrent de la fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Corrent de la fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Corrent de fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Corrent de fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -220,13 +246,13 @@
                 "name": "Corrent calculat d\u2019exportaci\u00f3 (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corrent (total) (RMS)"
+                "name": "Corrent (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Corrent d\u2019importaci\u00f3 (total) (RMS)"
+                "name": "Corrent d\u2019importaci\u00f3 (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Corrent d\u2019exportaci\u00f3 (total) (RMS)"
+                "name": "Corrent d\u2019exportaci\u00f3 (total)"
             }
         }
     },

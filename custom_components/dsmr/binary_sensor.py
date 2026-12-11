@@ -15,27 +15,30 @@ from . import DsmrConfigEntry
 from .connection import (
     PhaseSample,
     overall,
+    supervision_limit,
     total_limit,
 )
 from .const import (
+    CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     DEVICE_NAME_ELECTRICITY,
     DOMAIN,
     EVENT_TELEGRAM,
 )
-from .sensor import _current_sum, _native_phase_current
+from .sensor import _current_sum, measured_current
 
 
 def phase_samples(
     entry: DsmrConfigEntry, telegram: Telegram | None
 ) -> dict[int, PhaseSample]:
     """Build one snapshot for every configured phase, including unknown readings."""
-    # Electronic supervision is a separate diagnostic. None of the supported
-    # telegram formats establishes a physical main-fuse rating.
-    return {
-        i: PhaseSample(_native_phase_current(telegram, i), None, None)
-        for i in sorted(entry.runtime_data.observed_phases)
-    }
+    version = entry.data[CONF_DSMR_VERSION]
+    samples = {}
+    for i in sorted(entry.runtime_data.observed_phases):
+        limit = supervision_limit(telegram, version, i)
+        current = measured_current(telegram, version, i)
+        samples[i] = PhaseSample(current, limit, "meter_supervision" if limit else None)
+    return samples
 
 
 async def async_setup_entry(
@@ -44,15 +47,17 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
-    entities = [CurrentWarning(entry, None)]
+    entities = []
     discovered: set[int] = set()
 
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
-        new = sorted(samples.keys() - discovered)
+        new = sorted(i for i, sample in samples.items() if sample.limit is not None and i not in discovered)
         discovered.update(new)
         additions = [CurrentWarning(entry, i) for i in new]
+        if additions and not entities:
+            additions.append(CurrentWarning(entry, None))
         entities.extend(additions)
         if additions:
             async_add_entities(additions)
@@ -62,7 +67,6 @@ async def async_setup_entry(
     entry.async_on_unload(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
-    async_add_entities(list(entities))
     update(entry.runtime_data.telegram)
 
 
@@ -100,16 +104,14 @@ class CurrentWarning(BinarySensorEntity):
             currents = [s.current for s in samples.values()]
             current = (
                 _current_sum(c for c in currents if c is not None)
-                if currents and None not in currents
+                if len(currents) == 3 and None not in currents
                 else None
             )
-            limit = total_limit([s.limit for s in samples.values()])
+            limit = total_limit([s.limit for s in samples.values()]) if len(samples) == 3 else None
             aggregate = (
                 current > limit if current is not None and limit is not None else None
             )
-            self._attr_is_on = overall(
-                [s.exceeded for s in samples.values()] + [aggregate]
-            )
+            self._attr_is_on = overall([s.exceeded for s in samples.values()] + [aggregate] + ([None] if len(samples) < 3 else []))
             self._attr_extra_state_attributes = {
                 "exceeded_phases": [f"L{i}" for i, s in samples.items() if s.exceeded],
                 "aggregate_exceeded": aggregate,
