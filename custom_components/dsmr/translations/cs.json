@@ -42,6 +42,8 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fáze s měřeným proudem"},
+            "installed_phase_count": {"name": "Instalované fáze"},
             "electricity_phase_count": {
               "name": "Počet fází"
             },
@@ -149,12 +151,21 @@
                 "name": "Spot\u0159eba energie - f\u00e1ze L3"
             },
             "instantaneous_current_l1": {
+                "name": "Proud - f\u00e1ze 1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Proud - f\u00e1ze 1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Proud - f\u00e1ze 2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Proud - f\u00e1ze 2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Proud - f\u00e1ze 3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Proud - f\u00e1ze 3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +247,13 @@
                 "name": "Vypo\u010dten\u00fd proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem)"
             },
             "instantaneous_current_total": {
-                "name": "Proud (celkem) (RMS)"
+                "name": "Proud (celkem)"
             },
             "instantaneous_current_import_total": {
-                "name": "Proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem) (RMS)"
+                "name": "Proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem)"
             },
             "instantaneous_current_export_total": {
-                "name": "Proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem) (RMS)"
+                "name": "Proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem)"
             }
         }
     },

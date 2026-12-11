@@ -42,6 +42,8 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "測得電流的相數"},
+            "installed_phase_count": {"name": "已安裝相數"},
             "electricity_phase_count": {
               "name": "相數"
             },
@@ -149,12 +151,21 @@
                 "name": "\u96fb\u80fd\u8017\u80fd\u76f8\u4f4d L3"
             },
             "instantaneous_current_l1": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +247,13 @@
                 "name": "\u8a08\u7b97\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_total": {
-                "name": "\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_import_total": {
-                "name": "\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_export_total": {
-                "name": "\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             }
         }
     },

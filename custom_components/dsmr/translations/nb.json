@@ -52,6 +52,8 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Faser med målt strøm"},
+            "installed_phase_count": {"name": "Installerte faser"},
             "electricity_phase_count": {
               "name": "Antall faser"
             },
@@ -74,21 +76,30 @@
                 "name": "Beregnet str\u00f8m til str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_total": {
-                "name": "Str\u00f8m (totalt) (RMS)"
+                "name": "Str\u00f8m (totalt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Str\u00f8m fra str\u00f8mnettet (totalt) (RMS)"
+                "name": "Str\u00f8m fra str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Str\u00f8m til str\u00f8mnettet (totalt) (RMS)"
+                "name": "Str\u00f8m til str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_l1": {
+                "name": "Str\u00f8m fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Str\u00f8m fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Str\u00f8m fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Str\u00f8m fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Str\u00f8m fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Str\u00f8m fase L3 (RMS)"
             }
         }

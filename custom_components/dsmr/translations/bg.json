@@ -42,6 +42,8 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Фази с измерен ток"},
+            "installed_phase_count": {"name": "Инсталирани фази"},
             "electricity_phase_count": {
               "name": "Брой фази"
             },
@@ -109,21 +111,30 @@
                 "name": "\u0418\u0437\u0447\u0438\u0441\u043b\u0435\u043d \u0442\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_total": {
-                "name": "\u0422\u043e\u043a (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u0422\u043e\u043a \u043e\u0442 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a \u043e\u0442 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u0422\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_l1": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L3 (RMS)"
             }
         }
