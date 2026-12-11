@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Tillgänglig ström L3"},
             "current_carrying_phase_count": {"name": "Faser med uppmätt ström"},
             "installed_phase_count": {"name": "Installerade faser"},
-            "supervision_current_total": {"name": "Max ström per fas (Σ)"},
+            "supervision_current_total": {"name": "Sammanlagd tröskel för elektronisk strömövervakning"},
       "electricity_phase_count": {
               "name": "Antal faser"
             },

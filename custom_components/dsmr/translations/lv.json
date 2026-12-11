@@ -53,7 +53,7 @@
       "available_current_l3": {"name": "Pieejamā strāva L3"},
             "current_carrying_phase_count": {"name": "Fāzes ar izmērītu strāvu"},
             "installed_phase_count": {"name": "Uzstādītās fāzes"},
-            "supervision_current_total": {"name": "Maksimālā strāva katrā fāzē (Σ)"},
+            "supervision_current_total": {"name": "Kopējais elektroniskās strāvas uzraudzības slieksnis"},
       "electricity_phase_count": {
               "name": "Fāžu skaits"
             },

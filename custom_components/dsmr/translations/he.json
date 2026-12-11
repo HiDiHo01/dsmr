@@ -72,7 +72,7 @@
       "available_current_l3": {"name": "זרם זמין L3"},
             "current_carrying_phase_count": {"name": "פאזות עם זרם מדוד"},
             "installed_phase_count": {"name": "פאזות מותקנות"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "סף כולל לניטור זרם אלקטרוני"},
       "electricity_phase_count": {
               "name": "מספר פאזות"
             },

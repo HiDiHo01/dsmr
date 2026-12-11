@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Dostupný prúd L3"},
             "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
             "installed_phase_count": {"name": "Inštalované fázy"},
-            "supervision_current_total": {"name": "Maximálny prúd na fázu (Σ)"},
+            "supervision_current_total": {"name": "Celkový prah elektronického dohľadu nad prúdom"},
       "electricity_phase_count": {
               "name": "Počet fáz"
             },

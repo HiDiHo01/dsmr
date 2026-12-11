@@ -36,7 +36,7 @@
       "available_current_l3": {"name": "Достапна струја L3"},
             "current_carrying_phase_count": {"name": "Фази со измерена струја"},
             "installed_phase_count": {"name": "Инсталирани фази"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "Вкупен праг на електронски надзор на струјата"},
       "electricity_phase_count": {
               "name": "Број на фази"
             },

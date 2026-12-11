@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Corrente disponível L3"},
             "current_carrying_phase_count": {"name": "Fases com corrente medida"},
             "installed_phase_count": {"name": "Fases instaladas"},
-            "supervision_current_total": {"name": "Corrente máxima por fase (Σ)"},
+            "supervision_current_total": {"name": "Limiar total de supervisão eletrônica da corrente"},
       "electricity_phase_count": {
               "name": "Número de fases"
             },

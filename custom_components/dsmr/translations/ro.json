@@ -73,7 +73,7 @@
       "available_current_l3": {"name": "Curent disponibil L3"},
             "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
             "installed_phase_count": {"name": "Faze instalate"},
-            "supervision_current_total": {"name": "Curent maxim pe fază (Σ)"},
+            "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},
       "electricity_phase_count": {
               "name": "Număr de faze"
             },

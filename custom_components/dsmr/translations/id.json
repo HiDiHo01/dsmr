@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Arus tersedia L3"},
             "current_carrying_phase_count": {"name": "Fase dengan arus terukur"},
             "installed_phase_count": {"name": "Fase terpasang"},
-            "supervision_current_total": {"name": "Arus maksimum per fase (Σ)"},
+            "supervision_current_total": {"name": "Ambang total pemantauan arus elektronik"},
       "electricity_phase_count": {
               "name": "Jumlah fase"
             },

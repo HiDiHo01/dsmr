@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Verfügbarer Strom L3"},
             "current_carrying_phase_count": {"name": "Phasen mit gemessenem Strom"},
             "installed_phase_count": {"name": "Installierte Phasen"},
-            "supervision_current_total": {"name": "Elektronische Gesamtstromschwelle"},
+            "supervision_current_total": {"name": "Gesamtschwelle der elektronischen Stromüberwachung"},
       "electricity_phase_count": {
               "name": "Anzahl der Phasen"
             },

@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Διαθέσιμο ρεύμα L3"},
             "current_carrying_phase_count": {"name": "Φάσεις με μετρημένο ρεύμα"},
             "installed_phase_count": {"name": "Εγκατεστημένες φάσεις"},
-            "supervision_current_total": {"name": "Μέγιστο ρεύμα ανά φάση (Σ)"},
+            "supervision_current_total": {"name": "Συνολικό όριο ηλεκτρονικής επιτήρησης ρεύματος"},
       "electricity_phase_count": {
               "name": "Αριθμός φάσεων"
             },

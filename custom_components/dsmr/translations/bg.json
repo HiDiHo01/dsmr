@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Наличен ток L3"},
             "current_carrying_phase_count": {"name": "Фази с измерен ток"},
             "installed_phase_count": {"name": "Инсталирани фази"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "Общ електронен праг за контрол на тока"},
       "electricity_phase_count": {
               "name": "Брой фази"
             },

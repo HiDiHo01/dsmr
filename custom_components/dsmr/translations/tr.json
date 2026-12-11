@@ -77,7 +77,7 @@
       "available_current_l3": {"name": "Kullanılabilir akım L3"},
             "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
             "installed_phase_count": {"name": "Kurulu fazlar"},
-            "supervision_current_total": {"name": "Faz başına maksimum akım (Σ)"},
+            "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
       "electricity_phase_count": {
               "name": "Faz sayısı"
             },

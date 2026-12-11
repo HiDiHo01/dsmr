@@ -51,7 +51,7 @@
       "available_current_l3": {"name": "ხელმისაწვდომი დენი L3"},
             "current_carrying_phase_count": {"name": "ფაზები გაზომილი დენით"},
             "installed_phase_count": {"name": "დაყენებული ფაზები"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "დენის ელექტრონული ზედამხედველობის ჯამური ზღვარი"},
       "electricity_phase_count": {
               "name": "ფაზების რაოდენობა"
             },
