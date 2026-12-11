@@ -997,6 +997,7 @@ class _CurrentTopology:
     confirmed_phases: tuple[int, ...] | None = None
     phases: tuple[int, ...] | None = None
     unresolved_phase_evidence: bool = False
+    three_current_channels_proven: bool = False
 
     def update(self, telegram: Telegram | None) -> None:
         """Retain unresolved phase evidence until a complete consistent report."""
@@ -1004,6 +1005,11 @@ class _CurrentTopology:
         if not telegram:
             return
 
+        if not self.three_current_channels_proven:
+            self.three_current_channels_proven = all(
+                (current := _native_phase_current(telegram, i)) is not None and current > 0
+                for i in CURRENT_PHASES
+            )
         voltages = {
             phase: _current_reading(
                 telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
@@ -1138,7 +1144,7 @@ def _has_current_references(telegram: Telegram, key: str, phase: int) -> bool:
 
 
 def _profile_phases(telegram: Telegram | None, version: str, key: str,
-                    phases: tuple[int, ...] | None) -> tuple[int, ...] | None:
+                    topology: _CurrentTopology) -> tuple[int, ...] | None:
     """Select only phase inputs with a supported measurement interpretation."""
     if version == "5B":
         voltages = [_current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}", {"V": 1}) for i in CURRENT_PHASES]
@@ -1152,8 +1158,8 @@ def _profile_phases(telegram: Telegram | None, version: str, key: str,
             return CURRENT_PHASES
         return None
     if version == "4" and key in NATIVE_CURRENT_TOTAL_KEYS:
-        return CURRENT_PHASES
-    return phases
+        return CURRENT_PHASES if topology.three_current_channels_proven else None
+    return topology.phases
 
 
 def create_derived_current_entities(
@@ -1175,7 +1181,7 @@ def create_derived_current_entities(
         key = description.key
         if known_keys is not None and key in known_keys:
             continue
-        profile_phases = _profile_phases(telegram, dsmr_version, key, current_topology.phases)
+        profile_phases = _profile_phases(telegram, dsmr_version, key, current_topology)
         if dsmr_version == "5B" and profile_phases is None:
             continue
         if key.startswith("calculated_current_l"):
@@ -1908,7 +1914,7 @@ class DSMRDerivedCurrentSensor(DSMREntity):
         """Return the unrounded estimate or scalar sum for this telegram."""
         key = self.entity_description.key
         version = self._entry.data[CONF_DSMR_VERSION]
-        phases = _profile_phases(self.telegram, version, key, self._topology.phases)
+        phases = _profile_phases(self.telegram, version, key, self._topology)
         if version == "5B" and phases is None:
             return None
         return _derived_current_value(self.telegram, key, phases)
