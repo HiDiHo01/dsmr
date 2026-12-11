@@ -17,10 +17,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Các pha có dòng điện đo được"},
             "installed_phase_count": {"name": "Các pha đã lắp"},
-            "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Số pha"
             },
+            "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "Th\u1ea5p",

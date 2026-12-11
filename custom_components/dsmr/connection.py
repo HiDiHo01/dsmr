@@ -1,7 +1,6 @@
 """Validated electrical connection settings and live meter limits."""
 
 import math
-from dataclasses import dataclass
 
 from dsmr_parser.objects import Telegram
 
@@ -29,32 +28,3 @@ def supervision_limit(telegram: Telegram | None, version: str, phase: int) -> fl
     if version == "5B" and value is not None and value > 998:
         return None
     return value
-
-
-def total_limit(limits: list[float | None]) -> float | None:
-    """Add complete positive limits without rounding."""
-    if not limits or any(value is None for value in limits):
-        return None
-    return positive_number(sum(value for value in limits if value is not None))
-
-
-@dataclass(frozen=True)
-class PhaseSample:
-    """Values from one telegram and its active configuration."""
-
-    current: float | None
-    limit: float | None
-    source: str | None
-
-    @property
-    def exceeded(self) -> bool | None:
-        if self.current is None or self.limit is None:
-            return None
-        return self.current > self.limit
-
-
-def overall(states: list[bool | None]) -> bool | None:
-    """An affirmative observation outweighs incomplete measurements."""
-    if True in states:
-        return True
-    return False if states and None not in states else None

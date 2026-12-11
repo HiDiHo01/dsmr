@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from dsmr.binary_sensor import CurrentWarning
-from dsmr.connection import PhaseSample
+from dsmr.phase_monitoring import PhaseSample
 
 
 @pytest.mark.parametrize(

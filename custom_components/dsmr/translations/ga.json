@@ -17,10 +17,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Pasanna le sruth tomhaiste"},
             "installed_phase_count": {"name": "Pasanna suiteáilte"},
-            "supervision_current_total": {"name": "Tairseach iomlán na maoirseachta leictreonaí ar an sruth"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Líon na bpasanna"
             },
+            "supervision_current_total": {"name": "Tairseach iomlán na maoirseachta leictreonaí ar an sruth"},
             "actual_threshold_electricity": {
                 "name": "Leictreachas tairs\u00ed iarbh\u00edr"
             },

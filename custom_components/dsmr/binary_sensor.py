@@ -12,33 +12,15 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
-from .connection import (
-    PhaseSample,
-    overall,
-    supervision_limit,
-    total_limit,
-)
 from .const import (
-    CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     DEVICE_NAME_ELECTRICITY,
     DOMAIN,
     EVENT_TELEGRAM,
 )
-from .sensor import _current_sum, measured_current
-
-
-def phase_samples(
-    entry: DsmrConfigEntry, telegram: Telegram | None
-) -> dict[int, PhaseSample]:
-    """Build one snapshot for every configured phase, including unknown readings."""
-    version = entry.data[CONF_DSMR_VERSION]
-    samples = {}
-    for i in sorted(entry.runtime_data.observed_phases):
-        limit = supervision_limit(telegram, version, i)
-        current = measured_current(telegram, version, i)
-        samples[i] = PhaseSample(current, limit, "meter_supervision" if limit else None)
-    return samples
+from .phase_monitoring import PhaseSample, overall, phase_samples
+from .sensor import _current_sum
+from .supervision_total import total_limit
 
 
 async def async_setup_entry(

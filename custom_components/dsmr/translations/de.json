@@ -58,10 +58,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Phasen mit gemessenem Strom"},
             "installed_phase_count": {"name": "Installierte Phasen"},
-            "supervision_current_total": {"name": "Gesamtschwelle der elektronischen Stromüberwachung"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Anzahl der Phasen"
             },
+            "supervision_current_total": {"name": "Gesamtschwelle der elektronischen Stromüberwachung"},
             "actual_threshold_electricity": {
                 "name": "Tats\u00e4chlicher Schwellenwert Strom"
             },

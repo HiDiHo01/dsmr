@@ -58,10 +58,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fases amb corrent mesurat"},
             "installed_phase_count": {"name": "Fases instal·lades"},
-            "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Nombre de fases"
             },
+            "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
             "current_average_demand": {
                 "name": "Demanda mitjana actual"
             },

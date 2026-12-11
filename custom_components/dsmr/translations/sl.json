@@ -44,10 +44,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Faze z izmerjenim tokom"},
             "installed_phase_count": {"name": "Nameščene faze"},
-            "supervision_current_total": {"name": "Skupni prag elektronskega nadzora toka"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Število faz"
             },
+            "supervision_current_total": {"name": "Skupni prag elektronskega nadzora toka"},
             "calculated_current_l1": {
                 "name": "Izra\u010dunani tok faze L1"
             },

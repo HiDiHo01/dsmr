@@ -58,10 +58,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Φάσεις με μετρημένο ρεύμα"},
             "installed_phase_count": {"name": "Εγκατεστημένες φάσεις"},
-            "supervision_current_total": {"name": "Συνολικό όριο ηλεκτρονικής επιτήρησης ρεύματος"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Αριθμός φάσεων"
             },
+            "supervision_current_total": {"name": "Συνολικό όριο ηλεκτρονικής επιτήρησης ρεύματος"},
             "current_electricity_delivery": {
                 "name": "\u03a0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae \u03b5\u03bd\u03ad\u03c1\u03b3\u03b5\u03b9\u03b1\u03c2"
             },
