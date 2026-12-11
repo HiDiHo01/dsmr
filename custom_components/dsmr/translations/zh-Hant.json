@@ -250,7 +250,6 @@
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "相位最高電流 (A)",
                     "time_between_update": "\u5be6\u9ad4\u66f4\u65b0\u9593\u9694\u6700\u5c0f\u6642\u9593 [\u79d2]"
                 },
                 "title": "DSMR \u9078\u9805"

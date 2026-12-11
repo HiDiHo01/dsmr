@@ -250,7 +250,6 @@
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Maximálny prúd na fázu (A)",
                     "time_between_update": "Minim\u00e1lny \u010das medzi aktualiz\u00e1ciami entity [s]"
                 },
                 "title": "Mo\u017enosti DSMR"

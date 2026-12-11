@@ -247,11 +247,9 @@
         }
     },
     "options": {
-    "error": {"invalid_limit": "Enter a finite number greater than zero."},
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Max current per phase (A)",
                     "time_between_update": "Minimum time between entity updates [s]"
                 },
                 "title": "DSMR Options"

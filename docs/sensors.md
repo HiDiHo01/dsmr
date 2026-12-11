@@ -229,4 +229,4 @@ The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. 
 
 ## Maximum current per phase
 
-Set an optional positive limit in the integration options. Clear the field to remove it. The Belgian meter reports a shared electronic supervision threshold (999 means disabled). Hungarian meters report independent thresholds. A valid live reading takes precedence. During disconnection only a configured fallback is available. The attribute `limit_source` is `meter`, `manual`, or null. These limits describe monitoring settings and do not change the fuses or provide certified protection.
+The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually.

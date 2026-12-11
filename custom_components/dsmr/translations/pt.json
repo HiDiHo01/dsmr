@@ -250,7 +250,6 @@
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Corrente máxima por fase (A)",
                     "time_between_update": "Tempo m\u00ednimo entre atualiza\u00e7\u00f5es de entidades [s]"
                 },
                 "title": "Op\u00e7\u00f5es DSMR"
