@@ -146,14 +146,17 @@
                 "name": "Consumo de energ\u00eda fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Corriente de la fase L1"
+                "name": "Corriente de la fase L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Corriente de la fase L2"
+                "name": "Corriente de la fase L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Corriente de la fase L3"
+                "name": "Corriente de la fase L3{measurement_type}"
             },
+
             "instantaneous_power_factor_l1": {
                 "name": "Factor de potencia instant\u00e1nea L1"
             },
@@ -213,6 +216,33 @@
             },
             "water_meter_reading": {
                 "name": "Consumo de agua"
+            },
+            "calculated_current_l1": {
+                "name": "Corriente calculada de la fase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Corriente calculada de la fase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Corriente calculada de la fase L3"
+            },
+            "calculated_current_total": {
+                "name": "Corriente calculada (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Corriente calculada de importaci\u00f3n (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Corriente calculada de exportaci\u00f3n (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Corriente (total){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Corriente de importaci\u00f3n (total){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Corriente de exportaci\u00f3n (total){measurement_type}"
             }
         }
     },

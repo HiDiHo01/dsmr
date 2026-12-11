@@ -100,6 +100,71 @@ The timestamp and text-message entities have different semantics from numeric
 diagnostics and must not be treated as ordinary integer-valued diagnostic
 measurements.
 
+### Phase current and derived totals
+
+On compatible telegrams containing the phase voltage, current and directional
+power registers, the integration can create six optional calculated current
+sensors and three optional totals of native phase current. All are disabled by
+default and belong to the existing electricity meter. The existing L1/L2/L3
+current entity keys, IDs, native values and display precision are unchanged;
+A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. Qualified scalar totals use Σ RMS to indicate a sum of phase RMS values. Other totals use neutral names.
+The three new native-current totals are diagnostics. All nine new sensors
+suggest three display decimals; this affects presentation only. None of their
+native values is rounded.
+
+The phase calculation converts each directional power reading from kW to W
+(or accepts W), checks both directions, and uses
+`abs(import_W - export_W) / voltage_V`. Import and export calculated totals add
+their corresponding per-phase `power_W / voltage_V` contributions. Opposite
+directions on different phases are added as magnitudes, without cancellation.
+The native combined total adds the reported phase currents in A. The native
+directional totals allocate each reported magnitude to import or export based
+on the *same phase's* power registers; the current registers themselves do not
+report a direction. When both powers are zero but the native current is not,
+or both are positive, both directional native totals are unavailable.
+
+A complete set of three valid voltage registers confirms which phases are
+energized: positive V means connected, explicit `0 V` means inactive. Missing
+or invalid voltage is not treated as an inactive phase. Once a phase has been
+confirmed active, it remains required through subsequent telegrams; a
+temporary loss of voltage or a missing phase reading cannot silently reduce
+the total. A new complete report can add a newly energized phase. A
+contradictory 0 V phase or evidence of an unconfirmed active phase in an
+incomplete report invalidates totals without erasing confirmed topology.
+Evidence of an unconfirmed phase persists through subsequent incomplete
+reports and reconnects until a complete, nonconflicting voltage report
+resolves it. Only topology evidence is retained, never earlier measurements.
+Confirmed topology belongs to the meter, not to an individual sensor.
+Later accepted telegrams discover phase sensors and totals when the required
+objects first appear, without duplicating existing sensors. Totals are
+discovered only after topology is confirmed and the required objects are
+present for every confirmed phase. Individual calculated phase sensors are
+discovered whenever their voltage and both power objects exist, including
+at 0 V. They remain unavailable until valid positive voltage and valid
+directional power values are received. The same entity recovers when its
+voltage returns, without duplicate discovery. Discovery does not imply
+that the phase is electrically active or should be included in a total.
+Totals need every required phase input in the *same* accepted telegram.
+Native current magnitudes are calculated independently of voltage, and
+P/U estimates independently of reported current magnitudes. However, the
+shared topology validation can invalidate totals of either kind if a
+0 V phase reports contradictory current or power.
+Invalid inputs, unsupported units, conflicts, nonfinite results and disconnects
+make the affected measurements unavailable until valid data returns.
+
+The [AM550 user manual](https://pdfcoffee.com/am550-um-v300-eng-pdf-free.html)
+describes the AM550 phase-current measurement as instantaneous RMS. The
+[Iskraemeco product sheet](https://iskraemeco.com/wp-content/uploads/2023/06/Smart-energy-product-portfolio_june23.pdf)
+also notes that an AM550-T can have fewer than three phases connected. The
+[Dutch P1 companion standard](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf)
+labels the native registers instantaneous current but does not mandate the
+measurement algorithm for every supported meter. Thus `(RMS)` follows the
+verified AM550-E/T measurement semantics in manual §§7.2, 7.5.4 and 8.3.1.2. A protocol version alone supplies no model evidence. Belgian wiring and disabled channels prevent generic per-phase P/U or total calculations without a verified profile.
+Reported current can have only whole-ampere resolution. A calculated current
+uses active power and assumes unity power factor; it is **not** a measurement
+of RMS current. Scalar totals are not neutral current, a single conductor's
+current, a fuse rating or suitable for safety-critical overload monitoring.
+
 ## Entity metadata and history
 
 When adding or changing a sensor, verify all of the following against the
@@ -157,3 +222,7 @@ do not use this electricity meter mapping.
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
+
+The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
+
+DSMR 4 has no phase-voltage register in the supported parser map. Native totals require observed positive current on all three channels in one accepted telegram. Once established in the entry session, a later measured zero remains valid; a missing measurement makes the total unavailable.

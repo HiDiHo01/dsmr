@@ -91,14 +91,17 @@
                 "name": "Faza zu\u017cycia energii L3"
             },
             "instantaneous_current_l1": {
-                "name": "Aktualna faza L1"
+                "name": "Aktualna faza L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Aktualna faza L2"
+                "name": "Aktualna faza L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Aktualna faza L3"
+                "name": "Aktualna faza L3{measurement_type}"
             },
+
             "instantaneous_voltage_l1": {
                 "name": "Napi\u0119cie fazy L1"
             },
@@ -137,6 +140,33 @@
             },
             "voltage_swell_l3_count": {
                 "name": "Napi\u0119cie ro\u015bnie w fazie L3"
+            },
+            "calculated_current_l1": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du fazy L1"
+            },
+            "calculated_current_l2": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du fazy L2"
+            },
+            "calculated_current_l3": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du fazy L3"
+            },
+            "calculated_current_total": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du (\u0142\u0105cznie)"
+            },
+            "calculated_current_import_total": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du pobieranego z sieci (\u0142\u0105cznie)"
+            },
+            "calculated_current_export_total": {
+                "name": "Obliczone nat\u0119\u017cenie pr\u0105du oddawanego do sieci (\u0142\u0105cznie)"
+            },
+            "instantaneous_current_total": {
+                "name": "Nat\u0119\u017cenie pr\u0105du (\u0142\u0105cznie){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Nat\u0119\u017cenie pr\u0105du pobieranego z sieci (\u0142\u0105cznie){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Nat\u0119\u017cenie pr\u0105du oddawanego do sieci (\u0142\u0105cznie){measurement_type}"
             }
         }
     },

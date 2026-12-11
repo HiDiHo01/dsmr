@@ -23,7 +23,7 @@ The current manifest declares:
 - IoT class: `local_push`
 - Config flow: enabled
 - Sensor platform: the only forwarded entity platform
-- Parser dependency: `dsmr-parser==1.11.3`
+- Parser dependency: `dsmr-parser>=1.12.0`
 
 Do not infer supported Home Assistant or Python versions from the integration
 version. Use the repository metadata and the CI matrix when available.
@@ -116,6 +116,28 @@ Canonical electricity import/export totals are the exception: the integration
 creates one total when a native total register is present, or a tariff-based
 fallback for supported versions when that register is absent. A fallback remains
 unavailable until every applicable tariff value is present and valid.
+
+DSMR `5` phase current has a second, independent derived path. The first and
+subsequent accepted telegrams discover optional derived entities when their
+input objects appear, without adding duplicate entities. Individual phase
+entities are discovered from object presence even at 0 V; calculation is
+unavailable until positive valid voltage and valid directional power arrive.
+This does not change the active phases required for totals.
+Each accepted telegram then updates these entities using parser objects from
+that same telegram; source entities may remain disabled. A complete valid
+three-voltage report with explicit zeroes for inactive phases establishes
+active topology. Subsequent reports can add phases, but a missing or zero
+voltage cannot silently remove a previously active phase. The sensor platform
+retains confirmed topology per config entry and shares it with entities
+discovered later. A contradictory report invalidates totals for that telegram
+without erasing the confirmed phases. Evidence of an additional unconfirmed
+phase persists across incomplete reports and reconnects until a complete,
+nonconflicting report resolves it; no previous measurement values are reused.
+Total discovery requires established,
+usable topology and the required objects for every confirmed active phase.
+Derived keys are synthetic, so the
+update callback publishes both invalidation and recovery on every accepted
+telegram and on disconnect. See [current sensor calculations](docs/sensors.md#phase-current-and-derived-totals).
 
 Do not create other entities for unsupported or absent OBIS objects. DSMR
 variants can differ in the registers they provide, even when the displayed

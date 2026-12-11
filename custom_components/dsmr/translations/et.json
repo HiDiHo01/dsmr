@@ -146,14 +146,17 @@
                 "name": "Energiatarbimine faas L3"
             },
             "instantaneous_current_l1": {
-                "name": "Vool faas L1"
+                "name": "Vool faas L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Vool faas L2"
+                "name": "Vool faas L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Vool faas L3"
+                "name": "Vool faas L3{measurement_type}"
             },
+
             "instantaneous_power_factor_l1": {
                 "name": "Hetkeline v\u00f5imsustegur L1"
             },
@@ -213,6 +216,33 @@
             },
             "water_meter_reading": {
                 "name": "Veetarbimine"
+            },
+            "calculated_current_l1": {
+                "name": "Arvutatud vool faasis L1"
+            },
+            "calculated_current_l2": {
+                "name": "Arvutatud vool faasis L2"
+            },
+            "calculated_current_l3": {
+                "name": "Arvutatud vool faasis L3"
+            },
+            "calculated_current_total": {
+                "name": "Arvutatud vool (kokku)"
+            },
+            "calculated_current_import_total": {
+                "name": "Arvutatud tarbimisvool (kokku)"
+            },
+            "calculated_current_export_total": {
+                "name": "Arvutatud v\u00f5rku antav vool (kokku)"
+            },
+            "instantaneous_current_total": {
+                "name": "Vool (kokku){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Tarbimisvool (kokku){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "V\u00f5rku antav vool (kokku){measurement_type}"
             }
         }
     },

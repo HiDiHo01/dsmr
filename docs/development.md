@@ -34,15 +34,17 @@ Assistant integration. The repository's [AI policy](../AI_POLICY.md) and
 
 ## Requirements and dependency source
 
-The integration manifest pins the runtime parser dependency:
+The integration manifest declares the minimum runtime parser dependency:
 
 ```json
-"requirements": ["dsmr-parser==1.11.3"]
+"requirements": ["dsmr-parser>=1.12.0"]
 ```
+
+The test requirements pin `dsmr-parser==1.12.0` to validate that minimum.
 
 When changing parser usage:
 
-1. Verify the public API and behavior against the exact pinned parser release.
+1. Verify the public API and behavior against the pinned test parser release.
 2. Add parser-facing tests using synthetic telegram data.
 3. Do not rely on undocumented fields, guessed identifiers, or runtime external
    identification lookups. A separately approved offline mapping must validate

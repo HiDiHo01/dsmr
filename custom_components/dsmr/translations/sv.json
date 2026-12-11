@@ -146,14 +146,17 @@
                 "name": "Str\u00f6mf\u00f6rbrukning fas L3"
             },
             "instantaneous_current_l1": {
-                "name": "Str\u00f6m fas L1"
+                "name": "Str\u00f6m fas L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Str\u00f6m fas L2"
+                "name": "Str\u00f6m fas L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Str\u00f6m fas L3"
+                "name": "Str\u00f6m fas L3{measurement_type}"
             },
+
             "instantaneous_power_factor_l1": {
                 "name": "Momentan effektfaktor L1"
             },
@@ -213,6 +216,33 @@
             },
             "water_meter_reading": {
                 "name": "Vattenf\u00f6rbrukning"
+            },
+            "calculated_current_l1": {
+                "name": "Ber\u00e4knad str\u00f6m fas L1"
+            },
+            "calculated_current_l2": {
+                "name": "Ber\u00e4knad str\u00f6m fas L2"
+            },
+            "calculated_current_l3": {
+                "name": "Ber\u00e4knad str\u00f6m fas L3"
+            },
+            "calculated_current_total": {
+                "name": "Ber\u00e4knad str\u00f6m (totalt)"
+            },
+            "calculated_current_import_total": {
+                "name": "Ber\u00e4knad str\u00f6m fr\u00e5n eln\u00e4tet (totalt)"
+            },
+            "calculated_current_export_total": {
+                "name": "Ber\u00e4knad str\u00f6m till eln\u00e4tet (totalt)"
+            },
+            "instantaneous_current_total": {
+                "name": "Str\u00f6m (totalt){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Str\u00f6m fr\u00e5n eln\u00e4tet (totalt){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Str\u00f6m till eln\u00e4tet (totalt){measurement_type}"
             }
         }
     },
