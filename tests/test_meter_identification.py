@@ -478,7 +478,7 @@ def test_unknown_dutch_meter_exposes_serial_independently(monkeypatch: pytest.Mo
     sensor.update_data(telegram)
     assert sensor.device_info["serial_number"] == number
     assert "manufacturer" not in sensor.device_info
-    assert sensor.device_info["model"].startswith("DSMR 5 ")
+    assert sensor.device_info["model"] == "DSMR 5 (configured; telegram reports 5.0)"
     registry = _DeviceRegistry(model="Previously verified", manufacturer="Example")
     sensor.hass = object()
     monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)

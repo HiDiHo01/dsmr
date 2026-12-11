@@ -928,6 +928,15 @@ async def async_setup_entry(
     add_entities_handler = async_dispatcher_connect(
         hass, EVENT_FIRST_TELEGRAM.format(entry.entry_id), init_async_add_entities
     )
+    @callback
+    def cancel_pending_discovery() -> None:
+        """Remove the first-telegram subscription even when unloaded before discovery."""
+        nonlocal add_entities_handler
+        if add_entities_handler is not None:
+            add_entities_handler()
+            add_entities_handler = None
+
+    entry.async_on_unload(cancel_pending_discovery)
     min_time_between_updates = timedelta(
         seconds=entry.options.get(CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE)
     )
@@ -1060,8 +1069,7 @@ async def async_setup_entry(
 
     @callback
     def _async_stop(_: Event) -> None:
-        if add_entities_handler is not None:
-            add_entities_handler()
+        cancel_pending_discovery()
         task.cancel()
 
     # Make sure task is cancelled on shutdown (or tests complete)
