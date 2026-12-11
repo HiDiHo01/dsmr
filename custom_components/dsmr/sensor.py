@@ -1294,16 +1294,16 @@ async def async_setup_entry(
     def _apply_telegram(telegram: Telegram | None) -> None:
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
-        if telegram is not None:
-            for i in CURRENT_PHASES:
-                current = measured_current(telegram, dsmr_version, i)
-                if current is not None and current > 0:
-                    entry.runtime_data.observed_phases.add(i)
         current_topology.update(telegram)
         # Make all device entities aware of new telegram
         for entity in entities:
             entity.update_data(telegram)
 
+        if telegram is not None:
+            for i in CURRENT_PHASES:
+                current = measured_current(telegram, dsmr_version, i)
+                if current is not None and current > 0:
+                    entry.runtime_data.observed_phases.add(i)
         entry.runtime_data.telegram = telegram
 
         if not initialized and telegram:

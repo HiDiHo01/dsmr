@@ -65,6 +65,27 @@ Import and export must remain separate Energy Dashboard sources. Do not select
 the net electricity balance as either source. See the
 [Home Assistant Energy documentation](https://www.home-assistant.io/docs/energy/).
 
+## Number of phases
+
+The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
+
+### Telegram capabilities and phase counts
+
+The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.
+
+| Variant | Phase voltage | Phase current | Directional phase power | Electronic supervision |
+|---|---|---|---|---|
+| 2.2 | — | — | — | — |
+| 4 | — | L1–L3 | Import/export | — |
+| 5 | L1–L3 | L1–L3 | Import/export | — |
+| 5B | Wiring dependent | Wiring dependent | Aron or phase based | Shared threshold |
+| 5L | L1–L3 | L1–L3 | Import/export | — |
+| 5S | L1–L3 | L1–L3 | Import/export | — |
+| Q3D | — | — | Variant-specific | — |
+| 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
+
+Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+
 ## Gas, water, and heat
 
 The integration recognizes M-Bus device types for gas, heat, and water. A
@@ -222,27 +243,6 @@ do not use this electricity meter mapping.
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
-
-## Number of phases
-
-The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
-
-### Telegram capabilities and phase counts
-
-The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.
-
-| Variant | Phase voltage | Phase current | Directional phase power | Electronic supervision |
-|---|---|---|---|---|
-| 2.2 | — | — | — | — |
-| 4 | — | L1–L3 | Import/export | — |
-| 5 | L1–L3 | L1–L3 | Import/export | — |
-| 5B | Wiring dependent | Wiring dependent | Aron or phase based | Shared threshold |
-| 5L | L1–L3 | L1–L3 | Import/export | — |
-| 5S | L1–L3 | L1–L3 | Import/export | — |
-| Q3D | — | — | Variant-specific | — |
-| 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
-
-Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
 
 The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
 
