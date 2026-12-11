@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from asyncio import CancelledError, Task
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from dsmr_parser.objects import Telegram
@@ -20,6 +20,7 @@ from .const import CONF_DSMR_VERSION, DEVICE_NAME_GAS, PLATFORMS
 class DsmrState:
     """State of integration."""
 
+    observed_phases: set[int] = field(default_factory=set)
     task: Task | None = None
     telegram: Telegram | None = None
 

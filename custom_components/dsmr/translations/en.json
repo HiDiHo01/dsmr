@@ -276,18 +276,18 @@
         }
     },
     "options": {
-    "error": {"invalid_thresholds": "Choose an activation above 0 up to 100 and hysteresis from 0 to less than activation.", "invalid_phase_count": "Select 1, 2 or 3.", "invalid_limit": "Enter a finite number greater than zero."},
-        "step": {
-            "init": {
-                "data": {
-                    "max_current_per_phase": "Max current per phase (A)",
-                    "pre_warning_threshold": "Activation threshold (%)",
-          "pre_warning_hysteresis": "Hysteresis (percentage points)",
-          "installed_phase_count": "Installed phase count (starting at L1)",
-                    "time_between_update": "Minimum time between entity updates [s]"
-                },
-                "title": "DSMR Options"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimum time between entity updates [s]",
+        "pre_warning_threshold": "Activation threshold (%)",
+        "pre_warning_hysteresis": "Hysteresis (percentage points)"
+      },
+      "title": "DSMR Options"
     }
+  },
+  "error": {
+    "invalid_thresholds": "Choose an activation above 0 up to 100 and hysteresis from 0 to less than activation."
+  }
+}
 }

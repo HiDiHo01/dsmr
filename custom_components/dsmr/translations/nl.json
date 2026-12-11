@@ -279,18 +279,18 @@
         }
     },
     "options": {
-    "error": {"invalid_thresholds": "Kies een drempel boven 0 tot en met 100 en een hysterese vanaf 0 tot onder de drempel.", "invalid_phase_count": "Kies 1, 2 of 3.", "invalid_limit": "Voer een positief, eindig getal in."},
-        "step": {
-            "init": {
-                "data": {
-                    "max_current_per_phase": "Maximale stroom per fase (A)",
-                    "pre_warning_threshold": "Activeringsdrempel (%)",
-          "pre_warning_hysteresis": "Hysterese (procentpunten)",
-          "installed_phase_count": "Aantal geïnstalleerde fasen (vanaf L1)",
-                    "time_between_update": "Minimumtijd tussen entiteitsupdates [s]"
-                },
-                "title": "DSMR-opties"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimumtijd tussen entiteitsupdates [s]",
+        "pre_warning_threshold": "Activeringsdrempel (%)",
+        "pre_warning_hysteresis": "Hysterese (procentpunten)"
+      },
+      "title": "DSMR-opties"
     }
+  },
+  "error": {
+    "invalid_thresholds": "Kies een drempel boven 0 tot en met 100 en een hysterese vanaf 0 tot onder de drempel."
+  }
+}
 }

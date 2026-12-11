@@ -28,15 +28,7 @@ from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PROTOCOL, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
-from .connection import (
-    ACTIVATION,
-    HYSTERESIS,
-    INSTALLED_PHASES,
-    MANUAL_LIMIT,
-    installed_phases,
-    positive_number,
-    thresholds,
-)
+from .connection import ACTIVATION, HYSTERESIS, thresholds
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -341,16 +333,6 @@ class DSMROptionFlowHandler(OptionsFlow):
         errors = {}
         if user_input is not None:
             data = dict(user_input)
-            if INSTALLED_PHASES in data and not installed_phases(data[INSTALLED_PHASES]):
-                errors[INSTALLED_PHASES] = "invalid_phase_count"
-            if data.get(MANUAL_LIMIT) == "":
-                data.pop(MANUAL_LIMIT)
-            if MANUAL_LIMIT in data:
-                value = positive_number(data[MANUAL_LIMIT])
-                if value is None:
-                    errors[MANUAL_LIMIT] = "invalid_limit"
-                else:
-                    data[MANUAL_LIMIT] = value
             warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
             if warning_settings is None:
                 errors[HYSTERESIS] = "invalid_thresholds"
@@ -366,14 +348,6 @@ class DSMROptionFlowHandler(OptionsFlow):
                 {
                     vol.Required(ACTIVATION, default=str(self.config_entry.options.get(ACTIVATION, 80))): str,
                     vol.Required(HYSTERESIS, default=str(self.config_entry.options.get(HYSTERESIS, 5))): str,
-                    vol.Optional(
-                        INSTALLED_PHASES,
-                        description={"suggested_value": self.config_entry.options.get(INSTALLED_PHASES)},
-                    ): vol.In([1, 2, 3]),
-                    vol.Optional(
-                        MANUAL_LIMIT,
-                        description={"suggested_value": str(self.config_entry.options.get(MANUAL_LIMIT, ""))},
-                    ): str,
                     vol.Optional(
                         CONF_TIME_BETWEEN_UPDATE,
                         default=self.config_entry.options.get(

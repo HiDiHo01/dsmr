@@ -1,35 +1,26 @@
-"""Regression tests for connection limit source selection."""
+"""Distinguish live electronic supervision from physical fuse ratings."""
 
 from types import SimpleNamespace
 
 import pytest
-from dsmr.connection import phase_limit
+from dsmr.connection import supervision_limit
 
 
-@pytest.mark.parametrize("invalid", [0, -1, False, True, "nan", "inf", "bad", None])
-def test_invalid_manual(invalid: object) -> None:
-    assert phase_limit(None, "5", invalid, 1) == (None, None)
+@pytest.mark.parametrize("value", [999, 0, False, -1, "nan", None])
+def test_inactive_supervision(value: object) -> None:
+    telegram = SimpleNamespace(FUSE_THRESHOLD_L1=SimpleNamespace(value=value, unit="A"))
+    assert supervision_limit(telegram, "5B", 1) is None
 
 
-def test_limit_precedence_and_disconnect() -> None:
+def test_meter_thresholds() -> None:
     telegram = SimpleNamespace(
         FUSE_THRESHOLD_L1=SimpleNamespace(value=25, unit="A"),
         FUSE_THRESHOLD_L2=SimpleNamespace(value=35, unit="A"),
     )
-    assert phase_limit(telegram, "5B", 40, 2) == (25, "meter")
-    assert phase_limit(telegram, "5EONHU", 40, 2) == (35, "meter")
-    telegram.FUSE_THRESHOLD_L1.value = 999
-    assert phase_limit(telegram, "5B", 40, 2) == (40, "manual")
-    assert phase_limit(None, "5B", 40, 2) == (40, "manual")
-
-
-@pytest.mark.parametrize(("count", "rating", "total"), [(1, 35, 35), (3, 25, 75), (3, 80, 240), (True, 25, None), (None, 25, None)])
-def test_total_limit(count: object, rating: float, total: float | None) -> None:
-    from dsmr.connection import installed_phases, total_limit
-
-    assert total_limit([rating for _ in installed_phases(count)]) == total
-    assert total_limit([25, 35, 40]) == 100
-    assert total_limit([25, None, 40]) is None
+    assert supervision_limit(telegram, "5B", 2) == 25
+    assert supervision_limit(telegram, "5EONHU", 2) == 35
+    assert supervision_limit(telegram, "5", 1) is None
+    assert supervision_limit(None, "5B", 1) is None
 
 
 def test_pre_warning_boundaries_and_reset() -> None:
@@ -44,3 +35,15 @@ def test_pre_warning_boundaries_and_reset() -> None:
     assert thresholds("80", "0") == (80, 0)
     for args in [(0, 0), (101, 1), (80, 80), (80, -1), (True, 0), (80, "nan")]:
         assert thresholds(*args) is None
+
+def test_supervision_never_establishes_physical_rating() -> None:
+    from dsmr.sensor import TOTAL_LIMIT_DESCRIPTION, DSMRTotalLimitSensor
+
+    entry = SimpleNamespace(data={"serial_id": "test", "dsmr_version": "5B"},
+                            runtime_data=SimpleNamespace(observed_phases={1, 2, 3}),
+                            options={"installed_phase_count": 3, "max_current_per_phase": 25})
+    telegram = SimpleNamespace(FUSE_THRESHOLD_L1=SimpleNamespace(value=25, unit="A"))
+    sensor = DSMRTotalLimitSensor(TOTAL_LIMIT_DESCRIPTION, entry, telegram, None, "A")
+    assert sensor.extra_state_attributes["installed_phase_count"] == 3
+    assert not sensor.available
+    assert sensor.native_value is None

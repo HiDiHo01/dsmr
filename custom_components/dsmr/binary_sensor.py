@@ -15,9 +15,7 @@ from . import DsmrConfigEntry
 from .connection import (
     ACTIVATION,
     HYSTERESIS,
-    INSTALLED_PHASES,
     PhaseSample,
-    installed_phases,
     overall,
     pre_warning,
     thresholds,
@@ -38,16 +36,24 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
-    phases = installed_phases(entry.options.get(INSTALLED_PHASES))
-    entities = [CurrentWarning(entry, phase) for phase in (*phases, None)]
-
+    entities = [CurrentWarning(entry, None)]
+    discovered: set[int] = set()
     settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
-    early = [PreWarning(entry, phase) for phase in (*phases, None)]
+    early = [PreWarning(entry, None)]
     previous: dict[int, bool | None] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
+        new = sorted(samples.keys() - discovered)
+        discovered.update(new)
+        additions = [CurrentWarning(entry, i) for i in new]
+        entities.extend(additions)
+        extra = [PreWarning(entry, i) for i in new]
+        early.extend(extra)
+        additions.extend(extra)
+        if additions:
+            async_add_entities(additions)
         for phase, sample in samples.items():
             previous[phase] = pre_warning(sample.load, previous.get(phase), *settings) if settings else None
         for entity in early:
@@ -58,8 +64,8 @@ async def async_setup_entry(
     entry.async_on_unload(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
-    update(entry.runtime_data.telegram)
     async_add_entities([*entities, *early])
+    update(entry.runtime_data.telegram)
 
 
 class CurrentWarning(BinarySensorEntity):

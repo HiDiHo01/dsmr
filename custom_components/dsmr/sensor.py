@@ -54,12 +54,8 @@ from homeassistant.util import Throttle
 
 from . import DsmrConfigEntry
 from .connection import (
-    INSTALLED_PHASES,
-    MANUAL_LIMIT,
     PhaseSample,
-    installed_phases,
-    phase_limit,
-    total_limit,
+    supervision_limit,
 )
 from .const import (
     CONF_DSMR_VERSION,
@@ -1179,6 +1175,7 @@ async def async_setup_entry(
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     force_next_telegram = False
+    voltage_seen = False
     phase_count: DSMRPhaseCountSensor | None = None
     current_topology = _CurrentTopology()
     add_entities_handler: Callable[[], None] | None
@@ -1186,10 +1183,7 @@ async def async_setup_entry(
     def discover_phase_count(telegram: Telegram) -> list[DSMRPhaseCountSensor]:
         """Discover the diagnostic once any phase voltage register is reported."""
         nonlocal phase_count
-        if phase_count is not None or not any(
-            get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{phase}") is not None
-            for phase in CURRENT_PHASES
-        ):
+        if phase_count is not None or not voltage_seen:
             return []
         phase_count = DSMRPhaseCountSensor(
             PHASE_COUNT_DESCRIPTION, entry, telegram, None, None
@@ -1258,6 +1252,11 @@ async def async_setup_entry(
     def _apply_telegram(telegram: Telegram | None) -> None:
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
+        if telegram is not None:
+            for i in CURRENT_PHASES:
+                voltage = _current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}", {"V": 1})
+                if voltage is not None and voltage > 0:
+                    entry.runtime_data.observed_phases.add(i)
         if dsmr_version == DERIVED_CURRENT_VERSION:
             current_topology.update(telegram)
         # Make all device entities aware of new telegram
@@ -1288,6 +1287,8 @@ async def async_setup_entry(
                 )
             )
             discovered.extend(discover_phase_count(telegram))
+            known = {e.entity_description.key for e in entities if isinstance(e, DSMRLoadSensor)}
+            discovered.extend(create_load_entities(entry, telegram, known))
             if discovered:
                 entities.extend(discovered)
                 async_add_entities(discovered)
@@ -1300,8 +1301,13 @@ async def async_setup_entry(
     @callback
     def update_entities_telegram(telegram: Telegram | None) -> None:
         """Refresh entities; disconnects and reconnects bypass the throttle."""
-        nonlocal force_next_telegram
+        nonlocal force_next_telegram, voltage_seen
         if telegram:
+            if not voltage_seen:
+                voltage_seen = any(
+                    get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{i}") is not None
+                    for i in CURRENT_PHASES
+                )
             _update_throttled(telegram, no_throttle=force_next_telegram)
             force_next_telegram = False
         else:
@@ -1471,6 +1477,7 @@ class DSMRVersionSensor(SensorEntity):
 class DSMREntity(SensorEntity):
     """Entity reading values from DSMR telegram."""
 
+    _publish_every_telegram = False
     entity_description: DSMRSensorEntityDescription
     _attr_has_entity_name = True
     _attr_should_poll = False
@@ -1670,7 +1677,7 @@ class DSMREntity(SensorEntity):
         if self.hass and (
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
-            or getattr(self, "_publish_every_telegram", False)
+            or self._publish_every_telegram
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
@@ -1879,6 +1886,8 @@ PHASE_COUNT_DESCRIPTION = DSMRSensorEntityDescription(
 class DSMRPhaseCountSensor(DSMREntity):
     """Count energized phases in a complete voltage report."""
 
+    _publish_every_telegram = True
+
     @property
     def native_value(self) -> int | None:
         """Return the number of positive readings from the current telegram."""
@@ -1906,7 +1915,7 @@ def create_limit_entities(entry: ConfigEntry, telegram: Telegram) -> list[DSMREn
     descriptions = [d for d in SENSORS if d.key in LIMIT_KEYS and version in d.dsmr_versions]
     if not descriptions:
         descriptions = [DSMRSensorEntityDescription(
-            key=MANUAL_LIMIT, translation_key=MANUAL_LIMIT, obis_reference="",
+            key="max_current_per_phase", translation_key="max_current_per_phase", obis_reference="",
             entity_category=EntityCategory.DIAGNOSTIC, suggested_display_precision=0,
             device_class=SensorDeviceClass.CURRENT,
         )]
@@ -1917,14 +1926,22 @@ def create_limit_entities(entry: ConfigEntry, telegram: Telegram) -> list[DSMREn
 
 
 class DSMRLimitSensor(DSMREntity):
-    """Display a meter limit or a per-entry static fallback."""
+    """Display the live supervision threshold or unavailable."""
+
+    _publish_every_telegram = True
+
+    @property
+    def suggested_display_precision(self) -> int | None:
+        """Use whole-ampere presentation only for whole-ampere readings."""
+        value = self.native_value
+        return 0 if value is not None and value.is_integer() else None
 
     @property
     def _limit(self) -> tuple[float | None, str | None]:
         key = self.entity_description.key
         phase = int(key[-1]) if key.startswith("fuse_threshold_l") else 1
-        return phase_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION],
-                           self._entry.options.get(MANUAL_LIMIT), phase)
+        value = supervision_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION], phase)
+        return (value, "meter_supervision") if value is not None else (None, None)
 
     @property
     def native_value(self) -> float | None:
@@ -1948,29 +1965,24 @@ TOTAL_LIMIT_DESCRIPTION = DSMRSensorEntityDescription(
 class DSMRTotalLimitSensor(DSMREntity):
     """Aggregate the current ratings of the configured installation."""
 
-    def _limits(self) -> dict[str, tuple[float | None, str | None]]:
-        options = self._entry.options
-        return {
-            f"L{i}": phase_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION],
-                                 options.get(MANUAL_LIMIT), i)
-            for i in installed_phases(options.get(INSTALLED_PHASES))
-        }
+    _publish_every_telegram = True
 
     @property
-    def native_value(self) -> float | None:
-        return total_limit([value for value, _ in self._limits().values()])
+    def native_value(self) -> None:
+        """Supported telegrams do not publish a verified main-fuse rating."""
+        return None
 
     @property
     def available(self) -> bool:
-        return self.native_value is not None
+        return False
 
     @property
     def extra_state_attributes(self) -> dict[str, object]:
-        limits = self._limits()
+        phases = sorted(self._entry.runtime_data.observed_phases)
         return {
-            "installed_phase_count": len(limits) or None,
-            "phase_limits": {k: v for k, (v, _) in limits.items()},
-            "limit_sources": {k: source for k, (_, source) in limits.items()},
+            "observed_phases": [f"L{i}" for i in phases],
+            "installed_phase_count": 3 if len(phases) == 3 else None,
+            "phase_limits": {f"L{i}": None for i in phases},
         }
 
 
@@ -1978,24 +1990,18 @@ def phase_samples(
     entry: DsmrConfigEntry, telegram: Telegram | None
 ) -> dict[int, PhaseSample]:
     """Build one snapshot for every configured phase, including unknown readings."""
+    # Electronic supervision is a separate diagnostic. None of the supported
+    # telegram formats establishes a physical main-fuse rating.
     return {
-        i: PhaseSample(
-            _native_phase_current(telegram, i),
-            *phase_limit(
-                telegram,
-                entry.data[CONF_DSMR_VERSION],
-                entry.options.get(MANUAL_LIMIT),
-                i,
-            ),
-        )
-        for i in installed_phases(entry.options.get(INSTALLED_PHASES))
+        i: PhaseSample(_native_phase_current(telegram, i), None, None)
+        for i in sorted(entry.runtime_data.observed_phases)
     }
 
 
 
-def create_load_entities(entry: DsmrConfigEntry, telegram: Telegram) -> list[DSMREntity]:
+def create_load_entities(entry: DsmrConfigEntry, telegram: Telegram, known: set[str] | None = None) -> list[DSMREntity]:
     """Create load diagnostics for the configured installation."""
-    phases = installed_phases(entry.options.get(INSTALLED_PHASES))
+    phases = sorted(entry.runtime_data.observed_phases)
     result = []
     for phase in phases:
         for prefix, unit, device_class, precision in (
@@ -2003,6 +2009,8 @@ def create_load_entities(entry: DsmrConfigEntry, telegram: Telegram) -> list[DSM
             ("available_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, 3),
         ):
             key = f"{prefix}_l{phase}"
+            if known and key in known:
+                continue
             description = DSMRSensorEntityDescription(
                 key=key, translation_key=key, obis_reference="", device_class=device_class,
                 entity_category=EntityCategory.DIAGNOSTIC, state_class=SensorStateClass.MEASUREMENT,
@@ -2010,6 +2018,8 @@ def create_load_entities(entry: DsmrConfigEntry, telegram: Telegram) -> list[DSM
             )
             result.append(DSMRLoadSensor(description, entry, telegram, device_class, unit))
     key = "highest_loaded_phase"
+    if known and key in known:
+        return result
     description = DSMRSensorEntityDescription(
         key=key, translation_key=key, obis_reference="", device_class=SensorDeviceClass.ENUM,
         entity_category=EntityCategory.DIAGNOSTIC, options=["L1", "L2", "L3"],

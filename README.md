@@ -331,7 +331,7 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 - [Home Assistant Energy Dashboard](https://www.home-assistant.io/docs/energy/)
 
 The electricity meter can also report its [number of energized phases](docs/sensors.md#number-of-phases).
-Connection limits can use meter supervision thresholds or a [configured per-phase fallback](docs/sensors.md#maximum-current-per-phase).
-Set the installed phase count in options to enable the aggregate current limit.
+[Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available.
+The total connection rating requires verified physical fuse data.
 Independent RMS overload warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
 At 20 A on a 25 A phase the default [pre-warning](docs/sensors.md#phase-load-and-pre-warnings) activates at 80% with 5 A theoretical headroom.

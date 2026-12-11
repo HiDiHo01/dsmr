@@ -174,7 +174,6 @@
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Maksymalny prąd na fazę (A)",
                     "time_between_update": "Minimalny czas mi\u0119dzy aktualizacjami encji [s]"
                 },
                 "title": "Opcje DSMR"
