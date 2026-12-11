@@ -204,6 +204,10 @@ Never replace missing or invalid values with zero, and do not change a
 `total_increasing` sensor into a measurement sensor merely to work around
 statistics behavior.
 
+## Maximum current per phase
+
+The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually.
+
 ## Device identity
 
 Electricity and M-Bus devices have distinct device associations. M-Bus entity
