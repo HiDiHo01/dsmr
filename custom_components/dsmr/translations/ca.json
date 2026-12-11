@@ -130,23 +130,17 @@
                 "name": "Consum d'energia de la fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Corrent de la fase L1"
+                "name": "Corrent de la fase L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Corrent de la fase L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Corrent de la fase L2"
+                "name": "Corrent de la fase L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Corrent de la fase L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Corrent de fase L3"
+                "name": "Corrent de fase L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Corrent de fase L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Factor de pot\u00e8ncia instant\u00e0nia (L1)"
             },
@@ -226,13 +220,13 @@
                 "name": "Corrent calculat d\u2019exportaci\u00f3 (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corrent (total)"
+                "name": "Corrent (total){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Corrent d\u2019importaci\u00f3 (total)"
+                "name": "Corrent d\u2019importaci\u00f3 (total){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Corrent d\u2019exportaci\u00f3 (total)"
+                "name": "Corrent d\u2019exportaci\u00f3 (total){measurement_type}"
             }
         }
     },
