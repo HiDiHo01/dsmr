@@ -224,3 +224,5 @@ Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
 
 The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
+
+DSMR 4 has no phase-voltage register in the supported parser map. Native totals require observed positive current on all three channels in one accepted telegram. Once established in the entry session, a later measured zero remains valid; a missing measurement makes the total unavailable.
