@@ -43,6 +43,7 @@
             "electricity_phase_count": {
               "name": "Număr de faze"
             },
+            "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},
             "current_electricity_delivery": {
                 "name": "Produc\u021bia de energie"
             },

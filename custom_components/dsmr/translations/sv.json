@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Antal faser"
             },
+            "supervision_current_total": {"name": "Sammanlagd tröskel för elektronisk strömövervakning"},
             "actual_threshold_electricity": {
                 "name": "Faktisk tr\u00f6skelv\u00e4rde el"
             },

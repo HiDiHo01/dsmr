@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Počet fáz"
             },
+            "supervision_current_total": {"name": "Celkový prah elektronického dohľadu nad prúdom"},
             "actual_threshold_electricity": {
                 "name": "Skuto\u010dn\u00e1 prahov\u00e1 hodnota elektriny"
             },

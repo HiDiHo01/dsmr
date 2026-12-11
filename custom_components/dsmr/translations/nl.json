@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Aantal fasen"
             },
+            "supervision_current_total": {"name": "Totale elektronische stroombewakingsdrempel"},
             "actual_threshold_electricity": {
                 "name": "Actuele drempelwaarde elektriciteit"
             },

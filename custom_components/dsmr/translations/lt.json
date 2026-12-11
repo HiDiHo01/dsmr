@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Fazių skaičius"
             },
+            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
             "actual_threshold_electricity": {
                 "name": "Faktin\u0117 elektros energijos riba"
             },

@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Faaside arv"
             },
+            "supervision_current_total": {"name": "Elektroonilise vooluseire kogulävi"},
             "actual_threshold_electricity": {
                 "name": "Tegelik elektrik\u00fcnnis"
             },

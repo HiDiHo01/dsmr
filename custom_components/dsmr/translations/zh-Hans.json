@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "相数"
             },
+            "supervision_current_total": {"name": "电子电流监控阈值总和"},
             "actual_threshold_electricity": {
                 "name": "\u5b9e\u9645\u9608\u503c\u7535\u91cf"
             },

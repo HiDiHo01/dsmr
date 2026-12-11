@@ -42,6 +42,7 @@
             "electricity_phase_count": {
               "name": "מספר פאזות"
             },
+            "supervision_current_total": {"name": "סף כולל לניטור זרם אלקטרוני"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "\u05e0\u05de\u05d5\u05da",

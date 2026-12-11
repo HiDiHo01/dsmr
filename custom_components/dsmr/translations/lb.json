@@ -21,6 +21,7 @@
             "electricity_phase_count": {
               "name": "Zuel vun de Phasen"
             },
+            "supervision_current_total": {"name": "Gesamtschwell vun der elektronescher Stroumiwwerwaachung"},
             "calculated_current_l1": {
                 "name": "Berechente Stroum Phas L1"
             },

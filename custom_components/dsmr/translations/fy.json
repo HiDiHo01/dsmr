@@ -6,6 +6,7 @@
             "electricity_phase_count": {
               "name": "Oantal fazen"
             },
+            "supervision_current_total": {"name": "Totale drompel foar elektroanyske stroombewaking"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "Leech",

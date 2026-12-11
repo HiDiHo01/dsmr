@@ -73,6 +73,7 @@ from .meter_identification import (
     ElectricityMeterIdentification,
     identify_electricity_meter,
 )
+from .supervision_total import SupervisionMonitor
 
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
 
@@ -1335,6 +1336,8 @@ async def async_setup_entry(
                 entities.extend(discovered)
                 async_add_entities(discovered)
 
+        supervision.update(telegram)
+
     @Throttle(min_time_between_updates)
     def _update_throttled(telegram: Telegram) -> None:
         """Rate-limit normal telegrams without delaying connection transitions."""
@@ -1355,6 +1358,8 @@ async def async_setup_entry(
         else:
             force_next_telegram = True
             _apply_telegram(telegram)
+
+    supervision = SupervisionMonitor(entry, async_add_entities)
 
     # Creates an asyncio.Protocol factory for reading DSMR telegrams from
     # serial and calls update_entities_telegram to update entities on arrival

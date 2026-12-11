@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Nombre de fases"
             },
+            "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
             "current_average_demand": {
                 "name": "Demanda mitjana actual"
             },

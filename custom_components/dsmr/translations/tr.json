@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Faz sayısı"
             },
+            "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
             "actual_threshold_electricity": {
                 "name": "Ger\u00e7ek e\u015fik elektri\u011fi"
             },

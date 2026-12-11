@@ -186,6 +186,10 @@ uses active power and assumes unity power factor; it is **not** a measurement
 of RMS current. Scalar totals are not neutral current, a single conductor's
 current, a fuse rating or suitable for safety-critical overload monitoring.
 
+## Maximum current (total)
+
+Three electrically evidenced phases and three applicable electronic supervision thresholds enable a separate total supervision sensor. A Belgian 25 A supervision setting applies to each phase on a confirmed polyphase installation, giving a total electronic threshold of 75 A. Hungarian per-phase settings are summed independently. Missing or deactivated supervision invalidates the aggregate. These thresholds provide no physical main-fuse rating. See [eMUCS P1 §3.2, note 3](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf).
+
 ## Entity metadata and history
 
 When adding or changing a sensor, verify all of the following against the

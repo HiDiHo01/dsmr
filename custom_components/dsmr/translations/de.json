@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Anzahl der Phasen"
             },
+            "supervision_current_total": {"name": "Gesamtschwelle der elektronischen Stromüberwachung"},
             "actual_threshold_electricity": {
                 "name": "Tats\u00e4chlicher Schwellenwert Strom"
             },

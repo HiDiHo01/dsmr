@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Numero di fasi"
             },
+            "supervision_current_total": {"name": "Soglia totale di supervisione elettronica della corrente"},
             "actual_threshold_electricity": {
                 "name": "Soglia effettiva di elettricit\u00e0"
             },

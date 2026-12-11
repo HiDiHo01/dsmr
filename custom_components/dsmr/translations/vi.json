@@ -6,6 +6,7 @@
             "electricity_phase_count": {
               "name": "Số pha"
             },
+            "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "Th\u1ea5p",

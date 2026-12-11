@@ -23,6 +23,7 @@
             "electricity_phase_count": {
               "name": "Fāžu skaits"
             },
+            "supervision_current_total": {"name": "Kopējais elektroniskās strāvas uzraudzības slieksnis"},
             "current_electricity_delivery": {
                 "name": "Ener\u0123ijas ra\u017eo\u0161ana"
             },

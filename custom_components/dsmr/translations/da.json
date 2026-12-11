@@ -29,6 +29,7 @@
             "electricity_phase_count": {
               "name": "Antal faser"
             },
+            "supervision_current_total": {"name": "Samlet tærskel for elektronisk strømovervågning"},
             "current_electricity_delivery": {
                 "name": "Str\u00f8mproduktion"
             },

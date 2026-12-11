@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Número de fases"
             },
+            "supervision_current_total": {"name": "Limiar total de supervisão eletrônica da corrente"},
             "actual_threshold_electricity": {
                 "name": "Limite real de eletricidade"
             },

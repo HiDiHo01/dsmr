@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "상 수"
             },
+            "supervision_current_total": {"name": "전자식 전류 감시 임계값 합계"},
             "current_average_demand": {
                 "name": "\ud604\uc7ac \ud3c9\uade0 \uc218\uc694"
             },

@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Количество фаз"
             },
+            "supervision_current_total": {"name": "Суммарный порог электронного контроля тока"},
             "actual_threshold_electricity": {
                 "name": "\u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043f\u043e\u0440\u043e\u0433\u043e\u0432\u043e\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u044d\u043b\u0435\u043a\u0442\u0440\u043e\u044d\u043d\u0435\u0440\u0433\u0438\u0438"
             },

@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Number of phases"
             },
+            "supervision_current_total": {"name": "Total electronic current supervision threshold"},
             "actual_threshold_electricity": {
                 "name": "Actual threshold electricity"
             },

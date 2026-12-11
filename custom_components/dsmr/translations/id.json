@@ -47,6 +47,7 @@
             "electricity_phase_count": {
               "name": "Jumlah fase"
             },
+            "supervision_current_total": {"name": "Ambang total pemantauan arus elektronik"},
             "current_electricity_delivery": {
                 "name": "Produksi daya"
             },
