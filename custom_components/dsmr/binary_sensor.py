@@ -13,16 +13,11 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
 from .connection import (
-    INSTALLED_PHASES,
-    MANUAL_LIMIT,
     PhaseSample,
-    installed_phases,
     overall,
-    phase_limit,
     total_limit,
 )
 from .const import (
-    CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     DEVICE_NAME_ELECTRICITY,
     DOMAIN,
@@ -35,17 +30,11 @@ def phase_samples(
     entry: DsmrConfigEntry, telegram: Telegram | None
 ) -> dict[int, PhaseSample]:
     """Build one snapshot for every configured phase, including unknown readings."""
+    # Electronic supervision is a separate diagnostic. None of the supported
+    # telegram formats establishes a physical main-fuse rating.
     return {
-        i: PhaseSample(
-            _native_phase_current(telegram, i),
-            *phase_limit(
-                telegram,
-                entry.data[CONF_DSMR_VERSION],
-                entry.options.get(MANUAL_LIMIT),
-                i,
-            ),
-        )
-        for i in installed_phases(entry.options.get(INSTALLED_PHASES))
+        i: PhaseSample(_native_phase_current(telegram, i), None, None)
+        for i in sorted(entry.runtime_data.observed_phases)
     }
 
 
@@ -55,20 +44,26 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
-    phases = installed_phases(entry.options.get(INSTALLED_PHASES))
-    entities = [CurrentWarning(entry, phase) for phase in (*phases, None)]
+    entities = [CurrentWarning(entry, None)]
+    discovered: set[int] = set()
 
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
+        new = sorted(samples.keys() - discovered)
+        discovered.update(new)
+        additions = [CurrentWarning(entry, i) for i in new]
+        entities.extend(additions)
+        if additions:
+            async_add_entities(additions)
         for entity in entities:
             entity.update_samples(samples)
 
     entry.async_on_unload(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
+    async_add_entities(list(entities))
     update(entry.runtime_data.telegram)
-    async_add_entities(entities)
 
 
 class CurrentWarning(BinarySensorEntity):
