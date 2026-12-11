@@ -52,8 +52,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.util import Throttle
 
-from . import DsmrConfigEntry
-from .connection import supervision_limit
+from . import DsmrConfigEntry, connection
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -1297,16 +1296,16 @@ async def async_setup_entry(
     def _apply_telegram(telegram: Telegram | None) -> None:
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
-        if telegram is not None:
-            for i in CURRENT_PHASES:
-                current = measured_current(telegram, dsmr_version, i)
-                if current is not None and current > 0:
-                    entry.runtime_data.observed_phases.add(i)
         current_topology.update(telegram)
         # Make all device entities aware of new telegram
         for entity in entities:
             entity.update_data(telegram)
 
+        if telegram is not None:
+            for i in CURRENT_PHASES:
+                current = measured_current(telegram, dsmr_version, i)
+                if current is not None and current > 0:
+                    entry.runtime_data.observed_phases.add(i)
         entry.runtime_data.telegram = telegram
 
         if not initialized and telegram:
@@ -1878,6 +1877,54 @@ class DSMREntity(SensorEntity):
         return None
 
 
+LIMIT_KEYS = {"belgium_max_current_per_phase", *(f"fuse_threshold_l{i}" for i in CURRENT_PHASES)}
+
+
+def create_limit_entities(
+    entry: ConfigEntry, telegram: Telegram, known: set[str] | None = None
+) -> list[DSMREntity]:
+    """Discover regional supervision only when the meter supplies its register."""
+    version = entry.data[CONF_DSMR_VERSION]
+    return [
+        DSMRLimitSensor(d, entry, telegram, SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE)
+        for d in SENSORS
+        if d.key in LIMIT_KEYS and version in d.dsmr_versions
+        and (not known or d.key not in known)
+        and get_dsmr_object(telegram, 0, d.obis_reference) is not None
+    ]
+
+
+class DSMRLimitSensor(DSMREntity):
+    """Display the live supervision threshold or unavailable."""
+
+    _publish_every_telegram = True
+
+    @property
+    def suggested_display_precision(self) -> int | None:
+        """Use whole-ampere presentation only for whole-ampere readings."""
+        value = self.native_value
+        return 0 if value is not None and value.is_integer() else None
+
+    @property
+    def _limit(self) -> tuple[float | None, str | None]:
+        key = self.entity_description.key
+        phase = int(key[-1]) if key.startswith("fuse_threshold_l") else 1
+        value = connection.supervision_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION], phase)
+        return (value, "meter_supervision") if value is not None else (None, None)
+
+    @property
+    def native_value(self) -> float | None:
+        return self._limit[0]
+
+    @property
+    def available(self) -> bool:
+        return self.native_value is not None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str | None]:
+        return {"limit_source": self._limit[1]}
+
+
 class DSMRDerivedCurrentSensor(DSMREntity):
     """Publish current derived from one accepted telegram on the meter device."""
 
@@ -1956,53 +2003,6 @@ class DSMRPhaseCountSensor(DSMREntity):
     def available(self) -> bool:
         """Require a complete valid report with an energized phase."""
         return self.native_value is not None
-
-LIMIT_KEYS = {"belgium_max_current_per_phase", *(f"fuse_threshold_l{i}" for i in CURRENT_PHASES)}
-
-
-def create_limit_entities(
-    entry: ConfigEntry, telegram: Telegram, known: set[str] | None = None
-) -> list[DSMREntity]:
-    """Discover regional supervision only when the meter supplies its register."""
-    version = entry.data[CONF_DSMR_VERSION]
-    return [
-        DSMRLimitSensor(d, entry, telegram, SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE)
-        for d in SENSORS
-        if d.key in LIMIT_KEYS and version in d.dsmr_versions
-        and (not known or d.key not in known)
-        and get_dsmr_object(telegram, 0, d.obis_reference) is not None
-    ]
-
-
-class DSMRLimitSensor(DSMREntity):
-    """Display the live supervision threshold or unavailable."""
-
-    _publish_every_telegram = True
-
-    @property
-    def suggested_display_precision(self) -> int | None:
-        """Use whole-ampere presentation only for whole-ampere readings."""
-        value = self.native_value
-        return 0 if value is not None and value.is_integer() else None
-
-    @property
-    def _limit(self) -> tuple[float | None, str | None]:
-        key = self.entity_description.key
-        phase = int(key[-1]) if key.startswith("fuse_threshold_l") else 1
-        value = supervision_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION], phase)
-        return (value, "meter_supervision") if value is not None else (None, None)
-
-    @property
-    def native_value(self) -> float | None:
-        return self._limit[0]
-
-    @property
-    def available(self) -> bool:
-        return self.native_value is not None
-
-    @property
-    def extra_state_attributes(self) -> dict[str, str | None]:
-        return {"limit_source": self._limit[1]}
 
 def measured_current(telegram: Telegram | None, version: str, phase: int) -> float | None:
     """Exclude the ambiguous forced-zero L2 channel on Fluvius 3×230 V."""

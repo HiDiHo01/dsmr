@@ -188,6 +188,60 @@ def test_explicit_inactive_phases_and_topology_promotion() -> None:
     assert entity.native_value == 5
 
 
+@pytest.mark.parametrize(
+    ("voltages", "count"),
+    [
+        ((230, 0, 0), 1), ((230, 0, 229), 2), ((230, 231, 229), 3),
+        ((0, 0, 0), None), ((230, None, 229), None), ((230, False, 229), None),
+        ((230, -1, 229), None), ((230, "nan", 229), None), ((0, 0, 0.0001), 1),
+    ],
+)
+def test_phase_count(voltages: tuple, count: int | None) -> None:
+    """Count unrounded energized phases independently of current sensors."""
+    telegram = SimpleNamespace(**{
+        f"INSTANTANEOUS_VOLTAGE_L{i}": SimpleNamespace(value=value, unit="V")
+        for i, value in enumerate(voltages, 1) if value is not None
+    })
+    sensor = sensor_module.DSMRPhaseCountSensor(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), telegram, None, None
+    )
+    assert sensor.native_value == count
+    assert sensor.available == (count is not None)
+    sensor.update_data(None)
+    assert not sensor.available
+
+
+def test_phase_count_publishes_missing_l1(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A missing primary register must publish unavailable to Home Assistant."""
+    entity = sensor_module.DSMRPhaseCountSensor(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), _telegram(), None, None
+    )
+    entity.hass = MagicMock()
+    writes = []
+    monkeypatch.setattr(entity, "async_write_ha_state", lambda: writes.append(entity.native_value))
+    telegram = _telegram()
+    del telegram.INSTANTANEOUS_VOLTAGE_L1
+    entity.update_data(telegram)
+    entity.update_data(_telegram())
+    assert writes == [None, 3]
+
+
+@pytest.mark.parametrize(("volts", "amps", "expected"), [
+    ((230, 230, 230), (7, 0, 0), 1),
+    ((230, 0, 230), (3, 2, 1), 3),
+    ((230, 0, 230), (3, 0, 1), None),
+    ((230, 230, 230), (0, 0, 0), 0),
+])
+def test_fluvius_current_count(volts: tuple, amps: tuple, expected: int | None) -> None:
+    telegram = _telegram(voltages=volts, currents=amps)
+    sensor = sensor_module.DSMRCurrentPhaseCount(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry("5B"), telegram, None, None
+    )
+    assert sensor.native_value == expected
+    del telegram.INSTANTANEOUS_CURRENT_L3
+    assert sensor.native_value is None
+
+
 def test_only_l2_is_connected_and_discovered() -> None:
     """No total requires L1 when another phase is the sole energized phase."""
     telegram = _telegram(
@@ -876,43 +930,6 @@ def test_current_sensor_names_are_localized() -> None:
                 assert "(RMS)" not in name, (path, key)
                 assert name.endswith("{measurement_type}")
 
-
-@pytest.mark.parametrize(
-    ("voltages", "count"),
-    [
-        ((230, 0, 0), 1), ((230, 0, 229), 2), ((230, 231, 229), 3),
-        ((0, 0, 0), None), ((230, None, 229), None), ((230, False, 229), None),
-        ((230, -1, 229), None), ((230, "nan", 229), None), ((0, 0, 0.0001), 1),
-    ],
-)
-def test_phase_count(voltages: tuple, count: int | None) -> None:
-    """Count unrounded energized phases independently of current sensors."""
-    telegram = SimpleNamespace(**{
-        f"INSTANTANEOUS_VOLTAGE_L{i}": SimpleNamespace(value=value, unit="V")
-        for i, value in enumerate(voltages, 1) if value is not None
-    })
-    sensor = sensor_module.DSMRPhaseCountSensor(
-        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), telegram, None, None
-    )
-    assert sensor.native_value == count
-    assert sensor.available == (count is not None)
-    sensor.update_data(None)
-    assert not sensor.available
-
-def test_phase_count_publishes_missing_l1(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A missing primary register must publish unavailable to Home Assistant."""
-    entity = sensor_module.DSMRPhaseCountSensor(
-        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), _telegram(), None, None
-    )
-    entity.hass = MagicMock()
-    writes = []
-    monkeypatch.setattr(entity, "async_write_ha_state", lambda: writes.append(entity.native_value))
-    telegram = _telegram()
-    del telegram.INSTANTANEOUS_VOLTAGE_L1
-    entity.update_data(telegram)
-    entity.update_data(_telegram())
-    assert writes == [None, 3]
-
 @pytest.mark.parametrize(("model_code", "suffix"), [("E0054", " (RMS)"), ("E9999", "")])
 def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -> None:
     telegram = _telegram()
@@ -924,21 +941,6 @@ def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -
     assert entity.translation_placeholders == {"measurement_type": suffix}
     assert entity.unique_id == "test-meter_" + key
     assert entity.native_value == 3
-
-@pytest.mark.parametrize(("volts", "amps", "expected"), [
-    ((230, 230, 230), (7, 0, 0), 1),
-    ((230, 0, 230), (3, 2, 1), 3),
-    ((230, 0, 230), (3, 0, 1), None),
-    ((230, 230, 230), (0, 0, 0), 0),
-])
-def test_fluvius_current_count(volts: tuple, amps: tuple, expected: int | None) -> None:
-    telegram = _telegram(voltages=volts, currents=amps)
-    sensor = sensor_module.DSMRCurrentPhaseCount(
-        sensor_module.PHASE_COUNT_DESCRIPTION, _entry("5B"), telegram, None, None
-    )
-    assert sensor.native_value == expected
-    del telegram.INSTANTANEOUS_CURRENT_L3
-    assert sensor.native_value is None
 
 def test_supported_profiles_keep_native_measurements_independent() -> None:
     telegram = _telegram(voltages=(230, 0, 230), currents=(3, 2, 1))
