@@ -1547,6 +1547,7 @@ class DSMREntity(SensorEntity):
             )
             else None
         )
+        self._superseded_serial: str | None = None
         self._identified_meter: ElectricityMeterIdentification | None = (
             identify_electricity_meter(telegram)
             if self._dutch_electricity_meter
@@ -1574,13 +1575,15 @@ class DSMREntity(SensorEntity):
     def _build_device_info(self) -> DeviceInfo:
         """Build meter metadata without changing its registry identifier."""
         if self._identified_meter is not None:
-            return DeviceInfo(
+            info = dict(
                 identifiers={(DOMAIN, self._device_serial)},
                 name=self._device_name,
-                manufacturer=self._identified_meter.manufacturer,
-                model=self._identified_meter.model,
+                model=self._identified_meter.model or self._device_model,
                 serial_number=self._identified_meter.equipment_identifier,
             )
+            if self._identified_meter.manufacturer is not None:
+                info["manufacturer"] = self._identified_meter.manufacturer
+            return DeviceInfo(**info)
         if self._device_model is not None:
             return DeviceInfo(
                 identifiers={(DOMAIN, self._device_serial)},
@@ -1604,6 +1607,21 @@ class DSMREntity(SensorEntity):
 
         candidate = self._identified_meter
         if candidate is not None:
+            if candidate.model is None and existing.serial_number in (None, candidate.equipment_identifier):
+                as_dict = getattr(self._attr_device_info, "as_dict", None)
+                info = as_dict() if callable(as_dict) else dict(self._attr_device_info)
+                if existing.manufacturer:
+                    info["manufacturer"] = existing.manufacturer
+                if existing.model and not existing.model.startswith("DSMR "):
+                    info["model"] = existing.model
+                return DeviceInfo(**info)
+            replaces_provisional = (
+                candidate.model is not None
+                and self._superseded_serial is not None
+                and existing.serial_number == self._superseded_serial
+                and existing.manufacturer is None
+                and (existing.model is None or existing.model.startswith("DSMR "))
+            )
             conflicts = (
                 (existing.manufacturer not in (None, candidate.manufacturer))
                 or (
@@ -1611,7 +1629,7 @@ class DSMREntity(SensorEntity):
                     and not existing.model.startswith("DSMR ")
                     and existing.model != candidate.model
                 )
-                or (existing.serial_number not in (None, candidate.equipment_identifier))
+                or (existing.serial_number not in (None, candidate.equipment_identifier) and not replaces_provisional)
             )
             if not conflicts:
                 return self._attr_device_info
@@ -1665,12 +1683,13 @@ class DSMREntity(SensorEntity):
                 if self._dutch_electricity_meter
                 else None
             )
-            if identification is not None and (
-                self._identified_meter is None
-                or identification.equipment_identifier
-                == self._identified_meter.equipment_identifier
-            ):
-                self._identified_meter = identification
+            previous = self._identified_meter
+            if identification is not None:
+                if previous is None or previous.equipment_identifier == identification.equipment_identifier:
+                    self._identified_meter = identification
+                elif previous.model is None and identification.model is not None:
+                    self._superseded_serial = previous.equipment_identifier
+                    self._identified_meter = identification
             new_device_info = self._build_device_info()
             if new_device_info != self._attr_device_info:
                 self._attr_device_info = new_device_info

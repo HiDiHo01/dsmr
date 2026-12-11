@@ -116,7 +116,7 @@ The integration creates entities from the OBIS objects available in the telegram
 When a complete Dutch electricity equipment identifier contains the supported
 meter code `E0054`, the electricity device shows **Iskraemeco** as manufacturer,
 **AM550-TD2.04** as model and the complete decoded meter number as its serial
-number. Other codes and unsupported formats are not identified. Without verified
+number. Other valid Dutch codes supply the device serial; their manufacturer and physical model remain unknown. Invalid formats supply no serial. Without verified
 identification, the device retains the DSMR protocol information in its model
 field, as before. The configured and validated telegram-reported DSMR protocol
 versions remain visible on the electricity device through the new **DSMR protocol
@@ -329,3 +329,4 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 - [DSMR parser](https://github.com/ndokter/dsmr_parser)
 - [Home Assistant](https://www.home-assistant.io/)
 - [Home Assistant Energy Dashboard](https://www.home-assistant.io/docs/energy/)
+Validated Dutch equipment serials can identify electricity devices even when their physical model is unknown. See [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).

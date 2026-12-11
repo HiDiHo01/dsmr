@@ -29,14 +29,12 @@ _DUTCH_METER_TYPES: Final[Mapping[str, tuple[str, str]]] = MappingProxyType(
 class ElectricityMeterIdentification:
     """Verified physical meter metadata, including its private equipment ID."""
 
-    manufacturer: str
-    model: str
+    manufacturer: str | None
+    model: str | None
     equipment_identifier: str
 
 
-def identify_electricity_meter(
-    telegram: Telegram | None,
-) -> ElectricityMeterIdentification | None:
+def _decoded_equipment_number(telegram: Telegram | None) -> str | None:
     """Identify only a complete, supported Dutch electricity meter number."""
     identifier_object = getattr(telegram, "EQUIPMENT_IDENTIFIER", None)
     encoded = getattr(identifier_object, "value", None)
@@ -48,11 +46,13 @@ def identify_electricity_meter(
     except (UnicodeDecodeError, ValueError):
         return None
 
-    if _DUTCH_ELECTRICITY_ID.fullmatch(decoded) is None:
-        return None
+    return decoded if _DUTCH_ELECTRICITY_ID.fullmatch(decoded) else None
 
-    meter_type = _DUTCH_METER_TYPES.get(decoded[:5])
-    if meter_type is None:
-        return None
 
-    return ElectricityMeterIdentification(*meter_type, equipment_identifier=decoded)
+def identify_electricity_meter(telegram: Telegram | None) -> ElectricityMeterIdentification | None:
+    """Identify a validated serial independently of physical model recognition."""
+    decoded = _decoded_equipment_number(telegram)
+    if decoded is None:
+        return None
+    manufacturer, model = _DUTCH_METER_TYPES.get(decoded[:5], (None, None))
+    return ElectricityMeterIdentification(manufacturer, model, decoded)

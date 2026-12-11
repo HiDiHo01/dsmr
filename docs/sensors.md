@@ -226,3 +226,9 @@ documentation, test fixtures, examples, or issue reports.
 The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
 
 DSMR 4 has no phase-voltage register in the supported parser map. Native totals require observed positive current on all three channels in one accepted telegram. Once established in the entry session, a later measured zero remains valid; a missing measurement makes the total unavailable.
+
+### Identification fields available to the integration
+
+For Dutch DSMR 2.2, 4 and 5, the complete validated ASCII equipment number can populate the electricity device serial even when the type code is unknown. The existing protocol-model fallback and verified registry metadata are preserved. The E0054 mapping remains the only physical model mapping.
+
+The parser's P1_MESSAGE_HEADER object carries a protocol version. Its public Telegram and MbusDevice register mappings do not expose structured manufacturer or model fields for the P1 identification line or the supported gas, heat and water channels. Medium, channel and equipment numbers do not establish a model. Extending direct identification requires an upstream parser interface with documented field semantics and synthetic fixtures for each supported format. Track this dependency in issue #15.
