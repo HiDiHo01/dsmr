@@ -152,23 +152,17 @@
                 "name": "Energijos suvartojimo faz\u0117 L3"
             },
             "instantaneous_current_l1": {
-                "name": "Srov\u0117s faz\u0117 L1"
+                "name": "Srov\u0117s faz\u0117 L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Srov\u0117s faz\u0117 L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Srov\u0117s faz\u0117 L2"
+                "name": "Srov\u0117s faz\u0117 L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Srov\u0117s faz\u0117 L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Srov\u0117s faz\u0117 L3"
+                "name": "Srov\u0117s faz\u0117 L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Srov\u0117s faz\u0117 L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Momentin\u0117s galios koeficientas L1"
             },
@@ -248,13 +242,13 @@
                 "name": "Apskai\u010diuota \u012f tinkl\u0105 tiekiama srov\u0117 (bendra)"
             },
             "instantaneous_current_total": {
-                "name": "Srov\u0117 (bendra)"
+                "name": "Srov\u0117 (bendra){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "I\u0161 tinklo imama srov\u0117 (bendra)"
+                "name": "I\u0161 tinklo imama srov\u0117 (bendra){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "\u012e tinkl\u0105 tiekiama srov\u0117 (bendra)"
+                "name": "\u012e tinkl\u0105 tiekiama srov\u0117 (bendra){measurement_type}"
             }
         }
     },

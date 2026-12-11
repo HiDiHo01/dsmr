@@ -152,23 +152,17 @@
                 "name": "Spot\u0159eba energie - f\u00e1ze L3"
             },
             "instantaneous_current_l1": {
-                "name": "Proud - f\u00e1ze 1"
+                "name": "Proud - f\u00e1ze 1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Proud - f\u00e1ze 1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Proud - f\u00e1ze 2"
+                "name": "Proud - f\u00e1ze 2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Proud - f\u00e1ze 2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Proud - f\u00e1ze 3"
+                "name": "Proud - f\u00e1ze 3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Proud - f\u00e1ze 3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Okam\u017eit\u00fd \u00fa\u010din\u00edk L1"
             },
@@ -248,13 +242,13 @@
                 "name": "Vypo\u010dten\u00fd proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem)"
             },
             "instantaneous_current_total": {
-                "name": "Proud (celkem)"
+                "name": "Proud (celkem){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem)"
+                "name": "Proud odeb\u00edran\u00fd ze s\u00edt\u011b (celkem){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem)"
+                "name": "Proud dod\u00e1van\u00fd do s\u00edt\u011b (celkem){measurement_type}"
             }
         }
     },

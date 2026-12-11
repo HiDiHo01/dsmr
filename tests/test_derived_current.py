@@ -874,8 +874,7 @@ def test_current_sensor_names_are_localized() -> None:
                 assert name != english[key]["name"], (path, key)
             if key in native_keys:
                 assert "(RMS)" not in name, (path, key)
-                if key.startswith("instantaneous_current_l"):
-                    assert sensors[f"{key}_rms"]["name"].endswith("(RMS)")
+                assert name.endswith("{measurement_type}")
 
 
 @pytest.mark.parametrize(
@@ -914,14 +913,15 @@ def test_phase_count_publishes_missing_l1(monkeypatch: pytest.MonkeyPatch) -> No
     entity.update_data(_telegram())
     assert writes == [None, 3]
 
-@pytest.mark.parametrize(("model_code", "suffix"), [("E0054", "_rms"), ("E9999", "")])
+@pytest.mark.parametrize(("model_code", "suffix"), [("E0054", " (RMS)"), ("E9999", "")])
 def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -> None:
     telegram = _telegram()
     telegram.EQUIPMENT_IDENTIFIER = SimpleNamespace(value=(model_code + "0" * 12).encode().hex())
     key = "instantaneous_current_l1"
     description = next(d for d in sensor_module.SENSORS if d.key == key)
     entity = sensor_module.DSMREntity(description, _entry(), telegram, SensorDeviceClass.CURRENT, "A")
-    assert entity.translation_key == key + suffix
+    assert entity.translation_key == key
+    assert entity.translation_placeholders == {"measurement_type": suffix}
     assert entity.unique_id == "test-meter_" + key
     assert entity.native_value == 3
 

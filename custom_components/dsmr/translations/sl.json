@@ -53,28 +53,24 @@
                 "name": "Izra\u010dunani tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_total": {
-                "name": "Tok (skupaj)"
+                "name": "Tok (skupaj){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Tok iz omre\u017eja (skupaj)"
+                "name": "Tok iz omre\u017eja (skupaj){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Tok v omre\u017eje (skupaj)"
+                "name": "Tok v omre\u017eje (skupaj){measurement_type}"
             },
             "instantaneous_current_l1": {
-                "name": "Tok faze L1"
+                "name": "Tok faze L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Tok faze L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Tok faze L2"
+                "name": "Tok faze L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Tok faze L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Tok faze L3"
+                "name": "Tok faze L3{measurement_type}"
             },
             "instantaneous_current_l3_rms": {
                 "name": "Tok faze L3 (RMS)"

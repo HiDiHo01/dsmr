@@ -1549,12 +1549,12 @@ class DSMREntity(SensorEntity):
         mbus_id: int = 0,
     ) -> None:
         """Initialize entity."""
-        if entity_description.key in NATIVE_PHASE_KEYS and _has_rms_profile(
-            telegram, entry.data[CONF_DSMR_VERSION]
-        ):
-            entity_description = replace(
-                entity_description, translation_key=f"{entity_description.key}_rms"
-            )
+        key = entity_description.key
+        if key in NATIVE_PHASE_KEYS or key in NATIVE_CURRENT_TOTAL_KEYS:
+            designation = ""
+            if _has_rms_profile(telegram, entry.data[CONF_DSMR_VERSION]):
+                designation = " (RMS)" if key in NATIVE_PHASE_KEYS else " (Σ RMS)"
+            self._attr_translation_placeholders = {"measurement_type": designation}
         self.entity_description = entity_description
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = native_unit_of_measurement

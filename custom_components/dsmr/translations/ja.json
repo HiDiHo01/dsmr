@@ -148,23 +148,17 @@
                 "name": "\u6d88\u8cbb\u96fb\u529b\u30d5\u30a7\u30fc\u30ba L3"
             },
             "instantaneous_current_l1": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L1"
+                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L2"
+                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L3"
+                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "\u96fb\u6d41\u30d5\u30a7\u30fc\u30ba L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "\u77ac\u6642\u529b\u7387L1"
             },
@@ -244,13 +238,13 @@
                 "name": "\u8a08\u7b97\u9006\u6f6e\u6d41\u96fb\u6d41\uff08\u5408\u8a08\uff09"
             },
             "instantaneous_current_total": {
-                "name": "\u96fb\u6d41\uff08\u5408\u8a08\uff09"
+                "name": "\u96fb\u6d41\uff08\u5408\u8a08\uff09{measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "\u8cb7\u96fb\u96fb\u6d41\uff08\u5408\u8a08\uff09"
+                "name": "\u8cb7\u96fb\u96fb\u6d41\uff08\u5408\u8a08\uff09{measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "\u9006\u6f6e\u6d41\u96fb\u6d41\uff08\u5408\u8a08\uff09"
+                "name": "\u9006\u6f6e\u6d41\u96fb\u6d41\uff08\u5408\u8a08\uff09{measurement_type}"
             }
         }
     },
