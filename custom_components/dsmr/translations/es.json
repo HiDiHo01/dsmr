@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Fases con corriente medida"},
+            "installed_phase_count": {"name": "Fases instaladas"},
+            "supervision_current_total": {"name": "Corriente máxima por fase (Σ)"},
+      "electricity_phase_count": {
               "name": "Número de fases"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Consumo de energ\u00eda fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Corriente de la fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Corriente de la fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Corriente de la fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Corriente de la fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Corriente de la fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Corriente de la fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Corriente calculada de exportaci\u00f3n (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corriente (total) (RMS)"
+                "name": "Corriente (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Corriente de importaci\u00f3n (total) (RMS)"
+                "name": "Corriente de importaci\u00f3n (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Corriente de exportaci\u00f3n (total) (RMS)"
+                "name": "Corriente de exportaci\u00f3n (total)"
             }
         }
     },

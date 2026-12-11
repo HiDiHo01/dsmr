@@ -1,7 +1,10 @@
 {
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Фази со измерена струја"},
+            "installed_phase_count": {"name": "Инсталирани фази"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Број на фази"
             },
             "current_electricity_usage": {
@@ -68,21 +71,30 @@
                 "name": "\u041f\u0440\u0435\u0441\u043c\u0435\u0442\u0430\u043d\u0430 \u0441\u0442\u0440\u0443\u0458\u0430 \u043a\u043e\u043d \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e)"
             },
             "instantaneous_current_total": {
-                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e) (RMS)"
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043e\u0434 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e) (RMS)"
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043e\u0434 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043a\u043e\u043d \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e) (RMS)"
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043a\u043e\u043d \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u0432\u043a\u0443\u043f\u043d\u043e)"
             },
             "instantaneous_current_l1": {
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L3 (RMS)"
             }
         }

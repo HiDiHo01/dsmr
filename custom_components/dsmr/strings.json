@@ -42,7 +42,10 @@
   },
   "entity": {
     "sensor": {
-      "max_current_total": {"name": "Maximum current (total)"},
+
+      "current_carrying_phase_count": {"name": "Phases with measured current"},
+      "installed_phase_count": {"name": "Installed phases"},
+      "supervision_current_total": {"name": "Total electronic current threshold"},
       "electricity_phase_count": {
         "name": "Number of phases"
       },
@@ -120,12 +123,21 @@
         "name": "Power consumption phase L3"
       },
       "instantaneous_current_l1": {
+        "name": "Current phase L1"
+      },
+      "instantaneous_current_l1_rms": {
         "name": "Current phase L1 (RMS)"
       },
       "instantaneous_current_l2": {
+        "name": "Current phase L2"
+      },
+      "instantaneous_current_l2_rms": {
         "name": "Current phase L2 (RMS)"
       },
       "instantaneous_current_l3": {
+        "name": "Current phase L3"
+      },
+      "instantaneous_current_l3_rms": {
         "name": "Current phase L3 (RMS)"
       },
       "instantaneous_voltage_l1": {
@@ -243,13 +255,13 @@
         "name": "Calculated export current (total)"
       },
       "instantaneous_current_total": {
-        "name": "Current (total) (RMS)"
+        "name": "Current (total)"
       },
       "instantaneous_current_import_total": {
-        "name": "Import current (total) (RMS)"
+        "name": "Import current (total)"
       },
       "instantaneous_current_export_total": {
-        "name": "Export current (total) (RMS)"
+        "name": "Export current (total)"
       }
     }
   },

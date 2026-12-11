@@ -28,7 +28,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Faze z izmerjenim tokom"},
+            "installed_phase_count": {"name": "Nameščene faze"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Število faz"
             },
             "calculated_current_l1": {
@@ -50,21 +53,30 @@
                 "name": "Izra\u010dunani tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_total": {
-                "name": "Tok (skupaj) (RMS)"
+                "name": "Tok (skupaj)"
             },
             "instantaneous_current_import_total": {
-                "name": "Tok iz omre\u017eja (skupaj) (RMS)"
+                "name": "Tok iz omre\u017eja (skupaj)"
             },
             "instantaneous_current_export_total": {
-                "name": "Tok v omre\u017eje (skupaj) (RMS)"
+                "name": "Tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_l1": {
+                "name": "Tok faze L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Tok faze L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Tok faze L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Tok faze L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Tok faze L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Tok faze L3 (RMS)"
             }
         }

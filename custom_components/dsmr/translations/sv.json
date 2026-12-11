@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Faser med uppmätt ström"},
+            "installed_phase_count": {"name": "Installerade faser"},
+            "supervision_current_total": {"name": "Max ström per fas (Σ)"},
+      "electricity_phase_count": {
               "name": "Antal faser"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Str\u00f6mf\u00f6rbrukning fas L3"
             },
             "instantaneous_current_l1": {
+                "name": "Str\u00f6m fas L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Str\u00f6m fas L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Str\u00f6m fas L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Str\u00f6m fas L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Str\u00f6m fas L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Str\u00f6m fas L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Ber\u00e4knad str\u00f6m till eln\u00e4tet (totalt)"
             },
             "instantaneous_current_total": {
-                "name": "Str\u00f6m (totalt) (RMS)"
+                "name": "Str\u00f6m (totalt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Str\u00f6m fr\u00e5n eln\u00e4tet (totalt) (RMS)"
+                "name": "Str\u00f6m fr\u00e5n eln\u00e4tet (totalt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Str\u00f6m till eln\u00e4tet (totalt) (RMS)"
+                "name": "Str\u00f6m till eln\u00e4tet (totalt)"
             }
         }
     },

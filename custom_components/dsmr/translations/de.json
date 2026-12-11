@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Phasen mit gemessenem Strom"},
+            "installed_phase_count": {"name": "Installierte Phasen"},
+            "supervision_current_total": {"name": "Elektronische Gesamtstromschwelle"},
+      "electricity_phase_count": {
               "name": "Anzahl der Phasen"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Bezugsleistung L3"
             },
             "instantaneous_current_l1": {
+                "name": "Stromst\u00e4rke Phase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Stromst\u00e4rke Phase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Stromst\u00e4rke Phase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Stromst\u00e4rke Phase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Stromst\u00e4rke Phase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Stromst\u00e4rke Phase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Berechnete Einspeisestromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_total": {
-                "name": "Stromst\u00e4rke (gesamt) (RMS)"
+                "name": "Stromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Bezugsstromst\u00e4rke (gesamt) (RMS)"
+                "name": "Bezugsstromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Einspeisestromst\u00e4rke (gesamt) (RMS)"
+                "name": "Einspeisestromst\u00e4rke (gesamt)"
             }
         }
     },

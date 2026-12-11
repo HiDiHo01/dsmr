@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Mért áramú fázisok"},
+            "installed_phase_count": {"name": "Telepített fázisok"},
+            "supervision_current_total": {"name": "Maximális áram fázisonként (Σ)"},
+      "electricity_phase_count": {
               "name": "Fázisok száma"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Fogyaszt\u00e1s L3"
             },
             "instantaneous_current_l1": {
+                "name": "\u00c1ramer\u0151ss\u00e9g L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u00c1ramer\u0151ss\u00e9g L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u00c1ramer\u0151ss\u00e9g L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u00c1ramer\u0151ss\u00e9g L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u00c1ramer\u0151ss\u00e9g L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u00c1ramer\u0151ss\u00e9g L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Sz\u00e1m\u00edtott bet\u00e1pl\u00e1l\u00e1si \u00e1ramer\u0151ss\u00e9g (\u00f6sszesen)"
             },
             "instantaneous_current_total": {
-                "name": "\u00c1ramer\u0151ss\u00e9g (\u00f6sszesen) (RMS)"
+                "name": "\u00c1ramer\u0151ss\u00e9g (\u00f6sszesen)"
             },
             "instantaneous_current_import_total": {
-                "name": "V\u00e9telez\u00e9si \u00e1ramer\u0151ss\u00e9g (\u00f6sszesen) (RMS)"
+                "name": "V\u00e9telez\u00e9si \u00e1ramer\u0151ss\u00e9g (\u00f6sszesen)"
             },
             "instantaneous_current_export_total": {
-                "name": "Bet\u00e1pl\u00e1l\u00e1si \u00e1ramer\u0151ss\u00e9g (\u00f6sszesen) (RMS)"
+                "name": "Bet\u00e1pl\u00e1l\u00e1si \u00e1ramer\u0151ss\u00e9g (\u00f6sszesen)"
             }
         }
     },

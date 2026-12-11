@@ -16,7 +16,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Phase mat gemoossenem Stroum"},
+            "installed_phase_count": {"name": "Installéiert Phasen"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Zuel vun de Phasen"
             },
             "calculated_current_l1": {
@@ -38,21 +41,30 @@
                 "name": "Berechente Stroum an d'Netz (gesamt)"
             },
             "instantaneous_current_total": {
-                "name": "Stroum (gesamt) (RMS)"
+                "name": "Stroum (gesamt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Stroum aus dem Netz (gesamt) (RMS)"
+                "name": "Stroum aus dem Netz (gesamt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Stroum an d'Netz (gesamt) (RMS)"
+                "name": "Stroum an d'Netz (gesamt)"
             },
             "instantaneous_current_l1": {
+                "name": "Stroum Phas L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Stroum Phas L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Stroum Phas L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Stroum Phas L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Stroum Phas L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Stroum Phas L3 (RMS)"
             }
         }

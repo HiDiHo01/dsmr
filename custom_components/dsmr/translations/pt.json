@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Fases com corrente medida"},
+            "installed_phase_count": {"name": "Fases instaladas"},
+            "supervision_current_total": {"name": "Corrente máxima por fase (Σ)"},
+      "electricity_phase_count": {
               "name": "Número de fases"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Consumo de energia fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Corrente fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Corrente fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Corrente fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Corrente fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Corrente fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Corrente fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Corrente calculada de inje\u00e7\u00e3o na rede (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corrente (total) (RMS)"
+                "name": "Corrente (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Corrente de consumo da rede (total) (RMS)"
+                "name": "Corrente de consumo da rede (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Corrente de inje\u00e7\u00e3o na rede (total) (RMS)"
+                "name": "Corrente de inje\u00e7\u00e3o na rede (total)"
             }
         }
     },

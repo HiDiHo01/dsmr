@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Mõõdetud vooluga faasid"},
+            "installed_phase_count": {"name": "Paigaldatud faasid"},
+            "supervision_current_total": {"name": "Maksimaalne vool faasi kohta (Σ)"},
+      "electricity_phase_count": {
               "name": "Faaside arv"
             },
             "actual_threshold_electricity": {
@@ -149,12 +152,21 @@
                 "name": "Energiatarbimine faas L3"
             },
             "instantaneous_current_l1": {
+                "name": "Vool faas L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Vool faas L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Vool faas L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Vool faas L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Vool faas L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Vool faas L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,13 +248,13 @@
                 "name": "Arvutatud v\u00f5rku antav vool (kokku)"
             },
             "instantaneous_current_total": {
-                "name": "Vool (kokku) (RMS)"
+                "name": "Vool (kokku)"
             },
             "instantaneous_current_import_total": {
-                "name": "Tarbimisvool (kokku) (RMS)"
+                "name": "Tarbimisvool (kokku)"
             },
             "instantaneous_current_export_total": {
-                "name": "V\u00f5rku antav vool (kokku) (RMS)"
+                "name": "V\u00f5rku antav vool (kokku)"
             }
         }
     },

@@ -42,7 +42,10 @@
     },
     "entity": {
         "sensor": {
-            "electricity_phase_count": {
+            "current_carrying_phase_count": {"name": "Φάσεις με μετρημένο ρεύμα"},
+            "installed_phase_count": {"name": "Εγκατεστημένες φάσεις"},
+            "supervision_current_total": {"name": "Μέγιστο ρεύμα ανά φάση (Σ)"},
+      "electricity_phase_count": {
               "name": "Αριθμός φάσεων"
             },
             "current_electricity_delivery": {
@@ -116,12 +119,21 @@
                 "name": "\u03a6\u03ac\u03c3\u03b7 \u03ba\u03b1\u03c4\u03b1\u03bd\u03ac\u03bb\u03c9\u03c3\u03b7\u03c2 \u03b9\u03c3\u03c7\u03cd\u03bf\u03c2 L3"
             },
             "instantaneous_current_l1": {
+                "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u03a4\u03c1\u03ad\u03c7\u03bf\u03c5\u03c3\u03b1 \u03c6\u03ac\u03c3\u03b7 L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -203,13 +215,13 @@
                 "name": "\u03a5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03c1\u03b5\u03cd\u03bc\u03b1 \u03ad\u03b3\u03c7\u03c5\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "instantaneous_current_total": {
-                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03b1\u03c0\u03bf\u03c1\u03c1\u03cc\u03c6\u03b7\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03b1\u03c0\u03bf\u03c1\u03c1\u03cc\u03c6\u03b7\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03ad\u03b3\u03c7\u03c5\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf) (RMS)"
+                "name": "\u03a1\u03b5\u03cd\u03bc\u03b1 \u03ad\u03b3\u03c7\u03c5\u03c3\u03b7\u03c2 (\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf)"
             }
         }
     },
