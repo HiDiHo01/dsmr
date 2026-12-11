@@ -46,28 +46,24 @@
                 "name": "D\u00f2ng \u0111i\u1ec7n t\u00ednh to\u00e1n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng)"
             },
             "instantaneous_current_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n (t\u1ed5ng)"
+                "name": "D\u00f2ng \u0111i\u1ec7n (t\u1ed5ng){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n l\u1ea5y t\u1eeb l\u01b0\u1edbi (t\u1ed5ng)"
+                "name": "D\u00f2ng \u0111i\u1ec7n l\u1ea5y t\u1eeb l\u01b0\u1edbi (t\u1ed5ng){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "D\u00f2ng \u0111i\u1ec7n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng)"
+                "name": "D\u00f2ng \u0111i\u1ec7n ph\u00e1t l\u00ean l\u01b0\u1edbi (t\u1ed5ng){measurement_type}"
             },
             "instantaneous_current_l1": {
-                "name": "D\u00f2ng \u0111i\u1ec7n pha L1"
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "D\u00f2ng \u0111i\u1ec7n pha L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "D\u00f2ng \u0111i\u1ec7n pha L2"
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "D\u00f2ng \u0111i\u1ec7n pha L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "D\u00f2ng \u0111i\u1ec7n pha L3"
+                "name": "D\u00f2ng \u0111i\u1ec7n pha L3{measurement_type}"
             },
             "instantaneous_current_l3_rms": {
                 "name": "D\u00f2ng \u0111i\u1ec7n pha L3 (RMS)"

@@ -107,7 +107,7 @@ power registers, the integration can create six optional calculated current
 sensors and three optional totals of native phase current. All are disabled by
 default and belong to the existing electricity meter. The existing L1/L2/L3
 current entity keys, IDs, native values and display precision are unchanged;
-A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. The scalar totals always have neutral names.
+A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. Qualified scalar totals use Σ RMS to indicate a sum of phase RMS values. Other totals use neutral names.
 The three new native-current totals are diagnostics. All nine new sensors
 suggest three display decimals; this affects presentation only. None of their
 native values is rounded.

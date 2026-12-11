@@ -91,28 +91,24 @@
                 "name": "Courant calcul\u00e9 inject\u00e9 dans le r\u00e9seau (total)"
             },
             "instantaneous_current_total": {
-                "name": "Courant (total)"
+                "name": "Courant (total){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Courant soutir\u00e9 du r\u00e9seau (total)"
+                "name": "Courant soutir\u00e9 du r\u00e9seau (total){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Courant inject\u00e9 dans le r\u00e9seau (total)"
+                "name": "Courant inject\u00e9 dans le r\u00e9seau (total){measurement_type}"
             },
             "instantaneous_current_l1": {
-                "name": "Courant de la phase L1"
+                "name": "Courant de la phase L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Courant de la phase L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Courant de la phase L2"
+                "name": "Courant de la phase L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Courant de la phase L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Courant de la phase L3"
+                "name": "Courant de la phase L3{measurement_type}"
             },
             "instantaneous_current_l3_rms": {
                 "name": "Courant de la phase L3 (RMS)"

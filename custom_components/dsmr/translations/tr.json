@@ -162,23 +162,17 @@
                 "name": "G\u00fc\u00e7 t\u00fcketimi faz\u0131 L3"
             },
             "instantaneous_current_l1": {
-                "name": "Ak\u0131m faz L1"
+                "name": "Ak\u0131m faz L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Ak\u0131m faz L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Ak\u0131m faz L2"
+                "name": "Ak\u0131m faz L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Ak\u0131m faz L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Ak\u0131m faz L3"
+                "name": "Ak\u0131m faz L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Ak\u0131m faz L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Anl\u0131k g\u00fc\u00e7 fakt\u00f6r\u00fc L1"
             },
@@ -258,13 +252,13 @@
                 "name": "Hesaplanan \u015febekeye verilen ak\u0131m (toplam)"
             },
             "instantaneous_current_total": {
-                "name": "Ak\u0131m (toplam)"
+                "name": "Ak\u0131m (toplam){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "\u015eebekeden \u00e7ekilen ak\u0131m (toplam)"
+                "name": "\u015eebekeden \u00e7ekilen ak\u0131m (toplam){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "\u015eebekeye verilen ak\u0131m (toplam)"
+                "name": "\u015eebekeye verilen ak\u0131m (toplam){measurement_type}"
             }
         }
     },
