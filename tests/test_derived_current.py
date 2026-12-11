@@ -837,7 +837,7 @@ def test_discovery_and_translation_coverage() -> None:
     """Reject unsupported versions and keep every maintained translation key."""
     telegram = _telegram()
     assert not list(
-        sensor_module.create_derived_current_entities(telegram, _entry("4"), "4")
+        sensor_module.create_derived_current_entities(SimpleNamespace(), _entry("4"), "4")
     )
     assert (
         len(
@@ -872,4 +872,17 @@ def test_current_sensor_names_are_localized() -> None:
             if path.stem not in {"en", "en-GB"}:
                 assert name != english[key]["name"], (path, key)
             if key in native_keys:
-                assert name.endswith("(RMS)"), (path, key)
+                assert "(RMS)" not in name, (path, key)
+                if key.startswith("instantaneous_current_l"):
+                    assert sensors[f"{key}_rms"]["name"].endswith("(RMS)")
+
+@pytest.mark.parametrize(("model_code", "suffix"), [("E0054", "_rms"), ("E9999", "")])
+def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -> None:
+    telegram = _telegram()
+    telegram.EQUIPMENT_IDENTIFIER = SimpleNamespace(value=(model_code + "0" * 12).encode().hex())
+    key = "instantaneous_current_l1"
+    description = next(d for d in sensor_module.SENSORS if d.key == key)
+    entity = sensor_module.DSMREntity(description, _entry(), telegram, SensorDeviceClass.CURRENT, "A")
+    assert entity.translation_key == key + suffix
+    assert entity.unique_id == "test-meter_" + key
+    assert entity.native_value == 3

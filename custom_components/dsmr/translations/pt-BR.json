@@ -139,12 +139,21 @@
                 "name": "Consumo de energia fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Fase atual L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Fase atual L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Fase atual L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Fase atual L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Fase atual L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Fase atual L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -223,13 +232,13 @@
                 "name": "Corrente calculada de exporta\u00e7\u00e3o (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corrente (total) (RMS)"
+                "name": "Corrente (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Corrente de importa\u00e7\u00e3o (total) (RMS)"
+                "name": "Corrente de importa\u00e7\u00e3o (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Corrente de exporta\u00e7\u00e3o (total) (RMS)"
+                "name": "Corrente de exporta\u00e7\u00e3o (total)"
             }
         }
     },

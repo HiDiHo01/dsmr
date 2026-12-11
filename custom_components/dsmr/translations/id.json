@@ -95,12 +95,21 @@
                 "name": "Fase konsumsi daya L3"
             },
             "instantaneous_current_l1": {
+                "name": "Fase saat ini L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Fase saat ini L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Fase saat ini L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Fase saat ini L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Fase saat ini L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Fase saat ini L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
@@ -164,13 +173,13 @@
                 "name": "Arus ekspor terhitung (total)"
             },
             "instantaneous_current_total": {
-                "name": "Arus (total) (RMS)"
+                "name": "Arus (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Arus impor (total) (RMS)"
+                "name": "Arus impor (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Arus ekspor (total) (RMS)"
+                "name": "Arus ekspor (total)"
             }
         }
     },

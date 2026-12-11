@@ -83,21 +83,30 @@
                 "name": "Sruth easp\u00f3rt\u00e1la r\u00edofa (ioml\u00e1n)"
             },
             "instantaneous_current_total": {
-                "name": "Sruth (ioml\u00e1n) (RMS)"
+                "name": "Sruth (ioml\u00e1n)"
             },
             "instantaneous_current_import_total": {
-                "name": "Sruth iomp\u00f3rt\u00e1la (ioml\u00e1n) (RMS)"
+                "name": "Sruth iomp\u00f3rt\u00e1la (ioml\u00e1n)"
             },
             "instantaneous_current_export_total": {
-                "name": "Sruth easp\u00f3rt\u00e1la (ioml\u00e1n) (RMS)"
+                "name": "Sruth easp\u00f3rt\u00e1la (ioml\u00e1n)"
             },
             "instantaneous_current_l1": {
+                "name": "Sruth ch\u00e9im L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Sruth ch\u00e9im L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Sruth ch\u00e9im L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Sruth ch\u00e9im L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Sruth ch\u00e9im L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Sruth ch\u00e9im L3 (RMS)"
             }
         }

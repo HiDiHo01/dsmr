@@ -102,12 +102,12 @@ measurements.
 
 ### Phase current and derived totals
 
-On DSMR `5` telegrams containing the phase voltage, current and directional
+On compatible telegrams containing the phase voltage, current and directional
 power registers, the integration can create six optional calculated current
 sensors and three optional totals of native phase current. All are disabled by
 default and belong to the existing electricity meter. The existing L1/L2/L3
 current entity keys, IDs, native values and display precision are unchanged;
-their translated names now include `(RMS)` to distinguish them from estimates.
+only a verified Dutch E0054/AM550-TD2.04 uses the localized RMS phase name. Unknown models use neutral phase names. The scalar totals always have neutral names.
 The three new native-current totals are diagnostics. All nine new sensors
 suggest three display decimals; this affects presentation only. None of their
 native values is rounded.
@@ -159,7 +159,7 @@ also notes that an AM550-T can have fewer than three phases connected. The
 [Dutch P1 companion standard](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf)
 labels the native registers instantaneous current but does not mandate the
 measurement algorithm for every supported meter. Thus `(RMS)` follows the
-documented AM550 behavior, and must be checked against other meter models.
+verified AM550-E/T measurement semantics in manual §§7.2, 7.5.4 and 8.3.1.2. A protocol version alone supplies no model evidence. Belgian wiring and disabled channels prevent generic per-phase P/U or total calculations without a verified profile.
 Reported current can have only whole-ampere resolution. A calculated current
 uses active power and assumes unity power factor; it is **not** a measurement
 of RMS current. Scalar totals are not neutral current, a single conductor's

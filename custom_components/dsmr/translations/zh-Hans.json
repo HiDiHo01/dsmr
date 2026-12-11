@@ -146,12 +146,21 @@
                 "name": "\u7528\u7535 - \u76f8\u4f4d L3"
             },
             "instantaneous_current_l1": {
+                "name": "\u7535\u6d41 - \u76f8\u4f4d L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u7535\u6d41 - \u76f8\u4f4d L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u7535\u6d41 - \u76f8\u4f4d L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u7535\u6d41 - \u76f8\u4f4d L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u7535\u6d41 - \u76f8\u4f4d L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u7535\u6d41 - \u76f8\u4f4d L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -233,13 +242,13 @@
                 "name": "\u8ba1\u7b97\u9988\u7f51\u7535\u6d41\uff08\u603b\u8ba1\uff09"
             },
             "instantaneous_current_total": {
-                "name": "\u7535\u6d41\uff08\u603b\u8ba1\uff09 (RMS)"
+                "name": "\u7535\u6d41\uff08\u603b\u8ba1\uff09"
             },
             "instantaneous_current_import_total": {
-                "name": "\u53d6\u7535\u7535\u6d41\uff08\u603b\u8ba1\uff09 (RMS)"
+                "name": "\u53d6\u7535\u7535\u6d41\uff08\u603b\u8ba1\uff09"
             },
             "instantaneous_current_export_total": {
-                "name": "\u9988\u7f51\u7535\u6d41\uff08\u603b\u8ba1\uff09 (RMS)"
+                "name": "\u9988\u7f51\u7535\u6d41\uff08\u603b\u8ba1\uff09"
             }
         }
     },

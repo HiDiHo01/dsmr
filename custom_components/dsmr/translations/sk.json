@@ -146,12 +146,21 @@
                 "name": "Spotreba energie f\u00e1za L3"
             },
             "instantaneous_current_l1": {
+                "name": "Pr\u00fad f\u00e1za L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Pr\u00fad f\u00e1za L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Pr\u00fad f\u00e1za L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Pr\u00fad f\u00e1za L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Pr\u00fad f\u00e1za L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Pr\u00fad f\u00e1za L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -233,13 +242,13 @@
                 "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
             },
             "instantaneous_current_total": {
-                "name": "Pr\u00fad (celkom) (RMS)"
+                "name": "Pr\u00fad (celkom)"
             },
             "instantaneous_current_import_total": {
-                "name": "Odberov\u00fd pr\u00fad (celkom) (RMS)"
+                "name": "Odberov\u00fd pr\u00fad (celkom)"
             },
             "instantaneous_current_export_total": {
-                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom) (RMS)"
+                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
             }
         }
     },

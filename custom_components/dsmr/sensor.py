@@ -7,7 +7,7 @@ import math
 from asyncio import CancelledError
 from collections.abc import Callable, Generator, Iterable
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import timedelta
 from enum import IntEnum
 from functools import partial
@@ -106,11 +106,8 @@ ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
 }
 ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
 
-# The P1 5.0.2 companion standard defines all three voltage, current and
-# directional active-power registers. Other configured variants need their own
-# topology and direction contracts before these derived entities are enabled.
-DERIVED_CURRENT_VERSION = "5"
 CURRENT_PHASES = (1, 2, 3)
+NATIVE_PHASE_KEYS = frozenset(f"instantaneous_current_l{i}" for i in CURRENT_PHASES)
 CALCULATED_CURRENT_KEYS = frozenset(
     {f"calculated_current_l{phase}" for phase in CURRENT_PHASES}
     | {
@@ -675,7 +672,6 @@ def _derived_current_description(
         key=key,
         translation_key=key,
         obis_reference="",
-        dsmr_versions={DERIVED_CURRENT_VERSION},
         device_class=SensorDeviceClass.CURRENT,
         state_class=SensorStateClass.MEASUREMENT,
         entity_registry_enabled_default=False,
@@ -1135,7 +1131,9 @@ def create_derived_current_entities(
     topology: _CurrentTopology | None = None,
 ) -> Generator[DSMRDerivedCurrentSensor]:
     """Discover current sensors only when all their required objects exist."""
-    if dsmr_version != DERIVED_CURRENT_VERSION:
+    # Belgian 3×230 V meters can suppress individual registers or use an
+    # Aron connection. The parser does not expose a verified wiring profile.
+    if dsmr_version == "5B":
         return
     if topology is None:
         current_topology = _CurrentTopology()
@@ -1220,6 +1218,15 @@ async def async_setup_entry(
     add_entities_handler = async_dispatcher_connect(
         hass, EVENT_FIRST_TELEGRAM.format(entry.entry_id), init_async_add_entities
     )
+    @callback
+    def cancel_pending_discovery() -> None:
+        """Remove the first-telegram subscription even when unloaded before discovery."""
+        nonlocal add_entities_handler
+        if add_entities_handler is not None:
+            add_entities_handler()
+            add_entities_handler = None
+
+    entry.async_on_unload(cancel_pending_discovery)
     min_time_between_updates = timedelta(
         seconds=entry.options.get(CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE)
     )
@@ -1228,8 +1235,7 @@ async def async_setup_entry(
     def _apply_telegram(telegram: Telegram | None) -> None:
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
-        if dsmr_version == DERIVED_CURRENT_VERSION:
-            current_topology.update(telegram)
+        current_topology.update(telegram)
         # Make all device entities aware of new telegram
         for entity in entities:
             entity.update_data(telegram)
@@ -1388,8 +1394,7 @@ async def async_setup_entry(
 
     @callback
     def _async_stop(_: Event) -> None:
-        if add_entities_handler is not None:
-            add_entities_handler()
+        cancel_pending_discovery()
         task.cancel()
 
     # Make sure task is cancelled on shutdown (or tests complete)
@@ -1454,6 +1459,12 @@ class DSMREntity(SensorEntity):
         mbus_id: int = 0,
     ) -> None:
         """Initialize entity."""
+        if entity_description.key in NATIVE_PHASE_KEYS and entry.data[CONF_DSMR_VERSION] in _DUTCH_DSMR_VERSIONS:
+            meter = identify_electricity_meter(telegram)
+            if meter is not None and meter.model == "AM550-TD2.04":
+                entity_description = replace(
+                    entity_description, translation_key=f"{entity_description.key}_rms"
+                )
         self.entity_description = entity_description
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = native_unit_of_measurement
