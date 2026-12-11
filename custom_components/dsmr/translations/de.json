@@ -185,23 +185,17 @@
                 "name": "Bezugsleistung L3"
             },
             "instantaneous_current_l1": {
-                "name": "Stromst\u00e4rke Phase L1"
+                "name": "Stromst\u00e4rke Phase L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Stromst\u00e4rke Phase L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Stromst\u00e4rke Phase L2"
+                "name": "Stromst\u00e4rke Phase L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Stromst\u00e4rke Phase L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Stromst\u00e4rke Phase L3"
+                "name": "Stromst\u00e4rke Phase L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Stromst\u00e4rke Phase L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Aktueller Leistungsfaktor L1"
             },
@@ -281,13 +275,13 @@
                 "name": "Berechnete Einspeisestromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_total": {
-                "name": "Stromst\u00e4rke (gesamt)"
+                "name": "Stromst\u00e4rke (gesamt){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Bezugsstromst\u00e4rke (gesamt)"
+                "name": "Bezugsstromst\u00e4rke (gesamt){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Einspeisestromst\u00e4rke (gesamt)"
+                "name": "Einspeisestromst\u00e4rke (gesamt){measurement_type}"
             }
         }
     },

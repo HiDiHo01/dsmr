@@ -178,23 +178,17 @@
                 "name": "Power consumption phase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Current phase L1"
+                "name": "Current phase L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Current phase L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Current phase L2"
+                "name": "Current phase L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Current phase L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Current phase L3"
+                "name": "Current phase L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Current phase L3 (RMS)"
-            },
+
             "instantaneous_power_factor_l1": {
                 "name": "Instantaneous power factor L1"
             },
@@ -274,13 +268,13 @@
                 "name": "Calculated export current (total)"
             },
             "instantaneous_current_total": {
-                "name": "Current (total)"
+                "name": "Current (total){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Import current (total)"
+                "name": "Import current (total){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Export current (total)"
+                "name": "Export current (total){measurement_type}"
             }
         }
     },

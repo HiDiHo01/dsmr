@@ -79,28 +79,24 @@
                 "name": "Berechente Stroum an d'Netz (gesamt)"
             },
             "instantaneous_current_total": {
-                "name": "Stroum (gesamt)"
+                "name": "Stroum (gesamt){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Stroum aus dem Netz (gesamt)"
+                "name": "Stroum aus dem Netz (gesamt){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Stroum an d'Netz (gesamt)"
+                "name": "Stroum an d'Netz (gesamt){measurement_type}"
             },
             "instantaneous_current_l1": {
-                "name": "Stroum Phas L1"
+                "name": "Stroum Phas L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Stroum Phas L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Stroum Phas L2"
+                "name": "Stroum Phas L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Stroum Phas L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Stroum Phas L3"
+                "name": "Stroum Phas L3{measurement_type}"
             },
             "instantaneous_current_l3_rms": {
                 "name": "Stroum Phas L3 (RMS)"

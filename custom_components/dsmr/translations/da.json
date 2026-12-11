@@ -112,23 +112,17 @@
                 "name": "Str\u00f8mforbrug fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Str\u00f8m fase L1"
+                "name": "Str\u00f8m fase L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "Str\u00f8m fase L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "Str\u00f8m fase L2"
+                "name": "Str\u00f8m fase L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "Str\u00f8m fase L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "Str\u00f8m fase L3"
+                "name": "Str\u00f8m fase L3{measurement_type}"
             },
-            "instantaneous_current_l3_rms": {
-                "name": "Str\u00f8m fase L3 (RMS)"
-            },
+
             "instantaneous_voltage_l1": {
                 "name": "Sp\u00e6nding fase L1"
             },
@@ -157,13 +151,13 @@
                 "name": "Beregnet str\u00f8m til elnettet (total)"
             },
             "instantaneous_current_total": {
-                "name": "Str\u00f8m (total)"
+                "name": "Str\u00f8m (total){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "Str\u00f8m fra elnettet (total)"
+                "name": "Str\u00f8m fra elnettet (total){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "Str\u00f8m til elnettet (total)"
+                "name": "Str\u00f8m til elnettet (total){measurement_type}"
             }
         }
     },
