@@ -12,22 +12,16 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
-from .connection import (
-    ACTIVATION,
-    HYSTERESIS,
-    PhaseSample,
-    overall,
-    pre_warning,
-    thresholds,
-    total_limit,
-)
 from .const import (
     CONF_SERIAL_ID,
     DEVICE_NAME_ELECTRICITY,
     DOMAIN,
     EVENT_TELEGRAM,
 )
-from .sensor import _current_sum, phase_samples
+from .phase_monitoring import PhaseSample, overall, phase_samples
+from .pre_warning import ACTIVATION, HYSTERESIS, phase_load, pre_warning, thresholds
+from .sensor import _current_sum
+from .supervision_total import total_limit
 
 
 async def async_setup_entry(
@@ -38,9 +32,6 @@ async def async_setup_entry(
     """Subscribe to the existing reader and replay its most recent snapshot."""
     entities = []
     discovered: set[int] = set()
-    settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
-    early = []
-    previous: dict[int, bool | None] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
@@ -51,17 +42,8 @@ async def async_setup_entry(
         if additions and not entities:
             additions.append(CurrentWarning(entry, None))
         entities.extend(additions)
-        extra = [PreWarning(entry, i) for i in new]
-        if extra and not early:
-            extra.append(PreWarning(entry, None))
-        early.extend(extra)
-        additions.extend(extra)
         if additions:
             async_add_entities(additions)
-        for phase, sample in samples.items():
-            previous[phase] = pre_warning(sample.load, previous.get(phase), *settings) if settings else None
-        for entity in early:
-            entity._update_warning(samples, previous, settings)
         for entity in entities:
             entity.update_samples(samples)
 
@@ -69,16 +51,18 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
     update(entry.runtime_data.telegram)
+    _setup_pre_warnings(hass, entry, async_add_entities)
 
 
 class CurrentWarning(BinarySensorEntity):
     """An independent phase or overall overload indication."""
 
-    _key = "current_limit_exceeded"
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
     _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    _key = "current_limit_exceeded"
 
     def __init__(self, entry: DsmrConfigEntry, phase: int | None) -> None:
         self.phase = phase
@@ -126,6 +110,34 @@ class CurrentWarning(BinarySensorEntity):
         if self.hass is not None:
             self.async_write_ha_state()
 
+
+def _setup_pre_warnings(hass: HomeAssistant, entry: DsmrConfigEntry, add: AddConfigEntryEntitiesCallback) -> None:
+    """Reset latches on missing inputs; add entities only after demonstrated supervision."""
+    settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
+    previous: dict[int, bool | None] = {}
+    entities: dict[int | None, PreWarning] = {}
+
+    @callback
+    def update(telegram: Telegram | None) -> None:
+        samples = phase_samples(entry, telegram)
+        additions = []
+        for phase, sample in samples.items():
+            previous[phase] = pre_warning(phase_load(sample), previous.get(phase), *settings) if settings else None
+            if sample.limit is not None and phase not in entities:
+                entities[phase] = PreWarning(entry, phase)
+                additions.append(entities[phase])
+        if additions and None not in entities:
+            entities[None] = PreWarning(entry, None)
+            additions.append(entities[None])
+        for entity in entities.values():
+            entity._update_warning(samples, previous, settings)
+        if additions:
+            add(additions)
+
+    entry.async_on_unload(async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update))
+    update(entry.runtime_data.telegram)
+
+
 class PreWarning(CurrentWarning):
     """Report the independently latched warning state of an installed phase."""
 
@@ -142,7 +154,7 @@ class PreWarning(CurrentWarning):
         }
         if self.phase is not None:
             sample = samples[self.phase]
-            attributes.update(current=sample.current, current_limit=sample.limit, load=sample.load)
+            attributes.update(current=sample.current, current_limit=sample.limit, load=phase_load(sample))
         self._attr_extra_state_attributes = attributes
         if self.hass is not None:
             self.async_write_ha_state()

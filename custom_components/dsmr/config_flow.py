@@ -28,7 +28,6 @@ from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PROTOCOL, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
-from .connection import ACTIVATION, HYSTERESIS, thresholds
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -41,6 +40,7 @@ from .const import (
     LOGGER,
     RFXTRX_DSMR_PROTOCOL,
 )
+from .pre_warning import ACTIVATION, HYSTERESIS, thresholds
 
 CONF_MANUAL_PATH = "Enter Manually"
 
