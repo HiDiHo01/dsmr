@@ -896,3 +896,17 @@ def test_phase_count(voltages: tuple, count: int | None) -> None:
     assert sensor.available == (count is not None)
     sensor.update_data(None)
     assert not sensor.available
+
+def test_phase_count_publishes_missing_l1(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A missing primary register must publish unavailable to Home Assistant."""
+    entity = sensor_module.DSMRPhaseCountSensor(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), _telegram(), None, None
+    )
+    entity.hass = MagicMock()
+    writes = []
+    monkeypatch.setattr(entity, "async_write_ha_state", lambda: writes.append(entity.native_value))
+    telegram = _telegram()
+    del telegram.INSTANTANEOUS_VOLTAGE_L1
+    entity.update_data(telegram)
+    entity.update_data(_telegram())
+    assert writes == [None, 3]

@@ -1170,6 +1170,7 @@ async def async_setup_entry(
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     force_next_telegram = False
+    voltage_seen = False
     phase_count: DSMRPhaseCountSensor | None = None
     current_topology = _CurrentTopology()
     add_entities_handler: Callable[[], None] | None
@@ -1177,10 +1178,7 @@ async def async_setup_entry(
     def discover_phase_count(telegram: Telegram) -> list[DSMRPhaseCountSensor]:
         """Discover the diagnostic once any phase voltage register is reported."""
         nonlocal phase_count
-        if phase_count is not None or not any(
-            get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{phase}") is not None
-            for phase in CURRENT_PHASES
-        ):
+        if phase_count is not None or not voltage_seen:
             return []
         phase_count = DSMRPhaseCountSensor(
             PHASE_COUNT_DESCRIPTION, entry, telegram, None, None
@@ -1284,8 +1282,13 @@ async def async_setup_entry(
     @callback
     def update_entities_telegram(telegram: Telegram | None) -> None:
         """Refresh entities; disconnects and reconnects bypass the throttle."""
-        nonlocal force_next_telegram
+        nonlocal force_next_telegram, voltage_seen
         if telegram:
+            if not voltage_seen:
+                voltage_seen = any(
+                    get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{i}") is not None
+                    for i in CURRENT_PHASES
+                )
             _update_throttled(telegram, no_throttle=force_next_telegram)
             force_next_telegram = False
         else:
@@ -1455,6 +1458,7 @@ class DSMRVersionSensor(SensorEntity):
 class DSMREntity(SensorEntity):
     """Entity reading values from DSMR telegram."""
 
+    _publish_every_telegram = False
     entity_description: DSMRSensorEntityDescription
     _attr_has_entity_name = True
     _attr_should_poll = False
@@ -1654,6 +1658,7 @@ class DSMREntity(SensorEntity):
         if self.hass and (
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
+            or self._publish_every_telegram
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
@@ -1861,6 +1866,8 @@ PHASE_COUNT_DESCRIPTION = DSMRSensorEntityDescription(
 
 class DSMRPhaseCountSensor(DSMREntity):
     """Count energized phases in a complete voltage report."""
+
+    _publish_every_telegram = True
 
     @property
     def native_value(self) -> int | None:
