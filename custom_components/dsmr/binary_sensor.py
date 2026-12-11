@@ -13,40 +13,23 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
 from .connection import (
+    ACTIVATION,
+    HYSTERESIS,
     INSTALLED_PHASES,
-    MANUAL_LIMIT,
     PhaseSample,
     installed_phases,
     overall,
-    phase_limit,
+    pre_warning,
+    thresholds,
     total_limit,
 )
 from .const import (
-    CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     DEVICE_NAME_ELECTRICITY,
     DOMAIN,
     EVENT_TELEGRAM,
 )
-from .sensor import _current_sum, _native_phase_current
-
-
-def phase_samples(
-    entry: DsmrConfigEntry, telegram: Telegram | None
-) -> dict[int, PhaseSample]:
-    """Build one snapshot for every configured phase, including unknown readings."""
-    return {
-        i: PhaseSample(
-            _native_phase_current(telegram, i),
-            *phase_limit(
-                telegram,
-                entry.data[CONF_DSMR_VERSION],
-                entry.options.get(MANUAL_LIMIT),
-                i,
-            ),
-        )
-        for i in installed_phases(entry.options.get(INSTALLED_PHASES))
-    }
+from .sensor import _current_sum, phase_samples
 
 
 async def async_setup_entry(
@@ -58,9 +41,17 @@ async def async_setup_entry(
     phases = installed_phases(entry.options.get(INSTALLED_PHASES))
     entities = [CurrentWarning(entry, phase) for phase in (*phases, None)]
 
+    settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
+    early = [PreWarning(entry, phase) for phase in (*phases, None)]
+    previous: dict[int, bool | None] = {}
+
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
+        for phase, sample in samples.items():
+            previous[phase] = pre_warning(sample.load, previous.get(phase), *settings) if settings else None
+        for entity in early:
+            entity.update_warning(samples, previous, settings)
         for entity in entities:
             entity.update_samples(samples)
 
@@ -68,12 +59,13 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
     update(entry.runtime_data.telegram)
-    async_add_entities(entities)
+    async_add_entities([*entities, *early])
 
 
 class CurrentWarning(BinarySensorEntity):
     """An independent phase or overall overload indication."""
 
+    _key = "current_limit_exceeded"
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
@@ -82,7 +74,7 @@ class CurrentWarning(BinarySensorEntity):
     def __init__(self, entry: DsmrConfigEntry, phase: int | None) -> None:
         self.phase = phase
         suffix = "" if phase is None else f"_l{phase}"
-        self._attr_translation_key = f"current_limit_exceeded{suffix}"
+        self._attr_translation_key = f"{self._key}{suffix}"
         serial = entry.data.get(CONF_SERIAL_ID) or entry.entry_id
         self._attr_unique_id = f"{serial}_{self._attr_translation_key}"
         self._attr_device_info = DeviceInfo(
@@ -124,5 +116,26 @@ class CurrentWarning(BinarySensorEntity):
                 "phase_limits": {f"L{i}": s.limit for i, s in samples.items()},
             }
         self._attr_available = self._attr_is_on is not None
+        if self.hass is not None:
+            self.async_write_ha_state()
+
+class PreWarning(CurrentWarning):
+    """Report the independently latched warning state of an installed phase."""
+
+    _key = "current_limit_pre_warning"
+
+    @callback
+    def update_warning(self, samples: dict[int, PhaseSample], states: dict[int, bool | None],
+                       settings: tuple[float, float] | None) -> None:
+        self._attr_is_on = overall(list(states.values())) if self.phase is None else states[self.phase]
+        self._attr_available = self._attr_is_on is not None
+        attributes = {
+            "activation_threshold": settings[0] if settings else None,
+            "reset_threshold": settings[0] - settings[1] if settings else None,
+        }
+        if self.phase is not None:
+            sample = samples[self.phase]
+            attributes.update(current=sample.current, current_limit=sample.limit, load=sample.load)
+        self._attr_extra_state_attributes = attributes
         if self.hass is not None:
             self.async_write_ha_state()

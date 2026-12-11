@@ -334,3 +334,4 @@ The electricity meter can also report its [number of energized phases](docs/sens
 Connection limits can use meter supervision thresholds or a [configured per-phase fallback](docs/sensors.md#maximum-current-per-phase).
 Set the installed phase count in options to enable the aggregate current limit.
 Independent RMS overload warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
+At 20 A on a 25 A phase the default [pre-warning](docs/sensors.md#phase-load-and-pre-warnings) activates at 80% with 5 A theoretical headroom.

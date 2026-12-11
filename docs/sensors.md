@@ -251,3 +251,9 @@ actions:
     data:
       message: A measured current exceeds the configured limit.
 ```
+
+## Phase load and pre-warnings
+
+Load is the measured RMS current divided by its phase limit, as a percentage. Available current is the nonnegative difference in amperes. For 26 A on a 25 A phase these read 104% and 0 A. Highest-loaded phase compares unrounded percentages across all installed phases and chooses the first in L1–L3 order on a tie. Missing data makes that comparison unavailable.
+
+Pre-warnings activate at 80% by default and clear strictly below 75%. Configure activation and hysteresis (percentage points) in options. Unknown samples and connection loss reset the affected latch. An overall warning reflects any confirmed active phase. Attributes include activation and reset percentages, and phase warnings include current, limit and load. For a delay, use a Home Assistant state trigger with `for:`. Coarse or delayed measurements cannot guarantee safe additional EV or battery load.

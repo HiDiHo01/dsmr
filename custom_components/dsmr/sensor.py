@@ -56,6 +56,7 @@ from . import DsmrConfigEntry
 from .connection import (
     INSTALLED_PHASES,
     MANUAL_LIMIT,
+    PhaseSample,
     installed_phases,
     phase_limit,
     total_limit,
@@ -1206,6 +1207,7 @@ async def async_setup_entry(
         entities.append(DSMRTotalLimitSensor(
             TOTAL_LIMIT_DESCRIPTION, entry, telegram, SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE
         ))
+        entities.extend(create_load_entities(entry, telegram))
         entities.extend(create_limit_entities(entry, telegram))
         entities.extend(discover_phase_count(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
@@ -1668,6 +1670,7 @@ class DSMREntity(SensorEntity):
         if self.hass and (
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
+            or getattr(self, "_publish_every_telegram", False)
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
@@ -1969,3 +1972,68 @@ class DSMRTotalLimitSensor(DSMREntity):
             "phase_limits": {k: v for k, (v, _) in limits.items()},
             "limit_sources": {k: source for k, (_, source) in limits.items()},
         }
+
+
+def phase_samples(
+    entry: DsmrConfigEntry, telegram: Telegram | None
+) -> dict[int, PhaseSample]:
+    """Build one snapshot for every configured phase, including unknown readings."""
+    return {
+        i: PhaseSample(
+            _native_phase_current(telegram, i),
+            *phase_limit(
+                telegram,
+                entry.data[CONF_DSMR_VERSION],
+                entry.options.get(MANUAL_LIMIT),
+                i,
+            ),
+        )
+        for i in installed_phases(entry.options.get(INSTALLED_PHASES))
+    }
+
+
+
+def create_load_entities(entry: DsmrConfigEntry, telegram: Telegram) -> list[DSMREntity]:
+    """Create load diagnostics for the configured installation."""
+    phases = installed_phases(entry.options.get(INSTALLED_PHASES))
+    result = []
+    for phase in phases:
+        for prefix, unit, device_class, precision in (
+            ("phase_load", "%", None, 1),
+            ("available_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, 3),
+        ):
+            key = f"{prefix}_l{phase}"
+            description = DSMRSensorEntityDescription(
+                key=key, translation_key=key, obis_reference="", device_class=device_class,
+                entity_category=EntityCategory.DIAGNOSTIC, state_class=SensorStateClass.MEASUREMENT,
+                suggested_display_precision=precision,
+            )
+            result.append(DSMRLoadSensor(description, entry, telegram, device_class, unit))
+    key = "highest_loaded_phase"
+    description = DSMRSensorEntityDescription(
+        key=key, translation_key=key, obis_reference="", device_class=SensorDeviceClass.ENUM,
+        entity_category=EntityCategory.DIAGNOSTIC, options=["L1", "L2", "L3"],
+    )
+    result.append(DSMRLoadSensor(description, entry, telegram, SensorDeviceClass.ENUM, None))
+    return result
+
+
+class DSMRLoadSensor(DSMREntity):
+    """Expose unrounded current headroom and relative load."""
+    _publish_every_telegram = True
+
+    @property
+    def native_value(self) -> str | float | None:
+        samples = phase_samples(self._entry, self.telegram)
+        key = self.entity_description.key
+        if key == "highest_loaded_phase":
+            loads = {phase: sample.load for phase, sample in samples.items()}
+            if not loads or None in loads.values():
+                return None
+            return f"L{max(loads, key=loads.get)}"
+        sample = samples[int(key[-1])]
+        return sample.load if key.startswith("phase_load_") else sample.headroom
+
+    @property
+    def available(self) -> bool:
+        return self.native_value is not None

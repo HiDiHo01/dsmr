@@ -29,10 +29,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
 from .connection import (
+    ACTIVATION,
+    HYSTERESIS,
     INSTALLED_PHASES,
     MANUAL_LIMIT,
     installed_phases,
     positive_number,
+    thresholds,
 )
 from .const import (
     CONF_DSMR_VERSION,
@@ -348,6 +351,11 @@ class DSMROptionFlowHandler(OptionsFlow):
                     errors[MANUAL_LIMIT] = "invalid_limit"
                 else:
                     data[MANUAL_LIMIT] = value
+            warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
+            if warning_settings is None:
+                errors[HYSTERESIS] = "invalid_thresholds"
+            else:
+                data[ACTIVATION], data[HYSTERESIS] = warning_settings
             if not errors:
                 return self.async_create_entry(title="", data=data)
 
@@ -356,6 +364,8 @@ class DSMROptionFlowHandler(OptionsFlow):
             errors=errors,
             data_schema=vol.Schema(
                 {
+                    vol.Required(ACTIVATION, default=str(self.config_entry.options.get(ACTIVATION, 80))): str,
+                    vol.Required(HYSTERESIS, default=str(self.config_entry.options.get(HYSTERESIS, 5))): str,
                     vol.Optional(
                         INSTALLED_PHASES,
                         description={"suggested_value": self.config_entry.options.get(INSTALLED_PHASES)},
