@@ -44,7 +44,6 @@
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Maximum current per phase (A)",
                     "time_between_update": "Temps minimum entre les mises \u00e0 jour des entit\u00e9s"
                 },
                 "title": "Options DSMR"

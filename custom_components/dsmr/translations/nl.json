@@ -254,12 +254,9 @@
         }
     },
     "options": {
-    "error": {"invalid_phase_count": "Kies 1, 2 of 3.", "invalid_limit": "Voer een positief, eindig getal in."},
         "step": {
             "init": {
                 "data": {
-                    "max_current_per_phase": "Maximale stroom per fase (A)",
-                    "installed_phase_count": "Aantal geïnstalleerde fasen (vanaf L1)",
                     "time_between_update": "Minimumtijd tussen entiteitsupdates [s]"
                 },
                 "title": "DSMR-opties"
