@@ -157,3 +157,9 @@ do not use this electricity meter mapping.
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
+
+### Identification fields available to the integration
+
+For Dutch DSMR 2.2, 4 and 5, the complete validated ASCII equipment number can populate the electricity device serial even when the type code is unknown. The existing protocol-model fallback and verified registry metadata are preserved. The E0054 mapping remains the only physical model mapping.
+
+The parser's P1_MESSAGE_HEADER object carries a protocol version. Its public Telegram and MbusDevice register mappings do not expose structured manufacturer or model fields for the P1 identification line or the supported gas, heat and water channels. Medium, channel and equipment numbers do not establish a model. Extending direct identification requires an upstream parser interface with documented field semantics and synthetic fixtures for each supported format. Track this dependency in issue #15.

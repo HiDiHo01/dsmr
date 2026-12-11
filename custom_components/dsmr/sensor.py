@@ -1197,13 +1197,15 @@ class DSMREntity(SensorEntity):
     def _build_device_info(self) -> DeviceInfo:
         """Build meter metadata without changing its registry identifier."""
         if self._identified_meter is not None:
-            return DeviceInfo(
+            info = DeviceInfo(
                 identifiers={(DOMAIN, self._device_serial)},
                 name=self._device_name,
-                manufacturer=self._identified_meter.manufacturer,
-                model=self._identified_meter.model,
+                model=self._identified_meter.model or self._device_model,
                 serial_number=self._identified_meter.equipment_identifier,
             )
+            if self._identified_meter.manufacturer is not None:
+                info["manufacturer"] = self._identified_meter.manufacturer
+            return info
         if self._device_model is not None:
             return DeviceInfo(
                 identifiers={(DOMAIN, self._device_serial)},
@@ -1227,6 +1229,13 @@ class DSMREntity(SensorEntity):
 
         candidate = self._identified_meter
         if candidate is not None:
+            if candidate.model is None and existing.serial_number in (None, candidate.equipment_identifier):
+                info = dict(self._attr_device_info)
+                if existing.manufacturer:
+                    info["manufacturer"] = existing.manufacturer
+                if existing.model and not existing.model.startswith("DSMR "):
+                    info["model"] = existing.model
+                return DeviceInfo(**info)
             conflicts = (
                 (existing.manufacturer not in (None, candidate.manufacturer))
                 or (

@@ -177,7 +177,6 @@ def test_non_dutch_variants_do_not_use_the_mapping(dsmr_version: str) -> None:
         (b"\xff" * 17).hex(),
         ("E0054" + "0" * 11).encode().hex(),
         ("E0054" + "0" * 11 + "X").encode().hex(),
-        ("E9999" + "0" * 12).encode().hex(),
         ("A0054" + "0" * 12).encode().hex(),
         123,
     ],
@@ -470,3 +469,19 @@ def test_mbus_migration_uses_entry_scoped_lookup(
         {"identifier": ("dsmr", entry.entry_id), "config_entry_id": entry.entry_id},
     ]
     registry.async_get_device.assert_not_called()
+
+def test_unknown_dutch_meter_exposes_serial_independently(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A validated unknown type supplies a serial without guessing a model."""
+    number = "E9999" + "0" * 12
+    telegram = _telegram(number.encode("ascii").hex())
+    sensor = _electricity_sensor(_telegram())
+    sensor.update_data(telegram)
+    assert sensor.device_info["serial_number"] == number
+    assert "manufacturer" not in sensor.device_info
+    assert sensor.device_info["model"].startswith("DSMR 5 ")
+    registry = _DeviceRegistry(model="Previously verified", manufacturer="Example")
+    sensor.hass = object()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    assert sensor.device_info["model"] == "Previously verified"
+    assert sensor.device_info["manufacturer"] == "Example"
+    assert sensor.device_info["serial_number"] == number

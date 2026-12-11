@@ -316,3 +316,4 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 - [DSMR parser](https://github.com/ndokter/dsmr_parser)
 - [Home Assistant](https://www.home-assistant.io/)
 - [Home Assistant Energy Dashboard](https://www.home-assistant.io/docs/energy/)
+Validated Dutch equipment serials can identify electricity devices even when their physical model is unknown. See [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
