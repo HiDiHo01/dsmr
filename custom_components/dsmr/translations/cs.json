@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Počet fází"
+            },
             "actual_threshold_electricity": {
                 "name": "Skute\u010dn\u00e1 prahov\u00e1 hodnota elekt\u0159iny"
             },

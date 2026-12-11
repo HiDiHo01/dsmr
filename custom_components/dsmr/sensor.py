@@ -1170,8 +1170,22 @@ async def async_setup_entry(
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     force_next_telegram = False
+    phase_count: DSMRPhaseCountSensor | None = None
     current_topology = _CurrentTopology()
     add_entities_handler: Callable[[], None] | None
+
+    def discover_phase_count(telegram: Telegram) -> list[DSMRPhaseCountSensor]:
+        """Discover the diagnostic once any phase voltage register is reported."""
+        nonlocal phase_count
+        if phase_count is not None or not any(
+            get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{phase}") is not None
+            for phase in CURRENT_PHASES
+        ):
+            return []
+        phase_count = DSMRPhaseCountSensor(
+            PHASE_COUNT_DESCRIPTION, entry, telegram, None, None
+        )
+        return [phase_count]
 
     @callback
     def init_async_add_entities(telegram: Telegram) -> None:
@@ -1181,6 +1195,7 @@ async def async_setup_entry(
         add_entities_handler()
         add_entities_handler = None
 
+        entities.extend(discover_phase_count(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
         entities.extend(
@@ -1256,6 +1271,7 @@ async def async_setup_entry(
                     topology=current_topology,
                 )
             )
+            discovered.extend(discover_phase_count(telegram))
             if discovered:
                 entities.extend(discovered)
                 async_add_entities(discovered)
@@ -1448,7 +1464,7 @@ class DSMREntity(SensorEntity):
         entity_description: DSMRSensorEntityDescription,
         entry: ConfigEntry,
         telegram: Telegram,
-        device_class: SensorDeviceClass,
+        device_class: SensorDeviceClass | None,
         native_unit_of_measurement: str | None,
         serial_id: str = "",
         mbus_id: int = 0,
@@ -1831,4 +1847,35 @@ class DSMRDerivedCurrentSensor(DSMREntity):
     @property
     def available(self) -> bool:
         """Invalidate missing, ambiguous or malformed current readings."""
+        return self.native_value is not None
+
+PHASE_COUNT_DESCRIPTION = DSMRSensorEntityDescription(
+    key="electricity_phase_count",
+    translation_key="electricity_phase_count",
+    obis_reference="INSTANTANEOUS_VOLTAGE_L1",
+    entity_category=EntityCategory.DIAGNOSTIC,
+    suggested_display_precision=0,
+    icon="mdi:transmission-tower",
+)
+
+
+class DSMRPhaseCountSensor(DSMREntity):
+    """Count energized phases in a complete voltage report."""
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the number of positive readings from the current telegram."""
+        count = 0
+        for phase in CURRENT_PHASES:
+            voltage = _current_reading(
+                self.telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
+            )
+            if voltage is None:
+                return None
+            count += voltage > 0
+        return count or None
+
+    @property
+    def available(self) -> bool:
+        """Require a complete valid report with an energized phase."""
         return self.native_value is not None

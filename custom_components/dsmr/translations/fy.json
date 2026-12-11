@@ -1,6 +1,9 @@
 {
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Oantal fazen"
+            },
             "electricity_active_tariff": {
                 "state": {
                     "low": "Leech",

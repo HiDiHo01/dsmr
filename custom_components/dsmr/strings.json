@@ -42,6 +42,9 @@
   },
   "entity": {
     "sensor": {
+      "electricity_phase_count": {
+        "name": "Number of phases"
+      },
       "current_electricity_delivery": {
         "name": "Power production"
       },

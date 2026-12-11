@@ -52,6 +52,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Antall faser"
+            },
             "calculated_current_l1": {
                 "name": "Beregnet str\u00f8m fase L1"
             },

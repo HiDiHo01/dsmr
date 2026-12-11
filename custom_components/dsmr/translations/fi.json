@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Vaiheiden määrä"
+            },
             "current_average_demand": {
                 "name": "Nykyinen keskim\u00e4\u00e4r\u00e4inen kysynt\u00e4"
             },

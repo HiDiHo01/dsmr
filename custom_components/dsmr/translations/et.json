@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Faaside arv"
+            },
             "actual_threshold_electricity": {
                 "name": "Tegelik elektrik\u00fcnnis"
             },

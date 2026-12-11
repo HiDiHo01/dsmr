@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Jumlah fase"
+            },
             "current_electricity_delivery": {
                 "name": "Produksi daya"
             },

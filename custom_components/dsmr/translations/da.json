@@ -24,6 +24,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Antal faser"
+            },
             "current_electricity_delivery": {
                 "name": "Str\u00f8mproduktion"
             },

@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "相数"
+            },
             "actual_threshold_electricity": {
                 "name": "\u5b9e\u9645\u9608\u503c\u7535\u91cf"
             },

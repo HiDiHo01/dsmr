@@ -38,6 +38,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Număr de faze"
+            },
             "current_electricity_delivery": {
                 "name": "Produc\u021bia de energie"
             },

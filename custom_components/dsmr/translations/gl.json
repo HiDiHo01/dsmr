@@ -1,6 +1,9 @@
 {
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Número de fases"
+            },
             "current_average_demand": {
                 "name": "Demanda media actual"
             },

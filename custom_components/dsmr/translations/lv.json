@@ -18,6 +18,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Fāžu skaits"
+            },
             "current_electricity_delivery": {
                 "name": "Ener\u0123ijas ra\u017eo\u0161ana"
             },

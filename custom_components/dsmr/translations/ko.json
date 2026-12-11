@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "상 수"
+            },
             "current_average_demand": {
                 "name": "\ud604\uc7ac \ud3c9\uade0 \uc218\uc694"
             },

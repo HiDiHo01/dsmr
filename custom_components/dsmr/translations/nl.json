@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Aantal fasen"
+            },
             "actual_threshold_electricity": {
                 "name": "Actuele drempelwaarde elektriciteit"
             },

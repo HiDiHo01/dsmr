@@ -1,6 +1,9 @@
 {
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Số pha"
+            },
             "electricity_active_tariff": {
                 "state": {
                     "low": "Th\u1ea5p",

@@ -873,3 +873,26 @@ def test_current_sensor_names_are_localized() -> None:
                 assert name != english[key]["name"], (path, key)
             if key in native_keys:
                 assert name.endswith("(RMS)"), (path, key)
+
+
+@pytest.mark.parametrize(
+    ("voltages", "count"),
+    [
+        ((230, 0, 0), 1), ((230, 0, 229), 2), ((230, 231, 229), 3),
+        ((0, 0, 0), None), ((230, None, 229), None), ((230, False, 229), None),
+        ((230, -1, 229), None), ((230, "nan", 229), None), ((0, 0, 0.0001), 1),
+    ],
+)
+def test_phase_count(voltages: tuple, count: int | None) -> None:
+    """Count unrounded energized phases independently of current sensors."""
+    telegram = SimpleNamespace(**{
+        f"INSTANTANEOUS_VOLTAGE_L{i}": SimpleNamespace(value=value, unit="V")
+        for i, value in enumerate(voltages, 1) if value is not None
+    })
+    sensor = sensor_module.DSMRPhaseCountSensor(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), telegram, None, None
+    )
+    assert sensor.native_value == count
+    assert sensor.available == (count is not None)
+    sensor.update_data(None)
+    assert not sensor.available

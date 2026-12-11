@@ -28,6 +28,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Število faz"
+            },
             "calculated_current_l1": {
                 "name": "Izra\u010dunani tok faze L1"
             },

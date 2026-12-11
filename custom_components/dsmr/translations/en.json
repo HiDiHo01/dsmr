@@ -42,6 +42,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Number of phases"
+            },
             "actual_threshold_electricity": {
                 "name": "Actual threshold electricity"
             },

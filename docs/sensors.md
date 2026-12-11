@@ -222,3 +222,7 @@ do not use this electricity meter mapping.
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
+
+## Number of phases
+
+The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.

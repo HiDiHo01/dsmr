@@ -21,6 +21,9 @@
     },
     "entity": {
         "sensor": {
+            "electricity_phase_count": {
+              "name": "Número de fases"
+            },
             "calculated_current_l1": {
                 "name": "Corriente calculada de la fase L1"
             },
