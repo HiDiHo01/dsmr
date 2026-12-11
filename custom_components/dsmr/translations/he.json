@@ -67,28 +67,24 @@
                 "name": "\u05d6\u05e8\u05dd \u05de\u05d7\u05d5\u05e9\u05d1 \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
             },
             "instantaneous_current_total": {
-                "name": "\u05d6\u05e8\u05dd (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
+                "name": "\u05d6\u05e8\u05dd (\u05e1\u05da \u05d4\u05db\u05d5\u05dc){measurement_type}"
             },
             "instantaneous_current_import_total": {
-                "name": "\u05d6\u05e8\u05dd \u05de\u05d4\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
+                "name": "\u05d6\u05e8\u05dd \u05de\u05d4\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc){measurement_type}"
             },
             "instantaneous_current_export_total": {
-                "name": "\u05d6\u05e8\u05dd \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
+                "name": "\u05d6\u05e8\u05dd \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc){measurement_type}"
             },
             "instantaneous_current_l1": {
-                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L1"
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L1{measurement_type}"
             },
-            "instantaneous_current_l1_rms": {
-                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L1 (RMS)"
-            },
+
             "instantaneous_current_l2": {
-                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L2"
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L2{measurement_type}"
             },
-            "instantaneous_current_l2_rms": {
-                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L2 (RMS)"
-            },
+
             "instantaneous_current_l3": {
-                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L3"
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L3{measurement_type}"
             },
             "instantaneous_current_l3_rms": {
                 "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L3 (RMS)"
