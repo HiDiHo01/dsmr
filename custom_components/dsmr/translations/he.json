@@ -36,8 +36,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "חריגה ממגבלת הזרם"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "חריגה ממגבלת הזרם L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "חריגה ממגבלת הזרם L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "חריגה ממגבלת הזרם L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "התראה מוקדמת על מגבלת הזרם"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "התראה מוקדמת על מגבלת הזרם L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "התראה מוקדמת על מגבלת הזרם L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "התראה מוקדמת על מגבלת הזרם L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "הפאזה העמוסה ביותר", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "עומס פאזה L1"},
+      "available_current_l1": {"name": "זרם זמין L1"},
+      "phase_load_l2": {"name": "עומס פאזה L2"},
+      "available_current_l2": {"name": "זרם זמין L2"},
+      "phase_load_l3": {"name": "עומס פאזה L3"},
+      "available_current_l3": {"name": "זרם זמין L3"},
+            "current_carrying_phase_count": {"name": "פאזות עם זרם מדוד"},
+            "installed_phase_count": {"name": "פאזות מותקנות"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "מספר פאזות"
             },
             "electricity_active_tariff": {
@@ -65,23 +101,45 @@
                 "name": "\u05d6\u05e8\u05dd \u05de\u05d7\u05d5\u05e9\u05d1 \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
             },
             "instantaneous_current_total": {
-                "name": "\u05d6\u05e8\u05dd (\u05e1\u05da \u05d4\u05db\u05d5\u05dc) (RMS)"
+                "name": "\u05d6\u05e8\u05dd (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u05d6\u05e8\u05dd \u05de\u05d4\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc) (RMS)"
+                "name": "\u05d6\u05e8\u05dd \u05de\u05d4\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u05d6\u05e8\u05dd \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc) (RMS)"
+                "name": "\u05d6\u05e8\u05dd \u05dc\u05e8\u05e9\u05ea (\u05e1\u05da \u05d4\u05db\u05d5\u05dc)"
             },
             "instantaneous_current_l1": {
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u05d6\u05e8\u05dd \u05d1\u05e4\u05d0\u05d6\u05d4 L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "סף הפעלה (%)",
+        "pre_warning_hysteresis": "היסטרזיס (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < סף הפעלה ≤ 100; 0 ≤ היסטרזיס < סף הפעלה."
+  }
+}
 }

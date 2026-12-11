@@ -335,7 +335,8 @@ class DSMROptionFlowHandler(OptionsFlow):
             data = dict(user_input)
             warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
             if warning_settings is None:
-                errors[HYSTERESIS] = "invalid_thresholds"
+                field = ACTIVATION if thresholds(data.get(ACTIVATION, 80), 0) is None else HYSTERESIS
+                errors[field] = "invalid_thresholds"
             else:
                 data[ACTIVATION], data[HYSTERESIS] = warning_settings
             if not errors:

@@ -36,20 +36,24 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
-    entities = [CurrentWarning(entry, None)]
+    entities = []
     discovered: set[int] = set()
     settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
-    early = [PreWarning(entry, None)]
+    early = []
     previous: dict[int, bool | None] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
-        new = sorted(samples.keys() - discovered)
+        new = sorted(i for i, sample in samples.items() if sample.limit is not None and i not in discovered)
         discovered.update(new)
         additions = [CurrentWarning(entry, i) for i in new]
+        if additions and not entities:
+            additions.append(CurrentWarning(entry, None))
         entities.extend(additions)
         extra = [PreWarning(entry, i) for i in new]
+        if extra and not early:
+            extra.append(PreWarning(entry, None))
         early.extend(extra)
         additions.extend(extra)
         if additions:
@@ -57,14 +61,13 @@ async def async_setup_entry(
         for phase, sample in samples.items():
             previous[phase] = pre_warning(sample.load, previous.get(phase), *settings) if settings else None
         for entity in early:
-            entity.update_warning(samples, previous, settings)
+            entity._update_warning(samples, previous, settings)
         for entity in entities:
             entity.update_samples(samples)
 
     entry.async_on_unload(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
-    async_add_entities([*entities, *early])
     update(entry.runtime_data.telegram)
 
 
@@ -103,16 +106,14 @@ class CurrentWarning(BinarySensorEntity):
             currents = [s.current for s in samples.values()]
             current = (
                 _current_sum(c for c in currents if c is not None)
-                if currents and None not in currents
+                if len(currents) == 3 and None not in currents
                 else None
             )
-            limit = total_limit([s.limit for s in samples.values()])
+            limit = total_limit([s.limit for s in samples.values()]) if len(samples) == 3 else None
             aggregate = (
                 current > limit if current is not None and limit is not None else None
             )
-            self._attr_is_on = overall(
-                [s.exceeded for s in samples.values()] + [aggregate]
-            )
+            self._attr_is_on = overall([s.exceeded for s in samples.values()] + [aggregate] + ([None] if len(samples) < 3 else []))
             self._attr_extra_state_attributes = {
                 "exceeded_phases": [f"L{i}" for i, s in samples.items() if s.exceeded],
                 "aggregate_exceeded": aggregate,
@@ -131,9 +132,9 @@ class PreWarning(CurrentWarning):
     _key = "current_limit_pre_warning"
 
     @callback
-    def update_warning(self, samples: dict[int, PhaseSample], states: dict[int, bool | None],
+    def _update_warning(self, samples: dict[int, PhaseSample], states: dict[int, bool | None],
                        settings: tuple[float, float] | None) -> None:
-        self._attr_is_on = overall(list(states.values())) if self.phase is None else states[self.phase]
+        self._attr_is_on = overall(list(states.values()) + ([None] if len(states) < 3 else [])) if self.phase is None else states[self.phase]
         self._attr_available = self._attr_is_on is not None
         attributes = {
             "activation_threshold": settings[0] if settings else None,

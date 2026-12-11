@@ -706,7 +706,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
                 entity.entity_description.key: entity
                 for entity in add_entities.call_args.args[0]
             }
-            assert native_totals.keys() == sensor_module.NATIVE_CURRENT_TOTAL_KEYS
+            assert native_totals.keys() == sensor_module.NATIVE_CURRENT_TOTAL_KEYS | {"current_carrying_phase_count"}
             target = native_totals["instantaneous_current_total"]
             assert native_totals["instantaneous_current_import_total"].native_value == 3
             assert native_totals["instantaneous_current_export_total"].native_value == 0
@@ -719,7 +719,8 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             assert add_entities.call_count == 3
             late_entities = add_entities.call_args.args[0]
             assert {item.entity_description.key for item in late_entities} == {
-                "phase_load_l2", "phase_load_l3", "available_current_l2", "available_current_l3",
+                "installed_phase_count",
+
                 "calculated_current_l2",
                 "calculated_current_l3",
             }
@@ -840,7 +841,7 @@ def test_discovery_and_translation_coverage() -> None:
     """Reject unsupported versions and keep every maintained translation key."""
     telegram = _telegram()
     assert not list(
-        sensor_module.create_derived_current_entities(telegram, _entry("4"), "4")
+        sensor_module.create_derived_current_entities(SimpleNamespace(), _entry("4"), "4")
     )
     assert (
         len(
@@ -875,7 +876,9 @@ def test_current_sensor_names_are_localized() -> None:
             if path.stem not in {"en", "en-GB"}:
                 assert name != english[key]["name"], (path, key)
             if key in native_keys:
-                assert name.endswith("(RMS)"), (path, key)
+                assert "(RMS)" not in name, (path, key)
+                if key.startswith("instantaneous_current_l"):
+                    assert sensors[f"{key}_rms"]["name"].endswith("(RMS)")
 
 
 @pytest.mark.parametrize(
@@ -913,3 +916,50 @@ def test_phase_count_publishes_missing_l1(monkeypatch: pytest.MonkeyPatch) -> No
     entity.update_data(telegram)
     entity.update_data(_telegram())
     assert writes == [None, 3]
+
+@pytest.mark.parametrize(("model_code", "suffix"), [("E0054", "_rms"), ("E9999", "")])
+def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -> None:
+    telegram = _telegram()
+    telegram.EQUIPMENT_IDENTIFIER = SimpleNamespace(value=(model_code + "0" * 12).encode().hex())
+    key = "instantaneous_current_l1"
+    description = next(d for d in sensor_module.SENSORS if d.key == key)
+    entity = sensor_module.DSMREntity(description, _entry(), telegram, SensorDeviceClass.CURRENT, "A")
+    assert entity.translation_key == key + suffix
+    assert entity.unique_id == "test-meter_" + key
+    assert entity.native_value == 3
+
+@pytest.mark.parametrize(("volts", "amps", "expected"), [
+    ((230, 230, 230), (7, 0, 0), 1),
+    ((230, 0, 230), (3, 2, 1), 3),
+    ((230, 0, 230), (3, 0, 1), None),
+    ((230, 230, 230), (0, 0, 0), 0),
+])
+def test_fluvius_current_count(volts: tuple, amps: tuple, expected: int | None) -> None:
+    telegram = _telegram(voltages=volts, currents=amps)
+    sensor = sensor_module.DSMRCurrentPhaseCount(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry("5B"), telegram, None, None
+    )
+    assert sensor.native_value == expected
+    del telegram.INSTANTANEOUS_CURRENT_L3
+    assert sensor.native_value is None
+
+def test_supported_profiles_keep_native_measurements_independent() -> None:
+    telegram = _telegram(voltages=(230, 0, 230), currents=(3, 2, 1))
+    def entities(version: str):
+        return {e.entity_description.key: e for e in sensor_module.create_derived_current_entities(telegram, _entry(version), version)}
+    assert entities("5B")["instantaneous_current_total"].native_value == 6
+    assert "calculated_current_l2" not in entities("5B")
+    telegram.INSTANTANEOUS_CURRENT_L2.value = 0
+    assert "instantaneous_current_total" not in entities("5B")
+    for i in (1, 2, 3):
+        delattr(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}")
+    assert entities("4")["instantaneous_current_total"].native_value == 4
+
+
+def test_swedish_rms_requires_matching_telegram_profile() -> None:
+    telegram = _telegram()
+    assert not sensor_module._has_rms_profile(telegram, "5S")
+    for key in ("P1_MESSAGE_TIMESTAMP", "ELECTRICITY_REACTIVE_IMPORTED_TOTAL", "ELECTRICITY_REACTIVE_EXPORTED_TOTAL"):
+        setattr(telegram, key, SimpleNamespace(value=0))
+    assert sensor_module._has_rms_profile(telegram, "5S")
+    assert not sensor_module._has_rms_profile(telegram, "5")

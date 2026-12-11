@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Akım sınırı aşıldı"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Akım sınırı aşıldı L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Akım sınırı aşıldı L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Akım sınırı aşıldı L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Akım sınırı ön uyarısı"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Akım sınırı ön uyarısı L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Akım sınırı ön uyarısı L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Akım sınırı ön uyarısı L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "En yüklü faz", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Faz yükü L1"},
+      "available_current_l1": {"name": "Kullanılabilir akım L1"},
+      "phase_load_l2": {"name": "Faz yükü L2"},
+      "available_current_l2": {"name": "Kullanılabilir akım L2"},
+      "phase_load_l3": {"name": "Faz yükü L3"},
+      "available_current_l3": {"name": "Kullanılabilir akım L3"},
+            "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
+            "installed_phase_count": {"name": "Kurulu fazlar"},
+            "supervision_current_total": {"name": "Faz başına maksimum akım (Σ)"},
+      "electricity_phase_count": {
               "name": "Faz sayısı"
             },
             "actual_threshold_electricity": {
@@ -145,12 +181,21 @@
                 "name": "G\u00fc\u00e7 t\u00fcketimi faz\u0131 L3"
             },
             "instantaneous_current_l1": {
+                "name": "Ak\u0131m faz L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Ak\u0131m faz L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Ak\u0131m faz L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Ak\u0131m faz L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Ak\u0131m faz L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Ak\u0131m faz L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -232,24 +277,29 @@
                 "name": "Hesaplanan \u015febekeye verilen ak\u0131m (toplam)"
             },
             "instantaneous_current_total": {
-                "name": "Ak\u0131m (toplam) (RMS)"
+                "name": "Ak\u0131m (toplam)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u015eebekeden \u00e7ekilen ak\u0131m (toplam) (RMS)"
+                "name": "\u015eebekeden \u00e7ekilen ak\u0131m (toplam)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u015eebekeye verilen ak\u0131m (toplam) (RMS)"
+                "name": "\u015eebekeye verilen ak\u0131m (toplam)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Varl\u0131k g\u00fcncellemeleri [ler] aras\u0131ndaki minimum s\u00fcre"
-                },
-                "title": "DSMR Se\u00e7enekleri"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Varlık güncellemeleri [ler] arasındaki minimum süre",
+        "pre_warning_threshold": "Etkinleştirme eşiği (%)",
+        "pre_warning_hysteresis": "Histerezis (Δ%)"
+      },
+      "title": "DSMR Seçenekleri"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Etkinleştirme eşiği ≤ 100; 0 ≤ Histerezis < Etkinleştirme eşiği."
+  }
+}
 }

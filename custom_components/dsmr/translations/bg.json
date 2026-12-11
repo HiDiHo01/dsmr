@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Превишена граница на тока"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Превишена граница на тока L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Превишена граница на тока L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Превишена граница на тока L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Предупреждение за ток"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Предупреждение за ток L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Предупреждение за ток L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Предупреждение за ток L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Най-натоварена фаза", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Натоварване на фазата L1"},
+      "available_current_l1": {"name": "Наличен ток L1"},
+      "phase_load_l2": {"name": "Натоварване на фазата L2"},
+      "available_current_l2": {"name": "Наличен ток L2"},
+      "phase_load_l3": {"name": "Натоварване на фазата L3"},
+      "available_current_l3": {"name": "Наличен ток L3"},
+            "current_carrying_phase_count": {"name": "Фази с измерен ток"},
+            "installed_phase_count": {"name": "Инсталирани фази"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Брой фази"
             },
             "electricity_active_tariff": {
@@ -109,23 +145,45 @@
                 "name": "\u0418\u0437\u0447\u0438\u0441\u043b\u0435\u043d \u0442\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_total": {
-                "name": "\u0422\u043e\u043a (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_import_total": {
-                "name": "\u0422\u043e\u043a \u043e\u0442 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a \u043e\u0442 \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_export_total": {
-                "name": "\u0422\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e) (RMS)"
+                "name": "\u0422\u043e\u043a \u043a\u044a\u043c \u043c\u0440\u0435\u0436\u0430\u0442\u0430 (\u043e\u0431\u0449\u043e)"
             },
             "instantaneous_current_l1": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u0422\u043e\u043a \u043d\u0430 \u0444\u0430\u0437\u0430 L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Праг на задействане (%)",
+        "pre_warning_hysteresis": "Хистерезис (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Праг на задействане ≤ 100; 0 ≤ Хистерезис < Праг на задействане."
+  }
+}
 }

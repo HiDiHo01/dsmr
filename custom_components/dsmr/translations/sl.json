@@ -27,8 +27,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Presežena tokovna meja"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Presežena tokovna meja L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Presežena tokovna meja L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Presežena tokovna meja L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Predhodno opozorilo o tokovni meji"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Predhodno opozorilo o tokovni meji L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Predhodno opozorilo o tokovni meji L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Predhodno opozorilo o tokovni meji L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Najbolj obremenjena faza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Obremenitev faze L1"},
+      "available_current_l1": {"name": "Razpoložljivi tok L1"},
+      "phase_load_l2": {"name": "Obremenitev faze L2"},
+      "available_current_l2": {"name": "Razpoložljivi tok L2"},
+      "phase_load_l3": {"name": "Obremenitev faze L3"},
+      "available_current_l3": {"name": "Razpoložljivi tok L3"},
+            "current_carrying_phase_count": {"name": "Faze z izmerjenim tokom"},
+            "installed_phase_count": {"name": "Nameščene faze"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Število faz"
             },
             "calculated_current_l1": {
@@ -50,23 +86,45 @@
                 "name": "Izra\u010dunani tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_total": {
-                "name": "Tok (skupaj) (RMS)"
+                "name": "Tok (skupaj)"
             },
             "instantaneous_current_import_total": {
-                "name": "Tok iz omre\u017eja (skupaj) (RMS)"
+                "name": "Tok iz omre\u017eja (skupaj)"
             },
             "instantaneous_current_export_total": {
-                "name": "Tok v omre\u017eje (skupaj) (RMS)"
+                "name": "Tok v omre\u017eje (skupaj)"
             },
             "instantaneous_current_l1": {
+                "name": "Tok faze L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Tok faze L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Tok faze L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Tok faze L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Tok faze L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Tok faze L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Prag vklopa (%)",
+        "pre_warning_hysteresis": "Histereza (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Prag vklopa ≤ 100; 0 ≤ Histereza < Prag vklopa."
+  }
+}
 }

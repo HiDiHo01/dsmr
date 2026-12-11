@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Límite de corriente superado"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Límite de corriente superado L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Límite de corriente superado L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Límite de corriente superado L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preaviso de límite de corriente"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preaviso de límite de corriente L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preaviso de límite de corriente L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preaviso de límite de corriente L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Fase con mayor carga", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Carga de fase L1"},
+      "available_current_l1": {"name": "Corriente disponible L1"},
+      "phase_load_l2": {"name": "Carga de fase L2"},
+      "available_current_l2": {"name": "Corriente disponible L2"},
+      "phase_load_l3": {"name": "Carga de fase L3"},
+      "available_current_l3": {"name": "Corriente disponible L3"},
+            "current_carrying_phase_count": {"name": "Fases con corriente medida"},
+            "installed_phase_count": {"name": "Fases instaladas"},
+            "supervision_current_total": {"name": "Corriente máxima por fase (Σ)"},
+      "electricity_phase_count": {
               "name": "Número de fases"
             },
             "actual_threshold_electricity": {
@@ -149,12 +185,21 @@
                 "name": "Consumo de energ\u00eda fase L3"
             },
             "instantaneous_current_l1": {
+                "name": "Corriente de la fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Corriente de la fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Corriente de la fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Corriente de la fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Corriente de la fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Corriente de la fase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,24 +281,29 @@
                 "name": "Corriente calculada de exportaci\u00f3n (total)"
             },
             "instantaneous_current_total": {
-                "name": "Corriente (total) (RMS)"
+                "name": "Corriente (total)"
             },
             "instantaneous_current_import_total": {
-                "name": "Corriente de importaci\u00f3n (total) (RMS)"
+                "name": "Corriente de importaci\u00f3n (total)"
             },
             "instantaneous_current_export_total": {
-                "name": "Corriente de exportaci\u00f3n (total) (RMS)"
+                "name": "Corriente de exportaci\u00f3n (total)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Tiempo m\u00ednimo entre actualizaciones de entidad [s]"
-                },
-                "title": "Opciones DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
+        "pre_warning_threshold": "Umbral de activación (%)",
+        "pre_warning_hysteresis": "Histéresis (Δ%)"
+      },
+      "title": "Opciones DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación."
+  }
+}
 }

@@ -36,14 +36,17 @@ def test_pre_warning_boundaries_and_reset() -> None:
     for args in [(0, 0), (101, 1), (80, 80), (80, -1), (True, 0), (80, "nan")]:
         assert thresholds(*args) is None
 
-def test_supervision_never_establishes_physical_rating() -> None:
-    from dsmr.sensor import TOTAL_LIMIT_DESCRIPTION, DSMRTotalLimitSensor
+@pytest.mark.parametrize(("version","ratings","expected"), [
+    ("5B", (25, None, None), 75), ("5B", (999, None, None), None),
+    ("5EONHU", (25, 35, 40), 100), ("5EONHU", (25, None, 40), None),
+])
+def test_aggregate_electronic_supervision(version: str, ratings: tuple, expected: float | None) -> None:
+    from dsmr.sensor import SUPERVISION_TOTAL_DESCRIPTION, DSMRSupervisionTotal
 
-    entry = SimpleNamespace(data={"serial_id": "test", "dsmr_version": "5B"},
-                            runtime_data=SimpleNamespace(observed_phases={1, 2, 3}),
-                            options={"installed_phase_count": 3, "max_current_per_phase": 25})
-    telegram = SimpleNamespace(FUSE_THRESHOLD_L1=SimpleNamespace(value=25, unit="A"))
-    sensor = DSMRTotalLimitSensor(TOTAL_LIMIT_DESCRIPTION, entry, telegram, None, "A")
-    assert sensor.extra_state_attributes["installed_phase_count"] == 3
+    telegram = SimpleNamespace(**{f"FUSE_THRESHOLD_L{i}": SimpleNamespace(value=v, unit="A") for i, v in enumerate(ratings, 1)})
+    entry = SimpleNamespace(data={"dsmr_version": version, "serial_id": "test"})
+    sensor = DSMRSupervisionTotal(SUPERVISION_TOTAL_DESCRIPTION, entry, telegram, None, "A")
+    assert sensor.native_value == expected
+    assert sensor.extra_state_attributes["limit_source"] == "meter_supervision"
+    sensor.update_data(None)
     assert not sensor.available
-    assert sensor.native_value is None

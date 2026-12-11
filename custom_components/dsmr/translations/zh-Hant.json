@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "電流超限"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "電流超限 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "電流超限 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "電流超限 L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "電流限值預警"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "電流限值預警 L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "電流限值預警 L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "電流限值預警 L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "負載率最高的相", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "相負載率 L1"},
+      "available_current_l1": {"name": "可用電流 L1"},
+      "phase_load_l2": {"name": "相負載率 L2"},
+      "available_current_l2": {"name": "可用電流 L2"},
+      "phase_load_l3": {"name": "相負載率 L3"},
+      "available_current_l3": {"name": "可用電流 L3"},
+            "current_carrying_phase_count": {"name": "測得電流的相數"},
+            "installed_phase_count": {"name": "已安裝相數"},
+            "supervision_current_total": {"name": "相位最高電流 (Σ)"},
+      "electricity_phase_count": {
               "name": "相數"
             },
             "actual_threshold_electricity": {
@@ -149,12 +185,21 @@
                 "name": "\u96fb\u80fd\u8017\u80fd\u76f8\u4f4d L3"
             },
             "instantaneous_current_l1": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\u96fb\u6d41\u76f8\u4f4d L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\u96fb\u6d41\u76f8\u4f4d L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,24 +281,29 @@
                 "name": "\u8a08\u7b97\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_total": {
-                "name": "\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_import_total": {
-                "name": "\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u53d6\u96fb\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             },
             "instantaneous_current_export_total": {
-                "name": "\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09 (RMS)"
+                "name": "\u994b\u7db2\u96fb\u6d41\uff08\u7e3d\u8a08\uff09"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "\u5be6\u9ad4\u66f4\u65b0\u9593\u9694\u6700\u5c0f\u6642\u9593 [\u79d2]"
-                },
-                "title": "DSMR \u9078\u9805"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "實體更新間隔最小時間 [秒]",
+        "pre_warning_threshold": "觸發閾值 (%)",
+        "pre_warning_hysteresis": "遲滯 (Δ%)"
+      },
+      "title": "DSMR 選項"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < 觸發閾值 ≤ 100; 0 ≤ 遲滯 < 觸發閾值."
+  }
+}
 }

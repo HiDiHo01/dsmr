@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Stromgrenze überschritten"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Stromgrenze überschritten L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Stromgrenze überschritten L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Stromgrenze überschritten L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Vorwarnung zur Stromgrenze"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Vorwarnung zur Stromgrenze L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Vorwarnung zur Stromgrenze L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Vorwarnung zur Stromgrenze L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Am stärksten belastete Phase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Phasenauslastung L1"},
+      "available_current_l1": {"name": "Verfügbarer Strom L1"},
+      "phase_load_l2": {"name": "Phasenauslastung L2"},
+      "available_current_l2": {"name": "Verfügbarer Strom L2"},
+      "phase_load_l3": {"name": "Phasenauslastung L3"},
+      "available_current_l3": {"name": "Verfügbarer Strom L3"},
+            "current_carrying_phase_count": {"name": "Phasen mit gemessenem Strom"},
+            "installed_phase_count": {"name": "Installierte Phasen"},
+            "supervision_current_total": {"name": "Elektronische Gesamtstromschwelle"},
+      "electricity_phase_count": {
               "name": "Anzahl der Phasen"
             },
             "actual_threshold_electricity": {
@@ -149,12 +185,21 @@
                 "name": "Bezugsleistung L3"
             },
             "instantaneous_current_l1": {
+                "name": "Stromst\u00e4rke Phase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Stromst\u00e4rke Phase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Stromst\u00e4rke Phase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Stromst\u00e4rke Phase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Stromst\u00e4rke Phase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Stromst\u00e4rke Phase L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,24 +281,29 @@
                 "name": "Berechnete Einspeisestromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_total": {
-                "name": "Stromst\u00e4rke (gesamt) (RMS)"
+                "name": "Stromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Bezugsstromst\u00e4rke (gesamt) (RMS)"
+                "name": "Bezugsstromst\u00e4rke (gesamt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Einspeisestromst\u00e4rke (gesamt) (RMS)"
+                "name": "Einspeisestromst\u00e4rke (gesamt)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Mindestzeit zwischen Entit\u00e4tsaktualisierungen [s]"
-                },
-                "title": "DSMR-Optionen"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Mindestzeit zwischen Entitätsaktualisierungen [s]",
+        "pre_warning_threshold": "Einschaltschwelle (%)",
+        "pre_warning_hysteresis": "Hysterese (Δ%)"
+      },
+      "title": "DSMR-Optionen"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Einschaltschwelle ≤ 100; 0 ≤ Hysterese < Einschaltschwelle."
+  }
+}
 }

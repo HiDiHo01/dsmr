@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Voolupiir ületatud"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Voolupiir ületatud L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Voolupiir ületatud L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Voolupiir ületatud L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Voolupiiri eelhoiatus"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Voolupiiri eelhoiatus L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Voolupiiri eelhoiatus L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Voolupiiri eelhoiatus L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Suurima koormusega faas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Faasi koormus L1"},
+      "available_current_l1": {"name": "Saadaolev vool L1"},
+      "phase_load_l2": {"name": "Faasi koormus L2"},
+      "available_current_l2": {"name": "Saadaolev vool L2"},
+      "phase_load_l3": {"name": "Faasi koormus L3"},
+      "available_current_l3": {"name": "Saadaolev vool L3"},
+            "current_carrying_phase_count": {"name": "Mõõdetud vooluga faasid"},
+            "installed_phase_count": {"name": "Paigaldatud faasid"},
+            "supervision_current_total": {"name": "Maksimaalne vool faasi kohta (Σ)"},
+      "electricity_phase_count": {
               "name": "Faaside arv"
             },
             "actual_threshold_electricity": {
@@ -149,12 +185,21 @@
                 "name": "Energiatarbimine faas L3"
             },
             "instantaneous_current_l1": {
+                "name": "Vool faas L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Vool faas L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Vool faas L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Vool faas L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Vool faas L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Vool faas L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,24 +281,29 @@
                 "name": "Arvutatud v\u00f5rku antav vool (kokku)"
             },
             "instantaneous_current_total": {
-                "name": "Vool (kokku) (RMS)"
+                "name": "Vool (kokku)"
             },
             "instantaneous_current_import_total": {
-                "name": "Tarbimisvool (kokku) (RMS)"
+                "name": "Tarbimisvool (kokku)"
             },
             "instantaneous_current_export_total": {
-                "name": "V\u00f5rku antav vool (kokku) (RMS)"
+                "name": "V\u00f5rku antav vool (kokku)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimaalne aeg olemi v\u00e4rskenduste vahel [s]"
-                },
-                "title": "DSMR-i valikud"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimaalne aeg olemi värskenduste vahel [s]",
+        "pre_warning_threshold": "Aktiveerimislävi (%)",
+        "pre_warning_hysteresis": "Hüsterees (Δ%)"
+      },
+      "title": "DSMR-i valikud"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktiveerimislävi ≤ 100; 0 ≤ Hüsterees < Aktiveerimislävi."
+  }
+}
 }

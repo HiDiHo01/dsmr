@@ -41,18 +41,59 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimum tid mellom entitetsoppdateringer [s]"
-                },
-                "title": "DSMR alternativer"
-            }
-        }
-    },
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimum tid mellom entitetsoppdateringer [s]",
+        "pre_warning_threshold": "Aktiveringsterskel (%)",
+        "pre_warning_hysteresis": "Hysterese (Δ%)"
+      },
+      "title": "DSMR alternativer"
+    }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktiveringsterskel ≤ 100; 0 ≤ Hysterese < Aktiveringsterskel."
+  }
+},
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Strømgrense overskredet"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Strømgrense overskredet L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Strømgrense overskredet L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Strømgrense overskredet L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Forvarsel om strømgrense"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Forvarsel om strømgrense L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Forvarsel om strømgrense L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Forvarsel om strømgrense L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Høyest belastede fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fasebelastning L1"},
+      "available_current_l1": {"name": "Tilgjengelig strøm L1"},
+      "phase_load_l2": {"name": "Fasebelastning L2"},
+      "available_current_l2": {"name": "Tilgjengelig strøm L2"},
+      "phase_load_l3": {"name": "Fasebelastning L3"},
+      "available_current_l3": {"name": "Tilgjengelig strøm L3"},
+            "current_carrying_phase_count": {"name": "Faser med målt strøm"},
+            "installed_phase_count": {"name": "Installerte faser"},
+            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+      "electricity_phase_count": {
               "name": "Antall faser"
             },
             "calculated_current_l1": {
@@ -74,21 +115,30 @@
                 "name": "Beregnet str\u00f8m til str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_total": {
-                "name": "Str\u00f8m (totalt) (RMS)"
+                "name": "Str\u00f8m (totalt)"
             },
             "instantaneous_current_import_total": {
-                "name": "Str\u00f8m fra str\u00f8mnettet (totalt) (RMS)"
+                "name": "Str\u00f8m fra str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_export_total": {
-                "name": "Str\u00f8m til str\u00f8mnettet (totalt) (RMS)"
+                "name": "Str\u00f8m til str\u00f8mnettet (totalt)"
             },
             "instantaneous_current_l1": {
+                "name": "Str\u00f8m fase L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Str\u00f8m fase L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Str\u00f8m fase L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Str\u00f8m fase L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Str\u00f8m fase L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Str\u00f8m fase L3 (RMS)"
             }
         }

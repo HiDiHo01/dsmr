@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "전류 한도 초과"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "전류 한도 초과 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "전류 한도 초과 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "전류 한도 초과 L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "전류 한도 사전 경고"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "전류 한도 사전 경고 L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "전류 한도 사전 경고 L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "전류 한도 사전 경고 L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "부하율이 가장 높은 상", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "상 부하율 L1"},
+      "available_current_l1": {"name": "사용 가능한 전류 L1"},
+      "phase_load_l2": {"name": "상 부하율 L2"},
+      "available_current_l2": {"name": "사용 가능한 전류 L2"},
+      "phase_load_l3": {"name": "상 부하율 L3"},
+      "available_current_l3": {"name": "사용 가능한 전류 L3"},
+            "current_carrying_phase_count": {"name": "전류가 측정된 상"},
+            "installed_phase_count": {"name": "설치된 상"},
+            "supervision_current_total": {"name": "위상당 최대 전류 (Σ)"},
+      "electricity_phase_count": {
               "name": "상 수"
             },
             "current_average_demand": {
@@ -97,12 +133,21 @@
                 "name": "\uc804\ub825 \uc18c\ube44\ub7c9 \uc704\uc0c1 L3"
             },
             "instantaneous_current_l1": {
+                "name": "\uc804\ub958 \uc704\uc0c1 L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "\uc804\ub958 \uc704\uc0c1 L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "\uc804\ub958 \uc704\uc0c1 L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "\uc804\ub958 \uc704\uc0c1 L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "\uc804\ub958 \uc704\uc0c1 L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "\uc804\ub958 \uc704\uc0c1 L3 (RMS)"
             },
             "instantaneous_voltage_l1": {
@@ -169,24 +214,29 @@
                 "name": "\uacc4\uc0b0 \uc1a1\uc804 \uc804\ub958 (\ud569\uacc4)"
             },
             "instantaneous_current_total": {
-                "name": "\uc804\ub958 (\ud569\uacc4) (RMS)"
+                "name": "\uc804\ub958 (\ud569\uacc4)"
             },
             "instantaneous_current_import_total": {
-                "name": "\uc218\uc804 \uc804\ub958 (\ud569\uacc4) (RMS)"
+                "name": "\uc218\uc804 \uc804\ub958 (\ud569\uacc4)"
             },
             "instantaneous_current_export_total": {
-                "name": "\uc1a1\uc804 \uc804\ub958 (\ud569\uacc4) (RMS)"
+                "name": "\uc1a1\uc804 \uc804\ub958 (\ud569\uacc4)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "\uad6c\uc131\uc694\uc18c \uc5c6\ub370\uc774\ud2b8 \uac04 \ucd5c\uc18c \uc2dc\uac04 (\ucd08)"
-                },
-                "title": "DSMR \uc635\uc158"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "구성요소 없데이트 간 최소 시간 (초)",
+        "pre_warning_threshold": "활성화 임계값 (%)",
+        "pre_warning_hysteresis": "히스테리시스 (Δ%)"
+      },
+      "title": "DSMR 옵션"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < 활성화 임계값 ≤ 100; 0 ≤ 히스테리시스 < 활성화 임계값."
+  }
+}
 }

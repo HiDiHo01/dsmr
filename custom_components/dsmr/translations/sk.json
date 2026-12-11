@@ -41,8 +41,44 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Prekročený prúdový limit"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Prekročený prúdový limit L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Prekročený prúdový limit L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Prekročený prúdový limit L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Predbežné upozornenie na prúd"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Predbežné upozornenie na prúd L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Predbežné upozornenie na prúd L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Predbežné upozornenie na prúd L3"
+      }
+    },
         "sensor": {
-            "electricity_phase_count": {
+      "highest_loaded_phase": {"name": "Najviac zaťažená fáza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Zaťaženie fázy L1"},
+      "available_current_l1": {"name": "Dostupný prúd L1"},
+      "phase_load_l2": {"name": "Zaťaženie fázy L2"},
+      "available_current_l2": {"name": "Dostupný prúd L2"},
+      "phase_load_l3": {"name": "Zaťaženie fázy L3"},
+      "available_current_l3": {"name": "Dostupný prúd L3"},
+            "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
+            "installed_phase_count": {"name": "Inštalované fázy"},
+            "supervision_current_total": {"name": "Maximálny prúd na fázu (Σ)"},
+      "electricity_phase_count": {
               "name": "Počet fáz"
             },
             "actual_threshold_electricity": {
@@ -149,12 +185,21 @@
                 "name": "Spotreba energie f\u00e1za L3"
             },
             "instantaneous_current_l1": {
+                "name": "Pr\u00fad f\u00e1za L1"
+            },
+            "instantaneous_current_l1_rms": {
                 "name": "Pr\u00fad f\u00e1za L1 (RMS)"
             },
             "instantaneous_current_l2": {
+                "name": "Pr\u00fad f\u00e1za L2"
+            },
+            "instantaneous_current_l2_rms": {
                 "name": "Pr\u00fad f\u00e1za L2 (RMS)"
             },
             "instantaneous_current_l3": {
+                "name": "Pr\u00fad f\u00e1za L3"
+            },
+            "instantaneous_current_l3_rms": {
                 "name": "Pr\u00fad f\u00e1za L3 (RMS)"
             },
             "instantaneous_power_factor_l1": {
@@ -236,24 +281,29 @@
                 "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
             },
             "instantaneous_current_total": {
-                "name": "Pr\u00fad (celkom) (RMS)"
+                "name": "Pr\u00fad (celkom)"
             },
             "instantaneous_current_import_total": {
-                "name": "Odberov\u00fd pr\u00fad (celkom) (RMS)"
+                "name": "Odberov\u00fd pr\u00fad (celkom)"
             },
             "instantaneous_current_export_total": {
-                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom) (RMS)"
+                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
             }
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minim\u00e1lny \u010das medzi aktualiz\u00e1ciami entity [s]"
-                },
-                "title": "Mo\u017enosti DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimálny čas medzi aktualizáciami entity [s]",
+        "pre_warning_threshold": "Prah aktivácie (%)",
+        "pre_warning_hysteresis": "Hysterézia (Δ%)"
+      },
+      "title": "Možnosti DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Prah aktivácie ≤ 100; 0 ≤ Hysterézia < Prah aktivácie."
+  }
+}
 }

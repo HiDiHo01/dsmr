@@ -102,12 +102,12 @@ measurements.
 
 ### Phase current and derived totals
 
-On DSMR `5` telegrams containing the phase voltage, current and directional
+On compatible telegrams containing the phase voltage, current and directional
 power registers, the integration can create six optional calculated current
 sensors and three optional totals of native phase current. All are disabled by
 default and belong to the existing electricity meter. The existing L1/L2/L3
 current entity keys, IDs, native values and display precision are unchanged;
-their translated names now include `(RMS)` to distinguish them from estimates.
+A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. The scalar totals always have neutral names.
 The three new native-current totals are diagnostics. All nine new sensors
 suggest three display decimals; this affects presentation only. None of their
 native values is rounded.
@@ -159,7 +159,7 @@ also notes that an AM550-T can have fewer than three phases connected. The
 [Dutch P1 companion standard](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf)
 labels the native registers instantaneous current but does not mandate the
 measurement algorithm for every supported meter. Thus `(RMS)` follows the
-documented AM550 behavior, and must be checked against other meter models.
+verified AM550-E/T measurement semantics in manual §§7.2, 7.5.4 and 8.3.1.2. A protocol version alone supplies no model evidence. Belgian wiring and disabled channels prevent generic per-phase P/U or total calculations without a verified profile.
 Reported current can have only whole-ampere resolution. A calculated current
 uses active power and assumes unity power factor; it is **not** a measurement
 of RMS current. Scalar totals are not neutral current, a single conductor's
@@ -233,7 +233,7 @@ The Belgian register describes electronic supervision shared across phases; 999 
 
 ## Maximum current (total)
 
-A positive measured voltage identifies an observed phase. Loss of voltage does not remove it. Observing fewer than three cannot establish that other phases are absent. The supported register maps provide no verified physical main-fuse ratings, so the physical total and all warnings or headroom requiring those ratings remain unavailable.
+Positive measured current confirms an observed phase. Loss of voltage does not remove it. Observing fewer than three cannot establish that other phases are absent. The supported register maps provide no verified physical main-fuse ratings, so no physical total entity is created. Where live electronic supervision is supported, warnings and headroom refer only to the meter supervision setting.
 
 ## Overload warnings
 
@@ -257,3 +257,24 @@ actions:
 Load is the measured RMS current divided by its phase limit, as a percentage. Available current is the nonnegative difference in amperes. For 26 A on a 25 A phase these read 104% and 0 A. Highest-loaded phase compares unrounded percentages across all installed phases and chooses the first in L1–L3 order on a tie. Missing data makes that comparison unavailable.
 
 Pre-warnings activate at 80% by default and clear strictly below 75%. Configure activation and hysteresis (percentage points) in options. Unknown samples and connection loss reset the affected latch. An overall warning reflects any confirmed active phase. Attributes include activation and reset percentages, and phase warnings include current, limit and load. For a delay, use a Home Assistant state trigger with `for:`. Coarse or delayed measurements cannot guarantee safe additional EV or battery load.
+
+### Telegram capabilities and phase counts
+
+The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.
+
+| Variant | Phase voltage | Phase current | Directional phase power | Electronic supervision |
+|---|---|---|---|---|
+| 2.2 | — | — | — | — |
+| 4 | — | L1–L3 | Import/export | — |
+| 5 | L1–L3 | L1–L3 | Import/export | — |
+| 5B | Wiring dependent | Wiring dependent | Aron or phase based | Shared threshold |
+| 5L | L1–L3 | L1–L3 | Import/export | — |
+| 5S | L1–L3 | L1–L3 | Import/export | — |
+| Q3D | — | — | Variant-specific | — |
+| 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
+
+Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+
+The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
+
+The separate total electronic supervision sensor sums the three applicable thresholds only after each phase has carried measured current and all thresholds are available. The Belgian single register applies to each phase on a confirmed polyphase connection (eMUCS P1 §3.2, note 3). The physical main-fuse rating remains unknown.
