@@ -44,10 +44,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "電流が測定された相"},
             "installed_phase_count": {"name": "設置されている相"},
-            "supervision_current_total": {"name": "電子電流監視しきい値の合計"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "相数"
             },
+            "supervision_current_total": {"name": "電子電流監視しきい値の合計"},
             "actual_threshold_electricity": {
                 "name": "\u5b9f\u969b\u306e\u3057\u304d\u3044\u5024\u96fb\u529b"
             },

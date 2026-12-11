@@ -44,10 +44,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
             "installed_phase_count": {"name": "Įrengtos fazės"},
-            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Fazių skaičius"
             },
+            "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
             "actual_threshold_electricity": {
                 "name": "Faktin\u0117 elektros energijos riba"
             },

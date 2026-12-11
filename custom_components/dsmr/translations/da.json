@@ -26,10 +26,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Faser med målt strøm"},
             "installed_phase_count": {"name": "Installerede faser"},
-            "supervision_current_total": {"name": "Samlet tærskel for elektronisk strømovervågning"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Antal faser"
             },
+            "supervision_current_total": {"name": "Samlet tærskel for elektronisk strømovervågning"},
             "current_electricity_delivery": {
                 "name": "Str\u00f8mproduktion"
             },

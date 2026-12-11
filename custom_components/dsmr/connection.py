@@ -28,10 +28,3 @@ def supervision_limit(telegram: Telegram | None, version: str, phase: int) -> fl
     if version == "5B" and value is not None and value > 998:
         return None
     return value
-
-
-def total_limit(limits: list[float | None]) -> float | None:
-    """Add complete positive limits without rounding."""
-    if not limits or any(value is None for value in limits):
-        return None
-    return positive_number(sum(value for value in limits if value is not None))

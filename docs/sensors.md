@@ -65,6 +65,27 @@ Import and export must remain separate Energy Dashboard sources. Do not select
 the net electricity balance as either source. See the
 [Home Assistant Energy documentation](https://www.home-assistant.io/docs/energy/).
 
+## Number of phases
+
+The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
+
+### Telegram capabilities and phase counts
+
+The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.
+
+| Variant | Phase voltage | Phase current | Directional phase power | Electronic supervision |
+|---|---|---|---|---|
+| 2.2 | — | — | — | — |
+| 4 | — | L1–L3 | Import/export | — |
+| 5 | L1–L3 | L1–L3 | Import/export | — |
+| 5B | Wiring dependent | Wiring dependent | Aron or phase based | Shared threshold |
+| 5L | L1–L3 | L1–L3 | Import/export | — |
+| 5S | L1–L3 | L1–L3 | Import/export | — |
+| Q3D | — | — | Variant-specific | — |
+| 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
+
+Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+
 ## Gas, water, and heat
 
 The integration recognizes M-Bus device types for gas, heat, and water. A
@@ -165,6 +186,10 @@ uses active power and assumes unity power factor; it is **not** a measurement
 of RMS current. Scalar totals are not neutral current, a single conductor's
 current, a fuse rating or suitable for safety-critical overload monitoring.
 
+## Maximum current (total)
+
+Three electrically evidenced phases and three applicable electronic supervision thresholds enable a separate total supervision sensor. A Belgian 25 A supervision setting applies to each phase on a confirmed polyphase installation, giving a total electronic threshold of 75 A. Hungarian per-phase settings are summed independently. Missing or deactivated supervision invalidates the aggregate. These thresholds provide no physical main-fuse rating. See [eMUCS P1 §3.2, note 3](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf).
+
 ## Entity metadata and history
 
 When adding or changing a sensor, verify all of the following against the
@@ -182,6 +207,10 @@ Cumulative energy and volume sensors must preserve their cumulative semantics.
 Never replace missing or invalid values with zero, and do not change a
 `total_increasing` sensor into a measurement sensor merely to work around
 statistics behavior.
+
+## Maximum current per phase
+
+The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually.
 
 ## Device identity
 
@@ -223,37 +252,6 @@ Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
 
-## Number of phases
-
-The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
-
-## Maximum current per phase
-
-The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually.
-
-## Maximum current (total)
-
-Positive measured current confirms an observed phase. Loss of voltage does not remove it. Observing fewer than three cannot establish that other phases are absent. The supported register maps provide no verified physical main-fuse ratings, so no physical total entity is created. Where live electronic supervision is supported, warnings and headroom refer only to the meter supervision setting.
-
-### Telegram capabilities and phase counts
-
-The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.
-
-| Variant | Phase voltage | Phase current | Directional phase power | Electronic supervision |
-|---|---|---|---|---|
-| 2.2 | — | — | — | — |
-| 4 | — | L1–L3 | Import/export | — |
-| 5 | L1–L3 | L1–L3 | Import/export | — |
-| 5B | Wiring dependent | Wiring dependent | Aron or phase based | Shared threshold |
-| 5L | L1–L3 | L1–L3 | Import/export | — |
-| 5S | L1–L3 | L1–L3 | Import/export | — |
-| Q3D | — | — | Variant-specific | — |
-| 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
-
-Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
-
 The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.
-
-The separate total electronic supervision sensor sums the three applicable thresholds only after each phase has carried measured current and all thresholds are available. The Belgian single register applies to each phase on a confirmed polyphase connection (eMUCS P1 §3.2, note 3). The physical main-fuse rating remains unknown.
 
 DSMR 4 has no phase-voltage register in the supported parser map. Native totals require observed positive current on all three channels in one accepted telegram. Once established in the entry session, a later measured zero remains valid; a missing measurement makes the total unavailable.

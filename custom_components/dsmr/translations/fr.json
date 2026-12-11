@@ -54,10 +54,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Phases avec courant mesuré"},
             "installed_phase_count": {"name": "Phases installées"},
-            "supervision_current_total": {"name": "Seuil total de surveillance électronique du courant"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Nombre de phases"
             },
+            "supervision_current_total": {"name": "Seuil total de surveillance électronique du courant"},
             "calculated_current_l1": {
                 "name": "Courant calcul\u00e9 de la phase L1"
             },

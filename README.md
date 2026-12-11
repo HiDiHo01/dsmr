@@ -4,6 +4,8 @@ A Home Assistant custom integration for reading Dutch Smart Meter Requirements (
 
 The integration receives meter data over a directly connected serial interface or a TCP connection and publishes the measurements as Home Assistant sensor entities. It supports electricity meters and compatible M-Bus meters such as gas, water, and heat meters.
 
+Physical connection ratings require verified fuse data. See [electronic supervision totals](docs/sensors.md#maximum-current-total).
+
 ## Features
 
 - **Serial and network connections** — connect to a local serial/USB P1 interface or to a P1 reader that exposes a TCP endpoint.
@@ -332,4 +334,3 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 
 The electricity meter can also report its [number of energized phases](docs/sensors.md#number-of-phases).
 [Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available.
-The total connection rating requires verified physical fuse data.

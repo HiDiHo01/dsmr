@@ -44,10 +44,10 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Vaiheet, joissa on mitattu virtaa"},
             "installed_phase_count": {"name": "Asennetut vaiheet"},
-            "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
-      "electricity_phase_count": {
+            "electricity_phase_count": {
               "name": "Vaiheiden määrä"
             },
+            "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
             "current_average_demand": {
                 "name": "Nykyinen keskim\u00e4\u00e4r\u00e4inen kysynt\u00e4"
             },
