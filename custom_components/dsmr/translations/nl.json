@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Maximale stroom overschreden"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Maximale stroom overschreden fase L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Maximale stroom overschreden fase L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Maximale stroom overschreden fase L3"
+      }
+    },
         "sensor": {
             "max_current_total": {"name": "Maximale stroom (totaal)"},
             "electricity_phase_count": {

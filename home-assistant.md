@@ -22,7 +22,7 @@ The current manifest declares:
 - Integration type: `hub`
 - IoT class: `local_push`
 - Config flow: enabled
-- Sensor platform: the only forwarded entity platform
+- Sensor and binary sensor platforms share the sensor-owned reader
 - Parser dependency: `dsmr-parser>=1.12.0`
 
 Do not infer supported Home Assistant or Python versions from the integration

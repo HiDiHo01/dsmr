@@ -74,6 +74,7 @@ from .const import (
     DEVICE_NAME_WATER,
     DOMAIN,
     DSMR_PROTOCOL,
+    EVENT_TELEGRAM,
     LOGGER,
 )
 from .meter_identification import (
@@ -1262,6 +1263,7 @@ async def async_setup_entry(
             entity.update_data(telegram)
 
         entry.runtime_data.telegram = telegram
+        async_dispatcher_send(hass, EVENT_TELEGRAM.format(entry.entry_id), telegram)
 
         if not initialized and telegram:
             initialized = True

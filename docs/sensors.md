@@ -234,3 +234,20 @@ Set an optional positive limit in the integration options. Clear the field to re
 ## Maximum current (total)
 
 Configure the installed count only when the phases are L1 through the selected count. Leave it empty when unknown. The diagnostic sums their individual limits. A 3 × 25 A installation reports 75 A even during a voltage outage when the configured limits remain known. This aggregate is neither the capacity of one phase nor the neutral current. Attributes show the installed count, individual phase limits in amperes and their sources.
+
+## Overload warnings
+
+Each installed phase compares its reported RMS current against its own limit. Equality is within the limit. The overall warning activates on any proven exceedance, even with missing readings elsewhere. Incomplete comparisons otherwise produce unavailable. Attributes report currents and limits in A, exceeded phases and the aggregate comparison. The meter resolution, telegram interval and configured update throttle can delay or miss overloads. These entities are informational and cannot replace electrical protection.
+
+Example automation trigger (replace the entity ID with yours):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.electricity_meter_current_limit_exceeded
+    to: "on"
+actions:
+  - action: persistent_notification.create
+    data:
+      message: A measured current exceeds the configured limit.
+```

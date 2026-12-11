@@ -41,6 +41,20 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Current limit exceeded (overall)"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Current limit exceeded L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Current limit exceeded L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Current limit exceeded L3"
+      }
+    },
         "sensor": {
             "max_current_total": {"name": "Maximum current (total)"},
             "electricity_phase_count": {
