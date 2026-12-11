@@ -107,7 +107,7 @@ power registers, the integration can create six optional calculated current
 sensors and three optional totals of native phase current. All are disabled by
 default and belong to the existing electricity meter. The existing L1/L2/L3
 current entity keys, IDs, native values and display precision are unchanged;
-only a verified Dutch E0054/AM550-TD2.04 uses the localized RMS phase name. Unknown models use neutral phase names. The scalar totals always have neutral names.
+A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. The scalar totals always have neutral names.
 The three new native-current totals are diagnostics. All nine new sensors
 suggest three display decimals; this affects presentation only. None of their
 native values is rounded.
@@ -222,3 +222,5 @@ do not use this electricity meter mapping.
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in
 documentation, test fixtures, examples, or issue reports.
+
+The parser maps 5S to the Swedish ASCII profile. The integration checks its timestamp and reactive energy objects before using the Swedish profile label. See the [Swedish grid operator’s interface description](https://www.eem.se/privat/elnat/elmatare/han-porten/fragor-och-svar-om-han-porten). On Belgian 3×230 V, a positive L2 current remains valid independently of the L2 voltage. The scalar magnitude total requires three usable measurements. Directional and P/U estimates require positive phase voltage evidence on all three Belgian channels.

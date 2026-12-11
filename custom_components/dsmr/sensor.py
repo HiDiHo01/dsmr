@@ -126,6 +126,20 @@ NATIVE_CURRENT_TOTAL_KEYS = frozenset(
 DERIVED_CURRENT_KEYS = CALCULATED_CURRENT_KEYS | NATIVE_CURRENT_TOTAL_KEYS
 
 
+def _has_rms_profile(telegram: Telegram, version: str) -> bool:
+    """Identify a verified meter or a telegram consistent with the Swedish H1 route."""
+    if version == "5S":
+        return all(
+            getattr(telegram, key, None) is not None
+            for key in ("P1_MESSAGE_TIMESTAMP", "ELECTRICITY_REACTIVE_IMPORTED_TOTAL",
+                        "ELECTRICITY_REACTIVE_EXPORTED_TOTAL")
+        )
+    if version not in _DUTCH_DSMR_VERSIONS:
+        return False
+    meter = identify_electricity_meter(telegram)
+    return meter is not None and meter.model == "AM550-TD2.04"
+
+
 def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
     """Return configured DSMR version and a validated version from the telegram."""
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
@@ -1122,6 +1136,25 @@ def _has_current_references(telegram: Telegram, key: str, phase: int) -> bool:
     return all(get_dsmr_object(telegram, 0, ref) is not None for ref in references)
 
 
+def _profile_phases(telegram: Telegram | None, version: str, key: str,
+                    phases: tuple[int, ...] | None) -> tuple[int, ...] | None:
+    """Select only phase inputs with a supported measurement interpretation."""
+    if version == "5B":
+        voltages = [_current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}", {"V": 1}) for i in CURRENT_PHASES]
+        if all(v is not None and v > 0 for v in voltages):
+            return CURRENT_PHASES
+        # A positive L2 magnitude is real even on a two-wattmeter connection.
+        # A zero can be an E360 placeholder. Aron powers cannot attribute
+        # individual phase direction or be divided by line-to-line voltage.
+        l2 = _native_phase_current(telegram, 2)
+        if key == "instantaneous_current_total" and l2 is not None and l2 > 0:
+            return CURRENT_PHASES
+        return None
+    if version == "4" and key in NATIVE_CURRENT_TOTAL_KEYS:
+        return CURRENT_PHASES
+    return phases
+
+
 def create_derived_current_entities(
     telegram: Telegram,
     entry: DsmrConfigEntry,
@@ -1131,10 +1164,6 @@ def create_derived_current_entities(
     topology: _CurrentTopology | None = None,
 ) -> Generator[DSMRDerivedCurrentSensor]:
     """Discover current sensors only when all their required objects exist."""
-    # Belgian 3×230 V meters can suppress individual registers or use an
-    # Aron connection. The parser does not expose a verified wiring profile.
-    if dsmr_version == "5B":
-        return
     if topology is None:
         current_topology = _CurrentTopology()
         current_topology.update(telegram)
@@ -1145,10 +1174,13 @@ def create_derived_current_entities(
         key = description.key
         if known_keys is not None and key in known_keys:
             continue
+        profile_phases = _profile_phases(telegram, dsmr_version, key, current_topology.phases)
+        if dsmr_version == "5B" and profile_phases is None:
+            continue
         if key.startswith("calculated_current_l"):
             candidate_phases = (int(key[-1]),)
         else:
-            candidate_phases = current_topology.phases
+            candidate_phases = profile_phases
         if candidate_phases and all(
             _has_current_references(telegram, key, phase)
             for phase in candidate_phases
@@ -1459,12 +1491,12 @@ class DSMREntity(SensorEntity):
         mbus_id: int = 0,
     ) -> None:
         """Initialize entity."""
-        if entity_description.key in NATIVE_PHASE_KEYS and entry.data[CONF_DSMR_VERSION] in _DUTCH_DSMR_VERSIONS:
-            meter = identify_electricity_meter(telegram)
-            if meter is not None and meter.model == "AM550-TD2.04":
-                entity_description = replace(
-                    entity_description, translation_key=f"{entity_description.key}_rms"
-                )
+        if entity_description.key in NATIVE_PHASE_KEYS and _has_rms_profile(
+            telegram, entry.data[CONF_DSMR_VERSION]
+        ):
+            entity_description = replace(
+                entity_description, translation_key=f"{entity_description.key}_rms"
+            )
         self.entity_description = entity_description
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = native_unit_of_measurement
@@ -1835,9 +1867,12 @@ class DSMRDerivedCurrentSensor(DSMREntity):
     @property
     def native_value(self) -> StateType:
         """Return the unrounded estimate or scalar sum for this telegram."""
-        return _derived_current_value(
-            self.telegram, self.entity_description.key, self._topology.phases
-        )
+        key = self.entity_description.key
+        version = self._entry.data[CONF_DSMR_VERSION]
+        phases = _profile_phases(self.telegram, version, key, self._topology.phases)
+        if version == "5B" and phases is None:
+            return None
+        return _derived_current_value(self.telegram, key, phases)
 
     @property
     def available(self) -> bool:

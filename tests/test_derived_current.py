@@ -886,3 +886,24 @@ def test_rms_designation_requires_verified_meter(model_code: str, suffix: str) -
     assert entity.translation_key == key + suffix
     assert entity.unique_id == "test-meter_" + key
     assert entity.native_value == 3
+
+def test_supported_profiles_keep_native_measurements_independent() -> None:
+    telegram = _telegram(voltages=(230, 0, 230), currents=(3, 2, 1))
+    def entities(version: str):
+        return {e.entity_description.key: e for e in sensor_module.create_derived_current_entities(telegram, _entry(version), version)}
+    assert entities("5B")["instantaneous_current_total"].native_value == 6
+    assert "calculated_current_l2" not in entities("5B")
+    telegram.INSTANTANEOUS_CURRENT_L2.value = 0
+    assert "instantaneous_current_total" not in entities("5B")
+    for i in (1, 2, 3):
+        delattr(telegram, f"INSTANTANEOUS_VOLTAGE_L{i}")
+    assert entities("4")["instantaneous_current_total"].native_value == 4
+
+
+def test_swedish_rms_requires_matching_telegram_profile() -> None:
+    telegram = _telegram()
+    assert not sensor_module._has_rms_profile(telegram, "5S")
+    for key in ("P1_MESSAGE_TIMESTAMP", "ELECTRICITY_REACTIVE_IMPORTED_TOTAL", "ELECTRICITY_REACTIVE_EXPORTED_TOTAL"):
+        setattr(telegram, key, SimpleNamespace(value=0))
+    assert sensor_module._has_rms_profile(telegram, "5S")
+    assert not sensor_module._has_rms_profile(telegram, "5")
