@@ -38,6 +38,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
+            "installed_phase_count": {"name": "Faze instalate"},
+            "electricity_phase_count": {
+              "name": "Număr de faze"
+            },
             "current_electricity_delivery": {
                 "name": "Produc\u021bia de energie"
             },

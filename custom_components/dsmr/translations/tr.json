@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
+            "installed_phase_count": {"name": "Kurulu fazlar"},
+            "electricity_phase_count": {
+              "name": "Faz sayısı"
+            },
             "actual_threshold_electricity": {
                 "name": "Ger\u00e7ek e\u015fik elektri\u011fi"
             },

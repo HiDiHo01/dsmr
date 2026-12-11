@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
+            "installed_phase_count": {"name": "Įrengtos fazės"},
+            "electricity_phase_count": {
+              "name": "Fazių skaičius"
+            },
             "actual_threshold_electricity": {
                 "name": "Faktin\u0117 elektros energijos riba"
             },

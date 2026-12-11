@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "전류가 측정된 상"},
+            "installed_phase_count": {"name": "설치된 상"},
+            "electricity_phase_count": {
+              "name": "상 수"
+            },
             "current_average_demand": {
                 "name": "\ud604\uc7ac \ud3c9\uade0 \uc218\uc694"
             },

@@ -37,6 +37,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "פאזות עם זרם מדוד"},
+            "installed_phase_count": {"name": "פאזות מותקנות"},
+            "electricity_phase_count": {
+              "name": "מספר פאזות"
+            },
             "electricity_active_tariff": {
                 "state": {
                     "low": "\u05e0\u05de\u05d5\u05da",

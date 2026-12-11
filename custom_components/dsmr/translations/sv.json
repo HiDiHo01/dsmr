@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Faser med uppmätt ström"},
+            "installed_phase_count": {"name": "Installerade faser"},
+            "electricity_phase_count": {
+              "name": "Antal faser"
+            },
             "actual_threshold_electricity": {
                 "name": "Faktisk tr\u00f6skelv\u00e4rde el"
             },

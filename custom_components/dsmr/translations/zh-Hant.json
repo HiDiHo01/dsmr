@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "測得電流的相數"},
+            "installed_phase_count": {"name": "已安裝相數"},
+            "electricity_phase_count": {
+              "name": "相數"
+            },
             "actual_threshold_electricity": {
                 "name": "\u5be6\u969b\u95be\u503c\u96fb\u91cf"
             },

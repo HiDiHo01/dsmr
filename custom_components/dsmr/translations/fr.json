@@ -52,6 +52,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Phases avec courant mesuré"},
+            "installed_phase_count": {"name": "Phases installées"},
+            "electricity_phase_count": {
+              "name": "Nombre de phases"
+            },
             "calculated_current_l1": {
                 "name": "Courant calcul\u00e9 de la phase L1"
             },

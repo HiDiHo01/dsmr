@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
+            "installed_phase_count": {"name": "Inštalované fázy"},
+            "electricity_phase_count": {
+              "name": "Počet fáz"
+            },
             "actual_threshold_electricity": {
                 "name": "Skuto\u010dn\u00e1 prahov\u00e1 hodnota elektriny"
             },

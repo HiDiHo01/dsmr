@@ -7,7 +7,7 @@ import math
 from asyncio import CancelledError
 from collections.abc import Callable, Generator, Iterable
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import timedelta
 from enum import IntEnum
 from functools import partial
@@ -1206,8 +1206,28 @@ async def async_setup_entry(
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False
     force_next_telegram = False
+    voltage_seen = False
     current_topology = _CurrentTopology()
     add_entities_handler: Callable[[], None] | None
+
+    count_keys: set[str] = set()
+
+    def discover_phase_count(telegram: Telegram) -> list[DSMREntity]:
+        """Register each diagnostic once the meter demonstrates its capability."""
+        candidates = []
+        if voltage_seen:
+            candidates.append(("electricity_phase_count", DSMRPhaseCountSensor))
+        if all(get_dsmr_object(telegram, 0, f"INSTANTANEOUS_CURRENT_L{i}") is not None for i in CURRENT_PHASES):
+            candidates.append(("current_carrying_phase_count", DSMRCurrentPhaseCount))
+        if len(entry.runtime_data.observed_phases) == 3:
+            candidates.append(("installed_phase_count", DSMRInstalledPhaseCount))
+        result = []
+        for key, cls in candidates:
+            if key not in count_keys:
+                count_keys.add(key)
+                desc = replace(PHASE_COUNT_DESCRIPTION, key=key, translation_key=key)
+                result.append(cls(desc, entry, telegram, None, None))
+        return result
 
     @callback
     def init_async_add_entities(telegram: Telegram) -> None:
@@ -1217,6 +1237,7 @@ async def async_setup_entry(
         add_entities_handler()
         add_entities_handler = None
 
+        entities.extend(discover_phase_count(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
         entities.extend(
@@ -1278,6 +1299,11 @@ async def async_setup_entry(
         for entity in entities:
             entity.update_data(telegram)
 
+        if telegram is not None:
+            for i in CURRENT_PHASES:
+                current = measured_current(telegram, dsmr_version, i)
+                if current is not None and current > 0:
+                    entry.runtime_data.observed_phases.add(i)
         entry.runtime_data.telegram = telegram
 
         if not initialized and telegram:
@@ -1300,6 +1326,7 @@ async def async_setup_entry(
                     topology=current_topology,
                 )
             )
+            discovered.extend(discover_phase_count(telegram))
             if discovered:
                 entities.extend(discovered)
                 async_add_entities(discovered)
@@ -1312,8 +1339,13 @@ async def async_setup_entry(
     @callback
     def update_entities_telegram(telegram: Telegram | None) -> None:
         """Refresh entities; disconnects and reconnects bypass the throttle."""
-        nonlocal force_next_telegram
+        nonlocal force_next_telegram, voltage_seen
         if telegram:
+            if not voltage_seen:
+                voltage_seen = any(
+                    get_dsmr_object(telegram, 0, f"INSTANTANEOUS_VOLTAGE_L{i}") is not None
+                    for i in CURRENT_PHASES
+                )
             _update_throttled(telegram, no_throttle=force_next_telegram)
             force_next_telegram = False
         else:
@@ -1482,6 +1514,7 @@ class DSMRVersionSensor(SensorEntity):
 class DSMREntity(SensorEntity):
     """Entity reading values from DSMR telegram."""
 
+    _publish_every_telegram = False
     entity_description: DSMRSensorEntityDescription
     _attr_has_entity_name = True
     _attr_should_poll = False
@@ -1491,7 +1524,7 @@ class DSMREntity(SensorEntity):
         entity_description: DSMRSensorEntityDescription,
         entry: ConfigEntry,
         telegram: Telegram,
-        device_class: SensorDeviceClass,
+        device_class: SensorDeviceClass | None,
         native_unit_of_measurement: str | None,
         serial_id: str = "",
         mbus_id: int = 0,
@@ -1687,6 +1720,7 @@ class DSMREntity(SensorEntity):
         if self.hass and (
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
+            or self._publish_every_telegram
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
@@ -1884,3 +1918,64 @@ class DSMRDerivedCurrentSensor(DSMREntity):
     def available(self) -> bool:
         """Invalidate missing, ambiguous or malformed current readings."""
         return self.native_value is not None
+
+PHASE_COUNT_DESCRIPTION = DSMRSensorEntityDescription(
+    key="electricity_phase_count",
+    translation_key="electricity_phase_count",
+    obis_reference="INSTANTANEOUS_VOLTAGE_L1",
+    entity_category=EntityCategory.DIAGNOSTIC,
+    suggested_display_precision=0,
+    icon="mdi:transmission-tower",
+)
+
+
+class DSMRPhaseCountSensor(DSMREntity):
+    """Count energized phases in a complete voltage report."""
+
+    _publish_every_telegram = True
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the number of positive readings from the current telegram."""
+        count = 0
+        for phase in CURRENT_PHASES:
+            voltage = _current_reading(
+                self.telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
+            )
+            if voltage is None:
+                return None
+            count += voltage > 0
+        return count or None
+
+    @property
+    def available(self) -> bool:
+        """Require a complete valid report with an energized phase."""
+        return self.native_value is not None
+
+def measured_current(telegram: Telegram | None, version: str, phase: int) -> float | None:
+    """Exclude the ambiguous forced-zero L2 channel on Fluvius 3×230 V."""
+    current = _native_phase_current(telegram, phase)
+    if version == "5B" and phase == 2 and current == 0:
+        voltage = _current_reading(telegram, "INSTANTANEOUS_VOLTAGE_L2", {"V": 1})
+        if not voltage:
+            return None
+    return current
+
+
+class DSMRCurrentPhaseCount(DSMRPhaseCountSensor):
+    """Count nonzero measured currents irrespective of flow direction."""
+
+    @property
+    def native_value(self) -> int | None:
+        readings = [measured_current(self.telegram, self._entry.data[CONF_DSMR_VERSION], i) for i in CURRENT_PHASES]
+        if None in readings:
+            return None
+        return sum(value > 0 for value in readings if value is not None)
+
+
+class DSMRInstalledPhaseCount(DSMRPhaseCountSensor):
+    """Three independently measured current-carrying phases prove membership."""
+
+    @property
+    def native_value(self) -> int | None:
+        return 3 if len(self._entry.runtime_data.observed_phases) == 3 else None

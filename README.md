@@ -329,3 +329,5 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 - [DSMR parser](https://github.com/ndokter/dsmr_parser)
 - [Home Assistant](https://www.home-assistant.io/)
 - [Home Assistant Energy Dashboard](https://www.home-assistant.io/docs/energy/)
+
+The electricity meter can also report its [number of energized phases](docs/sensors.md#number-of-phases).

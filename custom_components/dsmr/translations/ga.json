@@ -1,6 +1,11 @@
 {
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Pasanna le sruth tomhaiste"},
+            "installed_phase_count": {"name": "Pasanna suiteáilte"},
+            "electricity_phase_count": {
+              "name": "Líon na bpasanna"
+            },
             "actual_threshold_electricity": {
                 "name": "Leictreachas tairs\u00ed iarbh\u00edr"
             },

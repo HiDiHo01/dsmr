@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fase dengan arus terukur"},
+            "installed_phase_count": {"name": "Fase terpasang"},
+            "electricity_phase_count": {
+              "name": "Jumlah fase"
+            },
             "current_electricity_delivery": {
                 "name": "Produksi daya"
             },

@@ -24,6 +24,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Faser med målt strøm"},
+            "installed_phase_count": {"name": "Installerede faser"},
+            "electricity_phase_count": {
+              "name": "Antal faser"
+            },
             "current_electricity_delivery": {
                 "name": "Str\u00f8mproduktion"
             },

@@ -18,6 +18,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fāzes ar izmērītu strāvu"},
+            "installed_phase_count": {"name": "Uzstādītās fāzes"},
+            "electricity_phase_count": {
+              "name": "Fāžu skaits"
+            },
             "current_electricity_delivery": {
                 "name": "Ener\u0123ijas ra\u017eo\u0161ana"
             },

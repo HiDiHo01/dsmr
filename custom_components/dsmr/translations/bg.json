@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Фази с измерен ток"},
+            "installed_phase_count": {"name": "Инсталирани фази"},
+            "electricity_phase_count": {
+              "name": "Брой фази"
+            },
             "electricity_active_tariff": {
                 "name": "\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u0442\u0430\u0440\u0438\u0444\u0430"
             },

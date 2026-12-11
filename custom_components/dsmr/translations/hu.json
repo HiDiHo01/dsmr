@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Mért áramú fázisok"},
+            "installed_phase_count": {"name": "Telepített fázisok"},
+            "electricity_phase_count": {
+              "name": "Fázisok száma"
+            },
             "actual_threshold_electricity": {
                 "name": "Aktu\u00e1lis \u00e1ramfogyaszt\u00e1si k\u00fcsz\u00f6b"
             },

@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Phases with measured current"},
+            "installed_phase_count": {"name": "Installed phases"},
+            "electricity_phase_count": {
+              "name": "Number of phases"
+            },
             "actual_threshold_electricity": {
                 "name": "Actual threshold electricity"
             },

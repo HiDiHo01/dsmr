@@ -28,6 +28,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Faze z izmerjenim tokom"},
+            "installed_phase_count": {"name": "Nameščene faze"},
+            "electricity_phase_count": {
+              "name": "Število faz"
+            },
             "calculated_current_l1": {
                 "name": "Izra\u010dunani tok faze L1"
             },

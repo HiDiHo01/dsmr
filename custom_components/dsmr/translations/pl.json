@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fazy ze zmierzonym prądem"},
+            "installed_phase_count": {"name": "Zainstalowane fazy"},
+            "electricity_phase_count": {
+              "name": "Liczba faz"
+            },
             "current_electricity_delivery": {
                 "name": "Produkcja energii"
             },

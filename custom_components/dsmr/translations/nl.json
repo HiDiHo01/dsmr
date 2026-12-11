@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Fasen met gemeten stroom"},
+            "installed_phase_count": {"name": "Geïnstalleerde fasen"},
+            "electricity_phase_count": {
+              "name": "Aantal fasen"
+            },
             "actual_threshold_electricity": {
                 "name": "Actuele drempelwaarde elektriciteit"
             },

@@ -42,6 +42,11 @@
     },
     "entity": {
         "sensor": {
+            "current_carrying_phase_count": {"name": "Mõõdetud vooluga faasid"},
+            "installed_phase_count": {"name": "Paigaldatud faasid"},
+            "electricity_phase_count": {
+              "name": "Faaside arv"
+            },
             "actual_threshold_electricity": {
                 "name": "Tegelik elektrik\u00fcnnis"
             },
