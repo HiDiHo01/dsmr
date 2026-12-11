@@ -44,7 +44,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Mõõdetud vooluga faasid"},
             "installed_phase_count": {"name": "Paigaldatud faasid"},
-            "supervision_current_total": {"name": "Maksimaalne vool faasi kohta (Σ)"},
+            "supervision_current_total": {"name": "Elektroonilise vooluseire kogulävi"},
       "electricity_phase_count": {
               "name": "Faaside arv"
             },

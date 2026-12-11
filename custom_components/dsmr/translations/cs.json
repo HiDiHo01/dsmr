@@ -44,7 +44,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fáze s měřeným proudem"},
             "installed_phase_count": {"name": "Instalované fáze"},
-            "supervision_current_total": {"name": "Maximální proud na fázi (Σ)"},
+            "supervision_current_total": {"name": "Celkový práh elektronického dohledu nad proudem"},
       "electricity_phase_count": {
               "name": "Počet fází"
             },

@@ -30,7 +30,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Faze z izmerjenim tokom"},
             "installed_phase_count": {"name": "Nameščene faze"},
-            "supervision_current_total": {"name": "Total electronic current threshold (Σ)"},
+            "supervision_current_total": {"name": "Skupni prag elektronskega nadzora toka"},
       "electricity_phase_count": {
               "name": "Število faz"
             },

@@ -44,7 +44,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Vaiheet, joissa on mitattu virtaa"},
             "installed_phase_count": {"name": "Asennetut vaiheet"},
-            "supervision_current_total": {"name": "Maksimivirta vaihetta kohti (Σ)"},
+            "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
       "electricity_phase_count": {
               "name": "Vaiheiden määrä"
             },

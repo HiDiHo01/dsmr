@@ -44,7 +44,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "電流が測定された相"},
             "installed_phase_count": {"name": "設置されている相"},
-            "supervision_current_total": {"name": "フェーズごとの最大電流 (Σ)"},
+            "supervision_current_total": {"name": "電子電流監視しきい値の合計"},
       "electricity_phase_count": {
               "name": "相数"
             },

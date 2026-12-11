@@ -44,7 +44,7 @@
         "sensor": {
             "current_carrying_phase_count": {"name": "Fazy ze zmierzonym prądem"},
             "installed_phase_count": {"name": "Zainstalowane fazy"},
-            "supervision_current_total": {"name": "Maksymalny prąd na fazę (Σ)"},
+            "supervision_current_total": {"name": "Łączny próg elektronicznego nadzoru prądu"},
       "electricity_phase_count": {
               "name": "Liczba faz"
             },
