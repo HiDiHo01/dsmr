@@ -230,3 +230,7 @@ The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. 
 ## Maximum current per phase
 
 Set an optional positive limit in the integration options. Clear the field to remove it. The Belgian meter reports a shared electronic supervision threshold (999 means disabled). Hungarian meters report independent thresholds. A valid live reading takes precedence. During disconnection only a configured fallback is available. The attribute `limit_source` is `meter`, `manual`, or null. These limits describe monitoring settings and do not change the fuses or provide certified protection.
+
+## Maximum current (total)
+
+Configure the installed count only when the phases are L1 through the selected count. Leave it empty when unknown. The diagnostic sums their individual limits. A 3 × 25 A installation reports 75 A even during a voltage outage when the configured limits remain known. This aggregate is neither the capacity of one phase nor the neutral current. Attributes show the installed count, individual phase limits in amperes and their sources.

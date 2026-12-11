@@ -53,7 +53,13 @@ from homeassistant.helpers.typing import StateType
 from homeassistant.util import Throttle
 
 from . import DsmrConfigEntry
-from .connection import MANUAL_LIMIT, phase_limit
+from .connection import (
+    INSTALLED_PHASES,
+    MANUAL_LIMIT,
+    installed_phases,
+    phase_limit,
+    total_limit,
+)
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -1196,6 +1202,9 @@ async def async_setup_entry(
         add_entities_handler()
         add_entities_handler = None
 
+        entities.append(DSMRTotalLimitSensor(
+            TOTAL_LIMIT_DESCRIPTION, entry, telegram, SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE
+        ))
         entities.extend(create_limit_entities(entry, telegram))
         entities.extend(discover_phase_count(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
@@ -1923,3 +1932,38 @@ class DSMRLimitSensor(DSMREntity):
     @property
     def extra_state_attributes(self) -> dict[str, str | None]:
         return {"limit_source": self._limit[1]}
+
+TOTAL_LIMIT_DESCRIPTION = DSMRSensorEntityDescription(
+    key="max_current_total", translation_key="max_current_total", obis_reference="",
+    device_class=SensorDeviceClass.CURRENT, entity_category=EntityCategory.DIAGNOSTIC,
+    suggested_display_precision=0, icon="mdi:fuse",
+)
+
+
+class DSMRTotalLimitSensor(DSMREntity):
+    """Aggregate the current ratings of the configured installation."""
+
+    def _limits(self) -> dict[str, tuple[float | None, str | None]]:
+        options = self._entry.options
+        return {
+            f"L{i}": phase_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION],
+                                 options.get(MANUAL_LIMIT), i)
+            for i in installed_phases(options.get(INSTALLED_PHASES))
+        }
+
+    @property
+    def native_value(self) -> float | None:
+        return total_limit([value for value, _ in self._limits().values()])
+
+    @property
+    def available(self) -> bool:
+        return self.native_value is not None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, object]:
+        limits = self._limits()
+        return {
+            "installed_phase_count": len(limits) or None,
+            "phase_limits": {k: v for k, (v, _) in limits.items()},
+            "limit_sources": {k: source for k, (_, source) in limits.items()},
+        }

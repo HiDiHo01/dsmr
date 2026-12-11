@@ -31,3 +31,20 @@ def phase_limit(
                 return value, "meter"
     value = positive_number(manual)
     return (value, "manual") if value is not None else (None, None)
+
+
+INSTALLED_PHASES = "installed_phase_count"
+
+
+def installed_phases(raw: object) -> tuple[int, ...]:
+    """Return the explicitly configured consecutive phases beginning at L1."""
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw not in (1, 2, 3):
+        return ()
+    return tuple(range(1, raw + 1))
+
+
+def total_limit(limits: list[float | None]) -> float | None:
+    """Add complete positive limits without rounding."""
+    if not limits or any(value is None for value in limits):
+        return None
+    return positive_number(sum(value for value in limits if value is not None))

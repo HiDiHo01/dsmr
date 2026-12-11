@@ -28,7 +28,12 @@ from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PROTOCOL, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
-from .connection import MANUAL_LIMIT, positive_number
+from .connection import (
+    INSTALLED_PHASES,
+    MANUAL_LIMIT,
+    installed_phases,
+    positive_number,
+)
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -333,6 +338,8 @@ class DSMROptionFlowHandler(OptionsFlow):
         errors = {}
         if user_input is not None:
             data = dict(user_input)
+            if INSTALLED_PHASES in data and not installed_phases(data[INSTALLED_PHASES]):
+                errors[INSTALLED_PHASES] = "invalid_phase_count"
             if data.get(MANUAL_LIMIT) == "":
                 data.pop(MANUAL_LIMIT)
             if MANUAL_LIMIT in data:
@@ -349,6 +356,10 @@ class DSMROptionFlowHandler(OptionsFlow):
             errors=errors,
             data_schema=vol.Schema(
                 {
+                    vol.Optional(
+                        INSTALLED_PHASES,
+                        description={"suggested_value": self.config_entry.options.get(INSTALLED_PHASES)},
+                    ): vol.In([1, 2, 3]),
                     vol.Optional(
                         MANUAL_LIMIT,
                         description={"suggested_value": str(self.config_entry.options.get(MANUAL_LIMIT, ""))},

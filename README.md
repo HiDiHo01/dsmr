@@ -332,3 +332,4 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 
 The electricity meter can also report its [number of energized phases](docs/sensors.md#number-of-phases).
 Connection limits can use meter supervision thresholds or a [configured per-phase fallback](docs/sensors.md#maximum-current-per-phase).
+Set the installed phase count in options to enable the aggregate current limit.
