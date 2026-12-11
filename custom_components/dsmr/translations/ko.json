@@ -94,14 +94,17 @@
                 "name": "\uc804\ub825 \uc18c\ube44\ub7c9 \uc704\uc0c1 L3"
             },
             "instantaneous_current_l1": {
-                "name": "\uc804\ub958 \uc704\uc0c1 L1"
+                "name": "\uc804\ub958 \uc704\uc0c1 L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "\uc804\ub958 \uc704\uc0c1 L2"
+                "name": "\uc804\ub958 \uc704\uc0c1 L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "\uc804\ub958 \uc704\uc0c1 L3"
+                "name": "\uc804\ub958 \uc704\uc0c1 L3{measurement_type}"
             },
+
             "instantaneous_voltage_l1": {
                 "name": "\uc804\uc555 \uc704\uc0c1 L1"
             },
@@ -146,6 +149,33 @@
             },
             "water_meter_reading": {
                 "name": "\ubb3c \uc18c\ube44\ub7c9"
+            },
+            "calculated_current_l1": {
+                "name": "L1\uc0c1 \uacc4\uc0b0 \uc804\ub958"
+            },
+            "calculated_current_l2": {
+                "name": "L2\uc0c1 \uacc4\uc0b0 \uc804\ub958"
+            },
+            "calculated_current_l3": {
+                "name": "L3\uc0c1 \uacc4\uc0b0 \uc804\ub958"
+            },
+            "calculated_current_total": {
+                "name": "\uacc4\uc0b0 \uc804\ub958 (\ud569\uacc4)"
+            },
+            "calculated_current_import_total": {
+                "name": "\uacc4\uc0b0 \uc218\uc804 \uc804\ub958 (\ud569\uacc4)"
+            },
+            "calculated_current_export_total": {
+                "name": "\uacc4\uc0b0 \uc1a1\uc804 \uc804\ub958 (\ud569\uacc4)"
+            },
+            "instantaneous_current_total": {
+                "name": "\uc804\ub958 (\ud569\uacc4){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "\uc218\uc804 \uc804\ub958 (\ud569\uacc4){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "\uc1a1\uc804 \uc804\ub958 (\ud569\uacc4){measurement_type}"
             }
         }
     },

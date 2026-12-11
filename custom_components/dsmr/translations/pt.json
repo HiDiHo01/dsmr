@@ -146,14 +146,17 @@
                 "name": "Consumo de energia fase L3"
             },
             "instantaneous_current_l1": {
-                "name": "Corrente fase L1"
+                "name": "Corrente fase L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Corrente fase L2"
+                "name": "Corrente fase L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Corrente fase L3"
+                "name": "Corrente fase L3{measurement_type}"
             },
+
             "instantaneous_power_factor_l1": {
                 "name": "Fator de pot\u00eancia instant\u00e2neo L1"
             },
@@ -213,6 +216,33 @@
             },
             "water_meter_reading": {
                 "name": "Consumo de \u00e1gua"
+            },
+            "calculated_current_l1": {
+                "name": "Corrente calculada da fase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Corrente calculada da fase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Corrente calculada da fase L3"
+            },
+            "calculated_current_total": {
+                "name": "Corrente calculada (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Corrente calculada de consumo da rede (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Corrente calculada de inje\u00e7\u00e3o na rede (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Corrente (total){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Corrente de consumo da rede (total){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Corrente de inje\u00e7\u00e3o na rede (total){measurement_type}"
             }
         }
     },

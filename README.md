@@ -26,7 +26,7 @@ The sensors created for a particular installation depend on the DSMR version and
 - A compatible serial P1 adapter or a network P1 reader exposing a TCP connection.
 - The DSMR version used by the meter.
 
-The integration uses `dsmr-parser==1.11.3` to decode telegrams.
+The integration requires `dsmr-parser>=1.12.0` to decode telegrams.
 
 ## Installation
 
@@ -189,6 +189,12 @@ Where supported by the meter, additional entities can expose information such as
 - Instantaneous voltage on phases L1, L2, and L3.
 - Instantaneous current on phases L1, L2, and L3.
 - Per-phase instantaneous power consumption and delivery.
+- Optional calculated phase, import, export, and combined current for DSMR 5
+  telegrams with the required voltage and directional power registers.
+  Individual phase entities are discovered even at 0 V and remain unavailable
+  until valid positive voltage and power readings arrive.
+- Optional sums of native phase currents, including totals classified by
+  import or export power direction, on supported DSMR 5 meters.
 - Short and long power-failure counts.
 - Voltage sag and swell counts.
 - Meter-specific maximum power/current thresholds.
@@ -196,6 +202,13 @@ Where supported by the meter, additional entities can expose information such as
 - Meter text messages.
 
 Many diagnostic and phase sensors are disabled by default in Home Assistant. Enable the entities you need from the device's entity list. Availability and exact measurements depend on the meter's DSMR implementation.
+
+Calculated current uses actual per-phase active power divided by reported
+voltage, without rounding. It estimates the active component of current, not
+measured RMS current. Native current totals add the reported phase magnitudes;
+their directional totals classify each magnitude by the phase's active-power
+direction. Neither kind of total is neutral current or a fuse rating. See
+[current sensor calculations and limitations](docs/sensors.md#phase-current-and-derived-totals).
 
 ### Device organization
 

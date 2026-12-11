@@ -6,6 +6,47 @@
             },
             "maximum_demand_current_month": {
                 "name": "Demanda m\u00e1xima do mes actual"
+            },
+            "calculated_current_l1": {
+                "name": "Corrente calculada da fase L1"
+            },
+            "calculated_current_l2": {
+                "name": "Corrente calculada da fase L2"
+            },
+            "calculated_current_l3": {
+                "name": "Corrente calculada da fase L3"
+            },
+            "calculated_current_total": {
+                "name": "Corrente calculada (total)"
+            },
+            "calculated_current_import_total": {
+                "name": "Corrente de importaci\u00f3n calculada (total)"
+            },
+            "calculated_current_export_total": {
+                "name": "Corrente de exportaci\u00f3n calculada (total)"
+            },
+            "instantaneous_current_total": {
+                "name": "Corrente (total){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Corrente de importaci\u00f3n (total){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Corrente de exportaci\u00f3n (total){measurement_type}"
+            },
+            "instantaneous_current_l1": {
+                "name": "Corrente da fase L1{measurement_type}"
+            },
+
+            "instantaneous_current_l2": {
+                "name": "Corrente da fase L2{measurement_type}"
+            },
+
+            "instantaneous_current_l3": {
+                "name": "Corrente da fase L3{measurement_type}"
+            },
+            "instantaneous_current_l3_rms": {
+                "name": "Corrente da fase L3 (RMS)"
             }
         }
     }

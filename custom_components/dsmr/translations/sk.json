@@ -146,14 +146,17 @@
                 "name": "Spotreba energie f\u00e1za L3"
             },
             "instantaneous_current_l1": {
-                "name": "Pr\u00fad f\u00e1za L1"
+                "name": "Pr\u00fad f\u00e1za L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Pr\u00fad f\u00e1za L2"
+                "name": "Pr\u00fad f\u00e1za L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Pr\u00fad f\u00e1za L3"
+                "name": "Pr\u00fad f\u00e1za L3{measurement_type}"
             },
+
             "instantaneous_power_factor_l1": {
                 "name": "Okam\u017eit\u00fd \u00fa\u010dinn\u00edk L1"
             },
@@ -213,6 +216,33 @@
             },
             "water_meter_reading": {
                 "name": "Spotreba vody"
+            },
+            "calculated_current_l1": {
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L1"
+            },
+            "calculated_current_l2": {
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L2"
+            },
+            "calculated_current_l3": {
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L3"
+            },
+            "calculated_current_total": {
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad (celkom)"
+            },
+            "calculated_current_import_total": {
+                "name": "Vypo\u010d\u00edtan\u00fd odberov\u00fd pr\u00fad (celkom)"
+            },
+            "calculated_current_export_total": {
+                "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad dod\u00e1van\u00fd do siete (celkom)"
+            },
+            "instantaneous_current_total": {
+                "name": "Pr\u00fad (celkom){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Odberov\u00fd pr\u00fad (celkom){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Pr\u00fad dod\u00e1van\u00fd do siete (celkom){measurement_type}"
             }
         }
     },

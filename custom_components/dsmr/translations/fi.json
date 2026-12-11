@@ -94,14 +94,17 @@
                 "name": "Tehonkulutus vaihe L3"
             },
             "instantaneous_current_l1": {
-                "name": "Nykyinen vaihe L1"
+                "name": "Nykyinen vaihe L1{measurement_type}"
             },
+
             "instantaneous_current_l2": {
-                "name": "Virta vaihe L2"
+                "name": "Virta vaihe L2{measurement_type}"
             },
+
             "instantaneous_current_l3": {
-                "name": "Virta vaihe L3"
+                "name": "Virta vaihe L3{measurement_type}"
             },
+
             "instantaneous_voltage_l1": {
                 "name": "J\u00e4nnite vaihe L1"
             },
@@ -146,6 +149,33 @@
             },
             "water_meter_reading": {
                 "name": "Vedenkulutus"
+            },
+            "calculated_current_l1": {
+                "name": "Laskettu virta vaiheessa L1"
+            },
+            "calculated_current_l2": {
+                "name": "Laskettu virta vaiheessa L2"
+            },
+            "calculated_current_l3": {
+                "name": "Laskettu virta vaiheessa L3"
+            },
+            "calculated_current_total": {
+                "name": "Laskettu virta (yhteens\u00e4)"
+            },
+            "calculated_current_import_total": {
+                "name": "Laskettu ottovirta (yhteens\u00e4)"
+            },
+            "calculated_current_export_total": {
+                "name": "Laskettu sy\u00f6tt\u00f6virta (yhteens\u00e4)"
+            },
+            "instantaneous_current_total": {
+                "name": "Virta (yhteens\u00e4){measurement_type}"
+            },
+            "instantaneous_current_import_total": {
+                "name": "Ottovirta (yhteens\u00e4){measurement_type}"
+            },
+            "instantaneous_current_export_total": {
+                "name": "Sy\u00f6tt\u00f6virta (yhteens\u00e4){measurement_type}"
             }
         }
     },

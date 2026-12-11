@@ -485,3 +485,29 @@ def test_unknown_dutch_meter_exposes_serial_independently(monkeypatch: pytest.Mo
     assert sensor.device_info["model"] == "Previously verified"
     assert sensor.device_info["manufacturer"] == "Example"
     assert sensor.device_info["serial_number"] == number
+
+
+@pytest.mark.parametrize("verified", [False, True])
+def test_serial_only_then_recognized_meter(monkeypatch, verified):
+    """Replace our observed provisional serial only on a protocol-only device."""
+    number = "E9999" + "1" * 12
+    registry = _DeviceRegistry()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    entity = _electricity_sensor(_telegram())
+    entity.hass = SimpleNamespace()
+    entity.async_write_ha_state = MagicMock()
+    entity.update_data(_telegram(number.encode().hex()))
+    assert registry.device.serial_number == number
+    assert registry.device.manufacturer is None
+    if verified:
+        registry.device.manufacturer = "Synthetic maker"
+        registry.device.model = "Verified device"
+    entity.update_data(_telegram(_SYNTHETIC_HEX))
+    if verified:
+        assert registry.device.serial_number == number
+        assert registry.device.manufacturer == "Synthetic maker"
+        assert registry.device.model == "Verified device"
+    else:
+        assert registry.device.serial_number == _SYNTHETIC_NUMBER
+        assert registry.device.manufacturer == "Iskraemeco"
+        assert registry.device.model == "AM550-TD2.04"

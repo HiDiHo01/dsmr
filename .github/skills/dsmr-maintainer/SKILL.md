@@ -32,7 +32,8 @@ Re-read the relevant files before making a version-dependent decision:
 
 - Integration domain: `dsmr`.
 - Integration name: `DSMR Smart Meter`.
-- Runtime parser requirement in `manifest.json`: `dsmr-parser==1.11.3`.
+- Runtime parser requirement in `manifest.json`: `dsmr-parser>=1.12.0`.
+- Tested minimum in `requirements_test.txt`: `dsmr-parser==1.12.0`.
 - Sensor platform: `sensor`.
 - CI currently runs Ruff and pytest on Python 3.14.
 - The manifest does not declare a minimum Home Assistant or Python version.
@@ -45,7 +46,7 @@ version, or parser version.
 - Config-entry runtime state is stored in `entry.runtime_data`.
 - The runtime state holds the latest telegram and reader task.
 - The config flow supports serial and TCP/network connections.
-- Reader creation and telegram parsing use the pinned `dsmr-parser` package.
+- Reader creation and telegram parsing use the manifest's `dsmr-parser` dependency.
 - The sensor platform discovers supported entities from telegram OBIS objects.
 - M-Bus device types currently recognized by the integration are gas, heat,
   and water.
@@ -58,7 +59,7 @@ Read `home-assistant.md` before making architectural changes.
 
 ## DSMR and parser correctness
 
-- Verify parser fields against the exact dependency version in the manifest.
+- Verify parser fields against the tested minimum parser version and manifest requirement.
 - Do not use GraphQL introspection; it is not an approved source for this
   repository's parser investigation.
 - Do not infer manufacturer/model metadata from a protocol version, meter
