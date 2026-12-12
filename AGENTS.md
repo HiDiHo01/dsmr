@@ -162,6 +162,29 @@ actual compatibility metadata take precedence over assumptions based on version 
   Distinguish project-owned warnings from third-party warnings; report any unresolved warning,
   compatibility blocker or unexecuted check with its reason and required follow-up.
 
+## Mandatory deprecation reporting in issues and comments
+
+- Include a `Deprecation warnings` section in every relevant new or updated GitHub issue,
+  pull request description and implementation, validation or review comment. Record every
+  observed deprecation warning relevant to the task, even when tests pass or the warning was
+  already resolved. Do not silently omit warnings from Python, Home Assistant, dsmr-parser,
+  other dependencies, test output, runtime logs or GitHub Actions.
+- For each distinct warning, record its sanitized message and category, affected API and
+  source location, originating component/dependency and tested version, reproduction or CI
+  evidence, supported replacement, known removal deadline, proposed or completed refactoring,
+  and validation status. Mark unknown details explicitly; never publish credentials, personal
+  data or unredacted sensitive logs. Group duplicate occurrences and link the existing issue
+  or review thread instead of creating duplicate findings.
+- Add confirmed in-scope warnings to the issue's implementation plan and acceptance criteria.
+  When addressing a review comment or reporting a fix, post a follow-up comment in the
+  relevant GitHub issue or review thread identifying the fix, commit or PR, test results and
+  remaining warnings. For out-of-scope or upstream-blocked warnings, create or reference a
+  dedicated follow-up issue and link it from the original issue or comment.
+- Clearly distinguish `Resolved`, `Open`, `Blocked by upstream`, `None observed` and
+  `Not checked`. Use `None observed` only when the relevant checks actually ran with warning
+  reporting enabled; otherwise state `Not checked` and the reason. Passing tests alone do not
+  establish that deprecation warnings are absent.
+
 ## Tests and quality checks
 
 - Inspect the repository for its actual test, lint, formatting, typing, and CI configuration
