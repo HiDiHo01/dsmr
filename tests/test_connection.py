@@ -1,5 +1,6 @@
 """Distinguish live electronic supervision from physical fuse ratings."""
 
+from decimal import InvalidOperation
 from types import SimpleNamespace
 
 import pytest
@@ -164,7 +165,6 @@ def test_supervision_entity_value_contract(
         ("50221", "999.99", None),
         ("50221", "1000.00", None),
         ("50221", "000.00", None),
-        ("50221", "invalid", None),
         ("50221", "nan", None),
         ("50299", "999.00", None),
         ("invalid", "999.00", None),
@@ -206,3 +206,14 @@ def test_belgian_supervision_reported_version(
     assert entity.suggested_display_precision == (
         0 if expected is not None and expected.is_integer() else None
     )
+
+
+def test_belgian_supervision_malformed_threshold_rejected() -> None:
+    """Verify that the parser rejects a malformed decimal before entity validation."""
+    specification = PARSER_VERSIONS["5B"][0]
+    body = "\r\n".join(
+        ("/TEST", "", "0-0:96.1.4(50221)", "1-0:31.4.0(invalid*A)", "!")
+    )
+    checksum = f"{TelegramParser.crc16(body):04X}"
+    with pytest.raises(InvalidOperation):
+        TelegramParser(specification).parse(f"{body}{checksum}\r\n")
