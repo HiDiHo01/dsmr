@@ -1,5 +1,5 @@
 homeassistant
-dsmr-parser==1.12.0
+dsmr-parser==1.13.0
 pyserial
 pytest
 ruff

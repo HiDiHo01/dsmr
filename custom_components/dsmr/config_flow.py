@@ -27,6 +27,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PROTOCOL, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import selector
 
 from .const import (
     CONF_DSMR_VERSION,
@@ -39,6 +40,17 @@ from .const import (
     DSMR_VERSIONS,
     LOGGER,
     RFXTRX_DSMR_PROTOCOL,
+)
+from .liander_suggestion import CapacitySuggestion, async_capacity_suggestions
+from .physical_connection import (
+    LIANDER_SOURCE,
+    MANUAL_SOURCE,
+    PHASES,
+    PHYSICAL_CONNECTION,
+    PhysicalConnection,
+    configured_connection,
+    validate_connection,
+    validate_phases,
 )
 from .pre_warning import ACTIVATION, HYSTERESIS, thresholds
 
@@ -324,23 +336,52 @@ class DSMRFlowHandler(ConfigFlow, domain=DOMAIN):
 
 
 class DSMROptionFlowHandler(OptionsFlow):
-    """Handle options."""
+    """Manage general settings and optional confirmed physical connection data."""
+
+    def __init__(self) -> None:
+        """Keep pending changes local to this flow until final confirmation."""
+        self._pending: dict[str, Any] = {}
+        self._phases: tuple[str, ...] = ()
+        self._mode = "common"
+        self._suggestion: CapacitySuggestion | None = None
+
+    def _save(self, connection: PhysicalConnection | None) -> ConfigFlowResult:
+        """Commit normalized physical data and the pending general options."""
+        data = dict(self._pending)
+        data.pop(PHYSICAL_CONNECTION, None)
+        if connection is not None:
+            data[PHYSICAL_CONNECTION] = connection.as_options()
+        return self.async_create_entry(title="", data=data)
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Manage the options."""
-        errors = {}
+        """Manage existing options and choose whether to edit physical data."""
+        errors: dict[str, str] = {}
+        suggestions = async_capacity_suggestions(self.hass)
+        actions = ["keep", "manual", "clear"]
+        if suggestions:
+            actions.append("liander")
         if user_input is not None:
-            data = dict(user_input)
-            warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
+            warning_settings = thresholds(user_input.get(ACTIVATION, 80), user_input.get(HYSTERESIS, 5))
+            action = user_input.get("connection_action", "keep")
             if warning_settings is None:
-                field = ACTIVATION if thresholds(data.get(ACTIVATION, 80), 0) is None else HYSTERESIS
+                field = ACTIVATION if thresholds(user_input.get(ACTIVATION, 80), 0) is None else HYSTERESIS
                 errors[field] = "invalid_thresholds"
+            elif action not in actions:
+                errors["connection_action"] = "invalid_connection"
             else:
-                data[ACTIVATION], data[HYSTERESIS] = warning_settings
-            if not errors:
-                return self.async_create_entry(title="", data=data)
+                self._pending = dict(self.config_entry.options)
+                self._pending[ACTIVATION], self._pending[HYSTERESIS] = warning_settings
+                if CONF_TIME_BETWEEN_UPDATE in user_input:
+                    self._pending[CONF_TIME_BETWEEN_UPDATE] = user_input[CONF_TIME_BETWEEN_UPDATE]
+                if action == "keep":
+                    return self.async_create_entry(title="", data=self._pending)
+                if action == "clear":
+                    return self._save(None)
+                if action == "liander":
+                    return await self.async_step_liander_source()
+                return await self.async_step_physical_phases()
 
         return self.async_show_form(
             step_id="init",
@@ -355,8 +396,152 @@ class DSMROptionFlowHandler(OptionsFlow):
                             CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE
                         ),
                     ): vol.All(vol.Coerce(int), vol.Range(min=0)),
+                    vol.Required("connection_action", default="keep"): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=actions, translation_key="connection_action"
+                        )
+                    ),
                 }
             ),
+        )
+
+    async def async_step_physical_phases(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Require the actual installed phase labels and rating mode."""
+        errors = {}
+        previous = configured_connection(self.config_entry.options)
+        defaults = list(previous.phases) if previous is not None else []
+        mode = "individual" if previous and len({v for _, v in previous.ratings}) > 1 else "common"
+        if user_input is not None:
+            phases = validate_phases(user_input.get("phases"))
+            selected_mode = user_input.get("rating_mode")
+            if phases is None:
+                errors["phases"] = "invalid_connection"
+            elif selected_mode not in ("common", "individual"):
+                errors["rating_mode"] = "invalid_connection"
+            else:
+                self._phases = phases
+                self._mode = selected_mode
+                return await self.async_step_physical_ratings()
+
+        return self.async_show_form(
+            step_id="physical_phases",
+            errors=errors,
+            data_schema=vol.Schema({
+                vol.Required("phases", default=defaults): selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=list(PHASES), multiple=True)
+                ),
+                vol.Required("rating_mode", default=mode): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=["common", "individual"], translation_key="rating_mode"
+                    )
+                ),
+            }),
+        )
+
+    async def async_step_physical_ratings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Validate all relevant ratings and require explicit documentation confirmation."""
+        errors = {}
+        if user_input is not None:
+            ratings = {
+                phase: user_input.get("rating" if self._mode == "common" else phase)
+                for phase in self._phases
+            }
+            connection = validate_connection(self._phases, ratings, MANUAL_SOURCE)
+            if connection is None:
+                errors["base"] = "invalid_connection"
+            elif user_input.get("confirm") is not True:
+                errors["confirm"] = "confirmation_required"
+            else:
+                return self._save(connection)
+
+        previous = configured_connection(self.config_entry.options)
+        saved = dict(previous.ratings) if previous is not None else {}
+        fields = {}
+        if self._mode == "common":
+            values = {saved.get(phase) for phase in self._phases}
+            if len(values) == 1 and None not in values:
+                fields[vol.Required("rating", default=str(next(iter(values))))] = str
+            else:
+                fields[vol.Required("rating")] = str
+        else:
+            for phase in self._phases:
+                marker = vol.Required(phase, default=str(saved[phase])) if phase in saved else vol.Required(phase)
+                fields[marker] = str
+        fields[vol.Required("confirm", default=False)] = bool
+        return self.async_show_form(
+            step_id="physical_ratings", errors=errors, data_schema=vol.Schema(fields)
+        )
+
+    async def async_step_liander_source(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Require an explicit local source entity selection, even for one candidate."""
+        suggestions = async_capacity_suggestions(self.hass)
+        if not suggestions:
+            return await self.async_step_init()
+        errors = {}
+        if user_input is not None:
+            selected = user_input.get("source_entity")
+            if isinstance(selected, str) and selected in suggestions:
+                self._suggestion = suggestions[selected]
+                return await self.async_step_liander_confirm()
+            errors["source_entity"] = "source_changed"
+        return self.async_show_form(
+            step_id="liander_source",
+            errors=errors,
+            data_schema=vol.Schema({
+                vol.Required("source_entity"): selector.EntitySelector(
+                    selector.EntitySelectorConfig(include_entities=sorted(suggestions))
+                ),
+            }),
+        )
+
+    async def async_step_liander_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm the selected snapshot and exact installed phase labels."""
+        proposal = self._suggestion
+        if proposal is None:
+            return await self.async_step_liander_source()
+        current = async_capacity_suggestions(self.hass).get(proposal.entity_id)
+        if current is None:
+            self._suggestion = None
+            return await self.async_step_liander_source()
+        errors = {}
+        if current != proposal:
+            self._suggestion = current
+            errors["base"] = "source_changed"
+        elif user_input is not None:
+            phases = validate_phases(user_input.get("phases"))
+            if user_input.get("confirm") is not True:
+                errors["confirm"] = "confirmation_required"
+            elif phases is None or len(phases) != current.phase_count:
+                errors["phases"] = "invalid_connection"
+            else:
+                connection = validate_connection(
+                    phases, dict.fromkeys(phases, current.rating), LIANDER_SOURCE
+                )
+                if connection is not None:
+                    return self._save(connection)
+                errors["base"] = "invalid_connection"
+        return self.async_show_form(
+            step_id="liander_confirm",
+            errors=errors,
+            description_placeholders={
+                "capacity": current.raw,
+                "phase_count": str(current.phase_count),
+                "rating": str(current.rating),
+                "updated": current.updated,
+            },
+            data_schema=vol.Schema({
+                vol.Required("phases", default=list(PHASES) if current.phase_count == 3 else []):
+                    selector.SelectSelector(selector.SelectSelectorConfig(options=list(PHASES), multiple=True)),
+                vol.Required("confirm", default=False): bool,
+            }),
         )
 
 

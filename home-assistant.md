@@ -369,3 +369,7 @@ Home Assistant behavior:
 - [Entity model](https://developers.home-assistant.io/docs/core/entity/)
 - [Sensor entities](https://developers.home-assistant.io/docs/core/entity/sensor/)
 - [Integration quality scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
+
+### Confirmed physical connection options
+
+`physical_connection.py` validates the optional normalized `entry.options["physical_connection"]` mapping (phase-to-rating dictionary and provenance). The Options Flow stages changes until explicit confirmation; clearing removes the mapping. `liander_suggestion.py` reads only public Home Assistant local registry and state APIs; no provider identifiers are persisted. Existing reload listener is reused. The initial #47 implementation does not feed these static options into the live supervision resolver.

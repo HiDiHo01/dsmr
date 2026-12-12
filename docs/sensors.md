@@ -329,3 +329,11 @@ released parser 1.12.0 does not provide it. Integrate the interface only after a
 compatible official release and documented identification semantics. The opaque
 manufacturer-specific header text is not necessarily a physical model; no
 M-Bus manufacturer/model fields have been verified.
+
+## Physical connection configuration
+
+The optional DSMR Options Flow stores confirmed installed phase labels and positive, finite fuse ratings independently of the meter telegram. Choose Keep, Configure manually, Clear or (when eligible local source states exist) Import from Mijn Liander. Manual values must come from connection documentation or the grid operator. Do not inspect sealed electrical equipment. A common rating applies to every explicitly selected phase; individual ratings can differ. Nothing is prefilled from an assumed standard rating. Existing general options are preserved; cancelling the flow does not save partial changes.
+
+Mijn Liander suggestions use the local registered electricity capacity sensor and, where available, same-device phase count. Select the correct source entity explicitly, verify the connection independently (including multi-address accounts), confirm the phase labels and accept the snapshot. The displayed update time is the Home Assistant state timestamp, not proof of a fresh provider reading. Missing/conflicting/malformed source data is not accepted. A changed proposal requires renewed confirmation. No external API calls, matching by meter number, hard dependency or polling. Saved normalized ratings and provenance remain static; clear or reimport explicitly. No source identifiers or raw account data are stored.
+
+This first implementation stores configuration only. Static diagnostic sensors, effective monitoring limits and warning/load integration are subsequent implementation steps in #47. Existing electronic supervision and warning semantics remain unchanged.

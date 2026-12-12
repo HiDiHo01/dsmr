@@ -339,3 +339,5 @@ Validated Dutch equipment serials can identify electricity devices even when the
 
 The electricity meter can also report its [energized and reported phase channels](docs/sensors.md#number-of-phases).
 [Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available (Belgian shared and Hungarian independent thresholds). Belgian threshold validation uses the reported eMUCS version where verified. These electronic settings are not verified physical fuse ratings; no physical rating is inferred for unsupported profiles.
+
+Optional physical connection metadata can be recorded through DSMR Options. Choose the documented installed phase labels and common or individual main fuse ratings, or explicitly confirm a local Mijn Liander suggestion. No automatic physical rating or phase assignment is inferred. See [physical connection configuration](docs/sensors.md#physical-connection-configuration).
