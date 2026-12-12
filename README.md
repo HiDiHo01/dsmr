@@ -338,4 +338,4 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 Validated Dutch equipment serials can identify electricity devices even when their physical model is unknown. See [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
 
 The electricity meter can also report its [energized and reported phase channels](docs/sensors.md#number-of-phases).
-[Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available.
+[Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available (Belgian shared and Hungarian independent thresholds). These electronic settings are not verified physical fuse ratings; no physical rating is inferred for unsupported profiles.
