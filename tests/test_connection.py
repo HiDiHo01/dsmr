@@ -148,3 +148,61 @@ def test_supervision_entity_value_contract(
     assert not entity.available
     assert entity.suggested_display_precision is None
     assert entity.extra_state_attributes == {"limit_source": None}
+
+
+@pytest.mark.parametrize(
+    ("reported_version", "raw", "expected"),
+    [
+        ("50217", "998", 998.0),
+        ("50217", "998.01", None),
+        ("50217", "999", None),
+        ("50217", "999.99", None),
+        ("50221", "025.25", 25.25),
+        ("50221", "998.01", 998.01),
+        ("50221", "999.00", 999.0),
+        ("50221", "999.98", 999.98),
+        ("50221", "999.99", None),
+        ("50221", "1000.00", None),
+        ("50221", "000.00", None),
+        ("50221", "invalid", None),
+        ("50221", "nan", None),
+        ("50299", "999.00", None),
+        ("invalid", "999.00", None),
+        (None, "998.00", 998.0),
+        (None, "999.00", None),
+    ],
+)
+def test_belgian_supervision_reported_version(
+    reported_version: str | None, raw: str, expected: float | None
+) -> None:
+    """Use actual parsed version information without treating unknown codes as 2.1."""
+    specification = PARSER_VERSIONS["5B"][0]
+    version_lines = (
+        (f"0-0:96.1.4({reported_version})",) if reported_version is not None else ()
+    )
+    body = "\r\n".join(
+        ("/TEST", "", *version_lines, f"1-0:31.4.0({raw}*A)", "!")
+    )
+    checksum = f"{TelegramParser.crc16(body):04X}"
+    telegram = TelegramParser(specification).parse(f"{body}{checksum}\r\n")
+    for phase in (1, 2, 3):
+        assert supervision_limit(telegram, "5B", phase) == expected
+
+    entry = SimpleNamespace(
+        entry_id="synthetic-entry",
+        data={"dsmr_version": "5B", "serial_id": "synthetic-meter"},
+    )
+    entities = create_limit_entities(entry, telegram)
+    if getattr(telegram, "FUSE_THRESHOLD_L1", None) is None:
+        assert expected is None
+        assert entities == []
+        return
+    (entity,) = entities
+    assert entity.native_value == expected
+    assert entity.available is (expected is not None)
+    assert entity.extra_state_attributes == {
+        "limit_source": "meter_supervision" if expected is not None else None
+    }
+    assert entity.suggested_display_precision == (
+        0 if expected is not None and expected.is_integer() else None
+    )

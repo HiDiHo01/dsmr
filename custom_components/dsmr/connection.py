@@ -16,6 +16,14 @@ def positive_number(raw: object) -> float | None:
     return value if math.isfinite(value) and value > 0 else None
 
 
+def _belgian_supervision_maximum(telegram: Telegram | None) -> float:
+    """Select the documented threshold range from the reported interface version."""
+    version_info = getattr(telegram, "BELGIUM_VERSION_INFORMATION", None)
+    # eMUCS-P1 2.1.1, tables 8 and 9: 50221 uses 999.99 as deactivated.
+    # Preserve the conservative 1.7.1 contract for missing or unknown versions.
+    return 999.98 if getattr(version_info, "value", None) == "50221" else 998.0
+
+
 def supervision_limit(
     telegram: Telegram | None, version: str, phase: int
 ) -> float | None:
@@ -29,6 +37,10 @@ def supervision_limit(
     if getattr(reading, "unit", None) != "A":
         return None
     value = positive_number(getattr(reading, "value", None))
-    if version == "5B" and value is not None and value > 998:
+    if (
+        version == "5B"
+        and value is not None
+        and value > _belgian_supervision_maximum(telegram)
+    ):
         return None
     return value
