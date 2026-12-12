@@ -511,3 +511,40 @@ def test_serial_only_then_recognized_meter(monkeypatch, verified):
         assert registry.device.serial_number == _SYNTHETIC_NUMBER
         assert registry.device.manufacturer == "Iskraemeco"
         assert registry.device.model == "AM550-TD2.04"
+
+@pytest.mark.parametrize("medium", [3, 4, 7])
+@pytest.mark.parametrize("identifier", [None, "", " ", 123, "SYNTHETIC"])
+def test_mbus_identification_is_optional(
+    monkeypatch: pytest.MonkeyPatch, medium: int, identifier: object
+) -> None:
+    """Keep media measurements separate and migrate only usable identifier strings."""
+    migration = MagicMock()
+    monkeypatch.setattr(sensor_module, "rename_old_gas_to_mbus", migration)
+    channel = SimpleNamespace(
+        channel_id=1,
+        MBUS_DEVICE_TYPE=SimpleNamespace(value=medium),
+        MBUS_EQUIPMENT_IDENTIFIER=SimpleNamespace(value=identifier),
+        MBUS_METER_READING=SimpleNamespace(
+            value=1.234, unit="kWh" if medium == 4 else "m3"
+        ),
+    )
+    telegram = SimpleNamespace(MBUS_DEVICES=[channel])
+    entry = SimpleNamespace(
+        data={"serial_id": "synthetic-config-id", "dsmr_version": "5"},
+        entry_id="synthetic-entry",
+    )
+    hass = SimpleNamespace()
+    (entity,) = sensor_module.create_mbus_entities(hass, telegram, entry, "5")
+    if identifier == "SYNTHETIC":
+        migration.assert_called_once_with(
+            hass, entry, "SYNTHETIC"
+        )
+        assert entity.unique_id == "SYNTHETIC"
+    else:
+        migration.assert_not_called()
+        fallback = entry.entry_id if medium == 3 else entry.data["serial_id"]
+        assert entity.unique_id == f"{fallback}_1"
+
+    assert "manufacturer" not in entity.device_info
+    assert "model" not in entity.device_info
+    assert "serial_number" not in entity.device_info

@@ -910,11 +910,11 @@ def create_mbus_entities(
             LOGGER.warning("Unsupported MBUS_DEVICE_TYPE (%d)", type_)
             continue
 
-        if identifier := getattr(device, "MBUS_EQUIPMENT_IDENTIFIER", None):
-            serial_ = identifier.value
+        identifier = getattr(device, "MBUS_EQUIPMENT_IDENTIFIER", None)
+        serial_value = getattr(identifier, "value", None)
+        serial_ = serial_value if isinstance(serial_value, str) and serial_value.strip() else ""
+        if serial_:
             rename_old_gas_to_mbus(hass, entry, serial_)
-        else:
-            serial_ = ""
 
         for description in SENSORS_MBUS_DEVICE_TYPE.get(type_, ()):
             if not is_supported_description(device, description, dsmr_version):
@@ -1597,7 +1597,7 @@ class DSMREntity(SensorEntity):
             if serial_id:
                 device_serial = serial_id
             else:
-                device_serial = entry.data[CONF_SERIAL_ID_GAS]
+                device_serial = entry.data.get(CONF_SERIAL_ID_GAS)
             device_name = DEVICE_NAME_GAS
         if entity_description.is_water:
             if serial_id:

@@ -482,3 +482,111 @@ def test_regional_limit_lifecycle(
             assert _entity_id(hass, "max_current_per_phase") is None
 
     asyncio.run(scenario())
+
+@pytest.mark.parametrize("identifier_lines", [(), ("0-1:96.1.0()",)])
+def test_gas_discovery_without_identification(
+    tmp_path: Path, identifier_lines: tuple[str, ...]
+) -> None:
+    """Discover gas measurements even for a legacy entry without a gas serial."""
+
+    async def scenario() -> None:
+        """Use the real parser, registry and config-entry lifecycle."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            lines = (
+                "1-0:1.7.0(00.100*kW)",
+                "0-1:24.1.0(003)",
+                *identifier_lines,
+                "0-1:24.2.1(261212000000W)(00001.234*m3)",
+            )
+            await _send_lines(hass, reader, *lines)
+            registry = er.async_get(hass)
+            gas_id = registry.async_get_entity_id(
+                "sensor", DOMAIN, f"{entry.entry_id}_1"
+            )
+            assert gas_id is not None
+            original = registry.async_get(gas_id)
+            assert original is not None
+            state = hass.states.get(gas_id)
+            assert state is not None and float(state.state) == pytest.approx(1.234)
+            devices = dr.async_get(hass)
+            gas_device = devices.async_get(original.device_id)
+            assert gas_device is not None
+            assert gas_device.identifiers == {(DOMAIN, entry.entry_id)}
+            assert gas_device.manufacturer is None
+            assert gas_device.model is None
+            assert gas_device.serial_number is None
+            electricity_id = _entity_id(hass, "current_electricity_usage")
+            assert electricity_id is not None
+            electricity = registry.async_get(electricity_id)
+            assert electricity is not None
+            assert electricity.device_id != original.device_id
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            await _send_lines(hass, await _connect(connections), *lines)
+            reloaded = registry.async_get(gas_id)
+            assert reloaded is not None
+            assert reloaded.id == original.id
+            assert reloaded.device_id == original.device_id
+            state = hass.states.get(gas_id)
+            assert state is not None and float(state.state) == pytest.approx(1.234)
+
+    asyncio.run(scenario())
+
+
+def test_late_electricity_identification_lifecycle(tmp_path: Path) -> None:
+    """Retain actual meter metadata, entity identity and measurements on reload."""
+
+    async def scenario() -> None:
+        """Exercise missing, unknown-type, known and subsequently omitted IDs."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            registers = ("1-3:0.2.8(50)", "1-0:1.7.0(00.100*kW)")
+            await _send_lines(hass, reader, *registers)
+            registry = er.async_get(hass)
+            devices = dr.async_get(hass)
+            entity_id = _entity_id(hass, "current_electricity_usage")
+            assert entity_id is not None
+            original = registry.async_get(entity_id)
+            assert original is not None
+            meter = devices.async_get(original.device_id)
+            assert meter is not None
+            assert meter.serial_number is None
+            assert meter.manufacturer is None
+
+            unknown = "E9999" + "0" * 12
+            await _send_lines(
+                hass, reader, *registers, f"0-0:96.1.1({unknown.encode('ascii').hex()})"
+            )
+            meter = devices.async_get(original.device_id)
+            assert meter is not None
+            assert meter.serial_number == unknown
+            assert meter.manufacturer is None
+            assert meter.model == "DSMR 5 (configured; telegram reports 5.0)"
+
+            known = "E0054" + "0" * 12
+            await _send_lines(
+                hass, reader, *registers, f"0-0:96.1.1({known.encode('ascii').hex()})"
+            )
+            meter = devices.async_get(original.device_id)
+            assert meter is not None
+            assert meter.serial_number == known
+            assert meter.manufacturer == "Iskraemeco"
+            assert meter.model == "AM550-TD2.04"
+
+            await _send_lines(hass, reader, *registers)
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            await _send_lines(hass, await _connect(connections), *registers)
+            reloaded = registry.async_get(entity_id)
+            assert reloaded is not None
+            assert reloaded.id == original.id
+            assert reloaded.device_id == original.device_id
+            meter = devices.async_get(original.device_id)
+            assert meter is not None
+            assert meter.serial_number == known
+            assert meter.model == "AM550-TD2.04"
+            assert meter.manufacturer == "Iskraemeco"
+            state = hass.states.get(entity_id)
+            assert state is not None and float(state.state) == pytest.approx(0.1)
+
+    asyncio.run(scenario())

@@ -286,3 +286,17 @@ DSMR 4 has no phase-voltage register in the supported parser map. Native totals 
 For Dutch DSMR 2.2, 4 and 5, the complete validated ASCII equipment number can populate the electricity device serial even when the type code is unknown. The existing protocol-model fallback and verified registry metadata are preserved. The E0054 mapping remains the only physical model mapping.
 
 The parser's P1_MESSAGE_HEADER object carries a protocol version. Its public Telegram and MbusDevice register mappings do not expose structured manufacturer or model fields for the P1 identification line or the supported gas, heat and water channels. Medium, channel and equipment numbers do not establish a model. Extending direct identification requires an upstream parser interface with documented field semantics and synthetic fixtures for each supported format. Track this dependency in issue #15.
+
+Missing or empty M-Bus equipment identifiers must not prevent discovery of
+otherwise valid readings. A legacy gas config entry without a saved gas serial
+uses the existing config-entry/channel fallback. Only a nonblank string can
+trigger the existing M-Bus identifier migration; valid identifiers retain their
+original representation. No new manufacturer/model inference or changes to the
+water/heat fallback identities are introduced.
+
+The structured P1 identification interface is proposed upstream in
+[dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208). The latest
+released parser 1.12.0 does not provide it. Integrate the interface only after a
+compatible official release and documented identification semantics. The opaque
+manufacturer-specific header text is not necessarily a physical model; no
+M-Bus manufacturer/model fields have been verified.
