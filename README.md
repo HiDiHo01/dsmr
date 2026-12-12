@@ -30,7 +30,7 @@ Independent meter supervision warnings can [trigger Home Assistant automations](
 - A compatible serial P1 adapter or a network P1 reader exposing a TCP connection.
 - The DSMR version used by the meter.
 
-The integration requires `dsmr-parser>=1.13.0` to decode telegrams.
+The integration requires [`dsmr-parser>=1.13.0`](https://pypi.org/project/dsmr-parser/1.13.0/) to decode telegrams. Home Assistant installs the dependency from the manifest. The test suite pins 1.13.0. This release adds optional structured P1 identification; existing sensor and device identities remain unchanged. See [device identity](docs/sensors.md#device-identity) for details.
 
 At 20 A on a 25 A phase the default [pre-warning](docs/sensors.md#phase-load-and-pre-warnings) activates at 80% with 5 A theoretical headroom.
 

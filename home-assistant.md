@@ -23,7 +23,13 @@ The current manifest declares:
 - IoT class: `local_push`
 - Config flow: enabled
 - Sensor and binary sensor platforms share the sensor-owned reader
-- Parser dependency: `dsmr-parser>=1.13.0`
+- Parser dependency: `dsmr-parser>=1.13.0` (test pin `==1.13.0`)
+
+Parser 1.13.0 adds optional structured `Telegram.p1_identification`, separate
+from the protocol-version register. It does not change the supported integration
+profiles or register maps. The integration does not consume the new property;
+existing diagnostics serialize registered objects only. See
+[device identity](docs/sensors.md#device-identity) for the privacy contract.
 
 Do not infer supported Home Assistant or Python versions from the integration
 version. Use the repository metadata and the CI matrix when available.
