@@ -37,10 +37,19 @@ Assistant integration. The repository's [AI policy](../AI_POLICY.md) and
 The integration manifest declares the minimum runtime parser dependency:
 
 ```json
-"requirements": ["dsmr-parser>=1.12.0"]
+"requirements": ["dsmr-parser>=1.13.0"]
 ```
 
-The test requirements pin `dsmr-parser==1.12.0` to validate that minimum.
+The test requirements pin `dsmr-parser==1.13.0` to validate that minimum. The [1.13.0 release](https://github.com/ndokter/dsmr_parser/blob/v1.13.0/CHANGELOG.rst) adds optional `Telegram.p1_identification` without changing the register maps or dependency requirements. Home Assistant 2026.12.2 and Python 3.14.10 were tested with serialx 1.15.1 and dlms_cosem 21.3.2 in [CI](https://github.com/HiDiHo01/dsmr/actions/runs/49036682134/job/150833090382): 363 tests passed, Ruff passed, five existing upstream deprecation warnings (see [#43](https://github.com/HiDiHo01/dsmr/issues/43)). These are tested versions, not minimum supported versions of Core or Python.
+
+Check the actual resolved versions in an activated development environment:
+
+```bash
+python -m pip show dsmr-parser homeassistant serialx dlms_cosem
+python -m pip check
+```
+
+Do not override Home Assistant's dependency constraints or upgrade transitive dependencies independently merely to match a newer parser release.
 
 When changing parser usage:
 
