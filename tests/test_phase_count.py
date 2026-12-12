@@ -483,6 +483,73 @@ def test_regional_limit_lifecycle(
 
     asyncio.run(scenario())
 
+
+@pytest.mark.parametrize(
+    ("version", "key"),
+    [
+        ("5B", "belgium_max_current_per_phase"),
+        ("5EONHU", "fuse_threshold_l1"),
+    ],
+)
+def test_single_phase_supervision_lifecycle(
+    tmp_path: Path, version: str, key: str
+) -> None:
+    """Discover only the transmitted threshold on a single-phase telegram."""
+
+    async def scenario() -> None:
+        """Exercise partial regional register sets through the real reader."""
+        # E.ON P1 user guide, p. 5: threshold registers 2/3 are three-phase only.
+        # eMUCS P1 1.7.1, pp. 10–11: one shared register, not a phase count.
+        measurements = ("1-0:32.7.0(230.0*V)", "1-0:31.7.0(001*A)")
+        absent_keys = (
+            "fuse_threshold_l2",
+            "fuse_threshold_l3",
+            "supervision_current_total",
+            "max_current_per_phase",
+        )
+        async with _meter(tmp_path, version=version) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *measurements, "1-0:31.4.0(025*A)")
+            registry = er.async_get(hass)
+            entity_id = _entity_id(hass, key)
+            assert entity_id is not None
+            original = registry.async_get(entity_id)
+            assert original is not None
+            assert original.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+            assert all(_entity_id(hass, absent) is None for absent in absent_keys)
+            registry.async_update_entity(entity_id, disabled_by=None)
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            for threshold in (25, 35):
+                await _send_lines(
+                    hass, reader, *measurements, f"1-0:31.4.0({threshold:03d}*A)"
+                )
+                current = registry.async_get(entity_id)
+                assert current is not None
+                assert current.id == original.id
+                assert current.device_id == original.device_id
+                state = hass.states.get(entity_id)
+                assert state is not None
+                assert float(state.state) == threshold
+                assert state.attributes["limit_source"] == "meter_supervision"
+                assert all(_entity_id(hass, absent) is None for absent in absent_keys)
+
+            assert entry.runtime_data.observed_phases == {1}
+            await _send_lines(hass, reader, *measurements)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, *measurements, "1-0:31.4.0(025*A)")
+            state = hass.states.get(entity_id)
+            assert state is not None
+            assert float(state.state) == 25
+            assert all(_entity_id(hass, absent) is None for absent in absent_keys)
+
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize("identifier_lines", [(), ("0-1:96.1.0()",)])
 def test_gas_discovery_without_identification(
     tmp_path: Path, identifier_lines: tuple[str, ...]
