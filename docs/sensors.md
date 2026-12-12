@@ -298,7 +298,13 @@ keeps its device ID. Shared fallback devices are not removed. The registry's
 previous unique ID records the channel binding, allowing later reloads without
 the identifier to reuse the migrated entity. A contradictory identifier or
 medium makes that entity unavailable rather than mixing readings. An occupied
-target is not overwritten. Registries without previous-unique-ID support retain
+target is not overwritten. If a valid reported identifier matches an already
+registered gas entity on the same entry and device, with no contradictory
+recorded channel binding, reuse that entity even if the fallback also exists.
+Keep both registry records and their history; do not activate the fallback for
+that identified telegram. Without an identifier at a later discovery boundary,
+the separate fallback remains the safe choice unless a prior migration recorded
+the binding. No inferred merge or automatic deletion of duplicate records. Registries without previous-unique-ID support retain
 the fallback instead of risking duplicate history. No new manufacturer/model
 inference or changes to water/heat fallback identities are introduced.
 

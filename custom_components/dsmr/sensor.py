@@ -961,6 +961,64 @@ def _migrate_gas_fallback(
     return True
 
 
+def _matches_gas_target(
+    target: er.RegistryEntry | None, entry: ConfigEntry, fallback_id: str
+) -> bool:
+    """Check ownership, medium and any recorded fallback-channel association."""
+    if target is None or not _is_entry_gas_entity(target, entry):
+        return False
+
+    previous = getattr(target, "previous_unique_id", None)
+    return not (
+        previous
+        and previous != fallback_id
+        and previous.startswith(f"{entry.entry_id}_")
+    )
+
+
+def _reuse_existing_gas_target(
+    hass: HomeAssistant, entry: ConfigEntry, target_id: str,
+    serial_id: str, fallback_id: str,
+) -> bool:
+    """Reuse an identified gas entity without rewriting either registry entry."""
+    target = er.async_get(hass).async_get(target_id)
+    if not _matches_gas_target(target, entry, fallback_id) or target is None:
+        return False
+
+    device = _get_entry_device(dr.async_get(hass), entry, serial_id)
+    return (
+        device is not None
+        and device.id == target.device_id
+        and _device_is_exclusively_owned(device, entry)
+    )
+
+
+def _resolve_gas_fallback(
+    hass: HomeAssistant, entry: ConfigEntry, fallback_id: str, serial_id: str,
+    existing: er.RegistryEntry | None,
+) -> str | None:
+    """Prefer a matching registered serial target over an unmigrated fallback."""
+    if existing is None or not _is_entry_gas_entity(existing, entry):
+        return None
+    if not serial_id:
+        return ""
+    if serial_id in (entry.entry_id, entry.data.get(CONF_SERIAL_ID)):
+        return None
+
+    registry = er.async_get(hass)
+    target_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, serial_id)
+    if target_id is not None:
+        return (
+            serial_id
+            if _reuse_existing_gas_target(hass, entry, target_id, serial_id, fallback_id)
+            else None
+        )
+    if not hasattr(existing, "previous_unique_id"):
+        # Older registries cannot persist the previous UID; retain the fallback.
+        return ""
+    return serial_id if _migrate_gas_fallback(hass, entry, existing, serial_id) else None
+
+
 def _resolve_legacy_gas_serial(
     hass: HomeAssistant, entry: ConfigEntry, channel: int, serial_id: str
 ) -> str | None:
@@ -982,27 +1040,18 @@ def _resolve_legacy_gas_serial(
 
     existing_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, fallback_id)
     if existing_id is not None:
-        existing = registry.async_get(existing_id)
-        if existing is None or not _is_entry_gas_entity(existing, entry):
-            return None
-        if not serial_id or not hasattr(existing, "previous_unique_id"):
-            # Older registries cannot persist the previous UID; retain the fallback.
-            return ""
-        if serial_id in (entry.entry_id, entry.data.get(CONF_SERIAL_ID)):
-            return None
-        return serial_id if _migrate_gas_fallback(hass, entry, existing, serial_id) else None
+        return _resolve_gas_fallback(
+            hass, entry, fallback_id, serial_id, registry.async_get(existing_id)
+        )
 
     if serial_id:
         if serial_id in (entry.entry_id, entry.data.get(CONF_SERIAL_ID)):
             return None
         target_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, serial_id)
-        if target_id is not None:
-            target = registry.async_get(target_id)
-            if target is None or not _is_entry_gas_entity(target, entry):
-                return None
-            previous = getattr(target, "previous_unique_id", None)
-            if previous and previous != fallback_id and previous.startswith(f"{entry.entry_id}_"):
-                return None
+        if target_id is not None and not _matches_gas_target(
+            registry.async_get(target_id), entry, fallback_id
+        ):
+            return None
         rename_old_gas_to_mbus(hass, entry, serial_id)
     return serial_id
 

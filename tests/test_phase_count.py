@@ -645,3 +645,65 @@ def test_gas_fallback_migration_lifecycle(tmp_path: Path) -> None:
             assert state is not None and float(state.state) == pytest.approx(1.234)
 
     asyncio.run(scenario())
+
+
+def test_existing_serial_and_fallback_gas_lifecycle(tmp_path: Path) -> None:
+    """Reuse the working serial entity if an older registry contains both identities."""
+
+    async def scenario() -> None:
+        """Create both registry records through the actual reader and reload."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            gas_lines = (
+                "1-0:1.7.0(00.100*kW)",
+                "0-1:24.1.0(003)",
+                "0-1:24.2.1(261212000000W)(00001.234*m3)",
+            )
+            serial_id = "47" + "30" * 16
+            identifier = f"0-1:96.1.0({serial_id})"
+            await _send_lines(hass, reader, *gas_lines, identifier)
+            registry = er.async_get(hass)
+            serial_entity_id = registry.async_get_entity_id("sensor", DOMAIN, serial_id)
+            assert serial_entity_id is not None
+            original = registry.async_get(serial_entity_id)
+            assert original is not None
+            registry.async_update_entity(
+                serial_entity_id, name="Existing gas meter", icon="mdi:gas-cylinder"
+            )
+
+            # Simulate the pre-existing duplicate: an identifier-less reload.
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *gas_lines)
+            fallback_uid = f"{entry.entry_id}_1"
+            fallback_id = registry.async_get_entity_id("sensor", DOMAIN, fallback_uid)
+            assert fallback_id is not None and fallback_id != serial_entity_id
+            fallback = registry.async_get(fallback_id)
+            assert fallback is not None
+
+            for _ in range(2):
+                assert await hass.config_entries.async_reload(entry.entry_id)
+                reader = await _connect(connections)
+                await _send_lines(hass, reader, *gas_lines, identifier)
+                current = registry.async_get(serial_entity_id)
+                assert current is not None
+                assert current.id == original.id
+                assert current.device_id == original.device_id
+                assert current.unique_id == serial_id
+                assert current.name == "Existing gas meter"
+                assert current.icon == "mdi:gas-cylinder"
+                assert registry.async_get(fallback_id) == fallback
+                state = hass.states.get(serial_entity_id)
+                assert state is not None and float(state.state) == pytest.approx(1.234)
+                assert hass.states.get(fallback_id) is None or hass.states.is_state(
+                    fallback_id, STATE_UNAVAILABLE
+                )
+
+            # Omission during the same connection retains the identified entity.
+            await _send_lines(hass, reader, *gas_lines)
+            state = hass.states.get(serial_entity_id)
+            assert state is not None and float(state.state) == pytest.approx(1.234)
+            await _send_lines(hass, reader, *gas_lines, "0-1:96.1.0(47474747)")
+            assert hass.states.is_state(serial_entity_id, STATE_UNAVAILABLE)
+
+    asyncio.run(scenario())

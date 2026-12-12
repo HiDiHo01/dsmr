@@ -642,3 +642,61 @@ def test_legacy_exclusive_device_ownership(owners: set[str], expected: bool) -> 
     entry = SimpleNamespace(entry_id="synthetic-entry")
     device = SimpleNamespace(config_entries=owners)
     assert sensor_module._device_is_exclusively_owned(device, entry) is expected
+
+
+@pytest.mark.parametrize(
+    ("owner", "medium", "previous", "device_owner", "device_matches", "expected"),
+    [
+        ("synthetic-entry", "gas_meter_reading", None, "synthetic-entry", True, "SYNTHETIC"),
+        ("synthetic-entry", "gas_meter_reading", "synthetic-entry_1", "synthetic-entry", True, "SYNTHETIC"),
+        ("other-entry", "gas_meter_reading", None, "synthetic-entry", True, None),
+        ("synthetic-entry", "water_meter_reading", None, "synthetic-entry", True, None),
+        ("synthetic-entry", "gas_meter_reading", "synthetic-entry_2", "synthetic-entry", True, None),
+        ("synthetic-entry", "gas_meter_reading", None, "other-entry", True, None),
+        ("synthetic-entry", "gas_meter_reading", None, "synthetic-entry", False, None),
+    ],
+)
+def test_existing_gas_target_with_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    owner: str,
+    medium: str,
+    previous: str | None,
+    device_owner: str,
+    device_matches: bool,
+    expected: str | None,
+) -> None:
+    """Prefer an established matching target without mutating either registry entry."""
+    entry = SimpleNamespace(entry_id="synthetic-entry", data={"serial_id": "electricity"})
+    fallback = SimpleNamespace(
+        config_entry_id=entry.entry_id, domain="sensor", platform="dsmr",
+        translation_key="gas_meter_reading", previous_unique_id=None,
+    )
+    target = SimpleNamespace(
+        config_entry_id=owner, domain="sensor", platform="dsmr",
+        translation_key=medium, previous_unique_id=previous, device_id="serial-device",
+    )
+    registry = MagicMock()
+    registry.async_get_entity_id.side_effect = lambda _, __, uid: {
+        "synthetic-entry_1": "sensor.fallback", "SYNTHETIC": "sensor.serial"
+    }.get(uid)
+    registry.async_get.side_effect = {
+        "sensor.fallback": fallback, "sensor.serial": target
+    }.__getitem__
+    devices = MagicMock()
+    devices.async_get_device_by_identifier.return_value = SimpleNamespace(
+        id="serial-device" if device_matches else "unrelated-device",
+        config_entry_id=device_owner,
+    )
+    monkeypatch.setattr(sensor_module.er, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module.er, "async_entries_for_config_entry", lambda *_: [])
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: devices)
+    migrate = MagicMock()
+    monkeypatch.setattr(sensor_module, "_migrate_gas_fallback", migrate)
+    assert sensor_module._resolve_legacy_gas_serial(
+        SimpleNamespace(), entry, 1, "SYNTHETIC"
+    ) == expected
+    migrate.assert_not_called()
+    registry.async_update_entity.assert_not_called()
+    registry.async_remove.assert_not_called()
+    devices.async_update_device.assert_not_called()
+    devices.async_remove_device.assert_not_called()
