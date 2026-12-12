@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimális idő az entitásfrissítések között [mp]",
-        "pre_warning_threshold": "Bekapcsolási küszöb (%)",
-        "pre_warning_hysteresis": "Hiszterézis (Δ%)"
-      },
-      "title": "DSMR opciók"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimális idő az entitásfrissítések között [mp]",
+                    "pre_warning_threshold": "Bekapcsolási küszöb (%)",
+                    "pre_warning_hysteresis": "Hiszterézis (Δ%)",
+                    "connection_action": "Fizikai csatlakozás"
+                },
+                "title": "DSMR opciók"
+            },
+            "physical_phases": {
+                "title": "Telepített fázisok",
+                "description": "Válassza ki a tényleges fázisokat a csatlakozási dokumentáció alapján. Ne következtessen a fázisokra a mért terhelésből.",
+                "data": {
+                    "phases": "Telepített fázisok",
+                    "rating_mode": "Névleges érték módja"
+                }
+            },
+            "physical_ratings": {
+                "title": "Főbiztosítók névleges áramai",
+                "description": "Adja meg a dokumentált fizikai biztosító névleges áramát amperben. Ne vizsgáljon leplombált elektromos berendezéseket.",
+                "data": {
+                    "rating": "Közös névleges érték (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "A csatlakozási dokumentáció vagy a hálózati engedélyes alapján megerősítem az értékeket és a fázisokat."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander-forrás",
+                "description": "Válassza ki a megfelelő villamos csatlakozás kapacitásérzékelőjét. Ellenőrizze a csatlakozást függetlenül, több címet tartalmazó fiókoknál is.",
+                "data": {
+                    "source_entity": "Kapacitásérzékelő"
+                }
+            },
+            "liander_confirm": {
+                "title": "Mijn Liander-javaslat megerősítése",
+                "description": "Kapacitás: {capacity}. Javaslat: {phase_count} fázis, egyenként {rating} A. Home Assistant állapot frissítve: {updated}. Ellenőrizze a csatlakozást függetlenül; ez nem valós idejű szolgáltatói leolvasás. Erősítse meg a tényleges fázisokat.",
+                "data": {
+                    "source_action": "Javaslat művelete",
+                    "phases": "Telepített fázisok",
+                    "confirm": "Ellenőriztem a csatlakozást, és megerősítem a javasolt értékeket és a kiválasztott fázisokat."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Bekapcsolási küszöb ≤ 100; 0 ≤ Hiszterézis < Bekapcsolási küszöb.",
+            "invalid_connection": "Adjon meg teljes és érvényes csatlakozási konfigurációt.",
+            "confirmation_required": "Kifejezett megerősítés szükséges.",
+            "source_changed": "A forrás megváltozott vagy nem érhető el. Válassza ki vagy erősítse meg a frissített javaslatot."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Jelenlegi konfiguráció megtartása",
+                "manual": "Kézi konfigurálás",
+                "clear": "Konfiguráció törlése",
+                "liander": "Importálás a Mijn Lianderből"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Közös érték",
+                "individual": "Egyedi értékek"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Javaslat elfogadása",
+                "manual": "Kézi konfigurálás",
+                "keep": "Elutasítás és jelenlegi konfiguráció megtartása"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Bekapcsolási küszöb ≤ 100; 0 ≤ Hiszterézis < Bekapcsolási küszöb."
-  }
-}
 }

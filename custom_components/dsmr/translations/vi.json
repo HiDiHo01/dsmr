@@ -91,17 +91,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Thời gian tối thiểu giữa các lần cập nhật thực thể [giây]",
-        "pre_warning_threshold": "Ngưỡng kích hoạt (%)",
-        "pre_warning_hysteresis": "Độ trễ (Δ%)"
-      }
+        "step": {
+            "init": {
+                "title": "Tùy chọn DSMR",
+                "data": {
+                    "time_between_update": "Thời gian tối thiểu giữa các lần cập nhật thực thể [giây]",
+                    "pre_warning_threshold": "Ngưỡng kích hoạt (%)",
+                    "pre_warning_hysteresis": "Độ trễ (Δ%)",
+                    "connection_action": "Kết nối vật lý"
+                }
+            },
+            "physical_phases": {
+                "title": "Các pha đã lắp đặt",
+                "description": "Chọn các pha thực tế theo tài liệu kết nối. Không suy ra các pha từ tải đo được.",
+                "data": {
+                    "phases": "Các pha đã lắp đặt",
+                    "rating_mode": "Chế độ giá trị định mức"
+                }
+            },
+            "physical_ratings": {
+                "title": "Dòng điện định mức cầu chì chính",
+                "description": "Nhập dòng điện định mức của cầu chì vật lý theo tài liệu, tính bằng ampe. Không kiểm tra thiết bị điện đã niêm phong.",
+                "data": {
+                    "rating": "Giá trị định mức chung (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Tôi xác nhận các giá trị và pha dựa trên tài liệu kết nối hoặc thông tin của đơn vị vận hành lưới điện."
+                }
+            },
+            "liander_source": {
+                "title": "Nguồn Mijn Liander",
+                "description": "Chọn cảm biến công suất của kết nối điện chính xác. Xác minh kết nối một cách độc lập, kể cả tài khoản có nhiều địa chỉ.",
+                "data": {
+                    "source_entity": "Cảm biến công suất kết nối"
+                }
+            },
+            "liander_confirm": {
+                "title": "Xác nhận đề xuất Mijn Liander",
+                "description": "Công suất: {capacity}. Đề xuất: {phase_count} pha, mỗi pha {rating} A. Trạng thái Home Assistant cập nhật: {updated}. Xác minh kết nối độc lập; đây không phải số đo trực tiếp theo thời gian thực từ đơn vị vận hành. Xác nhận các pha thực tế.",
+                "data": {
+                    "source_action": "Thao tác với đề xuất",
+                    "phases": "Các pha đã lắp đặt",
+                    "confirm": "Tôi đã xác minh kết nối và xác nhận các giá trị đề xuất cùng các pha đã chọn."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Ngưỡng kích hoạt ≤ 100; 0 ≤ Độ trễ < Ngưỡng kích hoạt.",
+            "invalid_connection": "Nhập cấu hình kết nối đầy đủ và hợp lệ.",
+            "confirmation_required": "Cần xác nhận rõ ràng.",
+            "source_changed": "Nguồn đã thay đổi hoặc không khả dụng. Chọn hoặc xác nhận đề xuất đã cập nhật."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Giữ cấu hình hiện tại",
+                "manual": "Cấu hình thủ công",
+                "clear": "Xóa cấu hình",
+                "liander": "Nhập từ Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Giá trị định mức chung",
+                "individual": "Giá trị định mức riêng"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Chấp nhận đề xuất",
+                "manual": "Cấu hình thủ công",
+                "keep": "Từ chối và giữ cấu hình hiện tại"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Ngưỡng kích hoạt ≤ 100; 0 ≤ Độ trễ < Ngưỡng kích hoạt."
-  }
-}
 }

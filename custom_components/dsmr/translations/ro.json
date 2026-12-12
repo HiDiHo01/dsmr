@@ -207,18 +207,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Interval minim între actualizări de entități [s]",
-        "pre_warning_threshold": "Prag de activare (%)",
-        "pre_warning_hysteresis": "Histerezis (Δ%)"
-      },
-      "title": "Opțiuni DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Interval minim între actualizări de entități [s]",
+                    "pre_warning_threshold": "Prag de activare (%)",
+                    "pre_warning_hysteresis": "Histerezis (Δ%)",
+                    "connection_action": "Racord fizic"
+                },
+                "title": "Opțiuni DSMR"
+            },
+            "physical_phases": {
+                "title": "Faze instalate",
+                "description": "Selectați fazele reale conform documentației racordului. Nu deduceți fazele din sarcina măsurată.",
+                "data": {
+                    "phases": "Faze instalate",
+                    "rating_mode": "Modul valorilor nominale"
+                }
+            },
+            "physical_ratings": {
+                "title": "Curenții nominali ai siguranțelor principale",
+                "description": "Introduceți valoarea nominală fizică documentată, în amperi. Nu inspectați echipamente electrice sigilate.",
+                "data": {
+                    "rating": "Valoare comună (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirm valorile și fazele conform documentației racordului sau operatorului de rețea."
+                }
+            },
+            "liander_source": {
+                "title": "Sursă Mijn Liander",
+                "description": "Selectați senzorul de capacitate al racordului electric corect. Verificați racordul independent, inclusiv pentru conturile cu mai multe adrese.",
+                "data": {
+                    "source_entity": "Senzor de capacitate"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmați sugestia Mijn Liander",
+                "description": "Capacitate: {capacity}. Propunere: {phase_count} faze, fiecare de {rating} A. Starea Home Assistant actualizată: {updated}. Verificați racordul independent; aceasta nu este o citire în timp real de la operator. Confirmați fazele reale.",
+                "data": {
+                    "source_action": "Acțiune pentru sugestie",
+                    "phases": "Faze instalate",
+                    "confirm": "Am verificat racordul și confirm valorile propuse și fazele selectate."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Prag de activare ≤ 100; 0 ≤ Histerezis < Prag de activare.",
+            "invalid_connection": "Introduceți o configurație de racord completă și validă.",
+            "confirmation_required": "Este necesară confirmarea explicită.",
+            "source_changed": "Sursa s-a schimbat sau este indisponibilă. Selectați sau confirmați sugestia actualizată."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Păstrează configurația actuală",
+                "manual": "Configurează manual",
+                "clear": "Șterge configurația",
+                "liander": "Importă din Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Valoare comună",
+                "individual": "Valori individuale"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Acceptă sugestia",
+                "manual": "Configurează manual",
+                "keep": "Respinge și păstrează configurația actuală"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Prag de activare ≤ 100; 0 ≤ Histerezis < Prag de activare."
-  }
-}
 }

@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimální doba mezi aktualizacemi entit [s]",
-        "pre_warning_threshold": "Aktivační práh (%)",
-        "pre_warning_hysteresis": "Hystereze (Δ%)"
-      },
-      "title": "Volby DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimální doba mezi aktualizacemi entit [s]",
+                    "pre_warning_threshold": "Aktivační práh (%)",
+                    "pre_warning_hysteresis": "Hystereze (Δ%)",
+                    "connection_action": "Fyzické připojení"
+                },
+                "title": "Volby DSMR"
+            },
+            "physical_phases": {
+                "title": "Instalované fáze",
+                "description": "Vyberte skutečné fáze podle dokumentace připojení. Neodvozujte fáze z naměřeného zatížení.",
+                "data": {
+                    "phases": "Instalované fáze",
+                    "rating_mode": "Režim jmenovitých proudů"
+                }
+            },
+            "physical_ratings": {
+                "title": "Jmenovité proudy hlavních pojistek",
+                "description": "Zadejte doloženou hodnotu fyzické pojistky v ampérech. Nekontrolujte zaplombovaná elektrická zařízení.",
+                "data": {
+                    "rating": "Společná hodnota (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Potvrzuji hodnoty a fáze podle dokumentace připojení nebo provozovatele sítě."
+                }
+            },
+            "liander_source": {
+                "title": "Zdroj Mijn Liander",
+                "description": "Vyberte snímač kapacity správného elektrického připojení. Připojení ověřte nezávisle, i u účtů s více adresami.",
+                "data": {
+                    "source_entity": "Snímač kapacity"
+                }
+            },
+            "liander_confirm": {
+                "title": "Potvrdit návrh Mijn Liander",
+                "description": "Kapacita: {capacity}. Návrh: {phase_count} fází, každá {rating} A. Stav Home Assistant aktualizován: {updated}. Ověřte připojení nezávisle; nejde o živý údaj provozovatele sítě. Potvrďte skutečné fáze.",
+                "data": {
+                    "source_action": "Akce pro návrh",
+                    "phases": "Instalované fáze",
+                    "confirm": "Ověřil jsem připojení a potvrzuji navržené hodnoty a vybrané fáze."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktivační práh ≤ 100; 0 ≤ Hystereze < Aktivační práh.",
+            "invalid_connection": "Zadejte úplnou a platnou konfiguraci připojení.",
+            "confirmation_required": "Je vyžadováno výslovné potvrzení.",
+            "source_changed": "Zdroj se změnil nebo není dostupný. Vyberte nebo potvrďte aktualizovaný návrh."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Zachovat aktuální konfiguraci",
+                "manual": "Konfigurovat ručně",
+                "clear": "Vymazat konfiguraci",
+                "liander": "Importovat z Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Společná hodnota",
+                "individual": "Jednotlivé hodnoty"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Přijmout návrh",
+                "manual": "Konfigurovat ručně",
+                "keep": "Odmítnout a zachovat aktuální konfiguraci"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktivační práh ≤ 100; 0 ≤ Hystereze < Aktivační práh."
-  }
-}
 }

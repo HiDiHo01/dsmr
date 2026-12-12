@@ -220,18 +220,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Entiteettipäivitysten välinen vähimmäisaika [s]",
-        "pre_warning_threshold": "Aktivointikynnys (%)",
-        "pre_warning_hysteresis": "Hystereesi (Δ%)"
-      },
-      "title": "DSMR-asetukset"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Entiteettipäivitysten välinen vähimmäisaika [s]",
+                    "pre_warning_threshold": "Aktivointikynnys (%)",
+                    "pre_warning_hysteresis": "Hystereesi (Δ%)",
+                    "connection_action": "Fyysinen sähköliittymä"
+                },
+                "title": "DSMR-asetukset"
+            },
+            "physical_phases": {
+                "title": "Asennetut vaiheet",
+                "description": "Valitse todelliset vaiheet liittymäasiakirjojen perusteella. Älä päättele vaiheita mitatusta kuormasta.",
+                "data": {
+                    "phases": "Asennetut vaiheet",
+                    "rating_mode": "Nimellisvirran valinta"
+                }
+            },
+            "physical_ratings": {
+                "title": "Pääsulakkeiden nimellisvirrat",
+                "description": "Anna dokumentoitu sulakkeen nimellisvirta ampeereina. Älä tarkasta sinetöityjä sähkölaitteita.",
+                "data": {
+                    "rating": "Yhteinen nimellisvirta (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Vahvistan arvot ja vaiheet liittymäasiakirjojen tai verkkoyhtiön perusteella."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander -lähde",
+                "description": "Valitse oikean sähköliittymän kapasiteettianturi. Tarkista liittymä riippumattomasti, myös usean osoitteen tileillä.",
+                "data": {
+                    "source_entity": "Kapasiteettianturi"
+                }
+            },
+            "liander_confirm": {
+                "title": "Vahvista Mijn Lianderin ehdotus",
+                "description": "Kapasiteetti: {capacity}. Ehdotus: {phase_count} vaihetta, kukin {rating} A. Home Assistantin tila päivitetty: {updated}. Tarkista liittymä riippumattomasti; tämä ei ole verkkoyhtiön reaaliaikainen lukema. Vahvista todelliset vaiheet.",
+                "data": {
+                    "source_action": "Ehdotuksen toiminto",
+                    "phases": "Asennetut vaiheet",
+                    "confirm": "Olen tarkistanut liittymän ja vahvistan ehdotetut arvot ja valitut vaiheet."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktivointikynnys ≤ 100; 0 ≤ Hystereesi < Aktivointikynnys.",
+            "invalid_connection": "Anna täydellinen ja kelvollinen liittymämääritys.",
+            "confirmation_required": "Nimenomainen vahvistus vaaditaan.",
+            "source_changed": "Lähde muuttui tai ei ole käytettävissä. Valitse tai vahvista päivitetty ehdotus."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Säilytä nykyinen määritys",
+                "manual": "Määritä käsin",
+                "clear": "Tyhjennä määritys",
+                "liander": "Tuo Mijn Lianderista"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Yhteinen nimellisvirta",
+                "individual": "Vaihekohtaiset nimellisvirrat"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Hyväksy ehdotus",
+                "manual": "Määritä käsin",
+                "keep": "Hylkää ja säilytä nykyinen määritys"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktivointikynnys ≤ 100; 0 ≤ Hystereesi < Aktivointikynnys."
-  }
-}
 }

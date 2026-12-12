@@ -127,16 +127,80 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "סף הפעלה (%)",
-        "pre_warning_hysteresis": "היסטרזיס (Δ%)"
+    "step": {
+      "init": {
+        "title": "אפשרויות DSMR",
+        "data": {
+          "time_between_update": "זמן מינימלי בין עדכוני ישויות [שניות]",
+          "pre_warning_threshold": "סף הפעלה (%)",
+          "pre_warning_hysteresis": "היסטרזיס (Δ%)",
+          "connection_action": "חיבור פיזי"
+        }
+      },
+      "physical_phases": {
+        "title": "פאזות מותקנות",
+        "description": "בחרו את הפאזות המותקנות בפועל לפי מסמכי החיבור. אין להסיק את הפאזות מהעומס הנמדד.",
+        "data": {
+          "phases": "פאזות מותקנות",
+          "rating_mode": "מצב ערכים נקובים"
+        }
+      },
+      "physical_ratings": {
+        "title": "זרמים נקובים של הנתיכים הראשיים",
+        "description": "הזינו את הזרם הנקוב המתועד של הנתיך הפיזי באמפר. אין לבדוק ציוד חשמלי חתום.",
+        "data": {
+          "rating": "ערך משותף (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "אני מאשר את הערכים והפאזות לפי מסמכי החיבור או מפעיל רשת החשמל."
+        }
+      },
+      "liander_source": {
+        "title": "מקור Mijn Liander",
+        "description": "בחרו את חיישן הקיבולת של חיבור החשמל הנכון. אמתו את החיבור באופן עצמאי, גם בחשבונות עם מספר כתובות.",
+        "data": {
+          "source_entity": "חיישן קיבולת"
+        }
+      },
+      "liander_confirm": {
+        "title": "אישור הצעת Mijn Liander",
+        "description": "קיבולת: {capacity}. הצעה: {phase_count} פאזות, {rating} אמפר כל אחת. מצב Home Assistant עודכן: {updated}. אמתו את החיבור באופן עצמאי; זו אינה קריאה בזמן אמת ממפעיל הרשת. אשרו את הפאזות המותקנות בפועל.",
+        "data": {
+          "source_action": "פעולה עבור ההצעה",
+          "phases": "פאזות מותקנות",
+          "confirm": "אימתתי את החיבור ואני מאשר את הערכים המוצעים ואת הפאזות שנבחרו."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < סף הפעלה ≤ 100; 0 ≤ היסטרזיס < סף הפעלה.",
+      "invalid_connection": "הזינו תצורת חיבור מלאה ותקפה.",
+      "confirmation_required": "נדרש אישור מפורש.",
+      "source_changed": "המקור השתנה או אינו זמין. בחרו או אשרו את ההצעה המעודכנת."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < סף הפעלה ≤ 100; 0 ≤ היסטרזיס < סף הפעלה."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "שמירת התצורה הנוכחית",
+        "manual": "הגדרה ידנית",
+        "clear": "מחיקת התצורה",
+        "liander": "ייבוא מ-Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "ערך משותף",
+        "individual": "ערכים נפרדים"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "קבלת ההצעה",
+        "manual": "הגדרה ידנית",
+        "keep": "דחייה ושמירת התצורה הנוכחית"
+      }
+    }
   }
-}
 }

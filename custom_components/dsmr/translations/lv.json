@@ -187,16 +187,80 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "Aktivizēšanas slieksnis (%)",
-        "pre_warning_hysteresis": "Histerēze (Δ%)"
+    "step": {
+      "init": {
+        "title": "DSMR opcijas",
+        "data": {
+          "time_between_update": "Minimālais laiks starp entītiju atjauninājumiem [s]",
+          "pre_warning_threshold": "Aktivizēšanas slieksnis (%)",
+          "pre_warning_hysteresis": "Histerēze (Δ%)",
+          "connection_action": "Fiziskais pieslēgums"
+        }
+      },
+      "physical_phases": {
+        "title": "Uzstādītās fāzes",
+        "description": "Izvēlieties faktiskās fāzes saskaņā ar pieslēguma dokumentāciju. Neizseciniet fāzes no izmērītās slodzes.",
+        "data": {
+          "phases": "Uzstādītās fāzes",
+          "rating_mode": "Nominālo vērtību režīms"
+        }
+      },
+      "physical_ratings": {
+        "title": "Galveno drošinātāju nominālās strāvas",
+        "description": "Ievadiet dokumentēto fiziskā drošinātāja nominālo strāvu ampēros. Nepārbaudiet aizzīmogotas elektroiekārtas.",
+        "data": {
+          "rating": "Kopējā nominālā vērtība (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Apstiprinu vērtības un fāzes saskaņā ar pieslēguma dokumentāciju vai tīkla operatora informāciju."
+        }
+      },
+      "liander_source": {
+        "title": "Mijn Liander avots",
+        "description": "Izvēlieties pareizā elektrības pieslēguma jaudas sensoru. Pārbaudiet pieslēgumu neatkarīgi, arī kontiem ar vairākām adresēm.",
+        "data": {
+          "source_entity": "Jaudas sensors"
+        }
+      },
+      "liander_confirm": {
+        "title": "Apstiprināt Mijn Liander ieteikumu",
+        "description": "Jauda: {capacity}. Ieteikums: {phase_count} fāzes, katra {rating} A. Home Assistant stāvoklis atjaunināts: {updated}. Pārbaudiet pieslēgumu neatkarīgi; tas nav operatora reāllaika rādījums. Apstipriniet faktiskās fāzes.",
+        "data": {
+          "source_action": "Ieteikuma darbība",
+          "phases": "Uzstādītās fāzes",
+          "confirm": "Esmu pārbaudījis pieslēgumu un apstiprinu ieteiktās vērtības un izvēlētās fāzes."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < Aktivizēšanas slieksnis ≤ 100; 0 ≤ Histerēze < Aktivizēšanas slieksnis.",
+      "invalid_connection": "Ievadiet pilnīgu un derīgu pieslēguma konfigurāciju.",
+      "confirmation_required": "Nepieciešams nepārprotams apstiprinājums.",
+      "source_changed": "Avots ir mainījies vai nav pieejams. Izvēlieties vai apstipriniet atjaunināto ieteikumu."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < Aktivizēšanas slieksnis ≤ 100; 0 ≤ Histerēze < Aktivizēšanas slieksnis."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Saglabāt pašreizējo konfigurāciju",
+        "manual": "Konfigurēt manuāli",
+        "clear": "Notīrīt konfigurāciju",
+        "liander": "Importēt no Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Kopējā vērtība",
+        "individual": "Atsevišķas vērtības"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Pieņemt ieteikumu",
+        "manual": "Konfigurēt manuāli",
+        "keep": "Noraidīt un saglabāt pašreizējo konfigurāciju"
+      }
+    }
   }
-}
 }

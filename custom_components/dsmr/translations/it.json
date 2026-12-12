@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Tempo minimo tra gli aggiornamenti dell'entità [s].",
-        "pre_warning_threshold": "Soglia di attivazione (%)",
-        "pre_warning_hysteresis": "Isteresi (Δ%)"
-      },
-      "title": "Opzioni DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Tempo minimo tra gli aggiornamenti dell'entità [s].",
+                    "pre_warning_threshold": "Soglia di attivazione (%)",
+                    "pre_warning_hysteresis": "Isteresi (Δ%)",
+                    "connection_action": "Connessione fisica"
+                },
+                "title": "Opzioni DSMR"
+            },
+            "physical_phases": {
+                "title": "Fasi installate",
+                "description": "Selezionare le fasi effettivamente installate secondo la documentazione della connessione. Non dedurre le fasi dal carico misurato.",
+                "data": {
+                    "phases": "Fasi installate",
+                    "rating_mode": "Modalità dei valori nominali"
+                }
+            },
+            "physical_ratings": {
+                "title": "Valori dei fusibili principali",
+                "description": "Inserire il valore fisico documentato in ampere. Non ispezionare apparecchiature elettriche sigillate.",
+                "data": {
+                    "rating": "Valore comune (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confermo i valori e le fasi in base alla documentazione della connessione o al gestore di rete."
+                }
+            },
+            "liander_source": {
+                "title": "Fonte Mijn Liander",
+                "description": "Selezionare il sensore di capacità della connessione elettrica corretta. Verificare la connessione in modo indipendente, anche per account con più indirizzi.",
+                "data": {
+                    "source_entity": "Sensore di capacità"
+                }
+            },
+            "liander_confirm": {
+                "title": "Conferma suggerimento Mijn Liander",
+                "description": "Capacità: {capacity}. Proposta: {phase_count} fasi, {rating} A ciascuna. Stato Home Assistant aggiornato: {updated}. Verificare la connessione indipendentemente; non è una lettura in tempo reale del gestore. Confermare le fasi effettivamente installate.",
+                "data": {
+                    "source_action": "Azione sul suggerimento",
+                    "phases": "Fasi installate",
+                    "confirm": "Ho verificato la connessione e confermo i valori proposti e le fasi selezionate."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Soglia di attivazione ≤ 100; 0 ≤ Isteresi < Soglia di attivazione.",
+            "invalid_connection": "Inserire una configurazione completa e valida della connessione.",
+            "confirmation_required": "È richiesta una conferma esplicita.",
+            "source_changed": "La fonte è cambiata o non è disponibile. Selezionare o confermare il suggerimento aggiornato."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Mantieni configurazione attuale",
+                "manual": "Configura manualmente",
+                "clear": "Cancella configurazione",
+                "liander": "Importa da Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Valore comune",
+                "individual": "Valori individuali"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Accetta suggerimento",
+                "manual": "Configura manualmente",
+                "keep": "Rifiuta e mantieni configurazione attuale"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Soglia di attivazione ≤ 100; 0 ≤ Isteresi < Soglia di attivazione."
-  }
-}
 }

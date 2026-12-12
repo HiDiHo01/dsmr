@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Tempo mínimo entre atualizações de entidades [s]",
-        "pre_warning_threshold": "Limiar de ativação (%)",
-        "pre_warning_hysteresis": "Histerese (Δ%)"
-      },
-      "title": "Opções DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Tempo mínimo entre atualizações de entidades [s]",
+                    "pre_warning_threshold": "Limiar de ativação (%)",
+                    "pre_warning_hysteresis": "Histerese (Δ%)",
+                    "connection_action": "Ligação física"
+                },
+                "title": "Opções DSMR"
+            },
+            "physical_phases": {
+                "title": "Fases instaladas",
+                "description": "Selecione as fases efetivamente instaladas segundo a documentação da ligação. Não deduza as fases a partir da carga medida.",
+                "data": {
+                    "phases": "Fases instaladas",
+                    "rating_mode": "Modo de calibre"
+                }
+            },
+            "physical_ratings": {
+                "title": "Calibres dos fusíveis principais",
+                "description": "Introduza o calibre físico documentado em amperes. Não inspecione equipamentos elétricos selados.",
+                "data": {
+                    "rating": "Calibre comum (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirmo estes calibres e fases com base na documentação da ligação ou no operador de rede."
+                }
+            },
+            "liander_source": {
+                "title": "Fonte Mijn Liander",
+                "description": "Selecione o sensor de capacidade da ligação elétrica correta. Verifique a ligação de forma independente, incluindo contas com vários endereços.",
+                "data": {
+                    "source_entity": "Sensor de capacidade"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmar sugestão Mijn Liander",
+                "description": "Capacidade: {capacity}. Proposta: {phase_count} fases, {rating} A cada. Estado do Home Assistant atualizado: {updated}. Verifique a ligação de forma independente; não é uma leitura em tempo real do operador. Confirme as fases efetivamente instaladas.",
+                "data": {
+                    "source_action": "Ação da sugestão",
+                    "phases": "Fases instaladas",
+                    "confirm": "Verifiquei a ligação e confirmo os calibres propostos e as fases selecionadas."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Limiar de ativação ≤ 100; 0 ≤ Histerese < Limiar de ativação.",
+            "invalid_connection": "Introduza uma configuração de ligação completa e válida.",
+            "confirmation_required": "É necessária confirmação explícita.",
+            "source_changed": "A fonte mudou ou está indisponível. Selecione ou confirme a sugestão atualizada."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Manter configuração atual",
+                "manual": "Configurar manualmente",
+                "clear": "Limpar configuração",
+                "liander": "Importar de Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Calibre comum",
+                "individual": "Calibres individuais"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Aceitar sugestão",
+                "manual": "Configurar manualmente",
+                "keep": "Recusar e manter configuração atual"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Limiar de ativação ≤ 100; 0 ≤ Histerese < Limiar de ativação."
-  }
-}
 }

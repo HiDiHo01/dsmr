@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimálny čas medzi aktualizáciami entity [s]",
-        "pre_warning_threshold": "Prah aktivácie (%)",
-        "pre_warning_hysteresis": "Hysterézia (Δ%)"
-      },
-      "title": "Možnosti DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimálny čas medzi aktualizáciami entity [s]",
+                    "pre_warning_threshold": "Prah aktivácie (%)",
+                    "pre_warning_hysteresis": "Hysterézia (Δ%)",
+                    "connection_action": "Fyzické pripojenie"
+                },
+                "title": "Možnosti DSMR"
+            },
+            "physical_phases": {
+                "title": "Inštalované fázy",
+                "description": "Vyberte skutočné fázy podľa dokumentácie pripojenia. Neodvodzujte fázy z nameraného zaťaženia.",
+                "data": {
+                    "phases": "Inštalované fázy",
+                    "rating_mode": "Režim menovitých prúdov"
+                }
+            },
+            "physical_ratings": {
+                "title": "Menovité prúdy hlavných poistiek",
+                "description": "Zadajte doloženú hodnotu fyzickej poistky v ampéroch. Nekontrolujte zapečatené elektrické zariadenia.",
+                "data": {
+                    "rating": "Spoločná hodnota (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Potvrdzujem hodnoty a fázy podľa dokumentácie pripojenia alebo prevádzkovateľa siete."
+                }
+            },
+            "liander_source": {
+                "title": "Zdroj Mijn Liander",
+                "description": "Vyberte snímač kapacity správneho elektrického pripojenia. Pripojenie overte nezávisle, aj pri účtoch s viacerými adresami.",
+                "data": {
+                    "source_entity": "Snímač kapacity"
+                }
+            },
+            "liander_confirm": {
+                "title": "Potvrdiť návrh Mijn Liander",
+                "description": "Kapacita: {capacity}. Návrh: {phase_count} fáz, každá {rating} A. Stav Home Assistant aktualizovaný: {updated}. Overte pripojenie nezávisle; nejde o živý údaj prevádzkovateľa siete. Potvrďte skutočné fázy.",
+                "data": {
+                    "source_action": "Akcia pre návrh",
+                    "phases": "Inštalované fázy",
+                    "confirm": "Overil som pripojenie a potvrdzujem navrhnuté hodnoty a vybrané fázy."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Prah aktivácie ≤ 100; 0 ≤ Hysterézia < Prah aktivácie.",
+            "invalid_connection": "Zadajte úplnú a platnú konfiguráciu pripojenia.",
+            "confirmation_required": "Vyžaduje sa výslovné potvrdenie.",
+            "source_changed": "Zdroj sa zmenil alebo nie je dostupný. Vyberte alebo potvrďte aktualizovaný návrh."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Zachovať aktuálnu konfiguráciu",
+                "manual": "Konfigurovať ručne",
+                "clear": "Vymazať konfiguráciu",
+                "liander": "Importovať z Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Spoločná hodnota",
+                "individual": "Jednotlivé hodnoty"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Prijať návrh",
+                "manual": "Konfigurovať ručne",
+                "keep": "Odmietnuť a zachovať aktuálnu konfiguráciu"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Prah aktivácie ≤ 100; 0 ≤ Hysterézia < Prah aktivácie."
-  }
-}
 }

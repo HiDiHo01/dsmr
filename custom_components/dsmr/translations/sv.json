@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minsta tid mellan entitetsuppdateringar [s]",
-        "pre_warning_threshold": "Aktiveringströskel (%)",
-        "pre_warning_hysteresis": "Hysteres (Δ%)"
-      },
-      "title": "DSMR-alternativ"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minsta tid mellan entitetsuppdateringar [s]",
+                    "pre_warning_threshold": "Aktiveringströskel (%)",
+                    "pre_warning_hysteresis": "Hysteres (Δ%)",
+                    "connection_action": "Fysisk anslutning"
+                },
+                "title": "DSMR-alternativ"
+            },
+            "physical_phases": {
+                "title": "Installerade faser",
+                "description": "Välj de faktiskt installerade faserna enligt anslutningsdokumentationen. Härled inte faser från uppmätt belastning.",
+                "data": {
+                    "phases": "Installerade faser",
+                    "rating_mode": "Typ av märkström"
+                }
+            },
+            "physical_ratings": {
+                "title": "Huvudsäkringarnas märkström",
+                "description": "Ange den dokumenterade fysiska säkringens märkström i ampere. Inspektera inte förseglad elutrustning.",
+                "data": {
+                    "rating": "Gemensam märkström (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Jag bekräftar värdena och faserna enligt anslutningsdokumentationen eller nätägaren."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander-källa",
+                "description": "Välj kapacitetssensorn för rätt elanslutning. Kontrollera anslutningen oberoende, även för konton med flera adresser.",
+                "data": {
+                    "source_entity": "Kapacitetssensor"
+                }
+            },
+            "liander_confirm": {
+                "title": "Bekräfta Mijn Liander-förslag",
+                "description": "Kapacitet: {capacity}. Förslag: {phase_count} faser, {rating} A vardera. Home Assistant-tillstånd uppdaterat: {updated}. Kontrollera anslutningen oberoende; detta är inte en direktavläsning från nätägaren. Bekräfta faktiskt installerade faser.",
+                "data": {
+                    "source_action": "Åtgärd för förslag",
+                    "phases": "Installerade faser",
+                    "confirm": "Jag har kontrollerat anslutningen och bekräftar föreslagna värden och valda faser."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktiveringströskel ≤ 100; 0 ≤ Hysteres < Aktiveringströskel.",
+            "invalid_connection": "Ange en fullständig, giltig anslutningskonfiguration.",
+            "confirmation_required": "Uttrycklig bekräftelse krävs.",
+            "source_changed": "Källan har ändrats eller är otillgänglig. Välj eller bekräfta det uppdaterade förslaget."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Behåll nuvarande konfiguration",
+                "manual": "Konfigurera manuellt",
+                "clear": "Rensa konfiguration",
+                "liander": "Importera från Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Gemensam märkström",
+                "individual": "Individuella märkströmmar"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Acceptera förslag",
+                "manual": "Konfigurera manuellt",
+                "keep": "Avvisa och behåll nuvarande konfiguration"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktiveringströskel ≤ 100; 0 ≤ Hysteres < Aktiveringströskel."
-  }
-}
 }

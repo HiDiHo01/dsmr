@@ -277,18 +277,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Tempo mínimo entre atualizações de entidade [s]",
-        "pre_warning_threshold": "Limiar de ativação (%)",
-        "pre_warning_hysteresis": "Histerese (Δ%)"
-      },
-      "title": "Opções de DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Tempo mínimo entre atualizações de entidade [s]",
+                    "pre_warning_threshold": "Limiar de ativação (%)",
+                    "pre_warning_hysteresis": "Histerese (Δ%)",
+                    "connection_action": "Conexão física"
+                },
+                "title": "Opções de DSMR"
+            },
+            "physical_phases": {
+                "title": "Fases instaladas",
+                "description": "Selecione as fases realmente instaladas conforme a documentação da conexão. Não deduza as fases pela carga medida.",
+                "data": {
+                    "phases": "Fases instaladas",
+                    "rating_mode": "Modo de corrente nominal"
+                }
+            },
+            "physical_ratings": {
+                "title": "Correntes nominais dos fusíveis principais",
+                "description": "Informe a corrente nominal física documentada em amperes. Não inspecione equipamentos elétricos lacrados.",
+                "data": {
+                    "rating": "Corrente nominal comum (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirmo estes valores e fases com base na documentação da conexão ou na distribuidora."
+                }
+            },
+            "liander_source": {
+                "title": "Fonte Mijn Liander",
+                "description": "Selecione o sensor de capacidade da conexão elétrica correta. Verifique a conexão de forma independente, inclusive em contas com vários endereços.",
+                "data": {
+                    "source_entity": "Sensor de capacidade"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmar sugestão do Mijn Liander",
+                "description": "Capacidade: {capacity}. Proposta: {phase_count} fases, {rating} A cada. Estado do Home Assistant atualizado: {updated}. Verifique a conexão de forma independente; não é uma leitura em tempo real da distribuidora. Confirme as fases realmente instaladas.",
+                "data": {
+                    "source_action": "Ação da sugestão",
+                    "phases": "Fases instaladas",
+                    "confirm": "Verifiquei a conexão e confirmo os valores propostos e as fases selecionadas."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Limiar de ativação ≤ 100; 0 ≤ Histerese < Limiar de ativação.",
+            "invalid_connection": "Informe uma configuração de conexão completa e válida.",
+            "confirmation_required": "É necessária confirmação explícita.",
+            "source_changed": "A fonte mudou ou está indisponível. Selecione ou confirme a sugestão atualizada."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Manter configuração atual",
+                "manual": "Configurar manualmente",
+                "clear": "Limpar configuração",
+                "liander": "Importar do Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Corrente nominal comum",
+                "individual": "Correntes nominais individuais"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Aceitar sugestão",
+                "manual": "Configurar manualmente",
+                "keep": "Recusar e manter configuração atual"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Limiar de ativação ≤ 100; 0 ≤ Histerese < Limiar de ativação."
-  }
-}
 }

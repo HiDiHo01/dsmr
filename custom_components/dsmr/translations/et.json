@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimaalne aeg olemi värskenduste vahel [s]",
-        "pre_warning_threshold": "Aktiveerimislävi (%)",
-        "pre_warning_hysteresis": "Hüsterees (Δ%)"
-      },
-      "title": "DSMR-i valikud"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimaalne aeg olemi värskenduste vahel [s]",
+                    "pre_warning_threshold": "Aktiveerimislävi (%)",
+                    "pre_warning_hysteresis": "Hüsterees (Δ%)",
+                    "connection_action": "Füüsiline liitumine"
+                },
+                "title": "DSMR-i valikud"
+            },
+            "physical_phases": {
+                "title": "Paigaldatud faasid",
+                "description": "Valige tegelikud faasid liitumisdokumentide järgi. Ärge tuletage faase mõõdetud koormusest.",
+                "data": {
+                    "phases": "Paigaldatud faasid",
+                    "rating_mode": "Nimiväärtuste režiim"
+                }
+            },
+            "physical_ratings": {
+                "title": "Peakaitsmete nimivoolud",
+                "description": "Sisestage dokumenteeritud füüsilise kaitsme nimivool amprites. Ärge kontrollige plommitud elektriseadmeid.",
+                "data": {
+                    "rating": "Ühine nimivool (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Kinnitan väärtused ja faasid liitumisdokumentide või võrguettevõtja andmete põhjal."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Lianderi allikas",
+                "description": "Valige õige elektriliitumise võimsuse andur. Kontrollige liitumist sõltumatult, ka mitme aadressiga kontodel.",
+                "data": {
+                    "source_entity": "Võimsuse andur"
+                }
+            },
+            "liander_confirm": {
+                "title": "Kinnita Mijn Lianderi soovitus",
+                "description": "Võimsus: {capacity}. Soovitus: {phase_count} faasi, igaüks {rating} A. Home Assistanti olek uuendatud: {updated}. Kontrollige liitumist sõltumatult; see pole võrguettevõtja reaalajas näit. Kinnitage tegelikud faasid.",
+                "data": {
+                    "source_action": "Soovituse toiming",
+                    "phases": "Paigaldatud faasid",
+                    "confirm": "Olen liitumist kontrollinud ja kinnitan soovitatud väärtused ning valitud faasid."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktiveerimislävi ≤ 100; 0 ≤ Hüsterees < Aktiveerimislävi.",
+            "invalid_connection": "Sisestage täielik ja kehtiv liitumise seadistus.",
+            "confirmation_required": "Vajalik on selgesõnaline kinnitus.",
+            "source_changed": "Allikas on muutunud või pole saadaval. Valige või kinnitage uuendatud soovitus."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Säilita praegune seadistus",
+                "manual": "Seadista käsitsi",
+                "clear": "Tühjenda seadistus",
+                "liander": "Impordi Mijn Lianderist"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Ühine nimivool",
+                "individual": "Individuaalsed nimivoolud"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Nõustu soovitusega",
+                "manual": "Seadista käsitsi",
+                "keep": "Lükka tagasi ja säilita praegune seadistus"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktiveerimislävi ≤ 100; 0 ≤ Hüsterees < Aktiveerimislävi."
-  }
-}
 }

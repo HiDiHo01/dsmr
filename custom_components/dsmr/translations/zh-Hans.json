@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "实体更新之间的最短时间（秒）",
-        "pre_warning_threshold": "触发阈值 (%)",
-        "pre_warning_hysteresis": "迟滞 (Δ%)"
-      },
-      "title": "DSMR 选项"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "实体更新之间的最短时间（秒）",
+                    "pre_warning_threshold": "触发阈值 (%)",
+                    "pre_warning_hysteresis": "迟滞 (Δ%)",
+                    "connection_action": "物理供电连接"
+                },
+                "title": "DSMR 选项"
+            },
+            "physical_phases": {
+                "title": "已安装相线",
+                "description": "根据供电连接文件选择实际安装的相线。请勿根据测量负载推断相线。",
+                "data": {
+                    "phases": "已安装相线",
+                    "rating_mode": "额定值设置方式"
+                }
+            },
+            "physical_ratings": {
+                "title": "主熔断器额定电流",
+                "description": "请输入文件中记录的物理熔断器额定电流（安培）。请勿检查已铅封的电气设备。",
+                "data": {
+                    "rating": "共同额定值 (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "我根据供电连接文件或电网运营商的信息确认这些额定值和相线。"
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander 数据来源",
+                "description": "请选择正确供电连接的容量传感器。请独立核实连接，包括有多个地址的账户。",
+                "data": {
+                    "source_entity": "容量传感器"
+                }
+            },
+            "liander_confirm": {
+                "title": "确认 Mijn Liander 建议",
+                "description": "容量：{capacity}。建议：{phase_count} 相，每相 {rating} A。Home Assistant 状态更新时间：{updated}。请独立核实连接；这并非电网运营商的实时读数。请确认实际安装的相线。",
+                "data": {
+                    "source_action": "建议操作",
+                    "phases": "已安装相线",
+                    "confirm": "我已核实连接，并确认建议的额定值和所选相线。"
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < 触发阈值 ≤ 100; 0 ≤ 迟滞 < 触发阈值.",
+            "invalid_connection": "请输入完整有效的连接配置。",
+            "confirmation_required": "需要明确确认。",
+            "source_changed": "数据来源已更改或不可用。请选择或确认更新后的建议。"
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "保留当前配置",
+                "manual": "手动配置",
+                "clear": "清除配置",
+                "liander": "从 Mijn Liander 导入"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "共同额定值",
+                "individual": "独立额定值"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "接受建议",
+                "manual": "手动配置",
+                "keep": "拒绝并保留当前配置"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < 触发阈值 ≤ 100; 0 ≤ 迟滞 < 触发阈值."
-  }
-}
 }

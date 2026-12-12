@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Mindestzeit zwischen Entitätsaktualisierungen [s]",
-        "pre_warning_threshold": "Einschaltschwelle (%)",
-        "pre_warning_hysteresis": "Hysterese (Δ%)"
-      },
-      "title": "DSMR-Optionen"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Mindestzeit zwischen Entitätsaktualisierungen [s]",
+                    "pre_warning_threshold": "Einschaltschwelle (%)",
+                    "pre_warning_hysteresis": "Hysterese (Δ%)",
+                    "connection_action": "Physischer Netzanschluss"
+                },
+                "title": "DSMR-Optionen"
+            },
+            "physical_phases": {
+                "title": "Installierte Phasen",
+                "description": "Wählen Sie die tatsächlichen Phasen gemäß den Anschlussunterlagen. Leiten Sie Phasen nicht aus der gemessenen Last ab.",
+                "data": {
+                    "phases": "Installierte Phasen",
+                    "rating_mode": "Art der Sicherungswerte"
+                }
+            },
+            "physical_ratings": {
+                "title": "Hauptsicherungswerte",
+                "description": "Geben Sie den dokumentierten physischen Sicherungswert in Ampere ein. Untersuchen Sie keine versiegelten elektrischen Anlagen.",
+                "data": {
+                    "rating": "Gemeinsamer Wert (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Ich bestätige diese Werte und Phasen anhand der Anschlussunterlagen oder des Netzbetreibers."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander-Quelle",
+                "description": "Wählen Sie den Kapazitätssensor des richtigen Stromanschlusses. Prüfen Sie den Anschluss unabhängig, auch bei mehreren Adressen.",
+                "data": {
+                    "source_entity": "Kapazitätssensor"
+                }
+            },
+            "liander_confirm": {
+                "title": "Mijn Liander-Vorschlag bestätigen",
+                "description": "Anschlusswert: {capacity}. Vorschlag: {phase_count} Phasen, je {rating} A. Home Assistant-Status aktualisiert: {updated}. Prüfen Sie den Anschluss unabhängig; dies ist keine Live-Ablesung des Netzbetreibers. Bestätigen Sie die tatsächlichen Phasen.",
+                "data": {
+                    "source_action": "Aktion für Vorschlag",
+                    "phases": "Installierte Phasen",
+                    "confirm": "Ich habe den Anschluss geprüft und bestätige die vorgeschlagenen Werte und ausgewählten Phasen."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Einschaltschwelle ≤ 100; 0 ≤ Hysterese < Einschaltschwelle.",
+            "invalid_connection": "Geben Sie eine vollständige, gültige Anschlusskonfiguration ein.",
+            "confirmation_required": "Eine ausdrückliche Bestätigung ist erforderlich.",
+            "source_changed": "Die Quelle wurde geändert oder ist nicht verfügbar. Wählen oder bestätigen Sie den aktualisierten Vorschlag."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Aktuelle Konfiguration beibehalten",
+                "manual": "Manuell konfigurieren",
+                "clear": "Konfiguration löschen",
+                "liander": "Aus Mijn Liander importieren"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Gemeinsamer Wert",
+                "individual": "Einzelwerte"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Vorschlag akzeptieren",
+                "manual": "Manuell konfigurieren",
+                "keep": "Ablehnen und aktuelle Konfiguration beibehalten"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Einschaltschwelle ≤ 100; 0 ≤ Hysterese < Einschaltschwelle."
-  }
-}
 }

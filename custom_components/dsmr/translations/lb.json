@@ -5,20 +5,59 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimum Zäit zwëschen Entitéit's Aktualiséierungen [s]",
-        "pre_warning_threshold": "Aktivéierungsschwell (%)",
-        "pre_warning_hysteresis": "Hysteresis (Δ%)"
-      },
-      "title": "DSMR Optiounen"
-    }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktivéierungsschwell ≤ 100; 0 ≤ Hysteresis < Aktivéierungsschwell."
-  }
-},
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimum Zäit zwëschen Entitéit's Aktualiséierungen [s]",
+                    "pre_warning_threshold": "Aktivéierungsschwell (%)",
+                    "pre_warning_hysteresis": "Hysteresis (Δ%)",
+                    "connection_action": "Physeschen Uschloss"
+                },
+                "title": "DSMR Optiounen"
+            },
+            "physical_phases": {
+                "title": "Installéiert Phasen",
+                "description": "Wielt déi tatsächlech installéiert Phasen no den Uschlossdokumenter. Leet d'Phasen net aus der gemoossener Laascht of.",
+                "data": {
+                    "phases": "Installéiert Phasen",
+                    "rating_mode": "Zort vum Nennwäert"
+                }
+            },
+            "physical_ratings": {
+                "title": "Nennwäerter vun den Haaptsécherungen",
+                "description": "Gitt den dokumentéierte physesche Sécherungswäert an Ampère an. Ënnersicht keng versiegelt elektresch Ausrüstung.",
+                "data": {
+                    "rating": "Gemeinsame Wäert (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Ech bestätegen d'Wäerter an d'Phasen op Basis vun den Uschlossdokumenter oder dem Netzbedreiwer."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander-Quell",
+                "description": "Wielt de Kapazitéitssensor vum richtege Stroumuschloss. Kontrolléiert den Uschloss onofhängeg, och bei Konte mat méi Adressen.",
+                "data": {
+                    "source_entity": "Kapazitéitssensor"
+                }
+            },
+            "liander_confirm": {
+                "title": "Mijn Liander-Propositioun bestätegen",
+                "description": "Kapazitéit: {capacity}. Propositioun: {phase_count} Phasen, jee {rating} A. Home Assistant-Status aktualiséiert: {updated}. Kontrolléiert den Uschloss onofhängeg; dat ass keng Live-Miessung vum Netzbedreiwer. Bestätegt déi tatsächlech Phasen.",
+                "data": {
+                    "source_action": "Aktioun fir d'Propositioun",
+                    "phases": "Installéiert Phasen",
+                    "confirm": "Ech hunn den Uschloss kontrolléiert a bestätegen déi proposéiert Wäerter an déi gewielte Phasen."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktivéierungsschwell ≤ 100; 0 ≤ Hysteresis < Aktivéierungsschwell.",
+            "invalid_connection": "Gitt eng komplett, valabel Uschlosskonfiguratioun an.",
+            "confirmation_required": "Eng ausdrécklech Bestätegung ass néideg.",
+            "source_changed": "D'Quell huet geännert oder ass net disponibel. Wielt oder bestätegt déi aktualiséiert Propositioun."
+        }
+    },
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -101,6 +140,29 @@
             },
             "instantaneous_current_l3_rms": {
                 "name": "Stroum Phas L3 (RMS)"
+            }
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Aktuell Konfiguratioun behalen",
+                "manual": "Manuell konfiguréieren",
+                "clear": "Konfiguratioun läschen",
+                "liander": "Aus Mijn Liander importéieren"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Gemeinsame Wäert",
+                "individual": "Eenzelwäerter"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Propositioun unhuelen",
+                "manual": "Manuell konfiguréieren",
+                "keep": "Ofleenen an aktuell Konfiguratioun behalen"
             }
         }
     }

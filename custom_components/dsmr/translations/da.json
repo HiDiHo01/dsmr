@@ -163,16 +163,80 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "Aktiveringstærskel (%)",
-        "pre_warning_hysteresis": "Hysterese (Δ%)"
+    "step": {
+      "init": {
+        "title": "DSMR-indstillinger",
+        "data": {
+          "time_between_update": "Minimumstid mellem entitetsopdateringer [s]",
+          "pre_warning_threshold": "Aktiveringstærskel (%)",
+          "pre_warning_hysteresis": "Hysterese (Δ%)",
+          "connection_action": "Fysisk tilslutning"
+        }
+      },
+      "physical_phases": {
+        "title": "Installerede faser",
+        "description": "Vælg de faktisk installerede faser ifølge tilslutningsdokumentationen. Udled ikke faser af den målte belastning.",
+        "data": {
+          "phases": "Installerede faser",
+          "rating_mode": "Mærkestrømstype"
+        }
+      },
+      "physical_ratings": {
+        "title": "Hovedsikringernes mærkestrøm",
+        "description": "Indtast den dokumenterede fysiske sikrings mærkestrøm i ampere. Undersøg ikke forseglet elektrisk udstyr.",
+        "data": {
+          "rating": "Fælles mærkestrøm (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Jeg bekræfter værdierne og faserne ud fra tilslutningsdokumentationen eller netselskabet."
+        }
+      },
+      "liander_source": {
+        "title": "Mijn Liander-kilde",
+        "description": "Vælg kapacitetssensoren for den korrekte eltilslutning. Kontrollér tilslutningen uafhængigt, også ved konti med flere adresser.",
+        "data": {
+          "source_entity": "Kapacitetssensor"
+        }
+      },
+      "liander_confirm": {
+        "title": "Bekræft Mijn Liander-forslag",
+        "description": "Kapacitet: {capacity}. Forslag: {phase_count} faser, {rating} A hver. Home Assistant-tilstand opdateret: {updated}. Kontrollér tilslutningen uafhængigt; dette er ikke en liveaflæsning fra netselskabet. Bekræft de faktisk installerede faser.",
+        "data": {
+          "source_action": "Handling for forslag",
+          "phases": "Installerede faser",
+          "confirm": "Jeg har kontrolleret tilslutningen og bekræfter de foreslåede værdier og valgte faser."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < Aktiveringstærskel ≤ 100; 0 ≤ Hysterese < Aktiveringstærskel.",
+      "invalid_connection": "Indtast en komplet, gyldig tilslutningskonfiguration.",
+      "confirmation_required": "Udtrykkelig bekræftelse kræves.",
+      "source_changed": "Kilden er ændret eller utilgængelig. Vælg eller bekræft det opdaterede forslag."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < Aktiveringstærskel ≤ 100; 0 ≤ Hysterese < Aktiveringstærskel."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Behold nuværende konfiguration",
+        "manual": "Konfigurer manuelt",
+        "clear": "Ryd konfiguration",
+        "liander": "Importér fra Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Fælles mærkestrøm",
+        "individual": "Individuelle mærkestrømme"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Acceptér forslag",
+        "manual": "Konfigurer manuelt",
+        "keep": "Afvis og behold nuværende konfiguration"
+      }
+    }
   }
-}
 }

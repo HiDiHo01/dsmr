@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimalus laikas tarp subjekto atnaujinimų [s]",
-        "pre_warning_threshold": "Aktyvinimo slenkstis (%)",
-        "pre_warning_hysteresis": "Histerezė (Δ%)"
-      },
-      "title": "DSMR parinktys"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimalus laikas tarp subjekto atnaujinimų [s]",
+                    "pre_warning_threshold": "Aktyvinimo slenkstis (%)",
+                    "pre_warning_hysteresis": "Histerezė (Δ%)",
+                    "connection_action": "Fizinis prijungimas"
+                },
+                "title": "DSMR parinktys"
+            },
+            "physical_phases": {
+                "title": "Įrengtos fazės",
+                "description": "Pasirinkite faktines fazes pagal prijungimo dokumentus. Nenustatykite fazių pagal išmatuotą apkrovą.",
+                "data": {
+                    "phases": "Įrengtos fazės",
+                    "rating_mode": "Vardinių verčių režimas"
+                }
+            },
+            "physical_ratings": {
+                "title": "Pagrindinių saugiklių vardinės srovės",
+                "description": "Įveskite dokumentuotą fizinio saugiklio vardinę srovę amperais. Netikrinkite užplombuotos elektros įrangos.",
+                "data": {
+                    "rating": "Bendra vardinė vertė (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Patvirtinu vertes ir fazes pagal prijungimo dokumentus arba tinklo operatorių."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander šaltinis",
+                "description": "Pasirinkite tinkamo elektros prijungimo galios jutiklį. Patikrinkite prijungimą nepriklausomai, taip pat paskyrose su keliais adresais.",
+                "data": {
+                    "source_entity": "Galios jutiklis"
+                }
+            },
+            "liander_confirm": {
+                "title": "Patvirtinti Mijn Liander pasiūlymą",
+                "description": "Galia: {capacity}. Pasiūlymas: {phase_count} fazės, po {rating} A. Home Assistant būsena atnaujinta: {updated}. Patikrinkite prijungimą nepriklausomai; tai nėra tiesioginis operatoriaus rodmuo. Patvirtinkite faktines fazes.",
+                "data": {
+                    "source_action": "Pasiūlymo veiksmas",
+                    "phases": "Įrengtos fazės",
+                    "confirm": "Patikrinau prijungimą ir patvirtinu siūlomas vertes bei pasirinktas fazes."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktyvinimo slenkstis ≤ 100; 0 ≤ Histerezė < Aktyvinimo slenkstis.",
+            "invalid_connection": "Įveskite išsamią ir galiojančią prijungimo konfigūraciją.",
+            "confirmation_required": "Būtinas aiškus patvirtinimas.",
+            "source_changed": "Šaltinis pasikeitė arba nepasiekiamas. Pasirinkite arba patvirtinkite atnaujintą pasiūlymą."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Išlaikyti dabartinę konfigūraciją",
+                "manual": "Konfigūruoti rankiniu būdu",
+                "clear": "Išvalyti konfigūraciją",
+                "liander": "Importuoti iš Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Bendra vertė",
+                "individual": "Atskiros vertės"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Priimti pasiūlymą",
+                "manual": "Konfigūruoti rankiniu būdu",
+                "keep": "Atmesti ir išlaikyti dabartinę konfigūraciją"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktyvinimo slenkstis ≤ 100; 0 ≤ Histerezė < Aktyvinimo slenkstis."
-  }
-}
 }

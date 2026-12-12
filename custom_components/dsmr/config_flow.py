@@ -27,6 +27,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PROTOCOL, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import selector
 
 from .const import (
     CONF_DSMR_VERSION,
@@ -39,6 +40,24 @@ from .const import (
     DSMR_VERSIONS,
     LOGGER,
     RFXTRX_DSMR_PROTOCOL,
+)
+from .liander_suggestion import (
+    CapacitySuggestion,
+    async_capacity_suggestions,
+    matching_source,
+)
+from .meter_identification import identify_electricity_meter
+from .physical_connection import (
+    LIANDER_SOURCE,
+    MANUAL_SOURCE,
+    PHASES,
+    PHYSICAL_CONNECTION,
+    PhysicalConnection,
+    configured_connection,
+    format_rating,
+    parse_rating,
+    validate_connection,
+    validate_phases,
 )
 from .pre_warning import ACTIVATION, HYSTERESIS, thresholds
 
@@ -324,37 +343,349 @@ class DSMRFlowHandler(ConfigFlow, domain=DOMAIN):
 
 
 class DSMROptionFlowHandler(OptionsFlow):
-    """Handle options."""
+    """Manage general settings and optional confirmed physical connection data."""
 
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
+    def __init__(self) -> None:
+        """Keep pending changes local to this flow until final confirmation."""
+        self._pending: dict[str, float | int] = {}
+        self._initial_thresholds: tuple[float, float] | None = None
+        self._initial_interval = DEFAULT_TIME_BETWEEN_UPDATE
+        self._phases: tuple[str, ...] = ()
+        self._mode = "common"
+        self._offered_sources: dict[str, CapacitySuggestion] = {}
+        self._suggestion: CapacitySuggestion | None = None
+        self._source_meter_number: str | None = None
+
+    def _save(
+        self, connection: PhysicalConnection | None = None, *, clear: bool = False
     ) -> ConfigFlowResult:
-        """Manage the options."""
-        errors = {}
-        if user_input is not None:
-            data = dict(user_input)
-            warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
-            if warning_settings is None:
-                field = ACTIVATION if thresholds(data.get(ACTIVATION, 80), 0) is None else HYSTERESIS
-                errors[field] = "invalid_thresholds"
-            else:
-                data[ACTIVATION], data[HYSTERESIS] = warning_settings
-            if not errors:
-                return self.async_create_entry(title="", data=data)
+        """Apply this flow's edits to the latest options, preserving concurrent edits."""
+        data = dict(self.config_entry.options)
+        data.update(self._pending)
+        if clear:
+            data.pop(PHYSICAL_CONNECTION, None)
+        elif connection is not None:
+            data[PHYSICAL_CONNECTION] = connection.as_options()
+        return self.async_create_entry(title="", data=data)
 
+    def _stage_settings(
+        self, warning_settings: tuple[float, float], interval: int
+    ) -> None:
+        """Stage only edits, keeping the validated threshold pair together."""
+        self._pending.clear()
+        if warning_settings != self._initial_thresholds:
+            self._pending[ACTIVATION], self._pending[HYSTERESIS] = warning_settings
+        if interval != self._initial_interval:
+            self._pending[CONF_TIME_BETWEEN_UPDATE] = interval
+
+    def _settings_form(self, errors: dict[str, str]) -> ConfigFlowResult:
+        """Show unsaved edits over the current options, including after source loss."""
+        self._offered_sources.clear()
+        self._suggestion = None
+        self._source_meter_number = None
+        actions = ["keep", "manual", "clear"]
+        if async_capacity_suggestions(self.hass):
+            actions.append("liander")
+        options = self.config_entry.options
+        self._initial_thresholds = thresholds(
+            options.get(ACTIVATION, 80), options.get(HYSTERESIS, 5)
+        )
+        self._initial_interval = options.get(
+            CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE
+        )
+        defaults = {**options, **self._pending}
         return self.async_show_form(
             step_id="init",
             errors=errors,
             data_schema=vol.Schema(
                 {
-                    vol.Required(ACTIVATION, default=str(self.config_entry.options.get(ACTIVATION, 80))): str,
-                    vol.Required(HYSTERESIS, default=str(self.config_entry.options.get(HYSTERESIS, 5))): str,
+                    vol.Required(
+                        ACTIVATION, default=str(defaults.get(ACTIVATION, 80))
+                    ): str,
+                    vol.Required(
+                        HYSTERESIS, default=str(defaults.get(HYSTERESIS, 5))
+                    ): str,
                     vol.Optional(
                         CONF_TIME_BETWEEN_UPDATE,
-                        default=self.config_entry.options.get(
+                        default=defaults.get(
                             CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE
                         ),
                     ): vol.All(vol.Coerce(int), vol.Range(min=0)),
+                    vol.Required(
+                        "connection_action", default="keep"
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=actions, translation_key="connection_action"
+                        )
+                    ),
+                }
+            ),
+        )
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Validate general settings before routing to an optional connection step."""
+        if user_input is None:
+            return self._settings_form({})
+
+        activation = user_input.get(ACTIVATION, 80)
+        warning_settings = thresholds(activation, user_input.get(HYSTERESIS, 5))
+        if warning_settings is None:
+            field = ACTIVATION if thresholds(activation, 0) is None else HYSTERESIS
+            return self._settings_form({field: "invalid_thresholds"})
+
+        self._stage_settings(
+            warning_settings,
+            user_input.get(CONF_TIME_BETWEEN_UPDATE, self._initial_interval),
+        )
+        action = user_input.get("connection_action", "keep")
+        if action == "keep":
+            return self._save()
+        if action == "clear":
+            return self._save(clear=True)
+        if action == "liander":
+            return await self.async_step_liander_source()
+        if action == "manual":
+            return await self.async_step_physical_phases()
+        return self._settings_form({"connection_action": "invalid_connection"})
+
+    async def async_step_physical_phases(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Require the actual installed phase labels and rating mode."""
+        errors = {}
+        previous = configured_connection(self.config_entry.options)
+        defaults = list(previous.phases) if previous is not None else []
+        mode = "individual" if previous and len({v for _, v in previous.ratings}) > 1 else "common"
+        if user_input is not None:
+            phases = validate_phases(user_input.get("phases"))
+            selected_mode = user_input.get("rating_mode")
+            if phases is None:
+                errors["phases"] = "invalid_connection"
+            elif selected_mode not in ("common", "individual"):
+                errors["rating_mode"] = "invalid_connection"
+            else:
+                self._phases = phases
+                self._mode = selected_mode
+                return await self.async_step_physical_ratings()
+
+        return self.async_show_form(
+            step_id="physical_phases",
+            errors=errors,
+            data_schema=vol.Schema({
+                vol.Required("phases", default=defaults): selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=list(PHASES), multiple=True)
+                ),
+                vol.Required("rating_mode", default=mode): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=["common", "individual"], translation_key="rating_mode"
+                    )
+                ),
+            }),
+        )
+
+    def _saved_ratings(self) -> dict[str, str]:
+        """Prefill only ratings shared by, or explicitly saved for, selected phases."""
+        previous = configured_connection(self.config_entry.options)
+        if previous is None:
+            return {}
+        saved = dict(previous.ratings)
+        if self._mode == "individual":
+            return {
+                phase: format_rating(saved[phase])
+                for phase in self._phases
+                if phase in saved
+            }
+        values = {saved.get(phase) for phase in self._phases}
+        if len(values) != 1 or None in values:
+            return {}
+        return {"rating": format_rating(saved[self._phases[0]])}
+
+    def _ratings_form(
+        self,
+        names: tuple[str, ...],
+        values: dict[str, Any],
+        errors: dict[str, str],
+    ) -> ConfigFlowResult:
+        """Show only relevant rating inputs and always require fresh confirmation."""
+        fields: dict[vol.Required, type[str] | type[bool]] = {}
+        for name in names:
+            value = values.get(name)
+            marker = (
+                vol.Required(name, default=value)
+                if isinstance(value, str)
+                else vol.Required(name)
+            )
+            fields[marker] = str
+        fields[vol.Required("confirm", default=False)] = bool
+        return self.async_show_form(
+            step_id="physical_ratings", errors=errors, data_schema=vol.Schema(fields)
+        )
+
+    async def async_step_physical_ratings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Use saved ratings only on first display and retain submitted text on retry."""
+        names = ("rating",) if self._mode == "common" else self._phases
+        if user_input is None:
+            return self._ratings_form(names, self._saved_ratings(), {})
+
+        errors: dict[str, str] = {}
+        if set(user_input) - {"confirm"} != set(names):
+            errors["base"] = "invalid_connection"
+        for name in names:
+            if parse_rating(user_input.get(name)) is None:
+                errors[name] = "invalid_connection"
+        if user_input.get("confirm") is not True:
+            errors["confirm"] = "confirmation_required"
+        if not errors:
+            ratings = {
+                phase: user_input["rating" if self._mode == "common" else phase]
+                for phase in self._phases
+            }
+            connection = validate_connection(self._phases, ratings, MANUAL_SOURCE)
+            if connection is not None:
+                return self._save(connection)
+            errors["base"] = "invalid_connection"
+        return self._ratings_form(names, user_input, errors)
+
+    def _current_meter_number(self) -> str | None:
+        """Read only the current entry's supported Dutch electricity identifier."""
+        if self.config_entry.data.get(CONF_DSMR_VERSION) not in {"2.2", "4", "5"}:
+            return None
+        runtime = getattr(self.config_entry, "runtime_data", None)
+        meter = identify_electricity_meter(getattr(runtime, "telegram", None))
+        return meter.equipment_identifier if meter is not None else None
+
+    def _same_source(
+        self, offered: CapacitySuggestion | None, current: CapacitySuggestion
+    ) -> bool:
+        """Check both ends of the connection against the displayed selection."""
+        return (
+            offered is not None
+            and offered.entity_id == current.entity_id
+            and offered.entry_id == current.entry_id
+            and offered.device_id == current.device_id
+            and offered.meter_number == current.meter_number
+            and self._source_meter_number == self._current_meter_number()
+        )
+
+    def _source_form(
+        self, suggestions: dict[str, CapacitySuggestion], *, changed: bool
+    ) -> ConfigFlowResult:
+        """Remember the offered identities and require reselection after a change."""
+        if not suggestions:
+            return self._settings_form({"connection_action": "source_changed"})
+        self._suggestion = None
+        self._offered_sources = dict(suggestions)
+        self._source_meter_number = self._current_meter_number()
+        preferred = (
+            None if changed else matching_source(suggestions, self._source_meter_number)
+        )
+        source_field = (
+            vol.Required("source_entity", default=preferred)
+            if preferred is not None
+            else vol.Required("source_entity")
+        )
+        return self.async_show_form(
+            step_id="liander_source",
+            errors={"source_entity": "source_changed"} if changed else {},
+            data_schema=vol.Schema(
+                {
+                    source_field: selector.EntitySelector(
+                        selector.EntitySelectorConfig(
+                            include_entities=sorted(suggestions)
+                        )
+                    ),
+                }
+            ),
+        )
+
+    async def async_step_liander_source(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Validate selection against the identities shown when the form opened."""
+        suggestions = async_capacity_suggestions(self.hass)
+        if user_input is not None:
+            selected = user_input.get("source_entity")
+            current = suggestions.get(selected) if isinstance(selected, str) else None
+            if current is not None and self._same_source(
+                self._offered_sources.get(current.entity_id), current
+            ):
+                self._offered_sources.clear()
+                self._suggestion = current
+                return await self.async_step_liander_confirm()
+        return self._source_form(suggestions, changed=user_input is not None)
+
+    async def async_step_liander_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm the selected snapshot and exact installed phase labels."""
+        if user_input is not None:
+            action = user_input.get("source_action", "accept")
+            if action == "keep":
+                return self._save()
+            if action == "manual":
+                return await self.async_step_physical_phases()
+
+        proposal = self._suggestion
+        if proposal is None:
+            return await self.async_step_liander_source()
+        suggestions = async_capacity_suggestions(self.hass)
+        current = suggestions.get(proposal.entity_id)
+        if current is None or not self._same_source(proposal, current):
+            return self._source_form(suggestions, changed=True)
+        if current != proposal:
+            self._suggestion = current
+            return self._confirmation_form(current, {"base": "source_changed"})
+        if user_input is None:
+            return self._confirmation_form(current, {})
+
+        phases = validate_phases(user_input.get("phases"))
+        if user_input.get("source_action", "accept") != "accept":
+            return self._confirmation_form(
+                current, {"source_action": "invalid_connection"}
+            )
+        if user_input.get("confirm") is not True:
+            return self._confirmation_form(current, {"confirm": "confirmation_required"})
+        if phases is None or len(phases) != current.phase_count:
+            return self._confirmation_form(current, {"phases": "invalid_connection"})
+        connection = validate_connection(
+            phases, dict.fromkeys(phases, current.rating), LIANDER_SOURCE
+        )
+        if connection is None:
+            return self._confirmation_form(current, {"base": "invalid_connection"})
+        return self._save(connection)
+
+    def _confirmation_form(
+        self, current: CapacitySuggestion, errors: dict[str, str]
+    ) -> ConfigFlowResult:
+        """Display a fresh proposal without carrying over prior consent."""
+        phases = list(PHASES) if current.phase_count == 3 else []
+        return self.async_show_form(
+            step_id="liander_confirm",
+            errors=errors,
+            description_placeholders={
+                "capacity": current.raw,
+                "phase_count": str(current.phase_count),
+                "rating": str(current.rating),
+                "updated": current.updated,
+            },
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        "source_action", default="accept"
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=["accept", "manual", "keep"],
+                            translation_key="source_action",
+                        )
+                    ),
+                    vol.Required("phases", default=phases): selector.SelectSelector(
+                        selector.SelectSelectorConfig(options=list(PHASES), multiple=True)
+                    ),
+                    vol.Required("confirm", default=False): bool,
                 }
             ),
         )

@@ -286,18 +286,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimumtijd tussen entiteitsupdates [s]",
-        "pre_warning_threshold": "Activeringsdrempel (%)",
-        "pre_warning_hysteresis": "Hysterese (procentpunten)"
+    "step": {
+      "init": {
+        "data": {
+          "time_between_update": "Minimumtijd tussen entiteitsupdates [s]",
+          "pre_warning_threshold": "Activeringsdrempel (%)",
+          "pre_warning_hysteresis": "Hysterese (procentpunten)",
+          "connection_action": "Fysieke aansluiting"
+        },
+        "title": "DSMR-opties"
       },
-      "title": "DSMR-opties"
+      "physical_phases": {
+        "title": "Geïnstalleerde fasen",
+        "description": "Selecteer de werkelijke faselabels volgens de aansluitdocumentatie. Leid fasen niet af uit gemeten belasting.",
+        "data": {
+          "phases": "Geïnstalleerde fasen",
+          "rating_mode": "Type zekeringwaarde"
+        }
+      },
+      "physical_ratings": {
+        "title": "Hoofdzekeringen",
+        "description": "Voer de gedocumenteerde fysieke zekeringwaarde in ampère in. Inspecteer geen verzegelde elektrische apparatuur.",
+        "data": {
+          "rating": "Gelijke waarde per fase (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Ik bevestig deze waarden en fasen op basis van aansluitdocumentatie of de netbeheerder."
+        }
+      },
+      "liander_source": {
+        "title": "Mijn Liander-bron",
+        "description": "Selecteer de capaciteitssensor van de juiste elektriciteitsaansluiting. Controleer de aansluiting onafhankelijk, ook bij meerdere adressen.",
+        "data": {
+          "source_entity": "Capaciteitssensor"
+        }
+      },
+      "liander_confirm": {
+        "title": "Mijn Liander-suggestie bevestigen",
+        "description": "Aansluitwaarde: {capacity}. Voorstel: {phase_count} fasen, elk {rating} A. Home Assistant-status bijgewerkt: {updated}. Controleer de aansluiting onafhankelijk; dit is geen live meting van de netbeheerder. Bevestig de werkelijke faselabels.",
+        "data": {
+          "source_action": "Actie voor suggestie",
+          "phases": "Geïnstalleerde fasen",
+          "confirm": "Ik heb de aansluiting gecontroleerd en bevestig het voorstel en de geselecteerde fasen."
+        }
+      }
+    },
+    "error": {
+      "invalid_thresholds": "Kies een drempel boven 0 tot en met 100 en een hysterese vanaf 0 tot onder de drempel.",
+      "invalid_connection": "Voer een volledige, geldige fysieke aansluitconfiguratie in.",
+      "confirmation_required": "Expliciete bevestiging is vereist.",
+      "source_changed": "De bron is gewijzigd of niet beschikbaar. Selecteer of bevestig het bijgewerkte voorstel."
     }
   },
-  "error": {
-    "invalid_thresholds": "Kies een drempel boven 0 tot en met 100 en een hysterese vanaf 0 tot onder de drempel."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Huidige configuratie behouden",
+        "manual": "Handmatig configureren",
+        "clear": "Configuratie wissen",
+        "liander": "Importeren uit Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Gelijke waarde",
+        "individual": "Afzonderlijke waarden"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Suggestie accepteren",
+        "manual": "Handmatig configureren",
+        "keep": "Weigeren en huidige configuratie behouden"
+      }
+    }
   }
-}
 }

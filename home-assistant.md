@@ -375,3 +375,11 @@ Home Assistant behavior:
 - [Entity model](https://developers.home-assistant.io/docs/core/entity/)
 - [Sensor entities](https://developers.home-assistant.io/docs/core/entity/sensor/)
 - [Integration quality scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
+
+### Confirmed physical connection options
+
+`physical_connection.py` validates the optional normalized `entry.options["physical_connection"]` mapping (phase-to-rating dictionary and provenance). The Options Flow stages changes until explicit confirmation; clearing removes the mapping. `liander_suggestion.py` reads only public Home Assistant local registry and state APIs; no provider identifiers are persisted. Existing reload listener is reused. The initial #47 implementation does not feed these static options into the live supervision resolver.
+
+The Mijn Liander source selector preselects only a unique exact full Dutch electricity meter-number match (plain or ASCII hex). The current entry's telegram and the selected Liander electricity device are the only identity sources. Missing, unsupported or ambiguous numbers leave manual selection available. When the selector opens, the flow captures the DSMR meter identity and eligible Liander sources in memory. At selection and confirmation it checks both meter identities and the Liander config entry and device against that snapshot. A changed identity requires explicit reselection without a default. No source meter number is persisted.
+
+The flow stages edits to the warning thresholds as a validated pair and the update interval separately. At save time it applies those edits to the current entry options. Only an explicit clear or a confirmed replacement changes the physical connection. Manual validation retries keep the submitted rating text and reset confirmation.
