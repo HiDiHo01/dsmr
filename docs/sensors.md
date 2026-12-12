@@ -237,6 +237,21 @@ statistics behavior.
 
 The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually. Parser 1.12.0 exposes the Belgian shared and Hungarian individual supervision registers as `FUSE_THRESHOLD_L1` and `FUSE_THRESHOLD_L1/L2/L3`, respectively. Other supported profiles have no verified direct physical-fuse rating exposed by this parser mapping. Existing diagnostic entities retain their unique IDs, translation keys and disabled-by-default settings; enable them in the entity registry if needed. Unequal Hungarian limits are kept separate. The diagnostic is informational, not certified protection, and does not change the actual connection limit.
 
+#### Source and discovery contract (parser 1.12.0)
+
+| DSMR profile | Meter-reported electronic supervision | Physical fuse rating from P1 |
+| --- | --- | --- |
+| 2.2, 4, 5 | No supported register | Not verified |
+| 5B | `1-0:31.4.0` (shared threshold) | Not verified |
+| 5L, 5S, Q3D | No supported register | Not verified |
+| 5EONHU | `1-0:31.4.0`, `1-0:51.4.0`, `1-0:71.4.0` (independent thresholds) | Not verified |
+
+The [Dutch DSMR 5.0.2 standard, section 6.12, pp. 19–23](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf) does not publish a standardized physical connection fuse rating in its P1 register table. [Belgian eMUCS P1 v1.7.1, pp. 10–11](https://www.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf) documents a shared electronic setting for polyphase meters and the deactivated sentinel. The Hungarian field names are supported by the [released parser map](https://github.com/ndokter/dsmr_parser/blob/v1.12.0/dsmr_parser/telegram_specifications.py); that map alone does not establish a physical connection rating. No direct physical-rating field has been verified for any supported profile in this investigation.
+
+The existing diagnostic entities are discovered only when their supported register is present. Present invalid values remain unavailable; an absent register does not discover a sensor. The Belgian positive threshold range ends at 998 A for the supported contract; the deactivated sentinel must not become a measurement. Do not apply that regional sentinel rule to other profiles without evidence. Native fractions are retained, and whole-ampere presentation is suggested only for whole-ampere values. Existing registry preferences and historical metadata are preserved.
+
+A physical connection rating requires independently documented data; do not infer it from measured current, phase count, meter hardware rating or the electronic threshold. The optional confirmed physical-connection configuration is separately scoped in [issue #47](https://github.com/HiDiHo01/dsmr/issues/47), not implemented by this meter-only feature.
+
 ## Device identity
 
 Electricity and M-Bus devices have distinct device associations. M-Bus entity

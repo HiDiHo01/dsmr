@@ -4,8 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 from dsmr.connection import supervision_limit
+from dsmr.sensor import create_limit_entities
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import EntityCategory, UnitOfElectricCurrent
 
 
 @pytest.mark.parametrize(
@@ -69,3 +73,78 @@ def test_supervision_parser_profiles(
     checksum = f"{TelegramParser.crc16(body):04X}" if specification["checksum_support"] else ""
     telegram = TelegramParser(specification).parse(f"{body}{checksum}\r\n")
     assert tuple(supervision_limit(telegram, version, phase) for phase in (1, 2, 3)) == expected
+
+    entry = SimpleNamespace(
+        entry_id="synthetic-entry",
+        data={"dsmr_version": version, "serial_id": "synthetic-meter"},
+    )
+    keys = {
+        "5B": ("belgium_max_current_per_phase",),
+        "5EONHU": ("fuse_threshold_l1", "fuse_threshold_l2", "fuse_threshold_l3"),
+    }.get(version, ())
+    entities = create_limit_entities(entry, telegram)
+    assert tuple(entity.entity_description.key for entity in entities) == keys
+    assert tuple(entity.native_value for entity in entities) == expected[:len(keys)]
+    for entity in entities:
+        key = entity.entity_description.key
+        assert entity.unique_id == f"synthetic-meter_{key}"
+        assert entity.device_info["identifiers"] == {("dsmr", "synthetic-meter")}
+        assert entity.available
+        assert entity.device_class is SensorDeviceClass.CURRENT
+        assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
+        assert entity.entity_category is EntityCategory.DIAGNOSTIC
+        assert entity.state_class is SensorStateClass.MEASUREMENT
+        assert not entity.entity_registry_enabled_default
+        assert not entity.should_poll
+        assert entity.suggested_display_precision == 0
+        assert entity.extra_state_attributes == {"limit_source": "meter_supervision"}
+    assert create_limit_entities(entry, telegram, known=set(keys)) == []
+    assert create_limit_entities(entry, Telegram()) == []
+
+    # Even explicitly supplied threshold attributes cannot authorize an
+    # unsupported profile to register an equivalent or physical-fuse entity.
+    if not keys:
+        unexpected = SimpleNamespace(
+            FUSE_THRESHOLD_L1=SimpleNamespace(value=25, unit="A"),
+            FUSE_THRESHOLD_L2=SimpleNamespace(value=35, unit="A"),
+            FUSE_THRESHOLD_L3=SimpleNamespace(value=40, unit="A"),
+        )
+        assert create_limit_entities(entry, unexpected) == []
+
+
+@pytest.mark.parametrize(
+    ("version", "raw", "expected", "precision"),
+    [
+        ("5B", 998, 998.0, 0),
+        ("5B", 999, None, None),
+        ("5B", 999.99, None, None),
+        ("5B", 0, None, None),
+        ("5EONHU", 35.125, 35.125, None),
+        ("5EONHU", 999, 999.0, 0),
+        ("5EONHU", float("inf"), None, None),
+    ],
+)
+def test_supervision_entity_value_contract(
+    version: str, raw: float, expected: float | None, precision: int | None
+) -> None:
+    """Preserve native precision and apply the Belgian sentinel only to Belgium."""
+    entry = SimpleNamespace(
+        entry_id="synthetic-entry",
+        data={"dsmr_version": version, "serial_id": "synthetic-meter"},
+    )
+    telegram = SimpleNamespace(
+        FUSE_THRESHOLD_L1=SimpleNamespace(value=raw, unit="A"),
+    )
+    (entity,) = create_limit_entities(entry, telegram)
+    assert entity.native_value == expected
+    assert entity.available is (expected is not None)
+    assert entity.suggested_display_precision == precision
+    assert entity.extra_state_attributes == {
+        "limit_source": "meter_supervision" if expected is not None else None
+    }
+    # Discovery from present but invalid data is unavailable, not a default.
+    entity.telegram = None
+    assert entity.native_value is None
+    assert not entity.available
+    assert entity.suggested_display_precision is None
+    assert entity.extra_state_attributes == {"limit_source": None}
