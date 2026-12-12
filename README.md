@@ -186,7 +186,7 @@ Compatible M-Bus devices are discovered from the telegram. Depending on the mete
 - Water consumption.
 - Heat energy.
 
-M-Bus device discovery depends on the device type and channel information supplied by the telegram. A gas, water, or heat sensor is not guaranteed to be present on every installation.
+M-Bus device discovery depends on the device type and channel information supplied by the telegram. Late gas identifiers can migrate an existing fallback entity without changing its entity ID; see [meter identification](docs/sensors.md#identification-fields-available-to-the-integration). A gas, water, or heat sensor is not guaranteed to be present on every installation.
 
 ### Diagnostic and phase sensors
 

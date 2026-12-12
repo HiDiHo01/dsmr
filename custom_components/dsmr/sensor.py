@@ -821,10 +821,8 @@ def rename_old_gas_to_mbus(
                         device_id=new_device.id,
                     )
                     LOGGER.debug(
-                        "Migrated entity %s from unique id %s to %s",
-                        entity.entity_id,
-                        entity.unique_id,
-                        mbus_device_id,
+                        "Migrated gas entity registry entry %s",
+                        entity.id,
                     )
             # Cleanup old device
             dev_entities = er.async_entries_for_device(
@@ -896,6 +894,168 @@ def create_electricity_total_entities(
         )
 
 
+def _mbus_identifier(device: MbusDevice | None) -> str:
+    """Return a nonblank identifier without changing its transport representation."""
+    identifier = getattr(device, "MBUS_EQUIPMENT_IDENTIFIER", None)
+    value = getattr(identifier, "value", None)
+    return value if isinstance(value, str) and value.strip() else ""
+
+
+def _is_entry_gas_entity(entity: er.RegistryEntry, entry: ConfigEntry) -> bool:
+    """Require the registry entry to represent this integration's gas reading."""
+    return (
+        entity.config_entry_id == entry.entry_id
+        and entity.domain == SENSOR_DOMAIN
+        and entity.platform == DOMAIN
+        and entity.translation_key == "gas_meter_reading"
+    )
+
+
+def _device_is_exclusively_owned(device: dr.DeviceEntry, entry: ConfigEntry) -> bool:
+    """Check device ownership without using deprecated APIs on modern Core."""
+    if hasattr(device, "config_entry_id"):
+        return device.config_entry_id == entry.entry_id
+
+    # Legacy Core (e.g. 2026.7) exposes only the set of owning entries.
+    # Remove this branch when the supported baseline guarantees config_entry_id.
+    return device.config_entries == {entry.entry_id}
+
+
+def _migrate_gas_fallback(
+    hass: HomeAssistant, entry: ConfigEntry, entity: er.RegistryEntry, serial_id: str
+) -> bool:
+    """Migrate an exact fallback without replacing another registered entity."""
+    registry = er.async_get(hass)
+    devices = dr.async_get(hass)
+    source = _get_entry_device(devices, entry, entry.entry_id)
+    if (
+        source is None
+        or source.id != entity.device_id
+        or registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, serial_id) is not None
+        or _get_entry_device(devices, entry, serial_id) is not None
+    ):
+        return False
+
+    associated = er.async_entries_for_device(
+        registry, source.id, include_disabled_entities=True
+    )
+    if (
+        source.identifiers == {(DOMAIN, entry.entry_id)}
+        and entry.data.get(CONF_SERIAL_ID) not in (None, entry.entry_id)
+        and _device_is_exclusively_owned(source, entry)
+        and len(associated) == 1
+        and associated[0].entity_id == entity.entity_id
+    ):
+        # Keep the device ID and its user settings when the fallback is exclusive.
+        devices.async_update_device(source.id, new_identifiers={(DOMAIN, serial_id)})
+        target_id = source.id
+    else:
+        # A shared fallback device must not be renamed or removed.
+        target = devices.async_get_or_create(
+            config_entry_id=entry.entry_id, identifiers={(DOMAIN, serial_id)}
+        )
+        target_id = target.id
+    registry.async_update_entity(
+        entity.entity_id, new_unique_id=serial_id, device_id=target_id
+    )
+    return True
+
+
+def _matches_gas_target(
+    target: er.RegistryEntry | None, entry: ConfigEntry, fallback_id: str
+) -> bool:
+    """Check ownership, medium and any recorded fallback-channel association."""
+    if target is None or not _is_entry_gas_entity(target, entry):
+        return False
+
+    previous = getattr(target, "previous_unique_id", None)
+    return not (
+        previous
+        and previous != fallback_id
+        and previous.startswith(f"{entry.entry_id}_")
+    )
+
+
+def _reuse_existing_gas_target(
+    hass: HomeAssistant, entry: ConfigEntry, target_id: str,
+    serial_id: str, fallback_id: str,
+) -> bool:
+    """Reuse an identified gas entity without rewriting either registry entry."""
+    target = er.async_get(hass).async_get(target_id)
+    if not _matches_gas_target(target, entry, fallback_id) or target is None:
+        return False
+
+    device = _get_entry_device(dr.async_get(hass), entry, serial_id)
+    return (
+        device is not None
+        and device.id == target.device_id
+        and _device_is_exclusively_owned(device, entry)
+    )
+
+
+def _resolve_gas_fallback(
+    hass: HomeAssistant, entry: ConfigEntry, fallback_id: str, serial_id: str,
+    existing: er.RegistryEntry | None,
+) -> str | None:
+    """Prefer a matching registered serial target over an unmigrated fallback."""
+    if existing is None or not _is_entry_gas_entity(existing, entry):
+        return None
+    if not serial_id:
+        return ""
+    if serial_id in (entry.entry_id, entry.data.get(CONF_SERIAL_ID)):
+        return None
+
+    registry = er.async_get(hass)
+    target_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, serial_id)
+    if target_id is not None:
+        return (
+            serial_id
+            if _reuse_existing_gas_target(hass, entry, target_id, serial_id, fallback_id)
+            else None
+        )
+    if not hasattr(existing, "previous_unique_id"):
+        # Older registries cannot persist the previous UID; retain the fallback.
+        return ""
+    return serial_id if _migrate_gas_fallback(hass, entry, existing, serial_id) else None
+
+
+def _resolve_legacy_gas_serial(
+    hass: HomeAssistant, entry: ConfigEntry, channel: int, serial_id: str
+) -> str | None:
+    """Resolve an identifier-less gas channel at discovery without losing its history."""
+    registry = er.async_get(hass)
+    fallback_id = f"{entry.entry_id}_{channel}"
+    migrated = [
+        entity
+        for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
+        if _is_entry_gas_entity(entity, entry)
+        and getattr(entity, "previous_unique_id", None) == fallback_id
+    ]
+    if len(migrated) == 1:
+        # Preserve the binding even on omission or a conflicting reported identifier.
+        # The entity checks the current channel's identity before publishing readings.
+        return migrated[0].unique_id
+    if migrated:
+        return None
+
+    existing_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, fallback_id)
+    if existing_id is not None:
+        return _resolve_gas_fallback(
+            hass, entry, fallback_id, serial_id, registry.async_get(existing_id)
+        )
+
+    if serial_id:
+        if serial_id in (entry.entry_id, entry.data.get(CONF_SERIAL_ID)):
+            return None
+        target_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, serial_id)
+        if target_id is not None and not _matches_gas_target(
+            registry.async_get(target_id), entry, fallback_id
+        ):
+            return None
+        rename_old_gas_to_mbus(hass, entry, serial_id)
+    return serial_id
+
+
 def create_mbus_entities(
     hass: HomeAssistant, telegram: Telegram, entry: ConfigEntry, dsmr_version: str
 ) -> Generator[DSMREntity]:
@@ -910,11 +1070,18 @@ def create_mbus_entities(
             LOGGER.warning("Unsupported MBUS_DEVICE_TYPE (%d)", type_)
             continue
 
-        if identifier := getattr(device, "MBUS_EQUIPMENT_IDENTIFIER", None):
-            serial_ = identifier.value
+        serial_ = _mbus_identifier(device)
+        if type_ == MbusDeviceType.GAS and entry.data.get(CONF_SERIAL_ID_GAS) is None:
+            if not any(
+                is_supported_description(device, description, dsmr_version)
+                for description in SENSORS_MBUS_DEVICE_TYPE[type_]
+            ):
+                continue
+            serial_ = _resolve_legacy_gas_serial(hass, entry, device.channel_id, serial_)
+            if serial_ is None:
+                continue
+        elif serial_:
             rename_old_gas_to_mbus(hass, entry, serial_)
-        else:
-            serial_ = ""
 
         for description in SENSORS_MBUS_DEVICE_TYPE.get(type_, ()):
             if not is_supported_description(device, description, dsmr_version):
@@ -1597,7 +1764,7 @@ class DSMREntity(SensorEntity):
             if serial_id:
                 device_serial = serial_id
             else:
-                device_serial = entry.data[CONF_SERIAL_ID_GAS]
+                device_serial = entry.data.get(CONF_SERIAL_ID_GAS)
             device_name = DEVICE_NAME_GAS
         if entity_description.is_water:
             if serial_id:
@@ -1638,6 +1805,10 @@ class DSMREntity(SensorEntity):
         self._attr_device_info = self._build_device_info()
         self._device_info_needs_sync = False
         self._mbus_id = mbus_id
+        self._bound_gas_serial = (
+            serial_id if mbus_id and entity_description.is_gas
+            and entry.data.get(CONF_SERIAL_ID_GAS) is None else ""
+        )
         dsmr_version = entry.data.get(CONF_DSMR_VERSION, "")
         self._native_electricity_total_supported = (
             entity_description.dsmr_versions is None
@@ -1789,6 +1960,7 @@ class DSMREntity(SensorEntity):
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
             or self._publish_every_telegram
+            or self._bound_gas_serial
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
             or get_dsmr_object(
@@ -1798,8 +1970,22 @@ class DSMREntity(SensorEntity):
             self.async_write_ha_state()
 
 
+    def _matches_bound_gas_meter(self) -> bool:
+        """Reject conflicting meter or medium reports for an identified gas channel."""
+        if not self._bound_gas_serial:
+            return True
+        if not self.telegram:
+            return False
+        device = self.telegram.get_mbus_device_by_channel(self._mbus_id)
+        medium = getattr(getattr(device, "MBUS_DEVICE_TYPE", None), "value", None)
+        return medium == MbusDeviceType.GAS and _mbus_identifier(device) in (
+            "", self._bound_gas_serial
+        )
+
     def get_dsmr_object_attr(self, attribute: str) -> str | None:
         """Read attribute from last received telegram for this DSMR object."""
+        if not self._matches_bound_gas_meter():
+            return None
         # Get the object
         dsmr_object = get_dsmr_object(
             self.telegram, self._mbus_id, self.entity_description.obis_reference
@@ -1868,7 +2054,7 @@ class DSMREntity(SensorEntity):
     @property
     def available(self) -> bool:
         """Return whether the entity has usable data."""
-        if self.telegram is None:
+        if self.telegram is None or not self._matches_bound_gas_meter():
             return False
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value() is not None
