@@ -70,6 +70,30 @@ actual compatibility metadata take precedence over assumptions based on version 
 - Keep functions focused and their cognitive complexity at or below 15 where practical.
 - Do not add dependencies or compatibility shims without a demonstrated need.
 
+## Deprecation handling and mandatory refactoring
+
+- For every implementation, bug fix, refactor and code review, inspect the affected code paths
+  for deprecated Python, Home Assistant and dependency APIs, including deprecation warnings
+  emitted by tests or runtime logs. Verify findings against the actual installed/supported versions,
+  official migration guidance and removal schedules; do not rely on warning text alone.
+- Always address confirmed deprecations in the affected scope before considering the work complete.
+  Refactor deprecated imports, calls, attributes and patterns to their supported replacements,
+  preserving behavior, entity identity, async lifecycle and the declared compatibility baseline.
+  Do not introduce new deprecated APIs or copy deprecated patterns into new code.
+- Do not hide deprecation warnings with blanket warning filters, `noqa` directives, exception
+  suppression or dependency downgrades. Keep a legacy fallback only when a verified supported
+  version still requires it; isolate it, prefer the modern API, document the reason and removal
+  condition, and test both paths. Do not silently raise the minimum supported version.
+- Treat every confirmed deprecation outside the authorized change scope as a follow-up finding:
+  record it in a dedicated issue (or reference an existing issue), including the affected code,
+  supported replacement, removal deadline if known, and regression tests. Do not expand an
+  unrelated pull request into a broad refactor without authorization.
+- Run relevant tests and quality checks with deprecation warnings visible, explicitly checking
+  `DeprecationWarning`, `PendingDeprecationWarning` and applicable upstream-specific warnings.
+  Add regression tests for migrated behavior and verify that addressed warnings no longer occur.
+  Distinguish project-owned warnings from third-party warnings; report any unresolved warning,
+  compatibility blocker or unexecuted check with its reason and required follow-up.
+
 ## Tests and quality checks
 
 - Inspect the repository for its actual test, lint, formatting, typing, and CI configuration
