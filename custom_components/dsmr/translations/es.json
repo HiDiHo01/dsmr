@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
-        "pre_warning_threshold": "Umbral de activación (%)",
-        "pre_warning_hysteresis": "Histéresis (Δ%)"
-      },
-      "title": "Opciones DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
+                    "pre_warning_threshold": "Umbral de activación (%)",
+                    "pre_warning_hysteresis": "Histéresis (Δ%)",
+                    "connection_action": "Conexión física"
+                },
+                "title": "Opciones DSMR"
+            },
+            "physical_phases": {
+                "title": "Fases instaladas",
+                "description": "Seleccione las fases realmente instaladas según la documentación de la conexión. No deduzca las fases de la carga medida.",
+                "data": {
+                    "phases": "Fases instaladas",
+                    "rating_mode": "Modo de calibre"
+                }
+            },
+            "physical_ratings": {
+                "title": "Calibres de fusibles principales",
+                "description": "Introduzca el calibre físico documentado en amperios. No inspeccione equipos eléctricos precintados.",
+                "data": {
+                    "rating": "Calibre común (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirmo estos calibres y fases según la documentación de la conexión o el operador de red."
+                }
+            },
+            "liander_source": {
+                "title": "Fuente Mijn Liander",
+                "description": "Seleccione el sensor de capacidad de la conexión eléctrica correcta. Verifique la conexión de forma independiente, incluso en cuentas con varias direcciones.",
+                "data": {
+                    "source_entity": "Sensor de capacidad"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmar sugerencia de Mijn Liander",
+                "description": "Capacidad: {capacity}. Propuesta: {phase_count} fases, {rating} A cada una. Estado de Home Assistant actualizado: {updated}. Verifique la conexión de forma independiente; no es una lectura en directo del operador. Confirme las fases realmente instaladas.",
+                "data": {
+                    "source_action": "Acción de la sugerencia",
+                    "phases": "Fases instaladas",
+                    "confirm": "He verificado la conexión y confirmo los calibres propuestos y las fases seleccionadas."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación.",
+            "invalid_connection": "Introduzca una configuración de conexión completa y válida.",
+            "confirmation_required": "Se requiere confirmación explícita.",
+            "source_changed": "La fuente ha cambiado o no está disponible. Seleccione o confirme la sugerencia actualizada."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Conservar configuración actual",
+                "manual": "Configurar manualmente",
+                "clear": "Borrar configuración",
+                "liander": "Importar desde Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Calibre común",
+                "individual": "Calibres individuales"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Aceptar sugerencia",
+                "manual": "Configurar manualmente",
+                "keep": "Rechazar y conservar configuración actual"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación."
-  }
-}
 }

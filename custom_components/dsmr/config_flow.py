@@ -54,6 +54,7 @@ from .physical_connection import (
     PHYSICAL_CONNECTION,
     PhysicalConnection,
     configured_connection,
+    format_rating,
     parse_rating,
     validate_connection,
     validate_phases,
@@ -378,7 +379,7 @@ class DSMROptionFlowHandler(OptionsFlow):
             elif action not in actions:
                 errors["connection_action"] = "invalid_connection"
             else:
-                self._pending = dict(self.config_entry.options)
+                self._pending = dict(self._pending or self.config_entry.options)
                 self._pending[ACTIVATION], self._pending[HYSTERESIS] = warning_settings
                 if CONF_TIME_BETWEEN_UPDATE in user_input:
                     self._pending[CONF_TIME_BETWEEN_UPDATE] = user_input[CONF_TIME_BETWEEN_UPDATE]
@@ -390,16 +391,17 @@ class DSMROptionFlowHandler(OptionsFlow):
                     return await self.async_step_liander_source()
                 return await self.async_step_physical_phases()
 
+        defaults = self._pending or self.config_entry.options
         return self.async_show_form(
             step_id="init",
             errors=errors,
             data_schema=vol.Schema(
                 {
-                    vol.Required(ACTIVATION, default=str(self.config_entry.options.get(ACTIVATION, 80))): str,
-                    vol.Required(HYSTERESIS, default=str(self.config_entry.options.get(HYSTERESIS, 5))): str,
+                    vol.Required(ACTIVATION, default=str(defaults.get(ACTIVATION, 80))): str,
+                    vol.Required(HYSTERESIS, default=str(defaults.get(HYSTERESIS, 5))): str,
                     vol.Optional(
                         CONF_TIME_BETWEEN_UPDATE,
-                        default=self.config_entry.options.get(
+                        default=defaults.get(
                             CONF_TIME_BETWEEN_UPDATE, DEFAULT_TIME_BETWEEN_UPDATE
                         ),
                     ): vol.All(vol.Coerce(int), vol.Range(min=0)),
@@ -478,12 +480,12 @@ class DSMROptionFlowHandler(OptionsFlow):
         if self._mode == "common":
             values = {saved.get(phase) for phase in self._phases}
             if len(values) == 1 and None not in values:
-                fields[vol.Required("rating", default=str(next(iter(values))))] = str
+                fields[vol.Required("rating", default=format_rating(next(iter(values))))] = str
             else:
                 fields[vol.Required("rating")] = str
         else:
             for phase in self._phases:
-                marker = vol.Required(phase, default=str(saved[phase])) if phase in saved else vol.Required(phase)
+                marker = vol.Required(phase, default=format_rating(saved[phase])) if phase in saved else vol.Required(phase)
                 fields[marker] = str
         fields[vol.Required("confirm", default=False)] = bool
         return self.async_show_form(

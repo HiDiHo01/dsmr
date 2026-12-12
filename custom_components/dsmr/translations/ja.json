@@ -283,18 +283,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "エンティティ更新の最小時間[秒]",
-        "pre_warning_threshold": "作動しきい値 (%)",
-        "pre_warning_hysteresis": "ヒステリシス (Δ%)"
-      },
-      "title": "DSMRオプション"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "エンティティ更新の最小時間[秒]",
+                    "pre_warning_threshold": "作動しきい値 (%)",
+                    "pre_warning_hysteresis": "ヒステリシス (Δ%)",
+                    "connection_action": "物理的な電力接続"
+                },
+                "title": "DSMRオプション"
+            },
+            "physical_phases": {
+                "title": "設置済みの相",
+                "description": "接続書類に従って実際に設置されている相を選択してください。測定負荷から相を推測しないでください。",
+                "data": {
+                    "phases": "設置済みの相",
+                    "rating_mode": "定格値の設定方式"
+                }
+            },
+            "physical_ratings": {
+                "title": "主ヒューズの定格電流",
+                "description": "書類に記載された物理的なヒューズの定格電流をアンペアで入力してください。封印された電気設備を点検しないでください。",
+                "data": {
+                    "rating": "共通定格値 (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "接続書類または電力網運営事業者の情報に基づき、定格値と相を確認します。"
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander の情報源",
+                "description": "正しい電力接続の容量センサーを選択してください。複数の住所を持つアカウントも含め、接続を独立して確認してください。",
+                "data": {
+                    "source_entity": "容量センサー"
+                }
+            },
+            "liander_confirm": {
+                "title": "Mijn Liander の提案を確認",
+                "description": "容量: {capacity}。提案: {phase_count} 相、各 {rating} A。Home Assistant の状態更新日時: {updated}。接続を独立して確認してください。これは電力網運営事業者のリアルタイム測定値ではありません。実際に設置された相を確認してください。",
+                "data": {
+                    "source_action": "提案に対する操作",
+                    "phases": "設置済みの相",
+                    "confirm": "接続を確認し、提案された定格値と選択した相を承認します。"
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < 作動しきい値 ≤ 100; 0 ≤ ヒステリシス < 作動しきい値.",
+            "invalid_connection": "完全かつ有効な接続設定を入力してください。",
+            "confirmation_required": "明示的な確認が必要です。",
+            "source_changed": "情報源が変更されたか利用できません。更新された提案を選択または確認してください。"
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "現在の設定を維持",
+                "manual": "手動で設定",
+                "clear": "設定を消去",
+                "liander": "Mijn Liander からインポート"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "共通定格値",
+                "individual": "個別定格値"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "提案を承認",
+                "manual": "手動で設定",
+                "keep": "拒否して現在の設定を維持"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < 作動しきい値 ≤ 100; 0 ≤ ヒステリシス < 作動しきい値."
-  }
-}
 }

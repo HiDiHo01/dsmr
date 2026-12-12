@@ -112,16 +112,78 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "Prag vklopa (%)",
-        "pre_warning_hysteresis": "Histereza (Δ%)"
+    "step": {
+      "init": {
+        "data": {
+          "pre_warning_threshold": "Prag vklopa (%)",
+          "pre_warning_hysteresis": "Histereza (Δ%)",
+          "connection_action": "Fizični priključek"
+        }
+      },
+      "physical_phases": {
+        "title": "Nameščene faze",
+        "description": "Izberite dejanske faze v skladu z dokumentacijo priključka. Faz ne sklepajte iz izmerjene obremenitve.",
+        "data": {
+          "phases": "Nameščene faze",
+          "rating_mode": "Način nazivnih vrednosti"
+        }
+      },
+      "physical_ratings": {
+        "title": "Nazivni tokovi glavnih varovalk",
+        "description": "Vnesite dokumentirani nazivni tok fizične varovalke v amperih. Ne pregledujte zapečatene električne opreme.",
+        "data": {
+          "rating": "Skupna nazivna vrednost (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Potrjujem vrednosti in faze na podlagi dokumentacije priključka ali operaterja omrežja."
+        }
+      },
+      "liander_source": {
+        "title": "Vir Mijn Liander",
+        "description": "Izberite senzor zmogljivosti pravega električnega priključka. Priključek preverite neodvisno, tudi pri računih z več naslovi.",
+        "data": {
+          "source_entity": "Senzor zmogljivosti"
+        }
+      },
+      "liander_confirm": {
+        "title": "Potrdi predlog Mijn Liander",
+        "description": "Zmogljivost: {capacity}. Predlog: {phase_count} faz, vsaka {rating} A. Stanje Home Assistant posodobljeno: {updated}. Priključek preverite neodvisno; to ni odčitek operaterja v živo. Potrdite dejanske faze.",
+        "data": {
+          "source_action": "Dejanje za predlog",
+          "phases": "Nameščene faze",
+          "confirm": "Preveril sem priključek in potrjujem predlagane vrednosti ter izbrane faze."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < Prag vklopa ≤ 100; 0 ≤ Histereza < Prag vklopa.",
+      "invalid_connection": "Vnesite popolno in veljavno konfiguracijo priključka.",
+      "confirmation_required": "Potrebna je izrecna potrditev.",
+      "source_changed": "Vir se je spremenil ali ni na voljo. Izberite ali potrdite posodobljeni predlog."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < Prag vklopa ≤ 100; 0 ≤ Histereza < Prag vklopa."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Ohrani trenutno konfiguracijo",
+        "manual": "Ročno konfiguriraj",
+        "clear": "Počisti konfiguracijo",
+        "liander": "Uvozi iz Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Skupna vrednost",
+        "individual": "Posamezne vrednosti"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Sprejmi predlog",
+        "manual": "Ročno konfiguriraj",
+        "keep": "Zavrni in ohrani trenutno konfiguracijo"
+      }
+    }
   }
-}
 }

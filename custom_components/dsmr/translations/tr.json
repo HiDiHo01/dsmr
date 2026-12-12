@@ -283,18 +283,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Varlık güncellemeleri [ler] arasındaki minimum süre",
-        "pre_warning_threshold": "Etkinleştirme eşiği (%)",
-        "pre_warning_hysteresis": "Histerezis (Δ%)"
-      },
-      "title": "DSMR Seçenekleri"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Varlık güncellemeleri [ler] arasındaki minimum süre",
+                    "pre_warning_threshold": "Etkinleştirme eşiği (%)",
+                    "pre_warning_hysteresis": "Histerezis (Δ%)",
+                    "connection_action": "Fiziksel bağlantı"
+                },
+                "title": "DSMR Seçenekleri"
+            },
+            "physical_phases": {
+                "title": "Kurulu fazlar",
+                "description": "Bağlantı belgelerine göre gerçek fazları seçin. Ölçülen yükten fazları çıkarsamayın.",
+                "data": {
+                    "phases": "Kurulu fazlar",
+                    "rating_mode": "Anma değeri modu"
+                }
+            },
+            "physical_ratings": {
+                "title": "Ana sigorta anma akımları",
+                "description": "Belgelenmiş fiziksel sigorta anma akımını amper cinsinden girin. Mühürlü elektrik ekipmanını incelemeyin.",
+                "data": {
+                    "rating": "Ortak değer (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Bağlantı belgelerine veya şebeke işletmecisine göre değerleri ve fazları onaylıyorum."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander kaynağı",
+                "description": "Doğru elektrik bağlantısının kapasite sensörünü seçin. Birden çok adresli hesaplar dahil bağlantıyı bağımsız olarak doğrulayın.",
+                "data": {
+                    "source_entity": "Kapasite sensörü"
+                }
+            },
+            "liander_confirm": {
+                "title": "Mijn Liander önerisini onayla",
+                "description": "Kapasite: {capacity}. Öneri: {phase_count} faz, her biri {rating} A. Home Assistant durumu güncellendi: {updated}. Bağlantıyı bağımsız doğrulayın; bu, işletmecinin anlık ölçümü değildir. Gerçek fazları onaylayın.",
+                "data": {
+                    "source_action": "Öneri işlemi",
+                    "phases": "Kurulu fazlar",
+                    "confirm": "Bağlantıyı doğruladım ve önerilen değerleri ve seçili fazları onaylıyorum."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Etkinleştirme eşiği ≤ 100; 0 ≤ Histerezis < Etkinleştirme eşiği.",
+            "invalid_connection": "Eksiksiz ve geçerli bağlantı yapılandırması girin.",
+            "confirmation_required": "Açık onay gereklidir.",
+            "source_changed": "Kaynak değişti veya kullanılamıyor. Güncel öneriyi seçin veya onaylayın."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Geçerli yapılandırmayı koru",
+                "manual": "Elle yapılandır",
+                "clear": "Yapılandırmayı temizle",
+                "liander": "Mijn Liander'dan içe aktar"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Ortak değer",
+                "individual": "Ayrı değerler"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Öneriyi kabul et",
+                "manual": "Elle yapılandır",
+                "keep": "Reddet ve geçerli yapılandırmayı koru"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Etkinleştirme eşiği ≤ 100; 0 ≤ Histerezis < Etkinleştirme eşiği."
-  }
-}
 }

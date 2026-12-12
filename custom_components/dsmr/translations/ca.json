@@ -271,18 +271,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Temps mínim entre actualitzacions d'entitats [s]",
-        "pre_warning_threshold": "Llindar d’activació (%)",
-        "pre_warning_hysteresis": "Histèresi (Δ%)"
-      },
-      "title": "Opcions de DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Temps mínim entre actualitzacions d'entitats [s]",
+                    "pre_warning_threshold": "Llindar d’activació (%)",
+                    "pre_warning_hysteresis": "Histèresi (Δ%)",
+                    "connection_action": "Connexió física"
+                },
+                "title": "Opcions de DSMR"
+            },
+            "physical_phases": {
+                "title": "Fases instal·lades",
+                "description": "Seleccioneu les fases reals segons la documentació de la connexió. No deduïu les fases de la càrrega mesurada.",
+                "data": {
+                    "phases": "Fases instal·lades",
+                    "rating_mode": "Mode de valors nominals"
+                }
+            },
+            "physical_ratings": {
+                "title": "Valors nominals dels fusibles principals",
+                "description": "Introduïu el valor físic documentat en amperes. No inspeccioneu equips elèctrics precintats.",
+                "data": {
+                    "rating": "Valor comú (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirmo aquests valors i fases segons la documentació de la connexió o l’operador de xarxa."
+                }
+            },
+            "liander_source": {
+                "title": "Font Mijn Liander",
+                "description": "Seleccioneu el sensor de capacitat de la connexió elèctrica correcta. Verifiqueu la connexió independentment, també en comptes amb diverses adreces.",
+                "data": {
+                    "source_entity": "Sensor de capacitat"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirma el suggeriment de Mijn Liander",
+                "description": "Capacitat: {capacity}. Proposta: {phase_count} fases, {rating} A cadascuna. Estat de Home Assistant actualitzat: {updated}. Verifiqueu la connexió independentment; no és una lectura en directe de l’operador. Confirmeu les fases realment instal·lades.",
+                "data": {
+                    "source_action": "Acció del suggeriment",
+                    "phases": "Fases instal·lades",
+                    "confirm": "He verificat la connexió i confirmo els valors proposats i les fases seleccionades."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Llindar d’activació ≤ 100; 0 ≤ Histèresi < Llindar d’activació.",
+            "invalid_connection": "Introduïu una configuració de connexió completa i vàlida.",
+            "confirmation_required": "Cal una confirmació explícita.",
+            "source_changed": "La font ha canviat o no està disponible. Seleccioneu o confirmeu el suggeriment actualitzat."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Conserva la configuració actual",
+                "manual": "Configura manualment",
+                "clear": "Esborra la configuració",
+                "liander": "Importa de Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Valor comú",
+                "individual": "Valors individuals"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Accepta el suggeriment",
+                "manual": "Configura manualment",
+                "keep": "Rebutja i conserva la configuració actual"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Llindar d’activació ≤ 100; 0 ≤ Histèresi < Llindar d’activació."
-  }
-}
 }

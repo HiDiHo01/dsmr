@@ -218,18 +218,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Interval minimum pembaruan entitas (dalam detik)",
-        "pre_warning_threshold": "Ambang aktivasi (%)",
-        "pre_warning_hysteresis": "Histeresis (Δ%)"
-      },
-      "title": "Opsi DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Interval minimum pembaruan entitas (dalam detik)",
+                    "pre_warning_threshold": "Ambang aktivasi (%)",
+                    "pre_warning_hysteresis": "Histeresis (Δ%)",
+                    "connection_action": "Sambungan fisik"
+                },
+                "title": "Opsi DSMR"
+            },
+            "physical_phases": {
+                "title": "Fase terpasang",
+                "description": "Pilih fase yang benar-benar terpasang sesuai dokumen sambungan. Jangan menyimpulkan fase dari beban terukur.",
+                "data": {
+                    "phases": "Fase terpasang",
+                    "rating_mode": "Mode nilai nominal"
+                }
+            },
+            "physical_ratings": {
+                "title": "Arus nominal sekering utama",
+                "description": "Masukkan arus nominal sekering fisik yang terdokumentasi dalam ampere. Jangan memeriksa peralatan listrik yang disegel.",
+                "data": {
+                    "rating": "Nilai nominal bersama (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Saya mengonfirmasi nilai dan fase berdasarkan dokumen sambungan atau operator jaringan."
+                }
+            },
+            "liander_source": {
+                "title": "Sumber Mijn Liander",
+                "description": "Pilih sensor kapasitas sambungan listrik yang benar. Verifikasi sambungan secara independen, termasuk untuk akun dengan beberapa alamat.",
+                "data": {
+                    "source_entity": "Sensor kapasitas"
+                }
+            },
+            "liander_confirm": {
+                "title": "Konfirmasi saran Mijn Liander",
+                "description": "Kapasitas: {capacity}. Saran: {phase_count} fase, masing-masing {rating} A. Status Home Assistant diperbarui: {updated}. Verifikasi sambungan secara independen; ini bukan pembacaan langsung dari operator jaringan. Konfirmasikan fase yang benar-benar terpasang.",
+                "data": {
+                    "source_action": "Tindakan untuk saran",
+                    "phases": "Fase terpasang",
+                    "confirm": "Saya telah memverifikasi sambungan dan mengonfirmasi nilai yang disarankan serta fase yang dipilih."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Ambang aktivasi ≤ 100; 0 ≤ Histeresis < Ambang aktivasi.",
+            "invalid_connection": "Masukkan konfigurasi sambungan yang lengkap dan valid.",
+            "confirmation_required": "Konfirmasi eksplisit diperlukan.",
+            "source_changed": "Sumber berubah atau tidak tersedia. Pilih atau konfirmasi saran yang diperbarui."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Pertahankan konfigurasi saat ini",
+                "manual": "Konfigurasi secara manual",
+                "clear": "Hapus konfigurasi",
+                "liander": "Impor dari Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Nilai nominal bersama",
+                "individual": "Nilai nominal individual"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Terima saran",
+                "manual": "Konfigurasi secara manual",
+                "keep": "Tolak dan pertahankan konfigurasi saat ini"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Ambang aktivasi ≤ 100; 0 ≤ Histeresis < Ambang aktivasi."
-  }
-}
 }

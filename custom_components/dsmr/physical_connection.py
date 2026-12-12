@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from decimal import Decimal
 from math import fsum, isfinite
 from re import fullmatch
 
@@ -56,6 +57,11 @@ def parse_rating(raw: object) -> float | None:
     if not isinstance(raw, (str, int, float)):
         return None
     return positive_number(raw)
+
+
+def format_rating(rating: float) -> str:
+    """Return decimal input text that round-trips the validated float."""
+    return format(Decimal(str(rating)), "f")
 
 
 def validate_connection(

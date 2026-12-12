@@ -33,13 +33,14 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.dsmr import DsmrState, sensor
+from custom_components.dsmr import DsmrState, config_flow, sensor
 from custom_components.dsmr.const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     CONF_TIME_BETWEEN_UPDATE,
     DOMAIN,
 )
+from custom_components.dsmr.liander_suggestion import CapacitySuggestion
 
 KEY = "electricity_phase_count"
 REPORTED_KEY = "reported_phase_count"
@@ -889,5 +890,101 @@ def test_physical_connection_options_lifecycle(tmp_path: Path) -> None:
             await hass.async_block_till_done()
             assert "physical_connection" not in entry.options
             assert entry.options["pre_warning_threshold"] == 85
+
+    asyncio.run(scenario())
+
+
+def _form_defaults(form: dict) -> dict:
+    """Read the actual defaults from the Home Assistant form schema."""
+    return {str(marker): marker.default() for marker in form["data_schema"].schema}
+
+
+@pytest.mark.parametrize("mode", ["common", "individual"])
+def test_physical_rating_defaults_round_trip(tmp_path: Path, mode: str) -> None:
+    """Reopen and save tiny and fractional ratings without exponent notation."""
+
+    async def scenario() -> None:
+        """Exercise the real options flow twice with explicit confirmation."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            await _connect(connections)
+            phases = ["L1", "L2"]
+            ratings = {"rating": "0.00001"} if mode == "common" else {
+                "L1": "0.00001", "L2": "25.125"
+            }
+            for reopening in (False, True):
+                flow = await hass.config_entries.options.async_init(entry.entry_id)
+                flow_id = flow["flow_id"]
+                await hass.config_entries.options.async_configure(
+                    flow_id, {"connection_action": "manual", "pre_warning_threshold": "85",
+                              "pre_warning_hysteresis": "4", CONF_TIME_BETWEEN_UPDATE: 0},
+                )
+                form = await hass.config_entries.options.async_configure(
+                    flow_id, {"phases": phases, "rating_mode": mode}
+                )
+                if reopening:
+                    defaults = _form_defaults(form)
+                    assert defaults == {**ratings, "confirm": False}
+                    form = await hass.config_entries.options.async_configure(flow_id, defaults)
+                    assert form["errors"]["confirm"] == "confirmation_required"
+                result = await hass.config_entries.options.async_configure(
+                    flow_id, {**ratings, "confirm": True}
+                )
+                assert result["type"] == "create_entry"
+                await hass.async_block_till_done()
+                assert entry.options["physical_connection"]["ratings"] == {
+                    "L1": 0.00001, "L2": 0.00001 if mode == "common" else 25.125
+                }
+
+    asyncio.run(scenario())
+
+
+def test_liander_recovery_preserves_pending_options(tmp_path: Path) -> None:
+    """Retain staged settings when the last eligible source disappears."""
+
+    async def scenario() -> None:
+        """Recover through the real options flow without prematurely saving."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            await _connect(connections)
+            suggestion = CapacitySuggestion(
+                "sensor.capacity", "entry", "device", "3x25A", 3, 25, 3, ""
+            )
+            suggestions = {suggestion.entity_id: suggestion}
+            original = dict(entry.options)
+            with patch.object(config_flow, "async_capacity_suggestions", return_value=suggestions):
+                flow = await hass.config_entries.options.async_init(entry.entry_id)
+                flow_id = flow["flow_id"]
+                form = await hass.config_entries.options.async_configure(
+                    flow_id, {"connection_action": "liander", "pre_warning_threshold": "85",
+                              "pre_warning_hysteresis": "4", CONF_TIME_BETWEEN_UPDATE: 7},
+                )
+                assert form["step_id"] == "liander_source"
+                form = await hass.config_entries.options.async_configure(
+                    flow_id, {"source_entity": suggestion.entity_id}
+                )
+                assert form["step_id"] == "liander_confirm"
+                suggestions.clear()
+                form = await hass.config_entries.options.async_configure(
+                    flow_id, {"source_action": "accept", "phases": ["L1", "L2", "L3"],
+                              "confirm": True},
+                )
+                assert form["step_id"] == "init"
+                defaults = _form_defaults(form)
+                assert defaults["connection_action"] == "keep"
+                assert float(defaults["pre_warning_threshold"]) == 85
+                assert float(defaults["pre_warning_hysteresis"]) == 4
+                assert defaults[CONF_TIME_BETWEEN_UPDATE] == 7
+                action_selector = next(
+                    value for marker, value in form["data_schema"].schema.items()
+                    if str(marker) == "connection_action"
+                )
+                assert "liander" not in action_selector.config["options"]
+                assert entry.options == original
+                result = await hass.config_entries.options.async_configure(flow_id, defaults)
+                assert result["type"] == "create_entry"
+                await hass.async_block_till_done()
+                assert entry.options["pre_warning_threshold"] == 85
+                assert entry.options["pre_warning_hysteresis"] == 4
+                assert entry.options[CONF_TIME_BETWEEN_UPDATE] == 7
+                assert "physical_connection" not in entry.options
 
     asyncio.run(scenario())

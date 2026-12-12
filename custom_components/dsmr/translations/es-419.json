@@ -10,20 +10,59 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
-        "pre_warning_threshold": "Umbral de activación (%)",
-        "pre_warning_hysteresis": "Histéresis (Δ%)"
-      },
-      "title": "Opciones DSMR"
-    }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación."
-  }
-},
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
+                    "pre_warning_threshold": "Umbral de activación (%)",
+                    "pre_warning_hysteresis": "Histéresis (Δ%)",
+                    "connection_action": "Conexión física"
+                },
+                "title": "Opciones DSMR"
+            },
+            "physical_phases": {
+                "title": "Fases instaladas",
+                "description": "Selecciona las fases realmente instaladas según la documentación de la conexión. No deduzcas las fases de la carga medida.",
+                "data": {
+                    "phases": "Fases instaladas",
+                    "rating_mode": "Modo de corriente nominal"
+                }
+            },
+            "physical_ratings": {
+                "title": "Corrientes nominales de los fusibles principales",
+                "description": "Ingresa la corriente nominal física documentada en amperios. No inspecciones equipos eléctricos sellados.",
+                "data": {
+                    "rating": "Corriente nominal común (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Confirmo estos valores y fases según la documentación de la conexión o el operador de red."
+                }
+            },
+            "liander_source": {
+                "title": "Fuente Mijn Liander",
+                "description": "Selecciona el sensor de capacidad de la conexión eléctrica correcta. Verifica la conexión de forma independiente, incluso en cuentas con varias direcciones.",
+                "data": {
+                    "source_entity": "Sensor de capacidad"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmar sugerencia de Mijn Liander",
+                "description": "Capacidad: {capacity}. Propuesta: {phase_count} fases, {rating} A cada una. Estado de Home Assistant actualizado: {updated}. Verifica la conexión de forma independiente; no es una lectura en vivo del operador. Confirma las fases realmente instaladas.",
+                "data": {
+                    "source_action": "Acción de la sugerencia",
+                    "phases": "Fases instaladas",
+                    "confirm": "Verifiqué la conexión y confirmo los valores propuestos y las fases seleccionadas."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación.",
+            "invalid_connection": "Ingresa una configuración de conexión completa y válida.",
+            "confirmation_required": "Se requiere confirmación explícita.",
+            "source_changed": "La fuente cambió o no está disponible. Selecciona o confirma la sugerencia actualizada."
+        }
+    },
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -106,6 +145,29 @@
             },
             "instantaneous_current_l3_rms": {
                 "name": "Corriente de la fase L3 (RMS)"
+            }
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Conservar configuración actual",
+                "manual": "Configurar manualmente",
+                "clear": "Borrar configuración",
+                "liander": "Importar desde Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Corriente nominal común",
+                "individual": "Corrientes nominales individuales"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Aceptar sugerencia",
+                "manual": "Configurar manualmente",
+                "keep": "Rechazar y conservar configuración actual"
             }
         }
     }

@@ -41,20 +41,59 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimum tid mellom entitetsoppdateringer [s]",
-        "pre_warning_threshold": "Aktiveringsterskel (%)",
-        "pre_warning_hysteresis": "Hysterese (Δ%)"
-      },
-      "title": "DSMR alternativer"
-    }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Aktiveringsterskel ≤ 100; 0 ≤ Hysterese < Aktiveringsterskel."
-  }
-},
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimum tid mellom entitetsoppdateringer [s]",
+                    "pre_warning_threshold": "Aktiveringsterskel (%)",
+                    "pre_warning_hysteresis": "Hysterese (Δ%)",
+                    "connection_action": "Fysisk tilkobling"
+                },
+                "title": "DSMR alternativer"
+            },
+            "physical_phases": {
+                "title": "Installerte faser",
+                "description": "Velg de faktisk installerte fasene i henhold til tilkoblingsdokumentasjonen. Ikke utled faser fra målt belastning.",
+                "data": {
+                    "phases": "Installerte faser",
+                    "rating_mode": "Merkestrømmodus"
+                }
+            },
+            "physical_ratings": {
+                "title": "Hovedsikringenes merkestrøm",
+                "description": "Angi dokumentert fysisk sikringsverdi i ampere. Ikke inspiser forseglet elektrisk utstyr.",
+                "data": {
+                    "rating": "Felles merkestrøm (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Jeg bekrefter verdiene og fasene ut fra tilkoblingsdokumentasjonen eller nettselskapet."
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander-kilde",
+                "description": "Velg kapasitetssensoren for riktig strømtilkobling. Kontroller tilkoblingen uavhengig, også for kontoer med flere adresser.",
+                "data": {
+                    "source_entity": "Kapasitetssensor"
+                }
+            },
+            "liander_confirm": {
+                "title": "Bekreft Mijn Liander-forslag",
+                "description": "Kapasitet: {capacity}. Forslag: {phase_count} faser, {rating} A hver. Home Assistant-tilstand oppdatert: {updated}. Kontroller tilkoblingen uavhengig; dette er ikke en sanntidsavlesning fra nettselskapet. Bekreft faktisk installerte faser.",
+                "data": {
+                    "source_action": "Handling for forslag",
+                    "phases": "Installerte faser",
+                    "confirm": "Jeg har kontrollert tilkoblingen og bekrefter foreslåtte verdier og valgte faser."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Aktiveringsterskel ≤ 100; 0 ≤ Hysterese < Aktiveringsterskel.",
+            "invalid_connection": "Angi en fullstendig, gyldig tilkoblingskonfigurasjon.",
+            "confirmation_required": "Uttrykkelig bekreftelse kreves.",
+            "source_changed": "Kilden er endret eller utilgjengelig. Velg eller bekreft det oppdaterte forslaget."
+        }
+    },
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -137,6 +176,29 @@
             },
             "instantaneous_current_l3_rms": {
                 "name": "Str\u00f8m fase L3 (RMS)"
+            }
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Behold gjeldende konfigurasjon",
+                "manual": "Konfigurer manuelt",
+                "clear": "Tøm konfigurasjon",
+                "liander": "Importer fra Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Felles merkestrøm",
+                "individual": "Individuelle merkestrømmer"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Godta forslag",
+                "manual": "Konfigurer manuelt",
+                "keep": "Avslå og behold gjeldende konfigurasjon"
             }
         }
     }

@@ -211,18 +211,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimalny czas między aktualizacjami encji [s]",
-        "pre_warning_threshold": "Próg aktywacji (%)",
-        "pre_warning_hysteresis": "Histereza (Δ%)"
-      },
-      "title": "Opcje DSMR"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Minimalny czas między aktualizacjami encji [s]",
+                    "pre_warning_threshold": "Próg aktywacji (%)",
+                    "pre_warning_hysteresis": "Histereza (Δ%)",
+                    "connection_action": "Przyłącze fizyczne"
+                },
+                "title": "Opcje DSMR"
+            },
+            "physical_phases": {
+                "title": "Zainstalowane fazy",
+                "description": "Wybierz rzeczywiste fazy zgodnie z dokumentacją przyłącza. Nie wnioskuj o fazach na podstawie zmierzonego obciążenia.",
+                "data": {
+                    "phases": "Zainstalowane fazy",
+                    "rating_mode": "Tryb wartości znamionowych"
+                }
+            },
+            "physical_ratings": {
+                "title": "Wartości znamionowe bezpieczników głównych",
+                "description": "Wprowadź udokumentowaną wartość znamionową w amperach. Nie sprawdzaj zaplombowanych urządzeń elektrycznych.",
+                "data": {
+                    "rating": "Wspólna wartość (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Potwierdzam wartości i fazy na podstawie dokumentacji przyłącza lub informacji operatora sieci."
+                }
+            },
+            "liander_source": {
+                "title": "Źródło Mijn Liander",
+                "description": "Wybierz czujnik mocy przyłączeniowej właściwego przyłącza elektrycznego. Zweryfikuj przyłącze niezależnie, również dla kont z wieloma adresami.",
+                "data": {
+                    "source_entity": "Czujnik mocy przyłączeniowej"
+                }
+            },
+            "liander_confirm": {
+                "title": "Potwierdź sugestię Mijn Liander",
+                "description": "Zdolność przyłącza: {capacity}. Propozycja: {phase_count} faz, po {rating} A. Aktualizacja stanu Home Assistant: {updated}. Zweryfikuj przyłącze niezależnie; nie jest to odczyt na żywo od operatora. Potwierdź rzeczywiste fazy.",
+                "data": {
+                    "source_action": "Działanie dotyczące sugestii",
+                    "phases": "Zainstalowane fazy",
+                    "confirm": "Zweryfikowałem przyłącze i potwierdzam proponowane wartości oraz wybrane fazy."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Próg aktywacji ≤ 100; 0 ≤ Histereza < Próg aktywacji.",
+            "invalid_connection": "Wprowadź pełną, prawidłową konfigurację przyłącza.",
+            "confirmation_required": "Wymagane jest wyraźne potwierdzenie.",
+            "source_changed": "Źródło zmieniło się lub jest niedostępne. Wybierz lub potwierdź aktualną sugestię."
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Zachowaj bieżącą konfigurację",
+                "manual": "Konfiguruj ręcznie",
+                "clear": "Wyczyść konfigurację",
+                "liander": "Importuj z Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Wspólna wartość",
+                "individual": "Wartości indywidualne"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Zaakceptuj sugestię",
+                "manual": "Konfiguruj ręcznie",
+                "keep": "Odrzuć i zachowaj bieżącą konfigurację"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Próg aktywacji ≤ 100; 0 ≤ Histereza < Próg aktywacji."
-  }
-}
 }

@@ -7,6 +7,8 @@ from dsmr.physical_connection import (
     MANUAL_SOURCE,
     PHYSICAL_CONNECTION,
     configured_connection,
+    format_rating,
+    parse_rating,
     validate_connection,
     validate_phases,
 )
@@ -96,3 +98,11 @@ def test_liander_provenance_round_trip() -> None:
     connection = validate_connection(["L3"], {"L3": 35}, LIANDER_SOURCE)
     assert connection is not None
     assert configured_connection({PHYSICAL_CONNECTION: connection.as_options()}) == connection
+
+
+@pytest.mark.parametrize("rating", [0.00001, 25.125, 1e-300, 1e300, 5e-324])
+def test_rating_text_round_trip(rating: float) -> None:
+    """Preserve valid float ratings using only accepted decimal syntax."""
+    text = format_rating(rating)
+    assert "e" not in text.lower()
+    assert parse_rating(text) == rating

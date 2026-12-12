@@ -287,18 +287,80 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "實體更新間隔最小時間 [秒]",
-        "pre_warning_threshold": "觸發閾值 (%)",
-        "pre_warning_hysteresis": "遲滯 (Δ%)"
-      },
-      "title": "DSMR 選項"
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "實體更新間隔最小時間 [秒]",
+                    "pre_warning_threshold": "觸發閾值 (%)",
+                    "pre_warning_hysteresis": "遲滯 (Δ%)",
+                    "connection_action": "實體供電連接"
+                },
+                "title": "DSMR 選項"
+            },
+            "physical_phases": {
+                "title": "已安裝相線",
+                "description": "依供電連接文件選擇實際安裝的相線。請勿依量測負載推斷相線。",
+                "data": {
+                    "phases": "已安裝相線",
+                    "rating_mode": "額定值設定方式"
+                }
+            },
+            "physical_ratings": {
+                "title": "主熔斷器額定電流",
+                "description": "請輸入文件記載的實體熔斷器額定電流（安培）。請勿檢查已鉛封的電氣設備。",
+                "data": {
+                    "rating": "共同額定值 (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "我依供電連接文件或電網營運商資訊確認這些額定值與相線。"
+                }
+            },
+            "liander_source": {
+                "title": "Mijn Liander 資料來源",
+                "description": "請選擇正確供電連接的容量感測器。請獨立核實連接，包括有多個地址的帳戶。",
+                "data": {
+                    "source_entity": "容量感測器"
+                }
+            },
+            "liander_confirm": {
+                "title": "確認 Mijn Liander 建議",
+                "description": "容量：{capacity}。建議：{phase_count} 相，每相 {rating} A。Home Assistant 狀態更新時間：{updated}。請獨立核實連接；這並非電網營運商的即時讀數。請確認實際安裝的相線。",
+                "data": {
+                    "source_action": "建議操作",
+                    "phases": "已安裝相線",
+                    "confirm": "我已核實連接，並確認建議的額定值和所選相線。"
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < 觸發閾值 ≤ 100; 0 ≤ 遲滯 < 觸發閾值.",
+            "invalid_connection": "請輸入完整有效的連接設定。",
+            "confirmation_required": "需要明確確認。",
+            "source_changed": "資料來源已變更或無法使用。請選擇或確認更新後的建議。"
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "保留目前設定",
+                "manual": "手動設定",
+                "clear": "清除設定",
+                "liander": "從 Mijn Liander 匯入"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "共同額定值",
+                "individual": "個別額定值"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "接受建議",
+                "manual": "手動設定",
+                "keep": "拒絕並保留目前設定"
+            }
+        }
     }
-  },
-  "error": {
-    "invalid_thresholds": "0 < 觸發閾值 ≤ 100; 0 ≤ 遲滯 < 觸發閾值."
-  }
-}
 }

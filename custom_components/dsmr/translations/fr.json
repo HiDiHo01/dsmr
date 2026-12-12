@@ -41,20 +41,59 @@
         }
     },
     "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Temps minimum entre les mises à jour des entités",
-        "pre_warning_threshold": "Seuil d’activation (%)",
-        "pre_warning_hysteresis": "Hystérésis (Δ%)"
-      },
-      "title": "Options DSMR"
-    }
-  },
-  "error": {
-    "invalid_thresholds": "0 < Seuil d’activation ≤ 100; 0 ≤ Hystérésis < Seuil d’activation."
-  }
-},
+        "step": {
+            "init": {
+                "data": {
+                    "time_between_update": "Temps minimum entre les mises à jour des entités",
+                    "pre_warning_threshold": "Seuil d’activation (%)",
+                    "pre_warning_hysteresis": "Hystérésis (Δ%)",
+                    "connection_action": "Raccordement physique"
+                },
+                "title": "Options DSMR"
+            },
+            "physical_phases": {
+                "title": "Phases installées",
+                "description": "Sélectionnez les phases réellement installées selon les documents de raccordement. Ne les déduisez pas de la charge mesurée.",
+                "data": {
+                    "phases": "Phases installées",
+                    "rating_mode": "Mode de calibre"
+                }
+            },
+            "physical_ratings": {
+                "title": "Calibres des fusibles principaux",
+                "description": "Saisissez le calibre physique documenté en ampères. N’inspectez pas les équipements électriques scellés.",
+                "data": {
+                    "rating": "Calibre commun (A)",
+                    "L1": "L1 (A)",
+                    "L2": "L2 (A)",
+                    "L3": "L3 (A)",
+                    "confirm": "Je confirme ces calibres et phases d’après les documents de raccordement ou le gestionnaire de réseau."
+                }
+            },
+            "liander_source": {
+                "title": "Source Mijn Liander",
+                "description": "Sélectionnez le capteur de capacité du bon raccordement électrique. Vérifiez le raccordement indépendamment, y compris pour les comptes à plusieurs adresses.",
+                "data": {
+                    "source_entity": "Capteur de capacité"
+                }
+            },
+            "liander_confirm": {
+                "title": "Confirmer la suggestion Mijn Liander",
+                "description": "Capacité : {capacity}. Proposition : {phase_count} phases, {rating} A chacune. État Home Assistant mis à jour : {updated}. Vérifiez le raccordement indépendamment ; ce n’est pas un relevé en direct du gestionnaire. Confirmez les phases réellement installées.",
+                "data": {
+                    "source_action": "Action sur la suggestion",
+                    "phases": "Phases installées",
+                    "confirm": "J’ai vérifié le raccordement et confirme les calibres proposés et les phases sélectionnées."
+                }
+            }
+        },
+        "error": {
+            "invalid_thresholds": "0 < Seuil d’activation ≤ 100; 0 ≤ Hystérésis < Seuil d’activation.",
+            "invalid_connection": "Saisissez une configuration de raccordement complète et valide.",
+            "confirmation_required": "Une confirmation explicite est requise.",
+            "source_changed": "La source a changé ou est indisponible. Sélectionnez ou confirmez la suggestion actualisée."
+        }
+    },
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
@@ -137,6 +176,29 @@
             },
             "instantaneous_current_l3_rms": {
                 "name": "Courant de la phase L3 (RMS)"
+            }
+        }
+    },
+    "selector": {
+        "connection_action": {
+            "options": {
+                "keep": "Conserver la configuration actuelle",
+                "manual": "Configurer manuellement",
+                "clear": "Effacer la configuration",
+                "liander": "Importer depuis Mijn Liander"
+            }
+        },
+        "rating_mode": {
+            "options": {
+                "common": "Calibre commun",
+                "individual": "Calibres individuels"
+            }
+        },
+        "source_action": {
+            "options": {
+                "accept": "Accepter la suggestion",
+                "manual": "Configurer manuellement",
+                "keep": "Refuser et conserver la configuration actuelle"
             }
         }
     }

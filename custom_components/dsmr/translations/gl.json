@@ -91,16 +91,78 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "Limiar de activación (%)",
-        "pre_warning_hysteresis": "Histérese (Δ%)"
+    "step": {
+      "init": {
+        "data": {
+          "pre_warning_threshold": "Limiar de activación (%)",
+          "pre_warning_hysteresis": "Histérese (Δ%)",
+          "connection_action": "Conexión física"
+        }
+      },
+      "physical_phases": {
+        "title": "Fases instaladas",
+        "description": "Seleccione as fases reais segundo a documentación da conexión. Non deduza as fases da carga medida.",
+        "data": {
+          "phases": "Fases instaladas",
+          "rating_mode": "Modo de valores nominais"
+        }
+      },
+      "physical_ratings": {
+        "title": "Valores nominais dos fusibles principais",
+        "description": "Introduza o valor físico documentado en amperes. Non inspeccione equipos eléctricos precintados.",
+        "data": {
+          "rating": "Valor común (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Confirmo estes valores e fases segundo a documentación da conexión ou o operador de rede."
+        }
+      },
+      "liander_source": {
+        "title": "Fonte Mijn Liander",
+        "description": "Seleccione o sensor de capacidade da conexión eléctrica correcta. Verifique a conexión independentemente, tamén en contas con varios enderezos.",
+        "data": {
+          "source_entity": "Sensor de capacidade"
+        }
+      },
+      "liander_confirm": {
+        "title": "Confirmar suxestión de Mijn Liander",
+        "description": "Capacidade: {capacity}. Proposta: {phase_count} fases, {rating} A cada unha. Estado de Home Assistant actualizado: {updated}. Verifique a conexión independentemente; non é unha lectura en directo do operador. Confirme as fases realmente instaladas.",
+        "data": {
+          "source_action": "Acción da suxestión",
+          "phases": "Fases instaladas",
+          "confirm": "Verifiquei a conexión e confirmo os valores propostos e as fases seleccionadas."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < Limiar de activación ≤ 100; 0 ≤ Histérese < Limiar de activación.",
+      "invalid_connection": "Introduza unha configuración de conexión completa e válida.",
+      "confirmation_required": "Requírese confirmación explícita.",
+      "source_changed": "A fonte cambiou ou non está dispoñible. Seleccione ou confirme a suxestión actualizada."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < Limiar de activación ≤ 100; 0 ≤ Histérese < Limiar de activación."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Conservar configuración actual",
+        "manual": "Configurar manualmente",
+        "clear": "Borrar configuración",
+        "liander": "Importar desde Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Valor común",
+        "individual": "Valores individuais"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Aceptar suxestión",
+        "manual": "Configurar manualmente",
+        "keep": "Rexeitar e conservar configuración actual"
+      }
+    }
   }
-}
 }

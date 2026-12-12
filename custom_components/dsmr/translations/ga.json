@@ -148,16 +148,78 @@
         }
     },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "pre_warning_threshold": "Tairseach ghníomhachtaithe (%)",
-        "pre_warning_hysteresis": "Histeiréis (Δ%)"
+    "step": {
+      "init": {
+        "data": {
+          "pre_warning_threshold": "Tairseach ghníomhachtaithe (%)",
+          "pre_warning_hysteresis": "Histeiréis (Δ%)",
+          "connection_action": "Nasc fisiciúil"
+        }
+      },
+      "physical_phases": {
+        "title": "Pasanna suiteáilte",
+        "description": "Roghnaigh na pasanna atá suiteáilte de réir dhoiciméid an naisc. Ná bain tátal faoi na pasanna ón ualach tomhaiste.",
+        "data": {
+          "phases": "Pasanna suiteáilte",
+          "rating_mode": "Mód rátála"
+        }
+      },
+      "physical_ratings": {
+        "title": "Rátálacha na bpríomhfhiúsanna",
+        "description": "Cuir isteach rátáil fhisiciúil dhoiciméadaithe an fhiúis in aimpéir. Ná scrúdaigh trealamh leictreach séalaithe.",
+        "data": {
+          "rating": "Rátáil choiteann (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "Deimhním na rátálacha agus na pasanna de réir dhoiciméid an naisc nó oibreoir an líonra."
+        }
+      },
+      "liander_source": {
+        "title": "Foinse Mijn Liander",
+        "description": "Roghnaigh braiteoir acmhainne an naisc leictrigh cheart. Fíoraigh an nasc go neamhspleách, fiú i gcuntais a bhfuil níos mó ná seoladh amháin acu.",
+        "data": {
+          "source_entity": "Braiteoir acmhainne"
+        }
+      },
+      "liander_confirm": {
+        "title": "Deimhnigh moladh Mijn Liander",
+        "description": "Acmhainn: {capacity}. Moladh: {phase_count} pas, {rating} A an ceann. Staid Home Assistant nuashonraithe: {updated}. Fíoraigh an nasc go neamhspleách; ní léamh beo ón oibreoir é seo. Deimhnigh na pasanna atá suiteáilte.",
+        "data": {
+          "source_action": "Gníomh don mholadh",
+          "phases": "Pasanna suiteáilte",
+          "confirm": "D’fhíoraigh mé an nasc agus deimhním na rátálacha molta agus na pasanna roghnaithe."
+        }
       }
+    },
+    "error": {
+      "invalid_thresholds": "0 < Tairseach ghníomhachtaithe ≤ 100; 0 ≤ Histeiréis < Tairseach ghníomhachtaithe.",
+      "invalid_connection": "Cuir isteach cumraíocht naisc iomlán bhailí.",
+      "confirmation_required": "Tá deimhniú sainráite ag teastáil.",
+      "source_changed": "D’athraigh an fhoinse nó níl sí ar fáil. Roghnaigh nó deimhnigh an moladh nuashonraithe."
     }
   },
-  "error": {
-    "invalid_thresholds": "0 < Tairseach ghníomhachtaithe ≤ 100; 0 ≤ Histeiréis < Tairseach ghníomhachtaithe."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Coinnigh an chumraíocht reatha",
+        "manual": "Cumraigh de láimh",
+        "clear": "Glan an chumraíocht",
+        "liander": "Iompórtáil ó Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Rátáil choiteann",
+        "individual": "Rátálacha ar leith"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Glac leis an moladh",
+        "manual": "Cumraigh de láimh",
+        "keep": "Diúltaigh agus coinnigh an chumraíocht reatha"
+      }
+    }
   }
-}
 }
