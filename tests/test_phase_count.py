@@ -834,3 +834,60 @@ def test_existing_serial_and_fallback_gas_lifecycle(tmp_path: Path) -> None:
             assert hass.states.is_state(serial_entity_id, STATE_UNAVAILABLE)
 
     asyncio.run(scenario())
+
+
+def test_physical_connection_options_lifecycle(tmp_path: Path) -> None:
+    """Use the real options flow, preserve options, validate and clear configuration."""
+
+    async def scenario() -> None:
+        """Verify atomic configuration and reload without requiring a telegram."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            await _connect(connections)
+            flow = await hass.config_entries.options.async_init(entry.entry_id)
+            flow_id = flow["flow_id"]
+            form = await hass.config_entries.options.async_configure(
+                flow_id, {
+                    "connection_action": "manual", "pre_warning_threshold": "85",
+                    "pre_warning_hysteresis": "4", CONF_TIME_BETWEEN_UPDATE: 0,
+                },
+            )
+            assert form["step_id"] == "physical_phases"
+            form = await hass.config_entries.options.async_configure(
+                flow_id, {"phases": ["L1", "L3"], "rating_mode": "individual"}
+            )
+            assert form["step_id"] == "physical_ratings"
+            form = await hass.config_entries.options.async_configure(
+                flow_id, {"L1": "25,125", "L3": "invalid", "confirm": True}
+            )
+            assert form["errors"]["L3"] == "invalid_connection"
+            assert "physical_connection" not in entry.options
+            form = await hass.config_entries.options.async_configure(
+                flow_id, {"L1": "25,125", "L3": "35", "confirm": False}
+            )
+            assert form["errors"]["confirm"] == "confirmation_required"
+            assert "physical_connection" not in entry.options
+            result = await hass.config_entries.options.async_configure(
+                flow_id, {"L1": "25,125", "L3": "35", "confirm": True}
+            )
+            assert result["type"] == "create_entry"
+            await hass.async_block_till_done()
+            assert entry.options["physical_connection"] == {
+                "ratings": {"L1": 25.125, "L3": 35.0},
+                "source": "user_configured",
+            }
+            assert entry.options["pre_warning_threshold"] == 85
+            assert entry.options["pre_warning_hysteresis"] == 4
+            assert entry.options[CONF_TIME_BETWEEN_UPDATE] == 0
+            flow = await hass.config_entries.options.async_init(entry.entry_id)
+            result = await hass.config_entries.options.async_configure(
+                flow["flow_id"], {
+                    "connection_action": "clear", "pre_warning_threshold": "85",
+                    "pre_warning_hysteresis": "4", CONF_TIME_BETWEEN_UPDATE: 0,
+                },
+            )
+            assert result["type"] == "create_entry"
+            await hass.async_block_till_done()
+            assert "physical_connection" not in entry.options
+            assert entry.options["pre_warning_threshold"] == 85
+
+    asyncio.run(scenario())

@@ -286,18 +286,80 @@
     }
   },
   "options": {
-  "step": {
-    "init": {
-      "data": {
-        "time_between_update": "Minimum time between entity updates [s]",
-        "pre_warning_threshold": "Activation threshold (%)",
-        "pre_warning_hysteresis": "Hysteresis (percentage points)"
+    "step": {
+      "init": {
+        "data": {
+          "time_between_update": "Minimum time between entity updates [s]",
+          "pre_warning_threshold": "Activation threshold (%)",
+          "pre_warning_hysteresis": "Hysteresis (percentage points)",
+          "connection_action": "Physical connection"
+        },
+        "title": "DSMR Options"
       },
-      "title": "DSMR Options"
+      "physical_phases": {
+        "title": "Installed phases",
+        "description": "Select the actual installed phase labels from connection documentation. Do not infer phases from measured load.",
+        "data": {
+          "phases": "Installed phases",
+          "rating_mode": "Rating mode"
+        }
+      },
+      "physical_ratings": {
+        "title": "Main fuse ratings",
+        "description": "Enter the documented physical fuse rating in amperes. Do not inspect sealed electrical equipment.",
+        "data": {
+          "rating": "Common rating (A)",
+          "L1": "L1 (A)",
+          "L2": "L2 (A)",
+          "L3": "L3 (A)",
+          "confirm": "I confirm these ratings and phases from connection documentation or the grid operator."
+        }
+      },
+      "liander_source": {
+        "title": "Mijn Liander source",
+        "description": "Select the electricity capacity entity for the correct connection. Verify the connection independently, including multi-address accounts.",
+        "data": {
+          "source_entity": "Capacity entity"
+        }
+      },
+      "liander_confirm": {
+        "title": "Confirm Mijn Liander suggestion",
+        "description": "Capacity: {capacity}. Proposal: {phase_count} phases, {rating} A each. Home Assistant state updated: {updated}. Verify the connection independently; this is not a live provider reading. Confirm the actual installed labels.",
+        "data": {
+          "source_action": "Suggestion action",
+          "phases": "Installed phases",
+          "confirm": "I verified the connection and confirm the proposed ratings and selected phases."
+        }
+      }
+    },
+    "error": {
+      "invalid_thresholds": "Choose an activation above 0 up to 100 and hysteresis from 0 to less than activation.",
+      "invalid_connection": "Enter a complete, valid physical connection configuration.",
+      "confirmation_required": "Explicit confirmation is required.",
+      "source_changed": "The source changed or became unavailable. Select or confirm the updated suggestion."
     }
   },
-  "error": {
-    "invalid_thresholds": "Choose an activation above 0 up to 100 and hysteresis from 0 to less than activation."
+  "selector": {
+    "connection_action": {
+      "options": {
+        "keep": "Keep current configuration",
+        "manual": "Configure manually",
+        "clear": "Clear configuration",
+        "liander": "Import from Mijn Liander"
+      }
+    },
+    "rating_mode": {
+      "options": {
+        "common": "Common rating",
+        "individual": "Individual ratings"
+      }
+    },
+    "source_action": {
+      "options": {
+        "accept": "Accept suggestion",
+        "manual": "Configure manually",
+        "keep": "Decline and keep current configuration"
+      }
+    }
   }
-}
 }
