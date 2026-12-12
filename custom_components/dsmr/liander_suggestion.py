@@ -5,7 +5,7 @@ from re import fullmatch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
@@ -32,7 +32,7 @@ def parse_capacity(raw: object) -> tuple[int, float] | None:
     """Accept only explicit count-times-ampere capacity strings."""
     if not isinstance(raw, str):
         return None
-    match = fullmatch(r"\s*([123])\s*[xX×]\s*([0-9]+(?:[.,][0-9]+)?)\s*A\s*", raw)
+    match = fullmatch(r"\s*([123])\s*[xX×]\s*([0-9]+(?:[.,][0-9]+)?)\s*[Aa]\s*", raw)
     if match is None:
         return None
     rating = parse_rating(match[2])
@@ -76,6 +76,7 @@ def _phase_count(
     return True, int(values[0])
 
 
+@callback
 def async_capacity_suggestions(hass: HomeAssistant) -> dict[str, CapacitySuggestion]:
     """Read eligible local source states, without polling or importing Mijn Liander."""
     registry = er.async_get(hass)
@@ -88,8 +89,11 @@ def async_capacity_suggestions(hass: HomeAssistant) -> dict[str, CapacitySuggest
             entity for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
             if _eligible_sensor(entity)
         ]
-        for entity in entities:
-            if entity.translation_key != "connection_capacity" or entity.device_id is None:
+        capacities = [entity for entity in entities if entity.translation_key == "connection_capacity"]
+        for entity in capacities:
+            if entity.device_id is None or sum(
+                candidate.device_id == entity.device_id for candidate in capacities
+            ) != 1:
                 continue
             device = devices.async_get(entity.device_id)
             if device is None or (LIANDER_DOMAIN, entry.entry_id) not in device.identifiers:

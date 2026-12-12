@@ -49,6 +49,7 @@ from .physical_connection import (
     PHYSICAL_CONNECTION,
     PhysicalConnection,
     configured_connection,
+    parse_rating,
     validate_connection,
     validate_phases,
 )
@@ -446,17 +447,24 @@ class DSMROptionFlowHandler(OptionsFlow):
         """Validate all relevant ratings and require explicit documentation confirmation."""
         errors = {}
         if user_input is not None:
-            ratings = {
-                phase: user_input.get("rating" if self._mode == "common" else phase)
-                for phase in self._phases
-            }
-            connection = validate_connection(self._phases, ratings, MANUAL_SOURCE)
-            if connection is None:
+            expected_fields = {"rating"} if self._mode == "common" else set(self._phases)
+            supplied_fields = set(user_input) - {"confirm"}
+            if supplied_fields != expected_fields:
                 errors["base"] = "invalid_connection"
-            elif user_input.get("confirm") is not True:
+            for field in expected_fields:
+                if parse_rating(user_input.get(field)) is None:
+                    errors[field] = "invalid_connection"
+            if user_input.get("confirm") is not True:
                 errors["confirm"] = "confirmation_required"
-            else:
-                return self._save(connection)
+            if not errors:
+                ratings = {
+                    phase: user_input["rating" if self._mode == "common" else phase]
+                    for phase in self._phases
+                }
+                connection = validate_connection(self._phases, ratings, MANUAL_SOURCE)
+                if connection is not None:
+                    return self._save(connection)
+                errors["base"] = "invalid_connection"
 
         previous = configured_connection(self.config_entry.options)
         saved = dict(previous.ratings) if previous is not None else {}
@@ -504,6 +512,13 @@ class DSMROptionFlowHandler(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Confirm the selected snapshot and exact installed phase labels."""
+        if user_input is not None:
+            action = user_input.get("source_action", "accept")
+            if action == "keep":
+                return self.async_create_entry(title="", data=self._pending)
+            if action == "manual":
+                return await self.async_step_physical_phases()
+
         proposal = self._suggestion
         if proposal is None:
             return await self.async_step_liander_source()
@@ -517,7 +532,9 @@ class DSMROptionFlowHandler(OptionsFlow):
             errors["base"] = "source_changed"
         elif user_input is not None:
             phases = validate_phases(user_input.get("phases"))
-            if user_input.get("confirm") is not True:
+            if user_input.get("source_action", "accept") != "accept":
+                errors["source_action"] = "invalid_connection"
+            elif user_input.get("confirm") is not True:
                 errors["confirm"] = "confirmation_required"
             elif phases is None or len(phases) != current.phase_count:
                 errors["phases"] = "invalid_connection"
@@ -538,6 +555,11 @@ class DSMROptionFlowHandler(OptionsFlow):
                 "updated": current.updated,
             },
             data_schema=vol.Schema({
+                vol.Required("source_action", default="accept"): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=["accept", "manual", "keep"], translation_key="source_action"
+                    )
+                ),
                 vol.Required("phases", default=list(PHASES) if current.phase_count == 3 else []):
                     selector.SelectSelector(selector.SelectSelectorConfig(options=list(PHASES), multiple=True)),
                 vol.Required("confirm", default=False): bool,

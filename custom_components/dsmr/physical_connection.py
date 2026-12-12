@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from math import fsum
+from math import fsum, isfinite
 from re import fullmatch
 
 from .connection import positive_number
@@ -65,7 +65,9 @@ def validate_connection(
     selected = validate_phases(phases)
     if selected is None or not isinstance(ratings, Mapping):
         return None
-    if source not in (MANUAL_SOURCE, LIANDER_SOURCE) or set(ratings) != set(selected):
+    if not isinstance(source, str) or source not in (MANUAL_SOURCE, LIANDER_SOURCE):
+        return None
+    if set(ratings) != set(selected):
         return None
     normalized = []
     for phase in selected:
@@ -75,7 +77,8 @@ def validate_connection(
         normalized.append((phase, value))
     result = PhysicalConnection(tuple(normalized), source)
     try:
-        _ = result.total
+        if not isfinite(result.total):
+            return None
     except OverflowError:
         return None
     return result
