@@ -75,8 +75,9 @@
             "installed_phase_count": {"name": "Faze instalate"},
             "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},
       "electricity_phase_count": {
-              "name": "Număr de faze"
+              "name": "Numărul de faze în uz"
             },
+      "reported_phase_count": {"name":"Numărul de faze raportate"},
             "current_electricity_delivery": {
                 "name": "Produc\u021bia de energie"
             },

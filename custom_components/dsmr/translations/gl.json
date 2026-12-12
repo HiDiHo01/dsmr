@@ -38,8 +38,9 @@
             "installed_phase_count": {"name": "Fases instaladas"},
             "supervision_current_total": {"name": "Limiar total de supervisión electrónica da corrente"},
       "electricity_phase_count": {
-              "name": "Número de fases"
+              "name": "Número de fases en uso"
             },
+      "reported_phase_count": {"name":"Número de fases presentes"},
             "current_average_demand": {
                 "name": "Demanda media actual"
             },

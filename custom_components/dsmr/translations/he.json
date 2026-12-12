@@ -74,8 +74,9 @@
             "installed_phase_count": {"name": "פאזות מותקנות"},
             "supervision_current_total": {"name": "סף כולל לניטור זרם אלקטרוני"},
       "electricity_phase_count": {
-              "name": "מספר פאזות"
+              "name": "מספר הפאזות בשימוש"
             },
+      "reported_phase_count": {"name":"מספר הפאזות המדווחות"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "\u05e0\u05de\u05d5\u05da",

@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Instalované fáze"},
             "supervision_current_total": {"name": "Celkový práh elektronického dohledu nad proudem"},
       "electricity_phase_count": {
-              "name": "Počet fází"
+              "name": "Počet používaných fází"
             },
+      "reported_phase_count": {"name":"Počet přítomných fází"},
             "actual_threshold_electricity": {
                 "name": "Skute\u010dn\u00e1 prahov\u00e1 hodnota elekt\u0159iny"
             },

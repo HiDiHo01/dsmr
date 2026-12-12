@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Kurulu fazlar"},
             "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
       "electricity_phase_count": {
-              "name": "Faz sayısı"
+              "name": "Kullanımdaki faz sayısı"
             },
+      "reported_phase_count": {"name":"Bildirilen faz sayısı"},
             "actual_threshold_electricity": {
                 "name": "Ger\u00e7ek e\u015fik elektri\u011fi"
             },

@@ -94,8 +94,9 @@
             "installed_phase_count": {"name": "Phases installées"},
             "supervision_current_total": {"name": "Seuil total de surveillance électronique du courant"},
       "electricity_phase_count": {
-              "name": "Nombre de phases"
+              "name": "Nombre de phases en service"
             },
+      "reported_phase_count": {"name":"Nombre de phases présentes"},
             "calculated_current_l1": {
                 "name": "Courant calcul\u00e9 de la phase L1"
             },

@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "설치된 상"},
             "supervision_current_total": {"name": "전자식 전류 감시 임계값 합계"},
       "electricity_phase_count": {
-              "name": "상 수"
+              "name": "사용 중인 상 수"
             },
+      "reported_phase_count": {"name":"보고된 상 수"},
             "current_average_demand": {
                 "name": "\ud604\uc7ac \ud3c9\uade0 \uc218\uc694"
             },

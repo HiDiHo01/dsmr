@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Инсталирани фази"},
             "supervision_current_total": {"name": "Общ електронен праг за контрол на тока"},
       "electricity_phase_count": {
-              "name": "Брой фази"
+              "name": "Брой използвани фази"
             },
+      "reported_phase_count": {"name":"Брой налични фази"},
             "electricity_active_tariff": {
                 "name": "\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u0442\u0430\u0440\u0438\u0444\u0430"
             },

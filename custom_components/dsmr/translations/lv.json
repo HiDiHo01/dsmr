@@ -55,8 +55,9 @@
             "installed_phase_count": {"name": "Uzstādītās fāzes"},
             "supervision_current_total": {"name": "Kopējais elektroniskās strāvas uzraudzības slieksnis"},
       "electricity_phase_count": {
-              "name": "Fāžu skaits"
+              "name": "Izmantoto fāžu skaits"
             },
+      "reported_phase_count": {"name":"Ziņoto fāžu skaits"},
             "current_electricity_delivery": {
                 "name": "Ener\u0123ijas ra\u017eo\u0161ana"
             },

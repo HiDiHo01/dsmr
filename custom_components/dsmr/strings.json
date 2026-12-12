@@ -72,8 +72,9 @@
       "installed_phase_count": {"name": "Installed phases"},
       "supervision_current_total": {"name": "Total electronic current supervision threshold"},
       "electricity_phase_count": {
-        "name": "Number of phases"
+        "name": "Number of phases in use"
       },
+      "reported_phase_count": {"name":"Number of phases present"},
       "current_electricity_delivery": {
         "name": "Power production"
       },

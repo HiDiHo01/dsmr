@@ -65,8 +65,9 @@
             "installed_phase_count": {"name": "Nameščene faze"},
             "supervision_current_total": {"name": "Skupni prag elektronskega nadzora toka"},
       "electricity_phase_count": {
-              "name": "Število faz"
+              "name": "Število faz v uporabi"
             },
+      "reported_phase_count": {"name":"Število sporočenih faz"},
             "calculated_current_l1": {
                 "name": "Izra\u010dunani tok faze L1"
             },
