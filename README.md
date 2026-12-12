@@ -4,6 +4,8 @@ A Home Assistant custom integration for reading Dutch Smart Meter Requirements (
 
 The integration receives meter data over a directly connected serial interface or a TCP connection and publishes the measurements as Home Assistant sensor entities. It supports electricity meters and compatible M-Bus meters such as gas, water, and heat meters.
 
+Physical connection ratings require verified fuse data. See [electronic supervision totals](docs/sensors.md#maximum-current-total).
+
 ## Features
 
 - **Serial and network connections** — connect to a local serial/USB P1 interface or to a P1 reader that exposes a TCP endpoint.
@@ -19,6 +21,8 @@ The integration receives meter data over a directly connected serial interface o
 
 The sensors created for a particular installation depend on the DSMR version and on the OBIS objects actually present in the received telegram. The integration does not create entities for measurements that the meter does not provide.
 
+Independent meter supervision warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
+
 ## Requirements
 
 - A running Home Assistant installation.
@@ -27,6 +31,8 @@ The sensors created for a particular installation depend on the DSMR version and
 - The DSMR version used by the meter.
 
 The integration requires `dsmr-parser>=1.12.0` to decode telegrams.
+
+At 20 A on a 25 A phase the default [pre-warning](docs/sensors.md#phase-load-and-pre-warnings) activates at 80% with 5 A theoretical headroom.
 
 ## Installation
 
@@ -330,3 +336,6 @@ For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md),
 - [Home Assistant](https://www.home-assistant.io/)
 - [Home Assistant Energy Dashboard](https://www.home-assistant.io/docs/energy/)
 Validated Dutch equipment serials can identify electricity devices even when their physical model is unknown. See [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
+
+The electricity meter can also report its [number of energized phases](docs/sensors.md#number-of-phases).
+[Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available.

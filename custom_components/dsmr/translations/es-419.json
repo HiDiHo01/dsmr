@@ -10,17 +10,61 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Tiempo m\u00ednimo entre actualizaciones de entidad [s]"
-                },
-                "title": "Opciones DSMR"
-            }
-        }
-    },
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Tiempo mínimo entre actualizaciones de entidad [s]",
+        "pre_warning_threshold": "Umbral de activación (%)",
+        "pre_warning_hysteresis": "Histéresis (Δ%)"
+      },
+      "title": "Opciones DSMR"
+    }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Umbral de activación ≤ 100; 0 ≤ Histéresis < Umbral de activación."
+  }
+},
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Límite de corriente superado"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Límite de corriente superado L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Límite de corriente superado L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Límite de corriente superado L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preaviso de límite de corriente"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preaviso de límite de corriente L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preaviso de límite de corriente L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preaviso de límite de corriente L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Fase con mayor carga", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Carga de fase L1"},
+      "available_current_l1": {"name": "Corriente disponible L1"},
+      "phase_load_l2": {"name": "Carga de fase L2"},
+      "available_current_l2": {"name": "Corriente disponible L2"},
+      "phase_load_l3": {"name": "Carga de fase L3"},
+      "available_current_l3": {"name": "Corriente disponible L3"},
+            "current_carrying_phase_count": {"name": "Fases con corriente medida"},
+            "installed_phase_count": {"name": "Fases instaladas"},
+            "supervision_current_total": {"name": "Umbral total de supervisión electrónica de corriente"},
+      "electricity_phase_count": {
+              "name": "Número de fases"
+            },
             "calculated_current_l1": {
                 "name": "Corriente calculada de la fase L1"
             },

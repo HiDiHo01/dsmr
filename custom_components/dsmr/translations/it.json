@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Limite di corrente superato"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Limite di corrente superato L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Limite di corrente superato L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Limite di corrente superato L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Preavviso limite di corrente"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Preavviso limite di corrente L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Preavviso limite di corrente L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Preavviso limite di corrente L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Fase con carico maggiore", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Carico della fase L1"},
+      "available_current_l1": {"name": "Corrente disponibile L1"},
+      "phase_load_l2": {"name": "Carico della fase L2"},
+      "available_current_l2": {"name": "Corrente disponibile L2"},
+      "phase_load_l3": {"name": "Carico della fase L3"},
+      "available_current_l3": {"name": "Corrente disponibile L3"},
+            "current_carrying_phase_count": {"name": "Fasi con corrente misurata"},
+            "installed_phase_count": {"name": "Fasi installate"},
+            "supervision_current_total": {"name": "Soglia totale di supervisione elettronica della corrente"},
+      "electricity_phase_count": {
+              "name": "Numero di fasi"
+            },
             "actual_threshold_electricity": {
                 "name": "Soglia effettiva di elettricit\u00e0"
             },
@@ -247,13 +286,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Tempo minimo tra gli aggiornamenti dell'entit\u00e0 [s]."
-                },
-                "title": "Opzioni DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Tempo minimo tra gli aggiornamenti dell'entità [s].",
+        "pre_warning_threshold": "Soglia di attivazione (%)",
+        "pre_warning_hysteresis": "Isteresi (Δ%)"
+      },
+      "title": "Opzioni DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Soglia di attivazione ≤ 100; 0 ≤ Isteresi < Soglia di attivazione."
+  }
+}
 }

@@ -1,6 +1,45 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Vượt giới hạn dòng điện"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Vượt giới hạn dòng điện L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Vượt giới hạn dòng điện L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Vượt giới hạn dòng điện L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Cảnh báo sớm giới hạn dòng điện"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Cảnh báo sớm giới hạn dòng điện L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Cảnh báo sớm giới hạn dòng điện L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Cảnh báo sớm giới hạn dòng điện L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Pha có tải cao nhất", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Tải pha L1"},
+      "available_current_l1": {"name": "Dòng điện khả dụng L1"},
+      "phase_load_l2": {"name": "Tải pha L2"},
+      "available_current_l2": {"name": "Dòng điện khả dụng L2"},
+      "phase_load_l3": {"name": "Tải pha L3"},
+      "available_current_l3": {"name": "Dòng điện khả dụng L3"},
+            "current_carrying_phase_count": {"name": "Các pha có dòng điện đo được"},
+            "installed_phase_count": {"name": "Các pha đã lắp"},
+            "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},
+      "electricity_phase_count": {
+              "name": "Số pha"
+            },
             "electricity_active_tariff": {
                 "state": {
                     "low": "Th\u1ea5p",
@@ -51,12 +90,17 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Th\u1eddi gian t\u1ed1i thi\u1ec3u gi\u1eefa c\u00e1c l\u1ea7n c\u1eadp nh\u1eadt th\u1ef1c th\u1ec3 [gi\u00e2y]"
-                }
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Thời gian tối thiểu giữa các lần cập nhật thực thể [giây]",
+        "pre_warning_threshold": "Ngưỡng kích hoạt (%)",
+        "pre_warning_hysteresis": "Độ trễ (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Ngưỡng kích hoạt ≤ 100; 0 ≤ Độ trễ < Ngưỡng kích hoạt."
+  }
+}
 }

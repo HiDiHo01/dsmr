@@ -23,7 +23,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Strømgrænse overskredet"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Strømgrænse overskredet L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Strømgrænse overskredet L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Strømgrænse overskredet L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Forvarsel om strømgrænse"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Forvarsel om strømgrænse L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Forvarsel om strømgrænse L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Forvarsel om strømgrænse L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Højest belastede fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fasebelastning L1"},
+      "available_current_l1": {"name": "Tilgængelig strøm L1"},
+      "phase_load_l2": {"name": "Fasebelastning L2"},
+      "available_current_l2": {"name": "Tilgængelig strøm L2"},
+      "phase_load_l3": {"name": "Fasebelastning L3"},
+      "available_current_l3": {"name": "Tilgængelig strøm L3"},
+            "current_carrying_phase_count": {"name": "Faser med målt strøm"},
+            "installed_phase_count": {"name": "Installerede faser"},
+            "supervision_current_total": {"name": "Samlet tærskel for elektronisk strømovervågning"},
+      "electricity_phase_count": {
+              "name": "Antal faser"
+            },
             "current_electricity_delivery": {
                 "name": "Str\u00f8mproduktion"
             },
@@ -121,5 +160,18 @@
                 "name": "Str\u00f8m til elnettet (total){measurement_type}"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Aktiveringstærskel (%)",
+        "pre_warning_hysteresis": "Hysterese (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktiveringstærskel ≤ 100; 0 ≤ Hysterese < Aktiveringstærskel."
+  }
+}
 }

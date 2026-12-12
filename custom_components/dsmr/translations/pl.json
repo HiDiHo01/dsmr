@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Przekroczony limit prądu"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Przekroczony limit prądu L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Przekroczony limit prądu L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Przekroczony limit prądu L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Ostrzeżenie wstępne o limicie prądu"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Ostrzeżenie wstępne o limicie prądu L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Ostrzeżenie wstępne o limicie prądu L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Ostrzeżenie wstępne o limicie prądu L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Najbardziej obciążona faza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Obciążenie fazy L1"},
+      "available_current_l1": {"name": "Dostępny prąd L1"},
+      "phase_load_l2": {"name": "Obciążenie fazy L2"},
+      "available_current_l2": {"name": "Dostępny prąd L2"},
+      "phase_load_l3": {"name": "Obciążenie fazy L3"},
+      "available_current_l3": {"name": "Dostępny prąd L3"},
+            "current_carrying_phase_count": {"name": "Fazy ze zmierzonym prądem"},
+            "installed_phase_count": {"name": "Zainstalowane fazy"},
+            "supervision_current_total": {"name": "Łączny próg elektronicznego nadzoru prądu"},
+      "electricity_phase_count": {
+              "name": "Liczba faz"
+            },
             "current_electricity_delivery": {
                 "name": "Produkcja energii"
             },
@@ -171,13 +210,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimalny czas mi\u0119dzy aktualizacjami encji [s]"
-                },
-                "title": "Opcje DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimalny czas między aktualizacjami encji [s]",
+        "pre_warning_threshold": "Próg aktywacji (%)",
+        "pre_warning_hysteresis": "Histereza (Δ%)"
+      },
+      "title": "Opcje DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Próg aktywacji ≤ 100; 0 ≤ Histereza < Próg aktywacji."
+  }
+}
 }

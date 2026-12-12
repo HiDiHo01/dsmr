@@ -17,7 +17,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Pārsniegta strāvas robeža"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Pārsniegta strāvas robeža L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Pārsniegta strāvas robeža L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Pārsniegta strāvas robeža L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Strāvas robežas priekšbrīdinājums"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Strāvas robežas priekšbrīdinājums L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Strāvas robežas priekšbrīdinājums L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Strāvas robežas priekšbrīdinājums L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Visvairāk noslogotā fāze", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fāzes slodze L1"},
+      "available_current_l1": {"name": "Pieejamā strāva L1"},
+      "phase_load_l2": {"name": "Fāzes slodze L2"},
+      "available_current_l2": {"name": "Pieejamā strāva L2"},
+      "phase_load_l3": {"name": "Fāzes slodze L3"},
+      "available_current_l3": {"name": "Pieejamā strāva L3"},
+            "current_carrying_phase_count": {"name": "Fāzes ar izmērītu strāvu"},
+            "installed_phase_count": {"name": "Uzstādītās fāzes"},
+            "supervision_current_total": {"name": "Kopējais elektroniskās strāvas uzraudzības slieksnis"},
+      "electricity_phase_count": {
+              "name": "Fāžu skaits"
+            },
             "current_electricity_delivery": {
                 "name": "Ener\u0123ijas ra\u017eo\u0161ana"
             },
@@ -145,5 +184,18 @@
                 "name": "T\u012bkl\u0101 nodot\u0101 str\u0101va (kop\u0101){measurement_type}"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Aktivizēšanas slieksnis (%)",
+        "pre_warning_hysteresis": "Histerēze (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktivizēšanas slieksnis ≤ 100; 0 ≤ Histerēze < Aktivizēšanas slieksnis."
+  }
+}
 }

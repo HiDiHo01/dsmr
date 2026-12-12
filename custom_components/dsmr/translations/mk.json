@@ -1,6 +1,45 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Надмината граница на струја"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Надмината граница на струја L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Надмината граница на струја L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Надмината граница на струја L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Предупредување за граница на струја"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Предупредување за граница на струја L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Предупредување за граница на струја L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Предупредување за граница на струја L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Најоптоварена фаза", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Оптоварување на фаза L1"},
+      "available_current_l1": {"name": "Достапна струја L1"},
+      "phase_load_l2": {"name": "Оптоварување на фаза L2"},
+      "available_current_l2": {"name": "Достапна струја L2"},
+      "phase_load_l3": {"name": "Оптоварување на фаза L3"},
+      "available_current_l3": {"name": "Достапна струја L3"},
+            "current_carrying_phase_count": {"name": "Фази со измерена струја"},
+            "installed_phase_count": {"name": "Инсталирани фази"},
+            "supervision_current_total": {"name": "Вкупен праг на електронски надзор на струјата"},
+      "electricity_phase_count": {
+              "name": "Број на фази"
+            },
             "current_electricity_usage": {
                 "name": "\u041f\u043e\u0442\u0440\u043e\u0448\u0443\u0432\u0430\u0447\u043a\u0430 \u043d\u0430 \u0435\u043d\u0435\u0440\u0433\u0438\u0458\u0430"
             },
@@ -88,5 +127,18 @@
                 "name": "\u0421\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Праг на активирање (%)",
+        "pre_warning_hysteresis": "Хистереза (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Праг на активирање ≤ 100; 0 ≤ Хистереза < Праг на активирање."
+  }
+}
 }

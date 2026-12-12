@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Áramhatár túllépve"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Áramhatár túllépve L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Áramhatár túllépve L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Áramhatár túllépve L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Áramhatár-előjelzés"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Áramhatár-előjelzés L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Áramhatár-előjelzés L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Áramhatár-előjelzés L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Legterheltebb fázis", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fázisterhelés L1"},
+      "available_current_l1": {"name": "Rendelkezésre álló áram L1"},
+      "phase_load_l2": {"name": "Fázisterhelés L2"},
+      "available_current_l2": {"name": "Rendelkezésre álló áram L2"},
+      "phase_load_l3": {"name": "Fázisterhelés L3"},
+      "available_current_l3": {"name": "Rendelkezésre álló áram L3"},
+            "current_carrying_phase_count": {"name": "Mért áramú fázisok"},
+            "installed_phase_count": {"name": "Telepített fázisok"},
+            "supervision_current_total": {"name": "Az elektronikus áramfelügyelet összesített küszöbértéke"},
+      "electricity_phase_count": {
+              "name": "Fázisok száma"
+            },
             "actual_threshold_electricity": {
                 "name": "Aktu\u00e1lis \u00e1ramfogyaszt\u00e1si k\u00fcsz\u00f6b"
             },
@@ -247,13 +286,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minim\u00e1lis id\u0151 az entit\u00e1sfriss\u00edt\u00e9sek k\u00f6z\u00f6tt [mp]"
-                },
-                "title": "DSMR opci\u00f3k"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimális idő az entitásfrissítések között [mp]",
+        "pre_warning_threshold": "Bekapcsolási küszöb (%)",
+        "pre_warning_hysteresis": "Hiszterézis (Δ%)"
+      },
+      "title": "DSMR opciók"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Bekapcsolási küszöb ≤ 100; 0 ≤ Hiszterézis < Bekapcsolási küszöb."
+  }
+}
 }

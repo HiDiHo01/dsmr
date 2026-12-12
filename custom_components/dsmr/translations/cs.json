@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Překročený proudový limit"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Překročený proudový limit L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Překročený proudový limit L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Překročený proudový limit L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Předběžné upozornění na proud"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Předběžné upozornění na proud L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Předběžné upozornění na proud L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Předběžné upozornění na proud L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Nejvíce zatížená fáze", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Zatížení fáze L1"},
+      "available_current_l1": {"name": "Dostupný proud L1"},
+      "phase_load_l2": {"name": "Zatížení fáze L2"},
+      "available_current_l2": {"name": "Dostupný proud L2"},
+      "phase_load_l3": {"name": "Zatížení fáze L3"},
+      "available_current_l3": {"name": "Dostupný proud L3"},
+            "current_carrying_phase_count": {"name": "Fáze s měřeným proudem"},
+            "installed_phase_count": {"name": "Instalované fáze"},
+            "supervision_current_total": {"name": "Celkový práh elektronického dohledu nad proudem"},
+      "electricity_phase_count": {
+              "name": "Počet fází"
+            },
             "actual_threshold_electricity": {
                 "name": "Skute\u010dn\u00e1 prahov\u00e1 hodnota elekt\u0159iny"
             },
@@ -247,13 +286,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minim\u00e1ln\u00ed doba mezi aktualizacemi entit [s]"
-                },
-                "title": "Volby DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimální doba mezi aktualizacemi entit [s]",
+        "pre_warning_threshold": "Aktivační práh (%)",
+        "pre_warning_hysteresis": "Hystereze (Δ%)"
+      },
+      "title": "Volby DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktivační práh ≤ 100; 0 ≤ Hystereze < Aktivační práh."
+  }
+}
 }

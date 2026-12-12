@@ -5,17 +5,61 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Minimum Z\u00e4it zw\u00ebschen Entit\u00e9it's Aktualis\u00e9ierungen [s]"
-                },
-                "title": "DSMR Optiounen"
-            }
-        }
-    },
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Minimum Zäit zwëschen Entitéit's Aktualiséierungen [s]",
+        "pre_warning_threshold": "Aktivéierungsschwell (%)",
+        "pre_warning_hysteresis": "Hysteresis (Δ%)"
+      },
+      "title": "DSMR Optiounen"
+    }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktivéierungsschwell ≤ 100; 0 ≤ Hysteresis < Aktivéierungsschwell."
+  }
+},
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Stroumgrenz iwwerschratt"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Stroumgrenz iwwerschratt L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Stroumgrenz iwwerschratt L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Stroumgrenz iwwerschratt L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Virwarnung fir d'Stroumgrenz"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Virwarnung fir d'Stroumgrenz L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Virwarnung fir d'Stroumgrenz L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Virwarnung fir d'Stroumgrenz L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Am stäerkste belaascht Phas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Phasebelaaschtung L1"},
+      "available_current_l1": {"name": "Verfügbare Stroum L1"},
+      "phase_load_l2": {"name": "Phasebelaaschtung L2"},
+      "available_current_l2": {"name": "Verfügbare Stroum L2"},
+      "phase_load_l3": {"name": "Phasebelaaschtung L3"},
+      "available_current_l3": {"name": "Verfügbare Stroum L3"},
+            "current_carrying_phase_count": {"name": "Phase mat gemoossenem Stroum"},
+            "installed_phase_count": {"name": "Installéiert Phasen"},
+            "supervision_current_total": {"name": "Gesamtschwell vun der elektronescher Stroumiwwerwaachung"},
+      "electricity_phase_count": {
+              "name": "Zuel vun de Phasen"
+            },
             "calculated_current_l1": {
                 "name": "Berechente Stroum Phas L1"
             },
