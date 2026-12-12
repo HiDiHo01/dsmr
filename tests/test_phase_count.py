@@ -550,6 +550,66 @@ def test_single_phase_supervision_lifecycle(
     asyncio.run(scenario())
 
 
+def test_belgian_emucs_21_threshold_lifecycle(tmp_path: Path) -> None:
+    """Keep live sensor identity while applying the reported eMUCS version."""
+
+    async def scenario() -> None:
+        """Exercise valid, deactivated and unknown version reports and recovery."""
+        async with _meter(tmp_path, version="5B") as (hass, entry, connections):
+            reader = await _connect(connections)
+            measurements = ("1-0:32.7.0(230.0*V)", "1-0:31.7.0(001*A)")
+            await _send_lines(
+                hass, reader, *measurements, "0-0:96.1.4(50221)",
+                "1-0:31.4.0(025.25*A)",
+            )
+            registry = er.async_get(hass)
+            entity_id = _entity_id(hass, "belgium_max_current_per_phase")
+            assert entity_id is not None
+            original = registry.async_get(entity_id)
+            assert original is not None
+            registry.async_update_entity(entity_id, disabled_by=None)
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            for reported_version, raw, expected in (
+                ("50221", "999.98", 999.98),
+                ("50221", "999.99", None),
+                ("50217", "999", None),
+                (None, "999.00", None),
+                ("50221", "025.25", 25.25),
+            ):
+                version_lines = (
+                    (f"0-0:96.1.4({reported_version})",)
+                    if reported_version is not None else ()
+                )
+                await _send_lines(
+                    hass, reader, *measurements, *version_lines,
+                    f"1-0:31.4.0({raw}*A)",
+                )
+                if expected is None:
+                    assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                else:
+                    state = hass.states.get(entity_id)
+                    assert state is not None
+                    assert float(state.state) == expected
+                    assert state.attributes["limit_source"] == "meter_supervision"
+                current = registry.async_get(entity_id)
+                assert current is not None
+                assert current.id == original.id
+                assert current.device_id == original.device_id
+            assert entry.runtime_data.observed_phases == {1}
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            await _send_lines(
+                hass, reader, *measurements, "0-0:96.1.4(50221)",
+                "1-0:31.4.0(025.25*A)",
+            )
+            assert float(hass.states.get(entity_id).state) == 25.25
+
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize("identifier_lines", [(), ("0-1:96.1.0()",)])
 def test_gas_discovery_without_identification(
     tmp_path: Path, identifier_lines: tuple[str, ...]
