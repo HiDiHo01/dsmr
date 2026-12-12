@@ -114,7 +114,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "Možnosti DSMR",
         "data": {
+          "time_between_update": "Najkrajši čas med posodobitvami entitet [s]",
           "pre_warning_threshold": "Prag vklopa (%)",
           "pre_warning_hysteresis": "Histereza (Δ%)",
           "connection_action": "Fizični priključek"

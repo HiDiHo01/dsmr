@@ -93,7 +93,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "Opcións DSMR",
         "data": {
+          "time_between_update": "Tempo mínimo entre actualizacións de entidades [s]",
           "pre_warning_threshold": "Limiar de activación (%)",
           "pre_warning_hysteresis": "Histérese (Δ%)",
           "connection_action": "Conexión física"

@@ -189,7 +189,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "DSMR opcijas",
         "data": {
+          "time_between_update": "Minimālais laiks starp entītiju atjauninājumiem [s]",
           "pre_warning_threshold": "Aktivizēšanas slieksnis (%)",
           "pre_warning_hysteresis": "Histerēze (Δ%)",
           "connection_action": "Fiziskais pieslēgums"

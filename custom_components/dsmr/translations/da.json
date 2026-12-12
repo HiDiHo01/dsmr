@@ -165,7 +165,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "DSMR-indstillinger",
         "data": {
+          "time_between_update": "Minimumstid mellem entitetsopdateringer [s]",
           "pre_warning_threshold": "Aktiveringstærskel (%)",
           "pre_warning_hysteresis": "Hysterese (Δ%)",
           "connection_action": "Fysisk tilslutning"

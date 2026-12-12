@@ -129,7 +129,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "אפשרויות DSMR",
         "data": {
+          "time_between_update": "זמן מינימלי בין עדכוני ישויות [שניות]",
           "pre_warning_threshold": "סף הפעלה (%)",
           "pre_warning_hysteresis": "היסטרזיס (Δ%)",
           "connection_action": "חיבור פיזי"

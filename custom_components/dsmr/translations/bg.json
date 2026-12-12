@@ -173,7 +173,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "Опции на DSMR",
         "data": {
+          "time_between_update": "Минимално време между обновяванията на обектите [s]",
           "pre_warning_threshold": "Праг на задействане (%)",
           "pre_warning_hysteresis": "Хистерезис (Δ%)",
           "connection_action": "Физическо присъединяване"

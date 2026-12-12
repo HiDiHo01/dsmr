@@ -93,6 +93,7 @@
     "options": {
         "step": {
             "init": {
+                "title": "Tùy chọn DSMR",
                 "data": {
                     "time_between_update": "Thời gian tối thiểu giữa các lần cập nhật thực thể [giây]",
                     "pre_warning_threshold": "Ngưỡng kích hoạt (%)",

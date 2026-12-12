@@ -132,7 +132,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "Опции на DSMR",
         "data": {
+          "time_between_update": "Минимално време помеѓу ажурирања на ентитетите [s]",
           "pre_warning_threshold": "Праг на активирање (%)",
           "pre_warning_hysteresis": "Хистереза (Δ%)",
           "connection_action": "Физички приклучок"

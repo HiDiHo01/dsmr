@@ -95,6 +95,7 @@
             "init": {
                 "title": "DSMR-opsjes",
                 "data": {
+                    "time_between_update": "Minimumtiid tusken entiteitsfernijingen [s]",
                     "pre_warning_threshold": "Aktivearringsdrompel (%)",
                     "pre_warning_hysteresis": "Hystereze (Δ%)",
                     "connection_action": "Fysike oansluting"

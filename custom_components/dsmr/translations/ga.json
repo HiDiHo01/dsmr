@@ -150,7 +150,9 @@
   "options": {
     "step": {
       "init": {
+        "title": "Roghanna DSMR",
         "data": {
+          "time_between_update": "Íos-am idir nuashonruithe eintiteas [s]",
           "pre_warning_threshold": "Tairseach ghníomhachtaithe (%)",
           "pre_warning_hysteresis": "Histeiréis (Δ%)",
           "connection_action": "Nasc fisiciúil"
