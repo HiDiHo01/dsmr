@@ -235,7 +235,7 @@ statistics behavior.
 
 ## Maximum current per phase
 
-The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually.
+The Belgian register describes electronic supervision shared across phases; 999 disables it. Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually. Parser 1.12.0 exposes the Belgian shared and Hungarian individual supervision registers as `FUSE_THRESHOLD_L1` and `FUSE_THRESHOLD_L1/L2/L3`, respectively. Other supported profiles have no verified direct physical-fuse rating exposed by this parser mapping. Existing diagnostic entities retain their unique IDs, translation keys and disabled-by-default settings; enable them in the entity registry if needed. Unequal Hungarian limits are kept separate. The diagnostic is informational, not certified protection, and does not change the actual connection limit.
 
 ## Device identity
 

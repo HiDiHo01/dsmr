@@ -16,8 +16,12 @@ def positive_number(raw: object) -> float | None:
     return value if math.isfinite(value) and value > 0 else None
 
 
-def supervision_limit(telegram: Telegram | None, version: str, phase: int) -> float | None:
-    """Return the electronic supervision threshold in A for its supported variant."""
+def supervision_limit(
+    telegram: Telegram | None, version: str, phase: int
+) -> float | None:
+    """Return a live electronic threshold for a valid phase, never a fuse rating."""
+    if type(phase) is not int or phase not in (1, 2, 3):
+        return None
     if version not in {"5B", "5EONHU"}:
         return None
     register = 1 if version == "5B" else phase

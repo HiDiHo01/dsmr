@@ -15,13 +15,19 @@ from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.objects import CosemObject, Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant import bootstrap, loader
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.config_entries import (
     SOURCE_USER,
     ConfigEntries,
     ConfigEntry,
     ConfigEntryState,
 )
-from homeassistant.const import CONF_PORT, STATE_UNAVAILABLE, EntityCategory
+from homeassistant.const import (
+    CONF_PORT,
+    STATE_UNAVAILABLE,
+    EntityCategory,
+    UnitOfElectricCurrent,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_platform
@@ -379,5 +385,100 @@ def test_reported_phase_lifecycle(tmp_path: Path) -> None:
             assert current_energized.entity_id == energized.entity_id
             assert current_energized.name == "Custom count"
             assert hass.states.is_state(current.entity_id, "3")
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("version", "keys", "thresholds"),
+    [
+        ("5B", ("belgium_max_current_per_phase",), ("1-0:31.4.0(025*A)",)),
+        (
+            "5EONHU",
+            ("fuse_threshold_l1", "fuse_threshold_l2", "fuse_threshold_l3"),
+            ("1-0:31.4.0(025*A)", "1-0:51.4.0(035*A)", "1-0:71.4.0(040*A)"),
+        ),
+    ],
+)
+def test_regional_limit_lifecycle(
+    tmp_path: Path, version: str, keys: tuple[str, ...], thresholds: tuple[str, ...]
+) -> None:
+    """Exercise late discovery, registry preferences and live threshold invalidation."""
+
+    async def scenario() -> None:
+        """Use actual parsed telegrams and the existing electricity meter device."""
+        voltages = ("1-0:32.7.0(230.0*V)", "1-0:52.7.0(231.0*V)", "1-0:72.7.0(000.0*V)")
+        expected = (25, 35, 40)[:len(keys)]
+        async with _meter(tmp_path, version=version) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *voltages)
+            energized = _assert_identity(hass, entry.entry_id)
+            assert hass.states.is_state(energized.entity_id, "2")
+            assert all(_entity_id(hass, key) is None for key in keys)
+            await _send_lines(hass, reader, *voltages, *thresholds)
+            registry = er.async_get(hass)
+            original = []
+            for key in keys:
+                entity_id = _entity_id(hass, key)
+                assert entity_id is not None
+                registered = registry.async_get(entity_id)
+                assert registered is not None
+                assert registered.unique_id == f"{METER}_{key}"
+                assert registered.device_id == energized.device_id
+                assert registered.entity_category == EntityCategory.DIAGNOSTIC
+                assert registered.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+                original.append(registered)
+                registry.async_update_entity(entity_id, disabled_by=None, name=f"Custom {key}")
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *voltages, *thresholds)
+            for registered, key, value in zip(original, keys, expected, strict=True):
+                current = registry.async_get(registered.entity_id)
+                assert current is not None
+                assert current.id == registered.id
+                assert current.device_id == registered.device_id
+                assert current.name == f"Custom {key}"
+                assert current.disabled_by is None
+                (entity,) = (
+                    platform.entities[current.entity_id]
+                    for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                    if current.entity_id in platform.entities
+                )
+                assert isinstance(entity, sensor.DSMRLimitSensor)
+                assert entity.native_value == value
+                assert entity.device_class is SensorDeviceClass.CURRENT
+                assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
+                # Preserve the existing description's historical state class.
+                assert entity.state_class is SensorStateClass.MEASUREMENT
+                assert entity.suggested_display_precision == 0
+                assert not entity.should_poll
+                state = hass.states.get(current.entity_id)
+                assert state is not None
+                assert float(state.state) == value
+                assert state.attributes["limit_source"] == "meter_supervision"
+            _assert_voltage_sensors_disabled(hass)
+            assert hass.states.is_state(energized.entity_id, "2")
+
+            # Omission must invalidate previously discovered thresholds.
+            await _send_lines(hass, reader, *voltages)
+            assert all(hass.states.is_state(item.entity_id, STATE_UNAVAILABLE) for item in original)
+            assert hass.states.is_state(energized.entity_id, "2")
+            if version == "5B":
+                await _send_lines(hass, reader, *voltages, "1-0:31.4.0(999*A)")
+                assert hass.states.is_state(original[0].entity_id, STATE_UNAVAILABLE)
+            else:
+                await _send_lines(hass, reader, *voltages, thresholds[0], thresholds[2])
+                assert hass.states.is_state(original[1].entity_id, STATE_UNAVAILABLE)
+                assert float(hass.states.get(original[2].entity_id).state) == 40
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert all(hass.states.is_state(item.entity_id, STATE_UNAVAILABLE) for item in original)
+            await _send_lines(hass, reader, *voltages, *thresholds)
+            for item, value in zip(original, expected, strict=True):
+                assert float(hass.states.get(item.entity_id).state) == value
+                assert registry.async_get(item.entity_id).id == item.id
+            assert hass.states.is_state(energized.entity_id, "2")
+            assert _entity_id(hass, "max_current_per_phase") is None
 
     asyncio.run(scenario())
