@@ -1317,3 +1317,90 @@ def test_static_connection_lifecycle(tmp_path: Path) -> None:
             )
 
     asyncio.run(scenario())
+
+
+def test_static_connection_entry_isolation(tmp_path: Path) -> None:
+    """Keep distinct meter configurations and registry preferences independent."""
+
+    async def scenario() -> None:
+        """Exercise two real config entries and an explicitly disabled sensor."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25.0, "L2": 35.0, "L3": 40.0},
+                "source": "user_configured",
+            }
+        }
+        async with _meter(
+            tmp_path, physical_options=options
+        ) as (hass, first, connections):
+            await _connect(connections)
+            second: ConfigEntry[DsmrState] = ConfigEntry(
+                domain=DOMAIN,
+                title="Second synthetic meter",
+                version=1,
+                minor_version=1,
+                source=SOURCE_USER,
+                unique_id=None,
+                discovery_keys=MappingProxyType({}),
+                subentries_data=(),
+                data={
+                    CONF_PORT: "synthetic-second",
+                    CONF_SERIAL_ID: "test-meter-second",
+                    CONF_DSMR_VERSION: "5",
+                },
+                options={
+                    CONF_TIME_BETWEEN_UPDATE: 0,
+                    "physical_connection": {
+                        "ratings": {"L2": 35.0},
+                        "source": "mijn_liander_confirmed",
+                    },
+                },
+            )
+            await hass.config_entries.async_add(second)
+            try:
+                assert second.state is ConfigEntryState.LOADED
+                await _connect(connections)
+                await hass.async_block_till_done()
+                registry = er.async_get(hass)
+                first_total = _entity_id(hass, "main_fuse_rating_total")
+                second_total = registry.async_get_entity_id(
+                    "sensor", DOMAIN, "test-meter-second_main_fuse_rating_total"
+                )
+                assert first_total is not None and second_total is not None
+                assert float(hass.states.get(first_total).state) == 100
+                assert float(hass.states.get(second_total).state) == 35
+                assert hass.states.get(second_total).attributes["source"] == (
+                    "mijn_liander_confirmed"
+                )
+                first_registered = registry.async_get(first_total)
+                second_registered = registry.async_get(second_total)
+                assert first_registered is not None and second_registered is not None
+                assert first_registered.device_id != second_registered.device_id
+                assert first_registered.config_entry_id == first.entry_id
+                assert second_registered.config_entry_id == second.entry_id
+
+                assert await hass.config_entries.async_unload(second.entry_id)
+                registry.async_update_entity(
+                    second_total, disabled_by=er.RegistryEntryDisabler.USER
+                )
+                assert await hass.config_entries.async_setup(second.entry_id)
+                await _connect(connections)
+                await hass.async_block_till_done()
+                assert hass.states.get(second_total) is None
+                hass.config_entries.async_update_entry(
+                    second, options={CONF_TIME_BETWEEN_UPDATE: 0}
+                )
+                await hass.async_block_till_done()
+                await _connect(connections)
+                await hass.async_block_till_done()
+                current = registry.async_get(second_total)
+                assert current is not None
+                assert current.id == second_registered.id
+                assert current.disabled_by is er.RegistryEntryDisabler.USER
+                assert hass.states.get(second_total) is None
+                assert float(hass.states.get(first_total).state) == 100
+            finally:
+                if second.state is ConfigEntryState.LOADED:
+                    assert await hass.config_entries.async_unload(second.entry_id)
+
+    asyncio.run(scenario())
