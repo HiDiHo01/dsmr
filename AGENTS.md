@@ -49,6 +49,37 @@ actual compatibility metadata take precedence over assumptions based on version 
 - Keep user-facing strings in the translation files. Update the source strings and applicable
   translations together; do not hard-code translated display names in entity logic.
 
+## Mandatory DSMR protocol compatibility
+
+- Every implementation, bug fix, refactor, dependency update and code review must preserve
+  compatibility with **all** DSMR protocol variants supported by this integration. The authoritative
+  set is `DSMR_VERSIONS` in `custom_components/dsmr/const.py`, currently `2.2`, `4`, `5`, `5B`,
+  `5L`, `5S`, `Q3D` and `5EONHU`. Review the complete set on every change; do not assume DSMR 5
+  is representative of the other variants or silently remove support for any existing variant.
+- Verify protocol-specific registers, telegram formats, CRC requirements, units, numeric resolution,
+  tariffs, phase topology, import/export semantics, meter identification and M-Bus behavior against
+  the relevant specifications and actual supported parser behavior. Preserve serial, TCP and RFXTRX
+  connection paths where supported, as well as setup, validation, reconnect and unload behavior.
+- Prefer shared, capability-aware logic with explicit protocol-specific handling where required.
+  Never assume a register exists in every variant, treat an omitted value as zero, fabricate data,
+  or infer unsupported capabilities from the configured protocol alone. New entities and features
+  must work wherever their required capabilities are supported and remain undiscovered or unavailable
+  where evidence is insufficient, without breaking other entities or the config entry.
+- Preserve existing config entries, entity unique IDs, translations, device associations and valid
+  protocol-specific behavior. Do not remove supported variants, change parser selection semantics
+  or introduce a breaking compatibility change without explicit maintainer approval.
+- For every code change, evaluate its impact on each supported variant and run relevant regression
+  tests across the full supported set. Use parameterized tests and representative, redacted real
+  telegrams or specification-faithful parser fixtures; include supported, unsupported, missing,
+  malformed and zero-valued registers as applicable. Maintain coverage for every variant rather
+  than testing only a Dutch DSMR 5 happy path. Verify that new protocol-dependent functionality
+  is correctly discovered, updated and unavailable across relevant lifecycle transitions.
+- Document the per-variant compatibility assessment and actual test results in pull requests.
+  Explicitly report missing fixtures, untested variants, parser limitations and any compatibility
+  blockers; create or reference a follow-up issue where needed. Never claim all-protocol
+  compatibility without evidence, and do not consider a confirmed regression acceptable merely
+  because another protocol's tests pass.
+
 ## Python standards
 
 - Use modern Python syntax compatible with the repository's declared minimum Python version.
