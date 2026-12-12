@@ -1,6 +1,45 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Sáraíodh teorainn an tsrutha"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Sáraíodh teorainn an tsrutha L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Sáraíodh teorainn an tsrutha L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Sáraíodh teorainn an tsrutha L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Réamhrabhadh srutha"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Réamhrabhadh srutha L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Réamhrabhadh srutha L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Réamhrabhadh srutha L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "An phas is mó ualach", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Ualach na pas L1"},
+      "available_current_l1": {"name": "Sruth atá ar fáil L1"},
+      "phase_load_l2": {"name": "Ualach na pas L2"},
+      "available_current_l2": {"name": "Sruth atá ar fáil L2"},
+      "phase_load_l3": {"name": "Ualach na pas L3"},
+      "available_current_l3": {"name": "Sruth atá ar fáil L3"},
+            "current_carrying_phase_count": {"name": "Pasanna le sruth tomhaiste"},
+            "installed_phase_count": {"name": "Pasanna suiteáilte"},
+            "supervision_current_total": {"name": "Tairseach iomlán na maoirseachta leictreonaí ar an sruth"},
+      "electricity_phase_count": {
+              "name": "Líon na bpasanna"
+            },
             "actual_threshold_electricity": {
                 "name": "Leictreachas tairs\u00ed iarbh\u00edr"
             },
@@ -106,5 +145,18 @@
                 "name": "Sruth ch\u00e9im L3 (RMS)"
             }
         }
+    },
+  "options": {
+  "step": {
+    "init": {
+      "data": {
+        "pre_warning_threshold": "Tairseach ghníomhachtaithe (%)",
+        "pre_warning_hysteresis": "Histeiréis (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Tairseach ghníomhachtaithe ≤ 100; 0 ≤ Histeiréis < Tairseach ghníomhachtaithe."
+  }
+}
 }

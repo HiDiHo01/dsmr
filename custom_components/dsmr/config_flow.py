@@ -40,6 +40,7 @@ from .const import (
     LOGGER,
     RFXTRX_DSMR_PROTOCOL,
 )
+from .pre_warning import ACTIVATION, HYSTERESIS, thresholds
 
 CONF_MANUAL_PATH = "Enter Manually"
 
@@ -329,13 +330,25 @@ class DSMROptionFlowHandler(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Manage the options."""
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            data = dict(user_input)
+            warning_settings = thresholds(data.get(ACTIVATION, 80), data.get(HYSTERESIS, 5))
+            if warning_settings is None:
+                field = ACTIVATION if thresholds(data.get(ACTIVATION, 80), 0) is None else HYSTERESIS
+                errors[field] = "invalid_thresholds"
+            else:
+                data[ACTIVATION], data[HYSTERESIS] = warning_settings
+            if not errors:
+                return self.async_create_entry(title="", data=data)
 
         return self.async_show_form(
             step_id="init",
+            errors=errors,
             data_schema=vol.Schema(
                 {
+                    vol.Required(ACTIVATION, default=str(self.config_entry.options.get(ACTIVATION, 80))): str,
+                    vol.Required(HYSTERESIS, default=str(self.config_entry.options.get(HYSTERESIS, 5))): str,
                     vol.Optional(
                         CONF_TIME_BETWEEN_UPDATE,
                         default=self.config_entry.options.get(

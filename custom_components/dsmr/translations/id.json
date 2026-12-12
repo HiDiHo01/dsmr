@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Batas arus terlampaui"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Batas arus terlampaui L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Batas arus terlampaui L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Batas arus terlampaui L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Peringatan dini batas arus"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Peringatan dini batas arus L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Peringatan dini batas arus L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Peringatan dini batas arus L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Fase dengan beban tertinggi", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Beban fase L1"},
+      "available_current_l1": {"name": "Arus tersedia L1"},
+      "phase_load_l2": {"name": "Beban fase L2"},
+      "available_current_l2": {"name": "Arus tersedia L2"},
+      "phase_load_l3": {"name": "Beban fase L3"},
+      "available_current_l3": {"name": "Arus tersedia L3"},
+            "current_carrying_phase_count": {"name": "Fase dengan arus terukur"},
+            "installed_phase_count": {"name": "Fase terpasang"},
+            "supervision_current_total": {"name": "Ambang total pemantauan arus elektronik"},
+      "electricity_phase_count": {
+              "name": "Jumlah fase"
+            },
             "current_electricity_delivery": {
                 "name": "Produksi daya"
             },
@@ -178,13 +217,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "Interval minimum pembaruan entitas (dalam detik)"
-                },
-                "title": "Opsi DSMR"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "Interval minimum pembaruan entitas (dalam detik)",
+        "pre_warning_threshold": "Ambang aktivasi (%)",
+        "pre_warning_hysteresis": "Histeresis (Δ%)"
+      },
+      "title": "Opsi DSMR"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Ambang aktivasi ≤ 100; 0 ≤ Histeresis < Ambang aktivasi."
+  }
+}
 }

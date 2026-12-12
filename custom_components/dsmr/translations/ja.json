@@ -41,7 +41,46 @@
         }
     },
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "電流上限超過"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "電流上限超過 L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "電流上限超過 L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "電流上限超過 L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "電流上限の予告警告"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "電流上限の予告警告 L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "電流上限の予告警告 L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "電流上限の予告警告 L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "負荷率が最大の相", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "相負荷率 L1"},
+      "available_current_l1": {"name": "利用可能な電流 L1"},
+      "phase_load_l2": {"name": "相負荷率 L2"},
+      "available_current_l2": {"name": "利用可能な電流 L2"},
+      "phase_load_l3": {"name": "相負荷率 L3"},
+      "available_current_l3": {"name": "利用可能な電流 L3"},
+            "current_carrying_phase_count": {"name": "電流が測定された相"},
+            "installed_phase_count": {"name": "設置されている相"},
+            "supervision_current_total": {"name": "電子電流監視しきい値の合計"},
+      "electricity_phase_count": {
+              "name": "相数"
+            },
             "actual_threshold_electricity": {
                 "name": "\u5b9f\u969b\u306e\u3057\u304d\u3044\u5024\u96fb\u529b"
             },
@@ -243,13 +282,18 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "time_between_update": "\u30a8\u30f3\u30c6\u30a3\u30c6\u30a3\u66f4\u65b0\u306e\u6700\u5c0f\u6642\u9593[\u79d2]"
-                },
-                "title": "DSMR\u30aa\u30d7\u30b7\u30e7\u30f3"
-            }
-        }
+  "step": {
+    "init": {
+      "data": {
+        "time_between_update": "エンティティ更新の最小時間[秒]",
+        "pre_warning_threshold": "作動しきい値 (%)",
+        "pre_warning_hysteresis": "ヒステリシス (Δ%)"
+      },
+      "title": "DSMRオプション"
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < 作動しきい値 ≤ 100; 0 ≤ ヒステリシス < 作動しきい値."
+  }
+}
 }

@@ -1,6 +1,45 @@
 {
     "entity": {
+    "binary_sensor": {
+      "current_limit_exceeded": {
+        "name": "Stroomgrins oerskreaun"
+      },
+      "current_limit_exceeded_l1": {
+        "name": "Stroomgrins oerskreaun L1"
+      },
+      "current_limit_exceeded_l2": {
+        "name": "Stroomgrins oerskreaun L2"
+      },
+      "current_limit_exceeded_l3": {
+        "name": "Stroomgrins oerskreaun L3"
+      },
+      "current_limit_pre_warning": {
+        "name": "Foarwarskôging foar stroomgrins"
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Foarwarskôging foar stroomgrins L1"
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Foarwarskôging foar stroomgrins L2"
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Foarwarskôging foar stroomgrins L3"
+      }
+    },
         "sensor": {
+      "highest_loaded_phase": {"name": "Swierst belêste faze", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
+      "phase_load_l1": {"name": "Fazebelêsting L1"},
+      "available_current_l1": {"name": "Beskikbere stroom L1"},
+      "phase_load_l2": {"name": "Fazebelêsting L2"},
+      "available_current_l2": {"name": "Beskikbere stroom L2"},
+      "phase_load_l3": {"name": "Fazebelêsting L3"},
+      "available_current_l3": {"name": "Beskikbere stroom L3"},
+            "current_carrying_phase_count": {"name": "Fazen mei mjitten stroom"},
+            "installed_phase_count": {"name": "Ynstallearre fazen"},
+            "supervision_current_total": {"name": "Totale drompel foar elektroanyske stroombewaking"},
+      "electricity_phase_count": {
+              "name": "Oantal fazen"
+            },
             "electricity_active_tariff": {
                 "state": {
                     "low": "Leech",
@@ -51,10 +90,17 @@
         }
     },
     "options": {
-        "step": {
-            "init": {
-                "title": "DSMR-opsjes"
-            }
-        }
+  "step": {
+    "init": {
+      "title": "DSMR-opsjes",
+      "data": {
+        "pre_warning_threshold": "Aktivearringsdrompel (%)",
+        "pre_warning_hysteresis": "Hystereze (Δ%)"
+      }
     }
+  },
+  "error": {
+    "invalid_thresholds": "0 < Aktivearringsdrompel ≤ 100; 0 ≤ Hystereze < Aktivearringsdrompel."
+  }
+}
 }
