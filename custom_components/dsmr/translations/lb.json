@@ -86,6 +86,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Konfiguréiert Uschlossphasen",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Nennstroum vun der Haaptsécherung L1",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Nennstroum vun der Haaptsécherung L2",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Nennstroum vun der Haaptsécherung L3",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfiguratioun vun den Haaptsécherungen",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Zomm vun den Nennstréim vun den Haaptsécherungen",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Am stäerkste belaascht Phas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Phasebelaaschtung L1"},
       "available_current_l1": {"name": "Verfügbare Stroum L1"},

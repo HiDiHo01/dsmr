@@ -60,6 +60,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Geconfigureerde aansluitfasen",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Hoofdzekering fase L1",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Hoofdzekering fase L2",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Hoofdzekering fase L3",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Aansluitwaarde hoofdzekering",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Hoofdzekeringen (totaal)",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Hoogst belaste fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fasebelasting L1"},
       "available_current_l1": {"name": "Beschikbare stroom fase L1"},

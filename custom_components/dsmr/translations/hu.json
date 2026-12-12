@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Beállított csatlakozási fázisok",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Főbiztosító névleges árama L1",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Főbiztosító névleges árama L2",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Főbiztosító névleges árama L3",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Főbiztosítók konfigurációja",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Főbiztosítók névleges áramainak összege",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Legterheltebb fázis", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fázisterhelés L1"},
       "available_current_l1": {"name": "Rendelkezésre álló áram L1"},

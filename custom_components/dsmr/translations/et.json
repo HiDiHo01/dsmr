@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Seadistatud ühendusfaasid",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Peakaitsme nimivool L1",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Peakaitsme nimivool L2",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Peakaitsme nimivool L3",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Peakaitsmete seadistus",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Peakaitsmete nimivoolude summa",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Suurima koormusega faas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Faasi koormus L1"},
       "available_current_l1": {"name": "Saadaolev vool L1"},

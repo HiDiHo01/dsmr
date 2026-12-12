@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Yapılandırılmış bağlantı fazları",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Ana sigorta anma akımı L1",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Ana sigorta anma akımı L2",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Ana sigorta anma akımı L3",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Ana sigorta yapılandırması",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Ana sigorta anma akımları toplamı",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "En yüklü faz", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Faz yükü L1"},
       "available_current_l1": {"name": "Kullanılabilir akım L1"},

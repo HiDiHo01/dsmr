@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Διαμορφωμένες φάσεις σύνδεσης",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Ονομαστικό ρεύμα κύριας ασφάλειας L1",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Ονομαστικό ρεύμα κύριας ασφάλειας L2",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Ονομαστικό ρεύμα κύριας ασφάλειας L3",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Διαμόρφωση κύριων ασφαλειών",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Άθροισμα ονομαστικών ρευμάτων κύριων ασφαλειών",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Φάση με το μεγαλύτερο φορτίο", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Φορτίο φάσης L1"},
       "available_current_l1": {"name": "Διαθέσιμο ρεύμα L1"},

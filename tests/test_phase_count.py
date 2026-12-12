@@ -43,6 +43,7 @@ from custom_components.dsmr.const import (
     DOMAIN,
 )
 from custom_components.dsmr.liander_suggestion import CapacitySuggestion
+from custom_components.dsmr.physical_connection_sensor import PhysicalConnectionSensor
 
 KEY = "electricity_phase_count"
 REPORTED_KEY = "reported_phase_count"
@@ -51,7 +52,11 @@ METER = "test-meter"
 
 @asynccontextmanager
 async def _meter(
-    config_dir: Path, *, version: str = "5", interval: int = 0
+    config_dir: Path,
+    *,
+    version: str = "5",
+    interval: int = 0,
+    physical_options: dict[str, object] | None = None,
 ) -> AsyncGenerator[
     tuple[HomeAssistant, ConfigEntry[DsmrState], asyncio.Queue[DSMRProtocol]], None
 ]:
@@ -88,7 +93,7 @@ async def _meter(
             CONF_SERIAL_ID: METER,
             CONF_DSMR_VERSION: version,
         },
-        options={CONF_TIME_BETWEEN_UPDATE: interval},
+        options={CONF_TIME_BETWEEN_UPDATE: interval, **(physical_options or {})},
     )
     # Bootstrap binds both references to the running instance. Restore their
     # previous values before asyncio.run closes this test's event loop.
@@ -1182,5 +1187,133 @@ def test_liander_reselect_on_identity_change(
                     "source": "mijn_liander_confirmed",
                     "ratings": {"L1": 35.0, "L2": 35.0, "L3": 35.0},
                 }
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("version", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+def test_static_connection_without_telegram(tmp_path: Path, version: str) -> None:
+    """Expose confirmed ratings without requiring any protocol registers."""
+
+    async def scenario() -> None:
+        """Verify actual HA states, metadata and registry device association."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25.125, "L3": 35.0},
+                "source": "mijn_liander_confirmed",
+            }
+        }
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            await _connect(connections)
+            await hass.async_block_till_done()
+            registry = er.async_get(hass)
+            (device,) = dr.async_entries_for_config_entry(
+                dr.async_get(hass), entry.entry_id
+            )
+            expected = {
+                "configured_phase_count": 2,
+                "main_fuse_rating_l1": 25.125,
+                "main_fuse_rating_l3": 35.0,
+                "main_fuse_rating_total": 60.125,
+                "main_fuse_configuration": "L1 25.125 A, L3 35 A",
+            }
+            assert _entity_id(hass, "main_fuse_rating_l2") is None
+            for key, value in expected.items():
+                entity_id = _entity_id(hass, key)
+                assert entity_id is not None
+                registered = registry.async_get(entity_id)
+                assert registered is not None
+                assert registered.device_id == device.id
+                assert registered.entity_category == EntityCategory.DIAGNOSTIC
+                assert registered.disabled_by is None
+                (entity,) = (
+                    platform.entities[entity_id]
+                    for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                    if entity_id in platform.entities
+                )
+                assert isinstance(entity, PhysicalConnectionSensor)
+                assert entity.available
+                assert not entity.should_poll
+                assert entity.state_class is None
+                assert entity.native_value == value
+                state = hass.states.get(entity_id)
+                assert state is not None and state.state != STATE_UNAVAILABLE
+                assert state.attributes["source"] == "mijn_liander_confirmed"
+                if key.startswith("main_fuse_rating"):
+                    assert entity.device_class == SensorDeviceClass.CURRENT
+                    assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
+                if key == "main_fuse_rating_l3":
+                    assert entity.suggested_display_precision == 0
+
+    asyncio.run(scenario())
+
+
+def test_static_connection_lifecycle(tmp_path: Path) -> None:
+    """Retain registry identity through disconnect, clearing and reconfiguration."""
+
+    async def scenario() -> None:
+        """Exercise the real config-entry options listener and independent reader."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            await _connect(connections)
+            assert _entity_id(hass, "configured_phase_count") is None
+            hass.config_entries.async_update_entry(
+                entry,
+                options={
+                    **entry.options,
+                    "physical_connection": {
+                        "ratings": {"L1": 25.0, "L2": 25.0, "L3": 25.0},
+                        "source": "user_configured",
+                    },
+                },
+            )
+            await hass.async_block_till_done()
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            registry = er.async_get(hass)
+            total = _entity_id(hass, "main_fuse_rating_total")
+            phase = _entity_id(hass, "main_fuse_rating_l3")
+            assert total is not None and phase is not None
+            original = registry.async_get(phase)
+            assert original is not None
+            registry.async_update_entity(phase, name="Custom fuse")
+            assert float(hass.states.get(total).state) == 75
+            await _send(hass, reader, 230, 0, 0)
+            reader.connection_lost(None)
+            await _connect(connections)
+            assert float(hass.states.get(total).state) == 75
+            hass.config_entries.async_update_entry(
+                entry, options={CONF_TIME_BETWEEN_UPDATE: 0}
+            )
+            await hass.async_block_till_done()
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(total, STATE_UNAVAILABLE)
+            assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+            assert "source" not in hass.states.get(phase).attributes
+            hass.config_entries.async_update_entry(
+                entry,
+                options={
+                    **entry.options,
+                    "physical_connection": {
+                        "ratings": {"L3": 35.0},
+                        "source": "user_configured",
+                    },
+                },
+            )
+            await hass.async_block_till_done()
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert float(hass.states.get(total).state) == 35
+            assert float(hass.states.get(phase).state) == 35
+            current = registry.async_get(phase)
+            assert current is not None
+            assert current.id == original.id
+            assert current.device_id == original.device_id
+            assert current.name == "Custom fuse"
+            assert hass.states.is_state(
+                _entity_id(hass, "main_fuse_rating_l1"), STATE_UNAVAILABLE
+            )
 
     asyncio.run(scenario())

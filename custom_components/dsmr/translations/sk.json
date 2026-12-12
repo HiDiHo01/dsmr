@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Nakonfigurované fázy prípojky",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Menovitý prúd hlavnej poistky L1",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Menovitý prúd hlavnej poistky L2",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Menovitý prúd hlavnej poistky L3",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfigurácia hlavných poistiek",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Súčet menovitých prúdov hlavných poistiek",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Najviac zaťažená fáza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Zaťaženie fázy L1"},
       "available_current_l1": {"name": "Dostupný prúd L1"},

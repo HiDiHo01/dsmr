@@ -50,6 +50,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Konfigurerede tilslutningsfaser",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Hovedsikringens mærkestrøm L1",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Hovedsikringens mærkestrøm L2",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Hovedsikringens mærkestrøm L3",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Hovedsikringskonfiguration",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Samlet mærkestrøm for hovedsikringer",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Højest belastede fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fasebelastning L1"},
       "available_current_l1": {"name": "Tilgængelig strøm L1"},

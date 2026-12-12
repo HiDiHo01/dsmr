@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Fases de connexió configurades",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Calibre del fusible principal L1",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Calibre del fusible principal L2",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Calibre del fusible principal L3",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Configuració dels fusibles principals",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Suma dels calibres dels fusibles principals",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Fase més carregada", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Càrrega de fase L1"},
       "available_current_l1": {"name": "Corrent disponible L1"},

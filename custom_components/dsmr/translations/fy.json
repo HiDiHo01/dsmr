@@ -27,6 +27,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Ynstelde oanslutingsfazen",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Nominale stroom haadfeiligens L1",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Nominale stroom haadfeiligens L2",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Nominale stroom haadfeiligens L3",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfiguraasje haadfeiligens",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Som fan nominale haadfeiligensstreamen",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Swierst belêste faze", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fazebelêsting L1"},
       "available_current_l1": {"name": "Beskikbere stroom L1"},

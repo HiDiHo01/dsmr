@@ -112,7 +112,9 @@ entity metadata. Each description defines the OBIS reference, stable entity key,
 translation key, device class, state class, unit-related behavior, and optional
 DSMR-version restrictions.
 
-Most entities are created only when:
+Static physical-connection diagnostics are created at sensor-platform setup from validated entry options and existing registry identities, independently of the reader and first telegram. Options changes reload the entry; clearing configuration leaves previously registered static entities unavailable. See [physical connection configuration](docs/sensors.md#physical-connection-configuration).
+
+Most live entities are created only when:
 
 - The selected DSMR version is allowed by the description, when a version
   restriction is defined; and
