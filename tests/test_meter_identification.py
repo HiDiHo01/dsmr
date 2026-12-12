@@ -603,3 +603,42 @@ def test_gas_fallback_other_medium_is_not_migrated(monkeypatch: pytest.MonkeyPat
         SimpleNamespace(), entry, 1, "SYNTHETIC"
     ) is None
     registry.async_update_entity.assert_not_called()
+
+class _ModernOwnedDevice:
+    """Simulate a modern device that rejects deprecated ownership reads."""
+
+    def __init__(self, owner: str | None) -> None:
+        """Store only the current config-entry owner."""
+        self.config_entry_id = owner
+
+    @property
+    def config_entries(self) -> set[str]:
+        """Fail if the deprecated compatibility property is accessed."""
+        raise AssertionError("Deprecated config_entries accessed")
+
+
+@pytest.mark.parametrize(
+    ("owner", "expected"), [("synthetic-entry", True), ("other-entry", False), (None, False)]
+)
+def test_modern_exclusive_device_ownership(owner: str | None, expected: bool) -> None:
+    """Prefer the singular config-entry owner even when it is absent or different."""
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+    assert sensor_module._device_is_exclusively_owned(
+        _ModernOwnedDevice(owner), entry
+    ) is expected
+
+
+@pytest.mark.parametrize(
+    ("owners", "expected"),
+    [
+        ({"synthetic-entry"}, True),
+        ({"synthetic-entry", "other-entry"}, False),
+        ({"other-entry"}, False),
+        (set(), False),
+    ],
+)
+def test_legacy_exclusive_device_ownership(owners: set[str], expected: bool) -> None:
+    """Preserve the exclusive-owner check on older Core registries."""
+    entry = SimpleNamespace(entry_id="synthetic-entry")
+    device = SimpleNamespace(config_entries=owners)
+    assert sensor_module._device_is_exclusively_owned(device, entry) is expected

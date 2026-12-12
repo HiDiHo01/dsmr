@@ -911,6 +911,16 @@ def _is_entry_gas_entity(entity: er.RegistryEntry, entry: ConfigEntry) -> bool:
     )
 
 
+def _device_is_exclusively_owned(device: dr.DeviceEntry, entry: ConfigEntry) -> bool:
+    """Check device ownership without using deprecated APIs on modern Core."""
+    if hasattr(device, "config_entry_id"):
+        return device.config_entry_id == entry.entry_id
+
+    # Legacy Core (e.g. 2026.7) exposes only the set of owning entries.
+    # Remove this branch when the supported baseline guarantees config_entry_id.
+    return device.config_entries == {entry.entry_id}
+
+
 def _migrate_gas_fallback(
     hass: HomeAssistant, entry: ConfigEntry, entity: er.RegistryEntry, serial_id: str
 ) -> bool:
@@ -932,7 +942,7 @@ def _migrate_gas_fallback(
     if (
         source.identifiers == {(DOMAIN, entry.entry_id)}
         and entry.data.get(CONF_SERIAL_ID) not in (None, entry.entry_id)
-        and source.config_entries == {entry.entry_id}
+        and _device_is_exclusively_owned(source, entry)
         and len(associated) == 1
         and associated[0].entity_id == entity.entity_id
     ):

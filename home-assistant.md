@@ -268,7 +268,11 @@ These identifiers are persisted by Home Assistant. For legacy gas entries withou
 an equipment serial, a late identifier is migrated at discovery (including after
 reload), using the exact owning gas channel's fallback registry entry. The
 previous unique ID preserves the binding on later omission; contradictory
-identifiers do not publish measurements on that entity. See
+identifiers do not publish measurements on that entity. Device ownership uses
+`DeviceEntry.config_entry_id` on current Core. The isolated legacy fallback
+reads the owner set only when the singular API is absent (verified in Core
+2026.7.0); remove it once the declared compatibility baseline guarantees the
+singular API. Core marks `config_entries` for removal in 2027.10. See
 [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
 
 Treat entity keys and unique-ID construction as compatibility contracts:
