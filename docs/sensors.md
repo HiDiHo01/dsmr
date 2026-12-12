@@ -92,7 +92,7 @@ The voltage diagnostic counts positive voltage channels. The current diagnostic 
 | Q3D | — | — | Variant-specific | — |
 | 5EONHU | L1–L3 | L1–L3 | — | Separate phase thresholds |
 
-Based on the dsmr-parser 1.12.0 register maps. Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+Based on the dsmr-parser 1.13.0 register maps (identical to 1.12.0). Three positive voltages on a Fluvius 400 V polyphase meter do not prove that three customer phases are wired. A Sagemcom (X)T211 can measure positive L2 current at zero L2 voltage/power. A Landis+Gyr E360 on 3×230 V forces L2 current to zero; the parser does not establish that such a zero is measured. See [Fluvius grid configurations, §§2.3.2 and 3.2–3.5](https://www.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
 
 ## Gas, water, and heat
 
@@ -235,9 +235,9 @@ statistics behavior.
 
 ## Maximum current per phase
 
-The Belgian register describes electronic supervision shared across phases. Its deactivated value depends on the reported eMUCS interface version (see below). Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. No connection data is entered manually. Parser 1.12.0 exposes the Belgian shared and Hungarian individual supervision registers as `FUSE_THRESHOLD_L1` and `FUSE_THRESHOLD_L1/L2/L3`, respectively. Other supported profiles have no verified direct physical-fuse rating exposed by this parser mapping. Existing diagnostic entities retain their unique IDs, translation keys and disabled-by-default settings; enable them in the entity registry if needed. Unequal Hungarian limits are kept separate. The diagnostic is informational, not certified protection, and does not change the actual connection limit.
+The Belgian register describes electronic supervision shared across phases. Its deactivated value depends on the reported eMUCS interface version (see below). Hungarian registers contain per-phase thresholds. The source attribute is `meter_supervision`. Missing or unsupported readings and disconnects produce unavailable. These settings do not establish physical fuse capacity. Optional manually confirmed physical ratings are separate configuration and do not alter these electronic supervision entities. Parser 1.13.0 exposes the Belgian shared and Hungarian individual supervision registers as `FUSE_THRESHOLD_L1` and `FUSE_THRESHOLD_L1/L2/L3`, respectively. Other supported profiles have no verified direct physical-fuse rating exposed by this parser mapping. Existing diagnostic entities retain their unique IDs, translation keys and disabled-by-default settings; enable them in the entity registry if needed. Unequal Hungarian limits are kept separate. The diagnostic is informational, not certified protection, and does not change the actual connection limit.
 
-#### Source and discovery contract (parser 1.12.0)
+#### Source and discovery contract (parser 1.13.0)
 
 | DSMR profile | Meter-reported electronic supervision | Physical fuse rating from P1 |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ The Belgian register describes electronic supervision shared across phases. Its 
 | 5L, 5S, Q3D | No supported register | Not verified |
 | 5EONHU | `1-0:31.4.0`, `1-0:51.4.0`, `1-0:71.4.0` (independent thresholds) | Not verified |
 
-The [Dutch DSMR 5.0.2 standard, section 6.12, pp. 19–23](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf) does not publish a standardized physical connection fuse rating in its P1 register table. [Belgian eMUCS P1 v1.7.1, pp. 10–11](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf) documents a shared electronic setting for polyphase meters and the deactivated sentinel. The [E.ON Hungary P1 user guide, p. 5](https://www.eon.hu/content/dam/eon/eon-hungary/documents/Lakossagi/aram/muszaki-ugyek/P1_por_felhasznaloi_interface_felhasznaloi_tajekoztato_2023_10_03.pdf#page=5) identifies these three registers as current-limitation thresholds; L2 and L3 apply only to three-phase meters. The [released parser map](https://github.com/ndokter/dsmr_parser/blob/v1.12.0/dsmr_parser/telegram_specifications.py) supports the three independent registers. Neither source identifies them as the physical connection fuse capacity. The guide covers E.ON meter settings and does not guarantee identical register availability for other Hungarian operators. No direct physical-rating field has been verified for any supported profile in this investigation.
+The [Dutch DSMR 5.0.2 standard, section 6.12, pp. 19–23](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf) does not publish a standardized physical connection fuse rating in its P1 register table. [Belgian eMUCS P1 v1.7.1, pp. 10–11](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf) documents a shared electronic setting for polyphase meters and the deactivated sentinel. The [E.ON Hungary P1 user guide, p. 5](https://www.eon.hu/content/dam/eon/eon-hungary/documents/Lakossagi/aram/muszaki-ugyek/P1_por_felhasznaloi_interface_felhasznaloi_tajekoztato_2023_10_03.pdf#page=5) identifies these three registers as current-limitation thresholds; L2 and L3 apply only to three-phase meters. The [released parser map](https://github.com/ndokter/dsmr_parser/blob/v1.13.0/dsmr_parser/telegram_specifications.py) supports the three independent registers. Neither source identifies them as the physical connection fuse capacity. The guide covers E.ON meter settings and does not guarantee identical register availability for other Hungarian operators. No direct physical-rating field has been verified for any supported profile in this investigation.
 
 The existing diagnostic entities are discovered only when their supported register is present. Present invalid values remain unavailable; an absent register does not discover a sensor. The Belgian positive threshold range depends on the version information in OBIS `0-0:96.1.4` (parser `BELGIUM_VERSION_INFORMATION`). For eMUCS 1.7.1 the legacy upper bound is 998 A and 999 A is deactivated. The [eMUCS-P1 2.1.1 specification, tables 8 and 9, pp. 28 and 32](https://partner.fluvius.be/sites/fluvius/files/2025-09/digital-metering-system-emucs-p1-v2-1.pdf) documents version code `50221`, an upper bound of 999.98 A and 999.99 A as deactivated. Only this verified code enables the extended range; missing, malformed or other unverified version codes retain the conservative legacy bound. Zero remains unavailable by the integration's positive-limit contract. No native rounding, no version inference from value formatting, no reuse of prior version information, and no application of Belgian sentinel rules to Hungary. Native fractions are retained, and whole-ampere presentation is suggested only for whole-ampere values. Existing registry preferences and historical metadata are preserved.
 
@@ -323,17 +323,26 @@ the binding. No inferred merge or automatic deletion of duplicate records. Regis
 the fallback instead of risking duplicate history. No new manufacturer/model
 inference or changes to water/heat fallback identities are introduced.
 
-The structured P1 identification interface is proposed upstream in
-[dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208). The latest
-released parser 1.12.0 does not provide it. Integrate the interface only after a
-compatible official release and documented identification semantics. The opaque
-manufacturer-specific header text is not necessarily a physical model; no
-M-Bus manufacturer/model fields have been verified.
+The structured P1 identification interface from
+[dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208) is available
+in parser 1.13.0 as `Telegram.p1_identification`. It is `None` for missing or
+unsupported headers. The optional structure exposes `manufacturer_code`,
+`baud_rate_code`, the opaque `identification` suffix and `raw_header`.
+`P1_MESSAGE_HEADER` remains the protocol-version register; the slash-prefixed
+identification line is a separate concept. The new property is omitted from
+register iteration, dictionary access, string representation and `to_json()`.
+
+The integration does not yet consume this metadata. Adoption requires separate
+validation of identification semantics and privacy. The opaque header text
+is not proof of the physical meter model, the connection capacity or the
+identity of any M-Bus device. Do not log or publish raw identifiers. Existing
+entity/device identities and diagnostics remain unchanged by the dependency
+upgrade.
 
 ## Physical connection configuration
 
 The optional DSMR Options Flow stores confirmed installed phase labels and positive, finite fuse ratings independently of the meter telegram. Choose Keep, Configure manually, Clear or (when eligible local source states exist) Import from Mijn Liander. Manual values must come from connection documentation or the grid operator. Do not inspect sealed electrical equipment. A common rating applies to every explicitly selected phase; individual ratings can differ. Nothing is prefilled from an assumed standard rating. Existing general options are preserved; cancelling the flow does not save partial changes.
 
-Mijn Liander suggestions use the local registered electricity capacity sensor and, where available, same-device phase count. Select the correct source entity explicitly, verify the connection independently (including multi-address accounts), confirm the phase labels and accept the snapshot. The displayed update time is the Home Assistant state timestamp, not proof of a fresh provider reading. Missing/conflicting/malformed source data is not accepted. A changed proposal requires renewed confirmation. No external API calls, matching by meter number, hard dependency or polling. Saved normalized ratings and provenance remain static; clear or reimport explicitly. No source identifiers or raw account data are stored.
+Mijn Liander suggestions use the local registered electricity capacity sensor and, where available, same-device phase count. Select the correct source entity explicitly, verify the connection independently (including multi-address accounts), confirm the phase labels and accept the snapshot. The displayed update time is the Home Assistant state timestamp, not proof of a fresh provider reading. Missing/conflicting/malformed source data is not accepted. A changed proposal requires renewed confirmation. A unique exact full Dutch electricity meter-number match (plain or ASCII hex) can preselect the source when the current DSMR entry has a compatible identifier. Missing or ambiguous matches require manual source selection; a changed meter identity requires reselection. No external API calls, hard dependency or polling. Saved normalized ratings and provenance remain static; clear or reimport explicitly. No source identifiers or raw account data are stored.
 
 This first implementation stores configuration only. Static diagnostic sensors, effective monitoring limits and warning/load integration are subsequent implementation steps in #47. Existing electronic supervision and warning semantics remain unchanged.
