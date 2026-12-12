@@ -38,8 +38,9 @@
             "installed_phase_count": {"name": "Pasanna suiteáilte"},
             "supervision_current_total": {"name": "Tairseach iomlán na maoirseachta leictreonaí ar an sruth"},
       "electricity_phase_count": {
-              "name": "Líon na bpasanna"
+              "name": "Líon na gcéimeanna in úsáid"
             },
+      "reported_phase_count": {"name":"Líon na gcéimeanna tuairiscithe"},
             "actual_threshold_electricity": {
                 "name": "Leictreachas tairs\u00ed iarbh\u00edr"
             },

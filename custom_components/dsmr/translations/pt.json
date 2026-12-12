@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Fases instaladas"},
             "supervision_current_total": {"name": "Limiar total de supervisão eletrónica da corrente"},
       "electricity_phase_count": {
-              "name": "Número de fases"
+              "name": "Número de fases em utilização"
             },
+      "reported_phase_count": {"name":"Número de fases presentes"},
             "actual_threshold_electricity": {
                 "name": "Limiar real de eletricidade"
             },

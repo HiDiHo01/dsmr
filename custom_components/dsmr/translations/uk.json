@@ -75,8 +75,9 @@
             "installed_phase_count": {"name": "Встановлені фази"},
             "supervision_current_total": {"name": "Сумарний поріг електронного контролю струму"},
       "electricity_phase_count": {
-              "name": "Кількість фаз"
+              "name": "Кількість фаз у використанні"
             },
+      "reported_phase_count": {"name":"Кількість повідомлених фаз"},
             "current_electricity_delivery": {
                 "name": "\u0412\u0438\u0440\u043e\u0431\u043d\u0438\u0446\u0442\u0432\u043e \u0435\u043d\u0435\u0440\u0433\u0456\u0457"
             },

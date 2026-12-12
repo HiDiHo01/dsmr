@@ -58,8 +58,9 @@
             "installed_phase_count": {"name": "Installéiert Phasen"},
             "supervision_current_total": {"name": "Gesamtschwell vun der elektronescher Stroumiwwerwaachung"},
       "electricity_phase_count": {
-              "name": "Zuel vun de Phasen"
+              "name": "Zuel vun de benotzte Phasen"
             },
+      "reported_phase_count": {"name":"Zuel vun de gemellte Phasen"},
             "calculated_current_l1": {
                 "name": "Berechente Stroum Phas L1"
             },

@@ -63,8 +63,9 @@
             "installed_phase_count": {"name": "Fases instaladas"},
             "supervision_current_total": {"name": "Umbral total de supervisión electrónica de corriente"},
       "electricity_phase_count": {
-              "name": "Número de fases"
+              "name": "Número de fases en uso"
             },
+      "reported_phase_count": {"name":"Número de fases presentes"},
             "calculated_current_l1": {
                 "name": "Corriente calculada de la fase L1"
             },

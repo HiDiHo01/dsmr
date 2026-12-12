@@ -38,8 +38,9 @@
             "installed_phase_count": {"name": "Các pha đã lắp"},
             "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},
       "electricity_phase_count": {
-              "name": "Số pha"
+              "name": "Số pha đang sử dụng"
             },
+      "reported_phase_count": {"name":"Số pha được báo cáo"},
             "electricity_active_tariff": {
                 "state": {
                     "low": "Th\u1ea5p",

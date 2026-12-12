@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Paigaldatud faasid"},
             "supervision_current_total": {"name": "Elektroonilise vooluseire kogulävi"},
       "electricity_phase_count": {
-              "name": "Faaside arv"
+              "name": "Kasutusel olevate faaside arv"
             },
+      "reported_phase_count": {"name":"Teatatud faaside arv"},
             "actual_threshold_electricity": {
                 "name": "Tegelik elektrik\u00fcnnis"
             },

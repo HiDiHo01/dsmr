@@ -962,6 +962,38 @@ def _current_reading(
     return value if math.isfinite(value) and value >= 0 else None
 
 
+def _reported_phase_count(telegram: Telegram | None) -> int | None:
+    """Count distinct valid phase channels actually returned by the parser."""
+    if not isinstance(telegram, Telegram):
+        return None
+
+    # The named iterator contains successfully parsed objects, not arbitrary
+    # attributes or deprecated dict-style register access.
+    reported_names = {name for name, _ in telegram}
+    count = 0
+    for phase in CURRENT_PHASES:
+        references = (
+            (f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}),
+            (f"INSTANTANEOUS_CURRENT_L{phase}", {"A": 1}),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", {"W": 1, "kW": 1000}),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", {"W": 1, "kW": 1000}),
+        )
+        present = [
+            (reference, units)
+            for reference, units in references
+            if reference in reported_names
+        ]
+        if not present:
+            continue
+        if not any(
+            _current_reading(telegram, reference, units) is not None
+            for reference, units in present
+        ):
+            return None
+        count += 1
+    return count or None
+
+
 def _phase_power(telegram: Telegram | None, phase: int) -> tuple[float, float] | None:
     """Return mutually exclusive import and export active power in watts."""
     imported = _current_reading(
@@ -1219,6 +1251,8 @@ async def async_setup_entry(
         candidates = []
         if voltage_seen:
             candidates.append(("electricity_phase_count", DSMRPhaseCountSensor))
+        if "reported_phase_count" not in count_keys and _reported_phase_count(telegram) is not None:
+            candidates.append(("reported_phase_count", DSMRReportedPhaseCount))
         if all(get_dsmr_object(telegram, 0, f"INSTANTANEOUS_CURRENT_L{i}") is not None for i in CURRENT_PHASES):
             candidates.append(("current_carrying_phase_count", DSMRCurrentPhaseCount))
         if len(entry.runtime_data.observed_phases) == 3:
@@ -2033,6 +2067,15 @@ class DSMRPhaseCountSensor(DSMREntity):
     def available(self) -> bool:
         """Require a complete valid report with an energized phase."""
         return self.native_value is not None
+
+class DSMRReportedPhaseCount(DSMRPhaseCountSensor):
+    """Count reported phase channels, independently of physical topology."""
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the number of valid reported phases in the latest snapshot."""
+        return _reported_phase_count(self.telegram)
+
 
 def measured_current(telegram: Telegram | None, version: str, phase: int) -> float | None:
     """Exclude the ambiguous forced-zero L2 channel on Fluvius 3×230 V."""

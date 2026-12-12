@@ -73,7 +73,9 @@ the net electricity balance as either source. See the
 
 ## Number of phases
 
-The diagnostic counts strictly positive L1, L2 and L3 voltages in one telegram. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
+**Number of phases in use** (`electricity_phase_count`, previously Number of phases) counts strictly positive L1, L2 and L3 voltages in one telegram. Existing entity identity and availability are unchanged. An explicit zero denotes a de-energized phase. Missing or invalid readings, all-zero voltage and disconnection make the count unavailable. An outage can reduce the count even when the installed connection is unchanged. Phase voltage entities can be disabled.
+
+**Number of phases present** (`reported_phase_count`) counts distinct phase channels with at least one valid, explicitly parsed voltage, current or directional active-power register in the accepted telegram. Explicit zeros count; omitted channels do not. A phase with only invalid retained readings makes the result unavailable. No phase evidence, disconnect or an empty telegram is unavailable. The parser can discard malformed lines before delivery; the count describes the accepted parsed snapshot, not discarded raw lines. A reported channel (including a meter-generated zero placeholder) does not prove a physically installed phase or main-fuse rating. Both diagnostics are independent of enabled source entities.
 
 ### Telegram capabilities and phase counts
 

@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Fase terpasang"},
             "supervision_current_total": {"name": "Ambang total pemantauan arus elektronik"},
       "electricity_phase_count": {
-              "name": "Jumlah fase"
+              "name": "Jumlah fase yang digunakan"
             },
+      "reported_phase_count": {"name":"Jumlah fase yang dilaporkan"},
             "current_electricity_delivery": {
                 "name": "Produksi daya"
             },

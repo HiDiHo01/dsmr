@@ -94,8 +94,9 @@
             "installed_phase_count": {"name": "Installerte faser"},
             "supervision_current_total": {"name": "Samlet terskel for elektronisk strømovervåking"},
       "electricity_phase_count": {
-              "name": "Antall faser"
+              "name": "Antall faser i bruk"
             },
+      "reported_phase_count": {"name":"Antall rapporterte faser"},
             "calculated_current_l1": {
                 "name": "Beregnet str\u00f8m fase L1"
             },

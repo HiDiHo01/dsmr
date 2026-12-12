@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Fasi installate"},
             "supervision_current_total": {"name": "Soglia totale di supervisione elettronica della corrente"},
       "electricity_phase_count": {
-              "name": "Numero di fasi"
+              "name": "Numero di fasi in uso"
             },
+      "reported_phase_count": {"name":"Numero di fasi presenti"},
             "actual_threshold_electricity": {
                 "name": "Soglia effettiva di elettricit\u00e0"
             },

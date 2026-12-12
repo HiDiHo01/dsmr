@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "已安裝相數"},
             "supervision_current_total": {"name": "電子電流監控閾值總和"},
       "electricity_phase_count": {
-              "name": "相數"
+              "name": "使用中的相數"
             },
+      "reported_phase_count": {"name":"已回報的相數"},
             "actual_threshold_electricity": {
                 "name": "\u5be6\u969b\u95be\u503c\u96fb\u91cf"
             },

@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Zainstalowane fazy"},
             "supervision_current_total": {"name": "Łączny próg elektronicznego nadzoru prądu"},
       "electricity_phase_count": {
-              "name": "Liczba faz"
+              "name": "Liczba faz w użyciu"
             },
+      "reported_phase_count": {"name":"Liczba zgłoszonych faz"},
             "current_electricity_delivery": {
                 "name": "Produkcja energii"
             },

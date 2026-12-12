@@ -11,7 +11,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 from dsmr_parser.clients.protocol import DSMRProtocol, create_dsmr_protocol
-from dsmr_parser.objects import Telegram
+from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.objects import CosemObject, Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant import bootstrap, loader
 from homeassistant.config_entries import (
@@ -35,6 +36,7 @@ from custom_components.dsmr.const import (
 )
 
 KEY = "electricity_phase_count"
+REPORTED_KEY = "reported_phase_count"
 METER = "test-meter"
 
 
@@ -121,7 +123,14 @@ async def _send(
         for obis, value in zip((32, 52, 72), voltages, strict=False)
         if value is not None
     )
-    body = "\r\n".join([*lines, "!"])
+    await _send_lines(hass, reader, *lines[2:])
+
+
+async def _send_lines(
+    hass: HomeAssistant, reader: DSMRProtocol, *lines: str
+) -> None:
+    """Send only the specified measurement registers through the real reader."""
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
     reader.data_received(f"{body}{TelegramParser.crc16(body):04X}\r\n".encode())
     await hass.async_block_till_done()
 
@@ -131,17 +140,19 @@ def _entity_id(hass: HomeAssistant, key: str) -> str | None:
     return er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{METER}_{key}")
 
 
-def _assert_identity(hass: HomeAssistant, entry_id: str) -> er.RegistryEntry:
+def _assert_identity(
+    hass: HomeAssistant, entry_id: str, key: str = KEY
+) -> er.RegistryEntry:
     """Check the single registered voltage count and its electricity meter."""
     (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry_id)
     assert device.identifiers == {(DOMAIN, METER)}
     (registered,) = (
         item
         for item in er.async_entries_for_config_entry(er.async_get(hass), entry_id)
-        if item.translation_key == KEY
+        if item.translation_key == key
     )
     assert registered.device_id == device.id
-    assert registered.unique_id == f"{METER}_{KEY}"
+    assert registered.unique_id == f"{METER}_{key}"
     assert registered.disabled_by is None
     assert registered.entity_category == EntityCategory.DIAGNOSTIC
     (entity,) = (
@@ -150,7 +161,7 @@ def _assert_identity(hass: HomeAssistant, entry_id: str) -> er.RegistryEntry:
         if registered.entity_id in platform.entities
     )
     assert isinstance(entity, sensor.DSMRPhaseCountSensor)
-    assert entity.entity_description.key == KEY
+    assert entity.entity_description.key == key
     if entity.available:
         assert type(entity.native_value) is int
     assert entity.entity_registry_enabled_default
@@ -266,5 +277,107 @@ def test_phase_count_translations() -> None:
         catalog = json.loads(path.read_text(encoding="utf-8"))
         names[path.stem] = catalog["entity"]["sensor"][KEY]["name"]
         assert names[path.stem].strip(), path
-    assert names["strings"] == names["en"] == names["en-GB"] == "Number of phases"
-    assert names["nl"] == "Aantal fasen"
+        reported_name = catalog["entity"]["sensor"][REPORTED_KEY]["name"]
+        assert reported_name.strip(), path
+        assert reported_name != names[path.stem], path
+        if path.stem in {"strings", "en", "en-GB"}:
+            assert reported_name == "Number of phases present"
+        elif path.stem == "nl":
+            assert reported_name == "Aantal fasen aanwezig"
+    assert names["strings"] == names["en"] == names["en-GB"] == "Number of phases in use"
+    assert names["nl"] == "Aantal fasen in gebruik"
+
+
+@pytest.mark.parametrize(
+    ("version", "lines", "expected"),
+    [
+        ("2.2", ("1-0:31.7.0(000*A)",), None),
+        ("4", ("1-0:31.7.0(000*A)",), 1),
+        ("5", ("1-0:32.7.0(000.0*V)", "1-0:71.7.0(000*A)"), 2),
+        ("5B", ("1-0:51.7.0(000*A)",), 1),
+        ("5L", ("1-0:32.7.0(000.0*V)",), 1),
+        ("5S", ("1-0:31.7.0(000*A)",), 1),
+        ("Q3D", ("1-0:21.7.0(00.000*kW)",), 1),
+        ("5EONHU", ("1-0:31.7.0(000*A)",), 1),
+    ],
+)
+def test_reported_phase_parser_profiles(
+    version: str, lines: tuple[str, ...], expected: int | None
+) -> None:
+    """Count only named objects from the actual supported parser maps."""
+    specification = dict(PARSER_VERSIONS[version][0])
+    # Test the decoded register payload, not the encryption transport.
+    if specification.get("general_global_cipher"):
+        specification["general_global_cipher"] = False
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    checksum = f"{TelegramParser.crc16(body):04X}" if specification["checksum_support"] else ""
+    telegram = TelegramParser(specification).parse(f"{body}{checksum}\r\n")
+    assert sensor._reported_phase_count(telegram) == expected
+
+
+def test_reported_phase_validation() -> None:
+    """Reject malformed-only evidence and ignore attributes not added by parsing."""
+    telegram = Telegram()
+    telegram.add("l1", CosemObject((1, 0), [{"value": 0, "unit": "A"}]),
+                 "INSTANTANEOUS_CURRENT_L1")
+    telegram.INSTANTANEOUS_CURRENT_L2 = CosemObject(
+        (1, 0), [{"value": 0, "unit": "A"}]
+    )
+    assert sensor._reported_phase_count(telegram) == 1
+    telegram.add("l3", CosemObject((1, 0), [{"value": -1, "unit": "A"}]),
+                 "INSTANTANEOUS_CURRENT_L3")
+    assert sensor._reported_phase_count(telegram) is None
+    telegram.add("l3_v", CosemObject((1, 0), [{"value": 0, "unit": "V"}]),
+                 "INSTANTANEOUS_VOLTAGE_L3")
+    assert sensor._reported_phase_count(telegram) == 2
+    assert sensor._reported_phase_count(None) is None
+    assert sensor._reported_phase_count(Telegram()) is None
+
+
+def test_reported_phase_lifecycle(tmp_path: Path) -> None:
+    """Keep distinct phase counts, user names and registry identities on reload."""
+
+    async def scenario() -> None:
+        """Exercise actual parser delivery, omission, zero and reconnection."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, "1-0:1.7.0(00.000*kW)")
+            assert _entity_id(hass, REPORTED_KEY) is None
+            await _send_lines(
+                hass, reader, "1-0:71.7.0(000*A)", "1-0:72.7.0(000.0*V)"
+            )
+            reported = _assert_identity(hass, entry.entry_id, REPORTED_KEY)
+            assert hass.states.is_state(reported.entity_id, "1")
+            await _send(hass, reader, 230, 231, 0)
+            energized = _assert_identity(hass, entry.entry_id)
+            assert hass.states.is_state(reported.entity_id, "3")
+            assert hass.states.is_state(energized.entity_id, "2")
+            await _send(hass, reader, 0, 0, 0)
+            assert hass.states.is_state(reported.entity_id, "3")
+            assert hass.states.is_state(energized.entity_id, STATE_UNAVAILABLE)
+            assert hass.states.is_state(
+                _entity_id(hass, "current_carrying_phase_count"), "0"
+            )
+            await _send_lines(hass, reader, "1-0:1.7.0(00.000*kW)")
+            assert hass.states.is_state(reported.entity_id, STATE_UNAVAILABLE)
+            registry = er.async_get(hass)
+            registry.async_update_entity(energized.entity_id, name="Custom count")
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(reported.entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, "1-0:31.7.0(000*A)")
+            assert hass.states.is_state(reported.entity_id, "1")
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await _send(hass, reader, 230, 231, 229)
+            current = _assert_identity(hass, entry.entry_id, REPORTED_KEY)
+            assert current.id == reported.id
+            assert current.entity_id == reported.entity_id
+            assert current.device_id == reported.device_id
+            current_energized = _assert_identity(hass, entry.entry_id)
+            assert current_energized.id == energized.id
+            assert current_energized.entity_id == energized.entity_id
+            assert current_energized.name == "Custom count"
+            assert hass.states.is_state(current.entity_id, "3")
+
+    asyncio.run(scenario())

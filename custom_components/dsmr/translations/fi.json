@@ -79,8 +79,9 @@
             "installed_phase_count": {"name": "Asennetut vaiheet"},
             "supervision_current_total": {"name": "Elektronisen virranvalvonnan kokonaisraja"},
       "electricity_phase_count": {
-              "name": "Vaiheiden määrä"
+              "name": "Käytössä olevien vaiheiden määrä"
             },
+      "reported_phase_count": {"name":"Raportoitujen vaiheiden määrä"},
             "current_average_demand": {
                 "name": "Nykyinen keskim\u00e4\u00e4r\u00e4inen kysynt\u00e4"
             },
