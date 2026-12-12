@@ -1971,6 +1971,7 @@ class DSMRLimitSensor(DSMREntity):
 
     @property
     def _limit(self) -> tuple[float | None, str | None]:
+        """Return the threshold and its provenance from the accepted telegram."""
         key = self.entity_description.key
         phase = int(key[-1]) if key.startswith("fuse_threshold_l") else 1
         value = connection.supervision_limit(self.telegram, self._entry.data[CONF_DSMR_VERSION], phase)
@@ -1978,14 +1979,17 @@ class DSMRLimitSensor(DSMREntity):
 
     @property
     def native_value(self) -> float | None:
+        """Expose the unrounded live threshold in amperes."""
         return self._limit[0]
 
     @property
     def available(self) -> bool:
+        """Require a valid active supervision threshold."""
         return self.native_value is not None
 
     @property
     def extra_state_attributes(self) -> dict[str, str | None]:
+        """Expose supervision provenance only while the threshold is valid."""
         return {"limit_source": self._limit[1]}
 
 
