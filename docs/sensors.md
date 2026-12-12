@@ -323,9 +323,10 @@ the binding. No inferred merge or automatic deletion of duplicate records. Regis
 the fallback instead of risking duplicate history. No new manufacturer/model
 inference or changes to water/heat fallback identities are introduced.
 
-The structured P1 identification interface is proposed upstream in
-[dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208). The latest
-released parser 1.12.0 does not provide it. Integrate the interface only after a
-compatible official release and documented identification semantics. The opaque
+The structured P1 identification interface from
+[dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208) is available
+in parser 1.13.0 as `Telegram.p1_identification`. This integration does not yet
+consume that optional metadata. Its adoption requires separate validation of
+identification semantics and privacy. The opaque
 manufacturer-specific header text is not necessarily a physical model; no
 M-Bus manufacturer/model fields have been verified.

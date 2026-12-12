@@ -37,10 +37,10 @@ Assistant integration. The repository's [AI policy](../AI_POLICY.md) and
 The integration manifest declares the minimum runtime parser dependency:
 
 ```json
-"requirements": ["dsmr-parser>=1.12.0"]
+"requirements": ["dsmr-parser>=1.13.0"]
 ```
 
-The test requirements pin `dsmr-parser==1.12.0` to validate that minimum.
+The test requirements pin `dsmr-parser==1.13.0` to validate that minimum.
 
 When changing parser usage:
 

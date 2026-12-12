@@ -23,7 +23,7 @@ The current manifest declares:
 - IoT class: `local_push`
 - Config flow: enabled
 - Sensor and binary sensor platforms share the sensor-owned reader
-- Parser dependency: `dsmr-parser>=1.12.0`
+- Parser dependency: `dsmr-parser>=1.13.0`
 
 Do not infer supported Home Assistant or Python versions from the integration
 version. Use the repository metadata and the CI matrix when available.

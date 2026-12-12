@@ -32,8 +32,8 @@ Re-read the relevant files before making a version-dependent decision:
 
 - Integration domain: `dsmr`.
 - Integration name: `DSMR Smart Meter`.
-- Runtime parser requirement in `manifest.json`: `dsmr-parser>=1.12.0`.
-- Tested minimum in `requirements_test.txt`: `dsmr-parser==1.12.0`.
+- Runtime parser requirement in `manifest.json`: `dsmr-parser>=1.13.0`.
+- Tested minimum in `requirements_test.txt`: `dsmr-parser==1.13.0`.
 - Sensor platform: `sensor`.
 - CI currently runs Ruff and pytest on Python 3.14.
 - The manifest does not declare a minimum Home Assistant or Python version.
