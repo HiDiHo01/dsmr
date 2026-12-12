@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
+from .meter_identification import normalize_dutch_equipment_number
 from .physical_connection import parse_rating
 
 LIANDER_DOMAIN = "mijn_liander"
@@ -26,6 +27,7 @@ class CapacitySuggestion:
     rating: float
     reported_count: int | None
     updated: str = field(compare=False)
+    meter_number: str | None = field(default=None, repr=False)
 
 
 def parse_capacity(raw: object) -> tuple[int, float] | None:
@@ -76,6 +78,32 @@ def _phase_count(
     return True, int(values[0])
 
 
+def _meter_number(
+    hass: HomeAssistant, entities: list[er.RegistryEntry], device_id: str
+) -> str | None:
+    """Read one unambiguous electricity meter number from the source device."""
+    meters = [
+        entity for entity in entities
+        if entity.device_id == device_id and entity.translation_key == "meter_number"
+    ]
+    if len(meters) != 1:
+        return None
+    return _available_state(hass, meters[0].entity_id)
+
+
+def matching_source(
+    suggestions: dict[str, CapacitySuggestion], equipment_number: str | None
+) -> str | None:
+    """Return a unique full-number match as a suggestion, not a binding."""
+    if equipment_number is None:
+        return None
+    matches = [
+        entity_id for entity_id, suggestion in suggestions.items()
+        if normalize_dutch_equipment_number(suggestion.meter_number) == equipment_number
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
 @callback
 def async_capacity_suggestions(hass: HomeAssistant) -> dict[str, CapacitySuggestion]:
     """Read eligible local source states, without polling or importing Mijn Liander."""
@@ -108,5 +136,6 @@ def async_capacity_suggestions(hass: HomeAssistant) -> dict[str, CapacitySuggest
             suggestions[entity.entity_id] = CapacitySuggestion(
                 entity.entity_id, entry.entry_id, entity.device_id, state.state,
                 count, rating, reported, state.last_updated.isoformat(),
+                _meter_number(hass, entities, entity.device_id),
             )
     return suggestions

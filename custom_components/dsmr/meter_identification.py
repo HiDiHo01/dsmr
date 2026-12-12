@@ -40,9 +40,20 @@ def _decoded_equipment_number(telegram: Telegram | None) -> str | None:
     encoded = getattr(identifier_object, "value", None)
     if not isinstance(encoded, str) or _HEX_EQUIPMENT_ID.fullmatch(encoded) is None:
         return None
+    return normalize_dutch_equipment_number(encoded)
 
+
+def normalize_dutch_equipment_number(value: object) -> str | None:
+    """Normalize only complete Dutch electricity identifiers, never partial serials."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if _DUTCH_ELECTRICITY_ID.fullmatch(value):
+        return value
+    if _HEX_EQUIPMENT_ID.fullmatch(value) is None:
+        return None
     try:
-        decoded = bytes.fromhex(encoded).decode("ascii")
+        decoded = bytes.fromhex(value).decode("ascii")
     except (UnicodeDecodeError, ValueError):
         return None
 

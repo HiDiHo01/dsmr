@@ -73,3 +73,37 @@ def test_no_liander_entries(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(source.er, "async_get", lambda _: MagicMock())
     monkeypatch.setattr(source.dr, "async_get", lambda _: MagicMock())
     assert source.async_capacity_suggestions(hass) == {}
+
+
+@pytest.mark.parametrize(
+    ("meter_numbers", "expected"),
+    [
+        (["E0001000000000126", "E0001000000000226"], "sensor.source_0"),
+        (["E0001000000000126".encode().hex()], "sensor.source_0"),
+        (["E0001000000000126", "E0001000000000126"], None),
+        (["000000000126", None], None),
+        (["E0001000000000226", "unavailable"], None),
+    ],
+)
+def test_unique_full_meter_match(
+    meter_numbers: list[str | None], expected: str | None
+) -> None:
+    """Suggest only a unique complete identifier without partial matching."""
+    suggestions = {
+        f"sensor.source_{index}": source.CapacitySuggestion(
+            f"sensor.source_{index}", f"entry-{index}", f"device-{index}",
+            "3x25A", 3, 25, 3, "", number,
+        )
+        for index, number in enumerate(meter_numbers)
+    }
+    assert source.matching_source(suggestions, "E0001000000000126") == expected
+    assert source.matching_source(suggestions, None) is None
+
+
+def test_meter_number_is_not_exposed_in_repr() -> None:
+    """Keep transient meter identity out of suggestion representations."""
+    suggestion = source.CapacitySuggestion(
+        "sensor.capacity", "entry-a", "device-a", "3x25A", 3, 25, 3, "",
+        "E0001000000000126",
+    )
+    assert "E0001000000000126" not in repr(suggestion)

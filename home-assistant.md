@@ -373,3 +373,5 @@ Home Assistant behavior:
 ### Confirmed physical connection options
 
 `physical_connection.py` validates the optional normalized `entry.options["physical_connection"]` mapping (phase-to-rating dictionary and provenance). The Options Flow stages changes until explicit confirmation; clearing removes the mapping. `liander_suggestion.py` reads only public Home Assistant local registry and state APIs; no provider identifiers are persisted. Existing reload listener is reused. The initial #47 implementation does not feed these static options into the live supervision resolver.
+
+The Mijn Liander source selector preselects only a unique exact full Dutch electricity meter-number match (plain or ASCII hex). The current entry's telegram and the selected Liander electricity device are the only identity sources. Missing, unsupported or ambiguous numbers leave manual selection available. A changed meter identity requires source reselection; every suggestion still needs confirmation. No source meter number is persisted.

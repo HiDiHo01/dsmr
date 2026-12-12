@@ -41,7 +41,12 @@ from .const import (
     LOGGER,
     RFXTRX_DSMR_PROTOCOL,
 )
-from .liander_suggestion import CapacitySuggestion, async_capacity_suggestions
+from .liander_suggestion import (
+    CapacitySuggestion,
+    async_capacity_suggestions,
+    matching_source,
+)
+from .meter_identification import identify_electricity_meter
 from .physical_connection import (
     LIANDER_SOURCE,
     MANUAL_SOURCE,
@@ -345,6 +350,7 @@ class DSMROptionFlowHandler(OptionsFlow):
         self._phases: tuple[str, ...] = ()
         self._mode = "common"
         self._suggestion: CapacitySuggestion | None = None
+        self._selected_meter_number: str | None = None
 
     def _save(self, connection: PhysicalConnection | None) -> ConfigFlowResult:
         """Commit normalized physical data and the pending general options."""
@@ -484,6 +490,14 @@ class DSMROptionFlowHandler(OptionsFlow):
             step_id="physical_ratings", errors=errors, data_schema=vol.Schema(fields)
         )
 
+    def _current_meter_number(self) -> str | None:
+        """Read only the current entry's supported Dutch electricity identifier."""
+        if self.config_entry.data.get(CONF_DSMR_VERSION) not in {"2.2", "4", "5"}:
+            return None
+        runtime = getattr(self.config_entry, "runtime_data", None)
+        meter = identify_electricity_meter(getattr(runtime, "telegram", None))
+        return meter.equipment_identifier if meter is not None else None
+
     async def async_step_liander_source(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -492,17 +506,24 @@ class DSMROptionFlowHandler(OptionsFlow):
         if not suggestions:
             return await self.async_step_init()
         errors = {}
+        equipment_number = self._current_meter_number()
         if user_input is not None:
             selected = user_input.get("source_entity")
             if isinstance(selected, str) and selected in suggestions:
                 self._suggestion = suggestions[selected]
+                self._selected_meter_number = equipment_number
                 return await self.async_step_liander_confirm()
             errors["source_entity"] = "source_changed"
+        preferred = matching_source(suggestions, equipment_number)
+        source_field = (
+            vol.Required("source_entity", default=preferred)
+            if preferred is not None else vol.Required("source_entity")
+        )
         return self.async_show_form(
             step_id="liander_source",
             errors=errors,
             data_schema=vol.Schema({
-                vol.Required("source_entity"): selector.EntitySelector(
+                source_field: selector.EntitySelector(
                     selector.EntitySelectorConfig(include_entities=sorted(suggestions))
                 ),
             }),
@@ -523,7 +544,11 @@ class DSMROptionFlowHandler(OptionsFlow):
         if proposal is None:
             return await self.async_step_liander_source()
         current = async_capacity_suggestions(self.hass).get(proposal.entity_id)
-        if current is None:
+        if (
+            current is None
+            or current.meter_number != proposal.meter_number
+            or self._current_meter_number() != self._selected_meter_number
+        ):
             self._suggestion = None
             return await self.async_step_liander_source()
         errors = {}
