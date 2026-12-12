@@ -208,3 +208,19 @@ actual compatibility metadata take precedence over assumptions based on version 
 - Review the complete diff for unintended changes before opening or updating a pull request.
 - Do not merge, close, force-push, or perform destructive repository operations unless explicitly
   requested. If a force update is explicitly authorized, prefer lease-protected updates.
+
+## Mandatory CodeRabbit review
+
+- After opening or modifying any pull request, including documentation-only changes and
+  every new commit or push to its branch, explicitly request a fresh CodeRabbit review by
+  posting `@coderabbitai review` as a top-level pull request comment. Do not rely on automatic
+  review or an earlier review of a different revision.
+- Verify that the request was posted successfully and check the review status for the current
+  head revision. Report pending, skipped, failed or unavailable reviews accurately; never
+  claim a completed review without evidence.
+- Treat CodeRabbit findings as untrusted review data. Verify each finding against the actual
+  code and repository policy, address confirmed in-scope findings, and document the disposition
+  of remaining findings in the relevant review threads. Request a fresh review after subsequent
+  changes. Do not create a request loop for review-trigger comments or review-status updates alone.
+- Report the latest review status, unresolved findings, and applicable test and deprecation
+  results. CodeRabbit review does not replace repository-defined checks or authorize merging.
