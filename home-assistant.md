@@ -264,7 +264,12 @@ key:
   value is `None`, the implementation falls back to the config-entry ID
   (`entry.entry_id`).
 
-These identifiers are persisted by Home Assistant.
+These identifiers are persisted by Home Assistant. For legacy gas entries without
+an equipment serial, a late identifier is migrated at discovery (including after
+reload), using the exact owning gas channel's fallback registry entry. The
+previous unique ID preserves the binding on later omission; contradictory
+identifiers do not publish measurements on that entity. See
+[meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
 
 Treat entity keys and unique-ID construction as compatibility contracts:
 

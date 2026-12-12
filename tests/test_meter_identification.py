@@ -534,6 +534,10 @@ def test_mbus_identification_is_optional(
         entry_id="synthetic-entry",
     )
     hass = SimpleNamespace()
+    registry = MagicMock()
+    registry.async_get_entity_id.return_value = None
+    monkeypatch.setattr(sensor_module.er, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module.er, "async_entries_for_config_entry", lambda *_: [])
     (entity,) = sensor_module.create_mbus_entities(hass, telegram, entry, "5")
     if identifier == "SYNTHETIC":
         migration.assert_called_once_with(
@@ -548,3 +552,54 @@ def test_mbus_identification_is_optional(
     assert "manufacturer" not in entity.device_info
     assert "model" not in entity.device_info
     assert "serial_number" not in entity.device_info
+
+@pytest.mark.parametrize(
+    ("owner", "medium", "previous"),
+    [
+        ("other-entry", "gas_meter_reading", None),
+        ("synthetic-entry", "water_meter_reading", None),
+        ("synthetic-entry", "gas_meter_reading", "synthetic-entry_2"),
+    ],
+)
+def test_gas_fallback_target_collision(
+    monkeypatch: pytest.MonkeyPatch, owner: str, medium: str, previous: str | None
+) -> None:
+    """Do not reuse a target belonging to another entry, medium or channel."""
+    entry = SimpleNamespace(
+        entry_id="synthetic-entry", data={"serial_id": "electricity"}
+    )
+    target = SimpleNamespace(
+        config_entry_id=owner, domain="sensor", platform="dsmr",
+        translation_key=medium, previous_unique_id=previous,
+    )
+    registry = MagicMock()
+    registry.async_get_entity_id.side_effect = lambda _, __, uid: (
+        "sensor.other" if uid == "SYNTHETIC" else None
+    )
+    registry.async_get.return_value = target
+    monkeypatch.setattr(sensor_module.er, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module.er, "async_entries_for_config_entry", lambda *_: [])
+    migration = MagicMock()
+    monkeypatch.setattr(sensor_module, "rename_old_gas_to_mbus", migration)
+    assert sensor_module._resolve_legacy_gas_serial(
+        SimpleNamespace(), entry, 1, "SYNTHETIC"
+    ) is None
+    migration.assert_not_called()
+    registry.async_update_entity.assert_not_called()
+
+
+def test_gas_fallback_other_medium_is_not_migrated(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An exact fallback UID alone does not prove a gas meter association."""
+    entry = SimpleNamespace(entry_id="synthetic-entry", data={"serial_id": "electricity"})
+    registry = MagicMock()
+    registry.async_get_entity_id.return_value = "sensor.water"
+    registry.async_get.return_value = SimpleNamespace(
+        config_entry_id=entry.entry_id, domain="sensor", platform="dsmr",
+        translation_key="water_meter_reading",
+    )
+    monkeypatch.setattr(sensor_module.er, "async_get", lambda _: registry)
+    monkeypatch.setattr(sensor_module.er, "async_entries_for_config_entry", lambda *_: [])
+    assert sensor_module._resolve_legacy_gas_serial(
+        SimpleNamespace(), entry, 1, "SYNTHETIC"
+    ) is None
+    registry.async_update_entity.assert_not_called()

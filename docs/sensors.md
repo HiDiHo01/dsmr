@@ -291,8 +291,16 @@ Missing or empty M-Bus equipment identifiers must not prevent discovery of
 otherwise valid readings. A legacy gas config entry without a saved gas serial
 uses the existing config-entry/channel fallback. Only a nonblank string can
 trigger the existing M-Bus identifier migration; valid identifiers retain their
-original representation. No new manufacturer/model inference or changes to the
-water/heat fallback identities are introduced.
+original representation. On discovery after a reload, a late gas identifier
+migrates only the exact same entry's gas channel fallback. The entity ID,
+registry identity and user settings are preserved; an exclusive fallback device
+keeps its device ID. Shared fallback devices are not removed. The registry's
+previous unique ID records the channel binding, allowing later reloads without
+the identifier to reuse the migrated entity. A contradictory identifier or
+medium makes that entity unavailable rather than mixing readings. An occupied
+target is not overwritten. Registries without previous-unique-ID support retain
+the fallback instead of risking duplicate history. No new manufacturer/model
+inference or changes to water/heat fallback identities are introduced.
 
 The structured P1 identification interface is proposed upstream in
 [dsmr-parser #208](https://github.com/ndokter/dsmr_parser/pull/208). The latest
