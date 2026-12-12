@@ -88,6 +88,14 @@ actual compatibility metadata take precedence over assumptions based on version 
   record it in a dedicated issue (or reference an existing issue), including the affected code,
   supported replacement, removal deadline if known, and regression tests. Do not expand an
   unrelated pull request into a broad refactor without authorization.
+- Treat every deprecation warning as an actionable finding, even when all tests pass. Inspect
+  local test output, GitHub Actions warning summaries and Home Assistant logs, including logger-based
+  deprecation notices that are not Python warning objects. Trace each warning to its originating
+  API and call site; refactor integration-owned causes rather than merely removing the warning text.
+  For affected code, verify that no unresolved integration-owned deprecation warnings remain before
+  reporting completion. If a fix is blocked by compatibility or an upstream dependency, explicitly
+  report the blocker and create or reference a follow-up issue. Never report a warning-free result
+  unless the relevant checks actually ran with warning reporting enabled.
 - Run relevant tests and quality checks with deprecation warnings visible, explicitly checking
   `DeprecationWarning`, `PendingDeprecationWarning` and applicable upstream-specific warnings.
   Add regression tests for migrated behavior and verify that addressed warnings no longer occur.
