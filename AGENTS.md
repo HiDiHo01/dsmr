@@ -49,6 +49,35 @@ actual compatibility metadata take precedence over assumptions based on version 
 - Keep user-facing strings in the translation files. Update the source strings and applicable
   translations together; do not hard-code translated display names in entity logic.
 
+## Mandatory latest stable Home Assistant and dsmr-parser versions
+
+- Always target and validate against the latest publicly released stable Home Assistant Core and
+  `dsmr-parser` versions for every implementation, bug fix, refactor, dependency update and code
+  review. Verify both releases at the start of the task using official Home Assistant release
+  notes, developer documentation and the authoritative package release metadata on PyPI. Do not
+  rely on remembered versions, existing pins, repository forks or unreleased development branches.
+  Exclude alpha, beta, release candidate, development and yanked releases unless explicitly requested.
+- Inspect the actual installed versions and Home Assistant dependency constraints. Use the latest
+  stable releases together for development and regression testing whenever they are compatible.
+  Do not bypass the dependency resolver, force conflicting dependencies or silently downgrade either
+  package. If the latest releases cannot be installed together, report the exact conflict and open
+  or reference a dedicated compatibility issue; do not claim latest-version compatibility.
+- Keep runtime requirements (`custom_components/dsmr/manifest.json`), test requirements
+  (`requirements_test.txt`) and CI dependency configuration consistent with the verified release
+  targets and Home Assistant's dependency requirements. Update outdated constraints or pins when
+  needed within the authorized scope, preserve reproducibility, and verify resolved versions after
+  installation. Avoid unrelated dependency changes; use a separate issue or pull request when
+  an upgrade falls outside the authorized scope.
+- Review release notes, breaking changes, deprecations, parser API changes and telegram semantics.
+  Refactor affected code to supported APIs and run the relevant repository-defined quality checks
+  and regression tests across all supported DSMR protocol variants. The latest stable test target
+  is not automatically a new minimum supported version; preserve the declared compatibility
+  baseline unless a change is explicitly approved and documented.
+- Record the exact latest stable release versions verified, installed versions actually tested,
+  dependency changes, test results and outstanding compatibility blockers in every code-change
+  pull request. Never claim that latest-version validation passed unless those versions were
+  actually installed and tested.
+
 ## Mandatory DSMR protocol compatibility
 
 - Every implementation, bug fix, refactor, dependency update and code review must preserve
