@@ -181,6 +181,25 @@ For issue and pull-request tasks:
   change repository settings unless the user explicitly authorizes that exact
   action.
 
+## Mandatory CodeRabbit review
+
+Follow the mandatory CodeRabbit review rules in [AGENTS.md](../../../AGENTS.md#mandatory-coderabbit-review).
+
+1. After creating or modifying a PR, including every new commit or push and
+   documentation-only changes, post `@coderabbitai review` as a top-level PR comment.
+2. Confirm that GitHub accepted the comment and check the review status for the
+   current head commit. Do not rely on an earlier or automatic review.
+3. Verify CodeRabbit findings against the actual code and repository policy.
+   Fix confirmed in-scope findings, reply with evidence in relevant threads,
+   and request another review after subsequent changes.
+4. Report the latest review status, remaining findings, test results and
+   applicable deprecation warnings. If review is pending, skipped, failed or
+   unavailable, report that state rather than claiming success.
+
+Do not trigger another review solely because a review-trigger comment or
+review-status update was posted. CodeRabbit does not replace required quality
+checks or grant authorization to merge.
+
 ## Completion report
 
 Report:
