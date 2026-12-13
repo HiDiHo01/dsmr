@@ -33,8 +33,8 @@ Re-read the relevant files before making a version-dependent decision:
 - Integration domain: `dsmr`.
 - Integration name: `DSMR Smart Meter`.
 - Runtime parser requirement in `manifest.json`: `dsmr-parser>=1.13.0`.
-- Tested minimum in `requirements_test.txt`: `dsmr-parser==1.13.0`.
-- Sensor platform: `sensor`.
+- Test pin in `requirements_test.txt`: `dsmr-parser==1.13.0`.
+- Forwarded entity platforms: `sensor` and `binary_sensor`.
 - CI currently runs Ruff and pytest on Python 3.14.
 - The manifest does not declare a minimum Home Assistant or Python version.
 
@@ -163,6 +163,106 @@ PYTHONPATH=custom_components python -m pytest
 Run targeted tests first, then the complete suite and Ruff. Validate JSON and
 translations when changed. Report exact commands and outcomes, separating
 local checks from GitHub Actions. If a check cannot run, say why.
+
+## Technical procedures and learned lessons
+
+The normative rules are in [AGENTS.md](../../../AGENTS.md) and
+[tests/AGENTS.md](../../../tests/AGENTS.md). Use these procedures as execution
+guidance, not as permission to alter unrelated production behavior.
+
+### Diagnose failing HA lifecycle assertions
+
+1. Retrieve the exact PR head, CI job log, failing file/line, traceback and
+   resolved package versions. Reproduce the smallest test when possible.
+2. Identify the observation boundary: raw parser, accepted telegram,
+   configured rating, live entity, published HA state, or persisted registry.
+   Verify the Core behavior at the installed release before blaming DSMR.
+3. For an unavailable entity, assert the published state is
+   `STATE_UNAVAILABLE` and then locate the active entity by its registry
+   entity ID via `entity_platform.async_get_platforms(hass, DOMAIN)`.
+   Require a single matching entity in the platform's entity map; assert
+   its availability and `extra_state_attributes` separately. On recovery,
+   verify published current, limit and load again. Do not read custom
+   state attributes unconditionally from an unavailable state.
+4. For registration changes, inspect the initial setup call and flatten
+   subsequent mock `call_args_list` batches. Verify the expected types
+   and stable unique IDs appear once each; retain the old measurement and
+   reconnect expectations. Real registry tests additionally check stable
+   identity and preserved user settings across reload.
+5. Inspect the complete test diff, run targeted and full tests with warnings
+   visible, and report only the results actually obtained.
+
+Verified examples:
+
+- [PR #61](https://github.com/HiDiHo01/dsmr/pull/61):
+  moving the detected/configured protocol diagnostics into setup added one
+  registration batch. The old reconnect test expected two instead of three
+  batches. [Fix 317f2cc](https://github.com/HiDiHo01/dsmr/commit/317f2cc86423a1d91e3998a79de79adeccd3559c)
+  asserts both diagnostics and exactly-once registration, retains existing
+  current/reconnect assertions and updates the batch counts. Its
+  [CI job](https://github.com/HiDiHo01/dsmr/actions/runs/49083718130/job/150984268412)
+  passed 799 tests.
+- [PR #62](https://github.com/HiDiHo01/dsmr/pull/62):
+  `KeyError: 'current_limit'` arose from reading published attributes of an
+  unavailable pre-warning. HA 2026.12.2
+  [entity state implementation](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/helpers/entity.py)
+  only merges state and extra state attributes when available.
+  [Fix d56ee20](https://github.com/HiDiHo01/dsmr/commit/d56ee208995e1a13daad6f7fa0d7b7fb6cc28a8f)
+  separates public-state and internal-limit assertions.
+  Its [CI job](https://github.com/HiDiHo01/dsmr/actions/runs/49084872675/job/150987889782)
+  passed 738 tests. Both fixes were test-only; the referenced results
+  validate those heads, not a future main or PR revision.
+
+### Validate parser capabilities and monitoring contracts
+
+1. Inspect the released parser profile mapping and supported DSMR set, not
+   the profile label or a synthetic attribute alone. In dsmr-parser 1.13.0,
+   the Dutch 4/5, Luxembourg 5L and Swedish 5S maps expose
+   `P1_MESSAGE_HEADER`; 2.2, 5B, Q3D and 5EONHU do not. Reverify on parser
+   upgrades. A synthetic object with version code 50 and configured profile
+   5B demonstrates separation of detected/configured values, not real
+   Belgian parser support. Do not infer a regional version from the parser
+   selection or invent a register.
+2. Build specification-faithful, redacted parser fixtures for the supported
+   profiles, using the required CRC and encoding. Label any decoded boundary
+   that bypasses encrypted transport. Test supported values, idle,
+   missing/malformed values and unsupported registers.
+3. Test pure arithmetic and hysteresis independently from the dispatcher,
+   discovery, and HA registry. Exercise the actual reader callbacks for
+   first telegram, partial reports, direction changes with equal RMS,
+   disconnect, reconnect, configuration generation and reload. Do not
+   substitute a supplied expected state for testing the calculation.
+4. Keep physical ratings, electronic supervision and effective limits
+   distinct. Verify source attribution and availability; live current
+   remains unknown after disconnect while confirmed static ratings persist.
+   Check independent phase latches, activation/reset boundaries and
+   effective-limit changes; provenance-only changes must not reset an
+   unchanged numeric limit's valid latch.
+5. Use the actual options flow and entry reload for threshold changes.
+   Activate warnings before the change, reject invalid thresholds, confirm
+   the valid pair, and demonstrate fresh evaluation in the former
+   hysteresis band. Check unrelated options, stable registry IDs, disabled
+   source entities and custom settings. Use a fresh HA instance and saved
+   storage only when claiming full persisted-restart validation.
+
+### Maintain issue and review evidence
+
+1. Read the current issue, open/merged related PRs and current main. Compare
+   accepted scope against actual source and tests, including earlier
+   maintainer decisions.
+2. Record current state and concrete remaining work at the top of the issue;
+   retain historical evidence and distinguish superseded requirements.
+   Link exact commits and CI jobs; keep unverified criteria open.
+3. Before reporting a fix or completed review, recheck current-head CI and
+   review threads. Use exact passed/failed counts and warning origins.
+   Confirm each write returned success. CodeRabbit rate limits, skipped
+   reviews and Sourcery quota limits are not completed reviews.
+4. Follow root deprecation reporting. For the verified 2026.12.2 CI runs,
+   the five warnings originate in Core/aiohttp and backoff (see
+   [issue #43](https://github.com/HiDiHo01/dsmr/issues/43)); they are not
+   evidence of an integration-owned warning. Recheck instead of copying
+   historical versions or results. Never suppress warnings or override
+   Core dependency pins to hide an upstream blocker.
 
 ## GitHub workflow boundaries
 

@@ -33,6 +33,56 @@ Scope: tests and fixtures beneath this directory. Read
   persisted restart, browser and live provider tests separately from mocks
   or in-memory fixtures.
 
+## Regression observation boundaries
+
+- Separate entity registration at platform setup from first-telegram and
+  late-discovery batches. When diagnostics move to setup, inspect the first
+  batch and verify the intended types and unique IDs. Audit every
+  `async_add_entities` call across initial reception, partial telegrams,
+  disconnect and reconnect; assert that each intended identity is added
+  exactly once per platform setup. Adjust only batch-count expectations
+  affected by the new registration phase; retain all measurement, discovery
+  and throttling assertions. On reload, verify stable registry identities
+  rather than requiring the same Python object instances.
+- Home Assistant may omit extra state attributes from the published state
+  while an entity is unavailable. Verify the supported Core implementation.
+  Assert published `state` and `extra_state_attributes` for available
+  entities; for unavailable entities, assert the public unavailable state
+  and inspect the actual registered platform entity's availability and
+  internal `extra_state_attributes` separately. For a missing RMS sample
+  with a confirmed rating, verify current and load are `None` while the
+  applicable limit is retained. Do not require unavailable HA states to
+  expose those attributes, or treat a missing state as an unavailable one.
+- Distinguish decoded-object tests, parser-profile tests, dispatcher/latch
+  tests and actual HA reader/registry lifecycle tests. A manually populated
+  object or an expected state passed into an entity presentation method is
+  not proof that the released parser supplies the register or that the
+  dispatcher calculates the state. Include unsupported profiles and missing
+  registers without manufacturing capabilities.
+- For pre-warnings, test each phase's independent latch, exact inclusive
+  activation, strict reset below the reset boundary, zero hysteresis,
+  missing-current recovery, and known active versus unknown aggregate
+  states. Establish an active latch before changing configuration or
+  disconnecting, then supply a valid sample in the previous hysteresis
+  band after reload/reconnect to prove fresh evaluation. Test actual
+  Options Flow validation and persistence, not just direct helper calls.
+- Compare unrounded relative load across unequal ratings; use exact ties
+  with reversed input ordering and nearly equal values to prove deterministic
+  L1–L3 ranking. Verify import/export changes with unchanged measured RMS
+  magnitudes, without relying on calculated current or direction cancellation.
+  Check missing/invalid samples and unsupported native current independently
+  from valid zero.
+- For registry tests, resolve actual entities using stable unique IDs and
+  assert identity, device, category, enabled defaults and metadata. Preserve
+  explicit user disabling, custom names and display preferences across
+  reload. Ensure disabled source entities still provide valid internal
+  calculations through the accepted telegram. Distinguish reload tests from
+  a persisted restart in a fresh Home Assistant instance.
+- When a regression test fails, preserve the complete existing behavioral
+  assertion set. Move assertions to the appropriate public or internal
+  boundary rather than deleting them. Document which later scenarios were
+  blocked and rerun after the fix.
+
 ## Required checks
 
 Run a targeted test module first, then the existing full CI commands from
