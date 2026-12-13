@@ -27,6 +27,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Límite efectivo de supervisión L1",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusible principal"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisión electrónica"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Límite efectivo de supervisión L2",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusible principal"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisión electrónica"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Límite efectivo de supervisión L3",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)",
+              "meter_supervision": "Supervisión do contador",
+              "both": "Ambas fontes"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusible principal"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurado polo usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado polo usuario)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisión electrónica"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Fases de conexión configuradas",
         "state_attributes": {

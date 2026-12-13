@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Etkin izleme sınırı L1",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "physical_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Etkin izleme sınırı L2",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "physical_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Etkin izleme sınırı L3",
+        "state_attributes": {
+          "source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "physical_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Yapılandırılmış bağlantı fazları",
         "state_attributes": {

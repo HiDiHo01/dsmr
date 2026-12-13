@@ -60,6 +60,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effectieve bewakingslimiet fase L1",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "physical_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effectieve bewakingslimiet fase L2",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "physical_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effectieve bewakingslimiet fase L3",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "physical_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Geconfigureerde aansluitfasen",
         "state_attributes": {

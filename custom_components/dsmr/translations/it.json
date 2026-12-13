@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Limite effettivo di monitoraggio L1",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Limite effettivo di monitoraggio L2",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Limite effettivo di monitoraggio L3",
+        "state_attributes": {
+          "source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "physical_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Fasi di allacciamento configurate",
         "state_attributes": {

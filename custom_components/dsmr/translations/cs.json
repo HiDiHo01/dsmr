@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Efektivní limit sledování L1",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Omezující zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Jmenovitý proud hlavní pojistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohledu"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Efektivní limit sledování L2",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Omezující zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Jmenovitý proud hlavní pojistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohledu"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Efektivní limit sledování L3",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Omezující zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)",
+              "meter_supervision": "Dohled elektroměru",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Jmenovitý proud hlavní pojistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohledu"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Nakonfigurované fáze přípojky",
         "state_attributes": {

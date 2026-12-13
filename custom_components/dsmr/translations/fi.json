@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Tehollinen valvontaraja L1",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "limiting_source": {
+            "name": "Rajoittava lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "physical_rating": {
+            "name": "Pääsulakkeen nimellisvirta"
+          },
+          "physical_source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Sähköinen valvontakynnys"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Tehollinen valvontaraja L2",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "limiting_source": {
+            "name": "Rajoittava lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "physical_rating": {
+            "name": "Pääsulakkeen nimellisvirta"
+          },
+          "physical_source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Sähköinen valvontakynnys"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Tehollinen valvontaraja L3",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "limiting_source": {
+            "name": "Rajoittava lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)",
+              "meter_supervision": "Mittarin valvonta",
+              "both": "Molemmat lähteet"
+            }
+          },
+          "physical_rating": {
+            "name": "Pääsulakkeen nimellisvirta"
+          },
+          "physical_source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Sähköinen valvontakynnys"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Määritetyt liittymän vaiheet",
         "state_attributes": {

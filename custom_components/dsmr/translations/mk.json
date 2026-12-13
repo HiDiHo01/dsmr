@@ -27,6 +27,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Ефективна граница за надзор L1",
+        "state_attributes": {
+          "source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "physical_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Ефективна граница за надзор L2",
+        "state_attributes": {
+          "source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "physical_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Ефективна граница за надзор L3",
+        "state_attributes": {
+          "source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "physical_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Конфигурирани фази на приклучокот",
         "state_attributes": {

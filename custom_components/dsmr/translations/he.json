@@ -63,6 +63,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "מגבלת ניטור אפקטיבית L1",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "limiting_source": {
+            "name": "מקור מגביל",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "physical_rating": {
+            "name": "זרם נקוב של נתיך ראשי"
+          },
+          "physical_source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "סף ניטור אלקטרוני"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "מגבלת ניטור אפקטיבית L2",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "limiting_source": {
+            "name": "מקור מגביל",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "physical_rating": {
+            "name": "זרם נקוב של נתיך ראשי"
+          },
+          "physical_source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "סף ניטור אלקטרוני"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "מגבלת ניטור אפקטיבית L3",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "limiting_source": {
+            "name": "מקור מגביל",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)",
+              "meter_supervision": "ניטור המונה",
+              "both": "שני המקורות"
+            }
+          },
+          "physical_rating": {
+            "name": "זרם נקוב של נתיך ראשי"
+          },
+          "physical_source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "סף ניטור אלקטרוני"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "מופעי חיבור מוגדרים",
         "state_attributes": {

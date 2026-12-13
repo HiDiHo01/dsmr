@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Эффективный предел контроля L1",
+        "state_attributes": {
+          "source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "physical_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Эффективный предел контроля L2",
+        "state_attributes": {
+          "source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "physical_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Эффективный предел контроля L3",
+        "state_attributes": {
+          "source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "physical_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Настроенные фазы подключения",
         "state_attributes": {

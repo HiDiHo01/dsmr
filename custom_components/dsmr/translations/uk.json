@@ -64,6 +64,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Ефективна межа моніторингу L1",
+        "state_attributes": {
+          "source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "limiting_source": {
+            "name": "Обмежувальне джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "physical_rating": {
+            "name": "Номінальний струм головного запобіжника"
+          },
+          "physical_source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Поріг електронного контролю"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Ефективна межа моніторингу L2",
+        "state_attributes": {
+          "source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "limiting_source": {
+            "name": "Обмежувальне джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "physical_rating": {
+            "name": "Номінальний струм головного запобіжника"
+          },
+          "physical_source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Поріг електронного контролю"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Ефективна межа моніторингу L3",
+        "state_attributes": {
+          "source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "limiting_source": {
+            "name": "Обмежувальне джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)",
+              "meter_supervision": "Контроль лічильником",
+              "both": "Обидва джерела"
+            }
+          },
+          "physical_rating": {
+            "name": "Номінальний струм головного запобіжника"
+          },
+          "physical_source": {
+            "name": "Джерело",
+            "state": {
+              "user_configured": "Налаштовано користувачем",
+              "mijn_liander_confirmed": "Mijn Liander (підтверджено користувачем)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Поріг електронного контролю"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Налаштовані фази підключення",
         "state_attributes": {

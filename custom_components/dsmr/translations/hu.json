@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Tényleges felügyeleti határérték L1",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "physical_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Tényleges felügyeleti határérték L2",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "physical_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Tényleges felügyeleti határérték L3",
+        "state_attributes": {
+          "source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "physical_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Beállított csatlakozási fázisok",
         "state_attributes": {

@@ -50,6 +50,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effektiv overvågningsgrænse L1",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrænsende kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "physical_rating": {
+            "name": "Hovedsikringens mærkestrøm"
+          },
+          "physical_source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronisk overvågningstærskel"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effektiv overvågningsgrænse L2",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrænsende kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "physical_rating": {
+            "name": "Hovedsikringens mærkestrøm"
+          },
+          "physical_source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronisk overvågningstærskel"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effektiv overvågningsgrænse L3",
+        "state_attributes": {
+          "source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrænsende kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)",
+              "meter_supervision": "Målerovervågning",
+              "both": "Begge kilder"
+            }
+          },
+          "physical_rating": {
+            "name": "Hovedsikringens mærkestrøm"
+          },
+          "physical_source": {
+            "name": "Kilde",
+            "state": {
+              "user_configured": "Konfigureret af bruger",
+              "mijn_liander_confirmed": "Mijn Liander (bekræftet af bruger)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronisk overvågningstærskel"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfigurerede tilslutningsfaser",
         "state_attributes": {

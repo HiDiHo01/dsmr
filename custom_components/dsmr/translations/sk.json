@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Efektívny limit monitorovania L1",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Efektívny limit monitorovania L2",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Efektívny limit monitorovania L3",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "physical_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Nakonfigurované fázy prípojky",
         "state_attributes": {

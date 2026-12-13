@@ -86,6 +86,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effektiv Iwwerwaachungsgrenz L1",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzend Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstroum vun der Haaptsécherung"
+          },
+          "physical_source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronesch Iwwerwaachungsschwell"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effektiv Iwwerwaachungsgrenz L2",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzend Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstroum vun der Haaptsécherung"
+          },
+          "physical_source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronesch Iwwerwaachungsschwell"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effektiv Iwwerwaachungsgrenz L3",
+        "state_attributes": {
+          "source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzend Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)",
+              "meter_supervision": "Compteursiwwerwaachung",
+              "both": "Béid Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstroum vun der Haaptsécherung"
+          },
+          "physical_source": {
+            "name": "Quell",
+            "state": {
+              "user_configured": "Vum Benotzer konfiguréiert",
+              "mijn_liander_confirmed": "Mijn Liander (vum Benotzer bestätegt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronesch Iwwerwaachungsschwell"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfiguréiert Uschlossphasen",
         "state_attributes": {

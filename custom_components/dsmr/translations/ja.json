@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "有効な監視上限 L1",
+        "state_attributes": {
+          "source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "limiting_source": {
+            "name": "制限元",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "physical_rating": {
+            "name": "主ヒューズの定格電流"
+          },
+          "physical_source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "電子監視しきい値"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "有効な監視上限 L2",
+        "state_attributes": {
+          "source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "limiting_source": {
+            "name": "制限元",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "physical_rating": {
+            "name": "主ヒューズの定格電流"
+          },
+          "physical_source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "電子監視しきい値"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "有効な監視上限 L3",
+        "state_attributes": {
+          "source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "limiting_source": {
+            "name": "制限元",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）",
+              "meter_supervision": "メーター監視",
+              "both": "両方の情報源"
+            }
+          },
+          "physical_rating": {
+            "name": "主ヒューズの定格電流"
+          },
+          "physical_source": {
+            "name": "情報源",
+            "state": {
+              "user_configured": "ユーザー設定",
+              "mijn_liander_confirmed": "Mijn Liander（ユーザー確認済み）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "電子監視しきい値"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "設定済みの接続相",
         "state_attributes": {

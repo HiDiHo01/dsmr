@@ -27,6 +27,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Teorainn éifeachtach monatóireachta L1",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "limiting_source": {
+            "name": "Foinse theorannaithe",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "physical_rating": {
+            "name": "Rátáil an phríomhfhiúis"
+          },
+          "physical_source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Tairseach maoirseachta leictreonaí"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Teorainn éifeachtach monatóireachta L2",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "limiting_source": {
+            "name": "Foinse theorannaithe",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "physical_rating": {
+            "name": "Rátáil an phríomhfhiúis"
+          },
+          "physical_source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Tairseach maoirseachta leictreonaí"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Teorainn éifeachtach monatóireachta L3",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "limiting_source": {
+            "name": "Foinse theorannaithe",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)",
+              "meter_supervision": "Maoirseacht an mhéadair",
+              "both": "An dá fhoinse"
+            }
+          },
+          "physical_rating": {
+            "name": "Rátáil an phríomhfhiúis"
+          },
+          "physical_source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Tairseach maoirseachta leictreonaí"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Céimeanna naisc cumraithe",
         "state_attributes": {

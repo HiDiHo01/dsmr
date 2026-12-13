@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Limite efetivo de monitorização L1",
+        "state_attributes": {
+          "source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "limiting_source": {
+            "name": "Origem limitante",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusível principal"
+          },
+          "physical_source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisão eletrónica"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Limite efetivo de monitorização L2",
+        "state_attributes": {
+          "source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "limiting_source": {
+            "name": "Origem limitante",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusível principal"
+          },
+          "physical_source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisão eletrónica"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Limite efetivo de monitorização L3",
+        "state_attributes": {
+          "source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "limiting_source": {
+            "name": "Origem limitante",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)",
+              "meter_supervision": "Supervisão do contador",
+              "both": "Ambas as origens"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominal do fusível principal"
+          },
+          "physical_source": {
+            "name": "Origem",
+            "state": {
+              "user_configured": "Configurado pelo utilizador",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado pelo utilizador)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Limiar de supervisão eletrónica"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Fases da ligação configuradas",
         "state_attributes": {

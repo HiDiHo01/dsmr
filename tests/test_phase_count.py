@@ -1404,3 +1404,80 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                     assert await hass.config_entries.async_unload(second.entry_id)
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("version", ["5B", "5EONHU"])
+def test_effective_limit_lifecycle(tmp_path: Path, version: str) -> None:
+    """Publish source transitions through real telegrams and option reloads."""
+
+    async def scenario() -> None:
+        """Check static fallback, missing register, disconnect and registry identity."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 35.0, "L3": 25.125},
+                "source": "mijn_liander_confirmed",
+            }
+        }
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            key = "effective_current_limit_l1"
+            entity_id = _entity_id(hass, key)
+            assert entity_id is not None
+            registry = er.async_get(hass)
+            original = registry.async_get(entity_id)
+            assert original is not None
+            assert _entity_id(hass, "effective_current_limit_l2") is None
+            assert float(hass.states.get(entity_id).state) == 35
+            registry.async_update_entity(entity_id, name="Custom monitoring limit")
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)",
+                "1-0:51.4.0(035*A)", "1-0:71.4.0(040*A)",
+            )
+            state = hass.states.get(entity_id)
+            assert state is not None and float(state.state) == 25
+            assert state.attributes["source"] == "both"
+            assert state.attributes["limiting_source"] == "meter_supervision"
+            assert state.attributes["physical_rating"] == 35
+            assert state.attributes["electronic_threshold"] == 25
+            assert _entity_id(hass, "effective_current_limit_l2") is None
+            await _send_lines(hass, reader, "1-0:31.7.0(001*A)")
+            state = hass.states.get(entity_id)
+            assert state is not None and float(state.state) == 35
+            assert state.attributes["electronic_threshold"] is None
+            assert state.attributes["source"] == "mijn_liander_confirmed"
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)"
+            )
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert float(hass.states.get(entity_id).state) == 35
+            assert hass.states.get(entity_id).attributes["electronic_threshold"] is None
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(035*A)"
+            )
+            assert hass.states.get(entity_id).attributes["limiting_source"] == "both"
+            hass.config_entries.async_update_entry(
+                entry, options={CONF_TIME_BETWEEN_UPDATE: 0}
+            )
+            await hass.async_block_till_done()
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            assert "source" not in hass.states.get(entity_id).attributes
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)"
+            )
+            assert float(hass.states.get(entity_id).state) == 25
+            assert hass.states.get(entity_id).attributes["source"] == "meter_supervision"
+            current = registry.async_get(entity_id)
+            assert current is not None
+            assert current.id == original.id and current.device_id == original.device_id
+            assert current.name == "Custom monitoring limit"
+            reader.connection_lost(None)
+            await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+
+    asyncio.run(scenario())
