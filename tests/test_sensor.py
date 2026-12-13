@@ -987,3 +987,90 @@ def test_directional_power_parser_profiles(
                 entity = _phase_power_entity(phase, direction, telegram, version)
                 assert entity.available
                 assert entity.native_value == 0
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize(
+    ("value", "unit", "precision"),
+    [
+        (0, "V", 0), (0.0, "V", 0), (Decimal("-0.000"), "V", 0),
+        (Decimal("230.0"), "V", 1), (Decimal("230.5"), "V", 1),
+        (Decimal("0.00001"), "V", 1), (Decimal("1e-1000"), "V", 1),
+        (-1, "V", 1), (False, "V", 1), ("0", "V", 1),
+        (None, "V", 1), ("invalid", "V", 1), (Decimal("NaN"), "V", 1),
+        (Decimal("sNaN"), "V", 1), (float("inf"), "V", 1),
+        (0, "A", 1), (0, None, 1),
+    ],
+)
+def test_phase_voltage_precision_exact_sample(
+    phase: int, value: object, unit: str | None, precision: int
+) -> None:
+    """Classify raw numeric zero without changing inherited native semantics."""
+    key = f"instantaneous_voltage_l{phase}"
+    description = next(item for item in sensor_module.SENSORS if item.key == key)
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    telegram = SimpleNamespace(**{
+        key.upper(): SimpleNamespace(value=value, unit=unit)
+    })
+    entity = sensor_module.DSMRPhaseVoltageSensor(
+        description, entry, telegram, SensorDeviceClass.VOLTAGE, "V"
+    )
+    legacy = DSMREntity(description, entry, telegram, SensorDeviceClass.VOLTAGE, "V")
+    assert description.suggested_display_precision == 1
+    assert entity.suggested_display_precision == precision
+    assert entity.available == legacy.available
+    assert entity.unique_id == legacy.unique_id
+    assert entity.state_class == legacy.state_class
+    assert entity.entity_category == legacy.entity_category
+    assert entity.native_unit_of_measurement == legacy.native_unit_of_measurement
+    if isinstance(value, (int, float, Decimal)) and (
+        not isinstance(value, Decimal) or value.is_finite()
+    ) and value != float("inf"):
+        assert entity.native_value == legacy.native_value
+    entity.update_data(SimpleNamespace())
+    assert entity.native_value is None
+    assert entity.suggested_display_precision == 1
+    entity.update_data(None)
+    assert not entity.available
+    assert entity.suggested_display_precision == 1
+    entity.update_data(telegram)
+    assert entity.suggested_display_precision == precision
+
+
+@pytest.mark.parametrize(
+    ("version", "supported"),
+    [
+        ("2.2", False), ("4", False), ("5", True), ("5B", True),
+        ("5L", True), ("5S", True), ("Q3D", False), ("5EONHU", True),
+    ],
+)
+@pytest.mark.parametrize("phase", [1, 2, 3])
+def test_phase_voltage_precision_parser_profiles(
+    version: str, supported: bool, phase: int
+) -> None:
+    """Only existing phase-voltage capability participates in dynamic precision."""
+    spec = PARSER_VERSIONS[version][0]
+    key = f"instantaneous_voltage_l{phase}"
+    description = next(item for item in sensor_module.SENSORS if item.key == key)
+    names = {item["value_name"] for item in spec["objects"]}
+    assert (key.upper() in names) is supported
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": version},
+        entry_id="test-entry",
+    )
+    for sample, precision in (("000.0", 0), ("230.0", 1), ("231.2", 1)):
+        lines = [f"1-0:{20 * phase + 12}.7.0({sample}*V)"] if supported else []
+        body = "\r\n".join(["/TEST", "", *lines, "!"])
+        parser = TelegramParser(spec)
+        checksum = f"{parser.crc16(body):04X}" if spec["checksum_support"] else ""
+        telegram = parser.parse(f"{body}{checksum}\r\n")
+        assert sensor_module.is_supported_description(telegram, description, version) is supported
+        if supported:
+            entity = sensor_module.DSMRPhaseVoltageSensor(
+                description, entry, telegram, SensorDeviceClass.VOLTAGE, "V"
+            )
+            assert entity.native_value == float(sample)
+            assert entity.suggested_display_precision == precision

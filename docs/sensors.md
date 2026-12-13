@@ -197,7 +197,23 @@ the meter and telegram, they can include:
 
 Display precision is presentation metadata. It must not be used to round or
 otherwise modify the raw measurement. In particular, preserve fractional
-power-factor readings and use the precision declared by each sensor description.
+power-factor readings and use the precision declared by each sensor description,
+except for the targeted dynamic voltage default below.
+
+### Phase voltage display precision
+
+The three existing phase voltage diagnostics suggest zero decimals for an
+explicit decoded numeric zero in V, and one decimal otherwise (including
+a whole nonzero voltage). Each phase is independent: 230.5 → 0 → 231.2 V
+changes the default suggestion 1 → 0 → 1 without a reload. Near-zero
+nonzero readings retain one decimal even if existing native rounding or
+display formatting produces zero. Missing/invalid samples and disconnect
+fall back to one decimal, not an invented zero. Native measurement and
+availability contracts, default disabling, units and IDs are unchanged.
+Home Assistant computes the actual unit-adjusted suggestion using its
+registry hooks; explicit user display precision and units take precedence.
+The feature applies only where the existing parser exposes voltage
+(5, 5B, 5L, 5S, 5EONHU), not 2.2, 4 or Q3D.
 
 The timestamp and text-message entities have different semantics from numeric
 diagnostics and must not be treated as ordinary integer-valued diagnostic

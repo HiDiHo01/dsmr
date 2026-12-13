@@ -249,6 +249,15 @@ updates once marker and live classification agree. See the
 [development review procedure](docs/development.md#capability-dependent-sensor-metadata-review).
 Never change P/U estimates or legacy phase sensor presentation.
 
+For the [three phase voltage diagnostics](docs/sensors.md#phase-voltage-display-precision),
+reuse the domain-scoped precision marker helper from the native-total
+resolution implementation. Unlike retained capability evidence, voltage
+precision reflects the current raw sample. Reconcile existing records to
+one at setup and on missing/disconnected data; synchronize each accepted
+snapshot before discovery, after updating live entities. New registrations
+initialize their own marker. Core handles adjusted suggestions; no changes
+to native arithmetic or user-selected options.
+
 ## Electricity import, export, and Energy Dashboard
 
 Import and export are separate cumulative quantities. They must remain separate

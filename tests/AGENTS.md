@@ -144,6 +144,19 @@ Scope: tests and fixtures beneath this directory. Read
   from untested converted-unit behavior, and reload from a true persisted
   process restart. See the [maintainer procedure](../.github/skills/dsmr-maintainer/SKILL.md#validate-native-total-resolution-issue-40).
 
+## Phase voltage precision regressions
+
+- Verify all three phases, exact signed zero, nonzero integral/decimal,
+  tiny Decimal values including float underflow, missing/invalid registers
+  and wrong units; compare inherited native semantics. Cover the eight
+  released maps and do not manufacture unsupported voltage objects.
+- Use real HA registry and reader tests for independent mixed transitions,
+  initial zero, repeated same precision (registry records unchanged),
+  user override and unrelated options, reconnect and reload. Check stored
+  suggestions, marker, native state and stable IDs. Do not equate stored
+  suggestion with actual browser rendering; check non-default units if
+  conversion logic changes.
+
 ## Synthetic provider tests
 
 - To test provider discovery end to end, use the real HA loader, config

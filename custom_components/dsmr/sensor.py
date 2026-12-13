@@ -120,6 +120,8 @@ ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
 ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
 
 CURRENT_PHASES = (1, 2, 3)
+_PHASE_VOLTAGE_KEYS = frozenset(f"instantaneous_voltage_l{phase}" for phase in CURRENT_PHASES)
+_PHASE_VOLTAGE_PRECISION_OPTION = "phase_voltage_precision"
 _PHASE_POWER_KEYS = frozenset(
     f"instantaneous_active_power_l{phase}_{direction}"
     for phase in CURRENT_PHASES
@@ -1272,19 +1274,52 @@ def _native_total_registry_entries(
 
 
 @callback
+def _sync_precision_marker(
+    registry: er.EntityRegistry, item: er.RegistryEntry, key: str, value: str | int
+) -> None:
+    """Notify Core of changed precision evidence without modifying user options."""
+    options = dict(item.options.get(DOMAIN, {}))
+    if options.get(key) == value:
+        return
+    options[key] = value
+    # Core recalculates its unit-adjusted suggestion on registry updates.
+    registry.async_update_entity_options(item.entity_id, DOMAIN, options)
+
+
+@callback
 def _sync_native_current_resolution(
     registry: er.EntityRegistry, entry: ConfigEntry, resolution: _NativeCurrentResolution
 ) -> None:
     """Persist classification and let Core refresh its suggested precision."""
     for item in _native_total_registry_entries(registry, entry):
-        options = dict(item.options.get(DOMAIN, {}))
-        if options.get(_NATIVE_RESOLUTION_OPTION) == resolution.state:
+        _sync_precision_marker(registry, item, _NATIVE_RESOLUTION_OPTION, resolution.state)
+
+
+def _phase_voltage_precision(telegram: Telegram | None, key: str) -> int:
+    """Suggest zero decimals only for exact decoded voltage zero in V."""
+    return (
+        0
+        if telegram is not None and _is_exact_zero_register(telegram, key.upper(), ("V",))
+        else 1
+    )
+
+
+@callback
+def _sync_phase_voltage_precision(
+    registry: er.EntityRegistry, entry: ConfigEntry, telegram: Telegram | None
+) -> None:
+    """Reconcile existing phase voltage records without creating new entities."""
+    prefix = electricity_meter_id(entry)
+    for key in _PHASE_VOLTAGE_KEYS:
+        entity_id = registry.async_get_entity_id(SENSOR_DOMAIN, DOMAIN, f"{prefix}_{key}")
+        if entity_id is None:
             continue
-        options[_NATIVE_RESOLUTION_OPTION] = resolution.state
-        # A domain-scoped registry update invokes Core's sensor registry hook,
-        # including unit-adjusted suggestion calculation, without writing the
-        # user's sensor.display_precision or other sensor options.
-        registry.async_update_entity_options(item.entity_id, DOMAIN, options)
+        item = registry.async_get(entity_id)
+        if item is not None and item.config_entry_id == entry.entry_id:
+            _sync_precision_marker(
+                registry, item, _PHASE_VOLTAGE_PRECISION_OPTION,
+                _phase_voltage_precision(telegram, key),
+            )
 
 
 @dataclass
@@ -1561,6 +1596,7 @@ async def async_setup_entry(
     # Positive capability must be established again for this setup. Reconcile
     # the saved marker so a later unknown-to-whole transition notifies Core.
     _sync_native_current_resolution(registry, entry, current_topology.native_resolution)
+    _sync_phase_voltage_precision(registry, entry, None)
     add_entities_handler: Callable[[], None] | None
 
     count_keys: set[str] = set()
@@ -1612,7 +1648,11 @@ async def async_setup_entry(
 
         entities.extend(
             [
-                DSMREntity(
+                (
+                    DSMRPhaseVoltageSensor
+                    if description.key in _PHASE_VOLTAGE_KEYS
+                    else DSMREntity
+                )(
                     description,
                     entry,
                     telegram,
@@ -1660,6 +1700,8 @@ async def async_setup_entry(
             entity.update_data(telegram)
         if resolution.state != previous_resolution:
             _sync_native_current_resolution(registry, entry, resolution)
+        # Reconcile before discovery as well as after updating existing entities.
+        _sync_phase_voltage_precision(registry, entry, telegram)
 
         if telegram is not None:
             for i in CURRENT_PHASES:
@@ -2357,6 +2399,23 @@ class DSMREntity(SensorEntity):
             return "low"
 
         return None
+
+
+class DSMRPhaseVoltageSensor(DSMREntity):
+    """Adapt only the default display precision of an existing phase voltage."""
+
+    @property
+    def suggested_display_precision(self) -> int:
+        """Use the original register rather than the rounded native value."""
+        return _phase_voltage_precision(self.telegram, self.entity_description.key)
+
+    def get_initial_entity_options(self) -> er.EntityOptionsType | None:
+        """Initialize the integration-owned marker for a newly registered voltage."""
+        options = super().get_initial_entity_options()
+        return {
+            **(options or {}),
+            DOMAIN: {_PHASE_VOLTAGE_PRECISION_OPTION: self.suggested_display_precision},
+        }
 
 
 LIMIT_KEYS = {"belgium_max_current_per_phase", *(f"fuse_threshold_l{i}" for i in CURRENT_PHASES)}
