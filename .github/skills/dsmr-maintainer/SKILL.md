@@ -461,6 +461,27 @@ at task completion within the standing authorization in AI_POLICY.md.
    Respect read-only/comment-only requests and explicit user restrictions.
    No implicit merge, reopen, unrelated closure or not-planned authorization.
 
+### Maintain the permanent issue overview
+
+Follow the [mandatory permanent overview rule](../../../AGENTS.md#mandatory-permanent-issue-overview)
+and AI_POLICY.md. Canonical tracker: [issue #72](https://github.com/HiDiHo01/dsmr/issues/72);
+stable marker: `<!-- dsmr-issue-overview:v1 -->`.
+
+1. Fetch the canonical tracker and enumerate every issue page, open and
+   closed; exclude pull requests and #72 from work totals. Verify counts,
+   state, titles and unique issue links. Do not create another overview.
+2. Summarize open issue blockers and next steps from current records and
+   relevant verified source/PR/CI evidence. Keep closed-state history
+   separate from accepted completion. Label unverified or stale evidence.
+3. Refresh the tracker body after authorized issue changes and relevant
+   PR/validation maintenance; preserve maintainer notes and avoid no-op
+   updates. If it is closed, restore only the designated tracker to open
+   under the standing authorization. Report access errors; never replace it
+   silently. Do not mutate unrelated issues simply to refresh this index.
+4. Verify the tracker remains open, link it in the completion report, and
+   keep its maintenance separate from feature completion and background
+   scheduling. Respect read-only/comment-only restrictions.
+
 ### Capture reusable knowledge and synchronize documentation
 
 Follow the [mandatory knowledge-capture rule](../../../AGENTS.md#mandatory-knowledge-capture-and-documentation-maintenance)
@@ -535,6 +556,8 @@ Report:
    documentation, or the documented reason no change was warranted.
 7. Issue disposition: related issues updated, verified completed issues
    closed, and remaining open issues with reasons; state when none apply.
+8. Permanent overview #72: updated, already current or deferred/blocked,
+   with verified state and counts when accessible.
 
 Never claim a push, commit, test, review response, or CI result succeeded
 without confirmation from the corresponding tool or command.

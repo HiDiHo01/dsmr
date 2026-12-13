@@ -323,6 +323,35 @@ than silently weakening a requirement.
   Report updated, closed and still-open related issues with reasons.
   If no issue is relevant, state that rather than creating duplicate work.
 
+## Mandatory permanent issue overview
+
+- Keep exactly one canonical repository-wide overview issue open:
+  [DSMR issue overview #72](https://github.com/HiDiHo01/dsmr/issues/72).
+  Identify it by its number and the `<!-- dsmr-issue-overview:v1 -->`
+  marker. It is an index, not feature work; exclude it from backlog counts,
+  ordinary completion criteria and automatic closing keywords. Never close
+  it because all work issues are completed.
+- Refresh the existing overview body in place after authorized issue
+  creation, updates, closure, relevant verified PR merge/validation or
+  repository-wide reconciliation. Enumerate all issues (open and closed,
+  following pagination); exclude pull requests and the overview itself.
+  Include exact counts, linked issue numbers/titles, actual states, concise
+  current blockers/next actions for open work, and verified CI/deprecation
+  context when relevant. Closed state is not independent proof of complete
+  acceptance. Preserve maintainer notes and historical source links.
+- Read individual records and relevant immutable evidence for status
+  summaries. Do not infer completion from an unmerged PR, green CI alone
+  or a closed issue's state. Distinguish stale evidence from current
+  verification; mark unknown or inaccessible data explicitly. Use individual
+  issues as the source of truth for scope and acceptance.
+- Reuse the canonical tracker rather than creating duplicate overview
+  issues. If accidentally closed, reopen only that exact tracker under
+  AI_POLICY.md; if inaccessible or missing, report the blocker and obtain
+  authorization before designating a replacement. Preserve all unrelated
+  issue states. Avoid no-op writes, repeated status comments and review
+  loops; this is a task-completion requirement, not a scheduled background
+  service. Report the overview link and refresh disposition.
+
 ## Mandatory knowledge capture and documentation maintenance
 
 - Before completing any implementation, bug fix, refactor, dependency update,

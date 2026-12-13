@@ -313,6 +313,9 @@ Do not post raw telegrams publicly. Telegrams can contain meter identifiers and 
 
 ## Reporting issues
 
+See the [permanent repository issue overview (#72)](https://github.com/HiDiHo01/dsmr/issues/72)
+for the open backlog and closed issue index before reporting new issues.
+
 Before opening an issue:
 
 1. Check the [existing issues](https://github.com/HiDiHo01/dsmr/issues).

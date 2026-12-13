@@ -132,8 +132,12 @@ has passed.
     Close completed issues when the accepted requirements are fully verified
     and the standing authorization in AI_POLICY.md applies. Leave incomplete
     issues open with their precise remaining acceptance criteria.
-11. Report knowledge capture, exact-head validation, issue disposition and
-    outstanding gaps.
+11. Refresh the permanent [issue overview #72](https://github.com/HiDiHo01/dsmr/issues/72)
+    in place according to the [overview rule](../AGENTS.md#mandatory-permanent-issue-overview).
+    Keep it open and exclude it from work counts. Respect the read-only
+    and comment-only boundaries; report stale or inaccessible evidence.
+12. Report knowledge capture, exact-head validation, issue disposition,
+    overview refresh and outstanding gaps.
 
 ## Home Assistant lifecycle
 
