@@ -231,6 +231,33 @@ than silently weakening a requirement.
 - Do not merge, close, force-push, or perform destructive repository operations unless explicitly
   requested. If a force update is explicitly authorized, prefer lease-protected updates.
 
+## Evidence-driven reviews and issue maintenance
+
+- Associate each validation result with its exact commit SHA, workflow run,
+  job, and resolved dependency versions. Re-read the current head and check
+  review threads and CI before reporting or updating a PR. Never use a green
+  baseline, earlier head, bot summary or mergeability flag as evidence that
+  the current head passed. Inspect failed test output and warning summaries.
+- Distinguish an incorrect test expectation from a production regression.
+  Verify the failing assertion against the intended contract, actual
+  implementation and supported Home Assistant API. Repair the assertion at
+  the correct observation boundary; do not weaken valid existing behavior
+  assertions, change production behavior solely to make a test green, or
+  mask the failure. Rerun the affected tests and full suite because an early
+  failure may have prevented later lifecycle assertions from executing.
+- When maintaining issues, reconcile their current scope with the actual
+  implementation, merged and open PRs, and immutable CI evidence. Clearly
+  distinguish implementation, automated acceptance, merge, hardware,
+  persisted restart, provider and localization verification. Mark superseded
+  requirements as historical; preserve original decisions and outstanding
+  acceptance criteria. Do not equate implementation with full acceptance or
+  close an issue without the explicit authorization required by AI_POLICY.md.
+- Record confirmed fixes, remaining findings and deprecation status in the
+  relevant issue/PR. Do not repeat already merged functionality in another
+  PR; identify the smallest remaining verified gap. Store reusable technical
+  lessons in the applicable directory guidance and the maintainer skill,
+  not in a second competing policy.
+
 ## Mandatory CodeRabbit review
 
 - After opening or modifying any pull request, including documentation-only changes and
