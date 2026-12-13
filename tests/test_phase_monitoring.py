@@ -3,7 +3,9 @@
 from types import SimpleNamespace
 
 import pytest
+from dsmr import DsmrState
 from dsmr.phase_monitoring import complete_topology, phase_samples
+from dsmr.physical_connection import configured_connection
 from dsmr.pre_warning import headroom, phase_load
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.parsers import TelegramParser
@@ -44,10 +46,14 @@ def test_configured_profile(
     telegram = TelegramParser(spec).parse(f"{body}{checksum}\r\n")
     entry = SimpleNamespace(
         data={"dsmr_version": version},
-        options={"physical_connection": {
-            "ratings": {"L1": 30, "L3": 35}, "source": "user_configured"
-        }},
-        runtime_data=SimpleNamespace(observed_phases={2}),
+        runtime_data=DsmrState(
+            observed_phases={2},
+            physical_connection=configured_connection({
+                "physical_connection": {
+                    "ratings": {"L1": 30, "L3": 35}, "source": "user_configured"
+                }
+            }),
+        ),
     )
     samples = phase_samples(entry, telegram)
     assert not complete_topology(entry)  # positive evidence on excluded L2
@@ -73,10 +79,14 @@ def test_invalid_measured_current(invalid: object) -> None:
     )
     entry = SimpleNamespace(
         data={"dsmr_version": "5"},
-        options={"physical_connection": {
-            "ratings": {"L1": 25}, "source": "mijn_liander_confirmed"
-        }},
-        runtime_data=SimpleNamespace(observed_phases=set()),
+        runtime_data=DsmrState(
+            observed_phases=set(),
+            physical_connection=configured_connection({
+                "physical_connection": {
+                    "ratings": {"L1": 25}, "source": "mijn_liander_confirmed"
+                }
+            }),
+        ),
     )
     sample = phase_samples(entry, telegram)[1]
     assert sample.current is None and sample.limit == 25
@@ -87,17 +97,21 @@ def test_invalid_measured_current(invalid: object) -> None:
 def test_confirmed_topology_and_contradiction() -> None:
     """Completeness requires confirmed labels without contradictory evidence."""
     entry = SimpleNamespace(
-        options={"physical_connection": {
-            "ratings": {"L2": 35}, "source": "user_configured"
-        }},
-        runtime_data=SimpleNamespace(observed_phases=set()),
+        runtime_data=DsmrState(
+            observed_phases=set(),
+            physical_connection=configured_connection({
+                "physical_connection": {
+                    "ratings": {"L2": 35}, "source": "user_configured"
+                }
+            }),
+        ),
     )
     assert complete_topology(entry)
     entry.runtime_data.observed_phases.add(2)
     assert complete_topology(entry)
     entry.runtime_data.observed_phases.add(1)
     assert not complete_topology(entry)
-    entry.options = {}
+    entry.runtime_data.physical_connection = None
     assert not complete_topology(entry)
     entry.runtime_data.observed_phases.add(3)
     assert complete_topology(entry)

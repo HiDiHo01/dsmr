@@ -14,6 +14,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
 
 from .const import CONF_DSMR_VERSION, DEVICE_NAME_GAS, PLATFORMS
+from .physical_connection import PhysicalConnection, configured_connection
 
 
 @dataclass
@@ -21,6 +22,8 @@ class DsmrState:
     """State of integration."""
 
     observed_phases: set[int] = field(default_factory=set)
+    monitoring_channels: set[int] = field(default_factory=set)
+    physical_connection: PhysicalConnection | None = None
     task: Task | None = None
     telegram: Telegram | None = None
 
@@ -40,7 +43,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: DsmrConfigEntry) -> bool
 
     await er.async_migrate_entries(hass, entry.entry_id, _async_migrate_entity_entry)
 
-    entry.runtime_data = DsmrState()
+    entry.runtime_data = DsmrState(
+        physical_connection=configured_connection(entry.options)
+    )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(async_update_options))
 

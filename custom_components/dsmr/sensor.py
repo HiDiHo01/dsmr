@@ -1405,6 +1405,8 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the DSMR sensor."""
+    from .phase_monitoring import update_monitoring_evidence
+
     setup_physical_connection_sensors(hass, entry, async_add_entities)
     dsmr_version = entry.data[CONF_DSMR_VERSION]
     entities: list[DSMREntity | DSMRVersionSensor] = []
@@ -1512,6 +1514,7 @@ async def async_setup_entry(
                 current = measured_current(telegram, dsmr_version, i)
                 if current is not None and current > 0:
                     entry.runtime_data.observed_phases.add(i)
+        update_monitoring_evidence(entry, telegram)
         entry.runtime_data.telegram = telegram
         async_dispatcher_send(hass, EVENT_TELEGRAM.format(entry.entry_id), telegram)
 

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
+from dsmr import DsmrState
 from dsmr import sensor as sensor_module
 from dsmr_parser import telegram_specifications
 from dsmr_parser.parsers import TelegramParser
@@ -727,7 +728,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
         entry = _entry()
         entry.data.update({"host": "127.0.0.1", "port": 23})
         entry.options = {"time_between_update": 30}
-        entry.runtime_data = SimpleNamespace(telegram=None, task=None, observed_phases=set())
+        entry.runtime_data = DsmrState()
         entry.async_on_unload = MagicMock()
         await sensor_module.async_setup_entry(hass, entry, add_entities)
         try:
