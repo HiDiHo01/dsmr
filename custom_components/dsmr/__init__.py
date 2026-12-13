@@ -10,10 +10,18 @@ from typing import Any
 from dsmr_parser.objects import Telegram
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
 
-from .const import CONF_DSMR_VERSION, DEVICE_NAME_GAS, PLATFORMS
+from .const import (
+    CONF_DSMR_VERSION,
+    CONF_SERIAL_ID,
+    DEVICE_NAME_ELECTRICITY,
+    DEVICE_NAME_GAS,
+    DOMAIN,
+    PLATFORMS,
+)
 from .physical_connection import PhysicalConnection, configured_connection
 
 
@@ -32,6 +40,97 @@ class DsmrState:
 type DsmrConfigEntry = ConfigEntry[DsmrState]
 
 
+def electricity_meter_id(entry: ConfigEntry) -> str:
+    """Use one electricity device and entity prefix even without a serial."""
+    return entry.data.get(CONF_SERIAL_ID) or entry.entry_id
+
+
+def _device_is_exclusively_owned(device: DeviceEntry, entry: ConfigEntry) -> bool:
+    """Check device ownership without using deprecated APIs on modern Core."""
+    if hasattr(device, "config_entry_id"):
+        return device.config_entry_id == entry.entry_id
+
+    # Legacy Core (e.g. 2026.7) exposes only the set of owning entries.
+    # Remove this branch when the supported baseline guarantees config_entry_id.
+    return device.config_entries == {entry.entry_id}
+
+
+def _is_electricity_record(item: er.RegistryEntry, entry: ConfigEntry) -> bool:
+    """Recognize legacy and current electricity IDs, excluding M-Bus channels."""
+    suffix = item.unique_id.removeprefix(entry.entry_id)
+    return (
+        item.config_entry_id == entry.entry_id
+        and item.platform == DOMAIN
+        and item.domain in {"sensor", "binary_sensor"}
+        and suffix.startswith("_")
+        and not suffix[1:].isdigit()
+        and item.translation_key
+        not in {"gas_meter_reading", "heat_meter_reading", "water_meter_reading"}
+    )
+
+
+@callback
+def _async_move_electricity_record(
+    registry: er.EntityRegistry, item: er.RegistryEntry, entry_id: str, device_id: str
+) -> None:
+    """Keep canonical IDs and skip collisions instead of replacing another record."""
+    if item.unique_id.startswith(entry_id):
+        if item.device_id != device_id:
+            registry.async_update_entity(item.entity_id, device_id=device_id)
+        return
+    new_id = f"{entry_id}{item.unique_id}"
+    if registry.async_get_entity_id(item.domain, DOMAIN, new_id) is None:
+        registry.async_update_entity(
+            item.entity_id, new_unique_id=new_id, device_id=device_id
+        )
+
+
+@callback
+def _async_migrate_blank_serial(hass: HomeAssistant, entry: DsmrConfigEntry) -> None:
+    """Reuse the original meter or reunite a split meter on the existing fallback."""
+    devices = dr.async_get(hass)
+    owned = dr.async_entries_for_config_entry(devices, entry.entry_id)
+    source = next((item for item in owned if item.identifiers == {(DOMAIN, "")}), None)
+    if source is None or not _device_is_exclusively_owned(source, entry):
+        return
+
+    registry = er.async_get(hass)
+    attached = er.async_entries_for_device(
+        registry, source.id, include_disabled_entities=True
+    )
+    electricity = [item for item in attached if _is_electricity_record(item, entry)]
+    if not electricity:
+        return
+
+    fallback = (DOMAIN, entry.entry_id)
+    target = next((item for item in owned if fallback in item.identifiers), None)
+    if target is None:
+        if len(electricity) == len(attached):
+            devices.async_update_device(source.id, new_identifiers={fallback})
+            target = source
+        else:
+            # Keep unrelated channels on their original device, even when disabled.
+            target = devices.async_get_or_create(
+                config_entry_id=entry.entry_id,
+                identifiers={fallback},
+                name=DEVICE_NAME_ELECTRICITY,
+            )
+    for item in electricity:
+        _async_move_electricity_record(registry, item, entry.entry_id, target.id)
+
+    # Only retire an uncustomized, empty duplicate after moving all its records.
+    if (
+        target.id != source.id
+        and not (
+            source.name_by_user or source.area_id or source.labels or source.disabled_by
+        )
+        and not er.async_entries_for_device(
+            registry, source.id, include_disabled_entities=True
+        )
+    ):
+        devices.async_remove_device(source.id)
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: DsmrConfigEntry) -> bool:
     """Set up DSMR from a config entry."""
 
@@ -43,6 +142,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DsmrConfigEntry) -> bool
         return async_migrate_entity_entry(entry, entity_entry)
 
     await er.async_migrate_entries(hass, entry.entry_id, _async_migrate_entity_entry)
+    if entry.data.get(CONF_SERIAL_ID) == "":
+        _async_migrate_blank_serial(hass, entry)
 
     entry.runtime_data = DsmrState(
         physical_connection=configured_connection(entry.options)

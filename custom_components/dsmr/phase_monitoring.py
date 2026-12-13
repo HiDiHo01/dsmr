@@ -6,9 +6,9 @@ from dsmr_parser.objects import Telegram
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from . import DsmrConfigEntry, sensor
+from . import DsmrConfigEntry, electricity_meter_id, sensor
 from .connection import supervision_limit
-from .const import CONF_DSMR_VERSION, CONF_SERIAL_ID, DOMAIN
+from .const import CONF_DSMR_VERSION, DOMAIN
 from .effective_limit import EffectiveLimit, resolve_effective_limit
 
 
@@ -123,8 +123,7 @@ def registered_monitoring_keys(
     hass: HomeAssistant, entry: DsmrConfigEntry, domain: str
 ) -> set[str]:
     """Restore only identities belonging to the current meter and platform."""
-    serial = entry.data.get(CONF_SERIAL_ID) or entry.entry_id
-    prefix = f"{serial}_"
+    prefix = f"{electricity_meter_id(entry)}_"
     return {
         item.unique_id.removeprefix(prefix)
         for item in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)

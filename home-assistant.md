@@ -68,8 +68,11 @@ The sensor update throttle is configured by the `time_between_update` option.
 Its default is 30 seconds. A value of zero disables the minimum interval; do not
 silently replace a user-selected value with another interval.
 
-The entry-owned P1 connectivity watchdog observes nonempty parser-accepted
-telegrams before this throttle. Its monotonic 120-second deadline uses a
+The entry-owned P1 connectivity watchdog checks for a populated register in
+each parser-accepted telegram before this throttle. It inspects nested M-Bus
+and peak readings and accepts numeric zero. A telegram with only missing
+values leaves the watchdog unchanged and still follows the normal measurement
+update path. The monotonic 120-second deadline uses a
 single event-loop timer and a separate dispatcher signal for liveness changes.
 Disconnect, reader termination, unload and shutdown invalidate the timer.
 The binary sensor reads the current entry generation at setup, even when
@@ -268,6 +271,15 @@ entity. Never combine import and export into a single energy source.
 For non-M-Bus entities, unique IDs are built from the meter/device identifier
 and the stable entity-description key:
 `{device_serial}_{entity_description.key}`.
+
+Electricity entities use `electricity_meter_id(entry)` to select the saved
+serial or the entry ID when the serial is missing or empty. Before forwarding
+platforms, setup migrates legacy empty-prefix electricity sensor IDs in place.
+It preserves the original device ID when the blank device belongs exclusively
+to that meter and the fallback identifier is free. If both devices already
+exist, the migration moves the legacy readings to the existing fallback.
+It only removes an empty, uncustomized duplicate. It keeps existing target
+identities and M-Bus channel keys intact.
 
 M-Bus entities use a distinct format and do not include the entity-description
 key:

@@ -12,8 +12,8 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import DsmrConfigEntry
-from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
+from . import DsmrConfigEntry, electricity_meter_id
+from .const import DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
 from .phase_monitoring import (
     UNKNOWN_SAMPLE,
     PhaseSample,
@@ -73,7 +73,7 @@ class LoadSensor(SensorEntity):
         self._kind = kind
         self._phase = phase
         self._attr_translation_key = kind if phase is None else f"{kind}_l{phase}"
-        serial = entry.data[CONF_SERIAL_ID] or entry.entry_id
+        serial = electricity_meter_id(entry)
         self._attr_unique_id = f"{serial}_{self._attr_translation_key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, serial)}, name=DEVICE_NAME_ELECTRICITY

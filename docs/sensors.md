@@ -11,13 +11,16 @@ restrictions are defined in
 
 ## P1 connectivity
 
-The enabled-by-default diagnostic binary sensor `p1_meter_connected` is
-created during setup for the existing electricity device. It is OFF until a
-nonempty parser-accepted telegram arrives, and ON while the most recent
-accepted telegram is less than 120 seconds old. It returns OFF on disconnect,
-connection failure or 120 seconds of silence, even if a transport remains
-open. Zero power is valid. An empty or parser-rejected frame does not renew
-the deadline. The sensor remains available while the entry is active.
+The diagnostic binary sensor `p1_meter_connected` is enabled by default on the
+electricity meter. It starts OFF and turns ON as soon as the parser accepts a
+telegram with at least one populated register. For example, `1-0:1.7.0(00.000*kW)`
+counts as a reading. A telegram containing only `1-0:1.7.0()` leaves the state
+and deadline unchanged. A valid reading in another register still counts.
+
+The sensor returns OFF on disconnect, connection failure or 120 seconds
+without a qualifying telegram, even if the transport stays open. Rejected
+frames, blank values and nonfinite numbers cannot extend this deadline.
+The sensor remains available while the entry is active.
 
 The timeout is independent of the measurement update interval and reconnect
 delay. It allows margin over the typical 1–10 second P1 cadence described in
@@ -283,6 +286,10 @@ The existing diagnostic entities are discovered only when their supported regist
 A physical connection rating requires documented connection data; do not infer it from measured current, phase count, meter hardware rating or the electronic threshold. Use the separate [physical connection configuration](#physical-connection-configuration) implemented under [issue #47](https://github.com/HiDiHo01/dsmr/issues/47), with explicit manual confirmation or an explicitly confirmed Mijn Liander suggestion. For example, a confirmed 35 A main fuse and a live 25 A electronic threshold remain two separate diagnostics. If the threshold is missing, invalid, deactivated or the meter disconnects, the electronic diagnostic is unavailable even while the static 35 A rating remains available. No physical rating or effective monitoring limit substitutes for the electronic diagnostic.
 
 ## Device identity
+
+When the saved electricity serial is missing or empty, the P1 diagnostic,
+protocol sensors, measurements and limits share the config-entry ID as
+their meter identifier. This keeps them on the same electricity device.
 
 Electricity and M-Bus devices have distinct device associations. M-Bus entity
 identity and migration rules are compatibility-sensitive; see the

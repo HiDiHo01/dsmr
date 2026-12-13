@@ -52,7 +52,13 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.util import Throttle
 
-from . import DsmrConfigEntry, connection
+from . import (
+    DsmrConfigEntry,
+    _device_is_exclusively_owned,
+    connection,
+    electricity_meter_id,
+)
+from .connectivity import TelegramWatchdog, has_telegram_data
 from .const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
@@ -72,7 +78,6 @@ from .const import (
     EVENT_TELEGRAM,
     LOGGER,
 )
-from .connectivity import TelegramWatchdog
 from .effective_limit_sensor import EffectiveLimitMonitor
 from .meter_identification import (
     ElectricityMeterIdentification,
@@ -916,16 +921,6 @@ def _is_entry_gas_entity(entity: er.RegistryEntry, entry: ConfigEntry) -> bool:
     )
 
 
-def _device_is_exclusively_owned(device: dr.DeviceEntry, entry: ConfigEntry) -> bool:
-    """Check device ownership without using deprecated APIs on modern Core."""
-    if hasattr(device, "config_entry_id"):
-        return device.config_entry_id == entry.entry_id
-
-    # Legacy Core (e.g. 2026.7) exposes only the set of owning entries.
-    # Remove this branch when the supported baseline guarantees config_entry_id.
-    return device.config_entries == {entry.entry_id}
-
-
 def _migrate_gas_fallback(
     hass: HomeAssistant, entry: ConfigEntry, entity: er.RegistryEntry, serial_id: str
 ) -> bool:
@@ -946,7 +941,7 @@ def _migrate_gas_fallback(
     )
     if (
         source.identifiers == {(DOMAIN, entry.entry_id)}
-        and entry.data.get(CONF_SERIAL_ID) not in (None, entry.entry_id)
+        and electricity_meter_id(entry) != entry.entry_id
         and _device_is_exclusively_owned(source, entry)
         and len(associated) == 1
         and associated[0].entity_id == entity.entity_id
@@ -1575,10 +1570,10 @@ async def async_setup_entry(
     def update_entities_telegram(telegram: Telegram | None) -> None:
         """Refresh entities; disconnects and reconnects bypass the throttle."""
         nonlocal force_next_telegram, voltage_seen
-        # The parser callback precedes measurement throttling. Empty parsed
-        # frames do not renew liveness; the reconnect placeholder is not a frame.
+        # Null-only frames neither renew nor reset the previous valid deadline.
+        # Measurement throttling and invalidation still see the original telegram.
         if isinstance(telegram, Telegram):
-            if next(iter(telegram), None) is not None:
+            if has_telegram_data(telegram):
                 watchdog.received()
         elif not telegram:
             watchdog.reset()
@@ -1743,9 +1738,7 @@ class _DSMRProtocolSensor(SensorEntity):
 
     def __init__(self, entry: ConfigEntry) -> None:
         """Associate this diagnostic with the existing electricity device."""
-        device_serial = entry.data.get(CONF_SERIAL_ID)
-        if device_serial is None:
-            device_serial = entry.entry_id
+        device_serial = electricity_meter_id(entry)
         self._attr_unique_id = f"{device_serial}_{self.translation_key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_serial)}, name=DEVICE_NAME_ELECTRICITY
@@ -1826,7 +1819,9 @@ class DSMREntity(SensorEntity):
         self._entry = entry
         self.telegram: Telegram | None = telegram
 
-        device_serial = entry.data[CONF_SERIAL_ID]
+        device_serial = (
+            entry.data.get(CONF_SERIAL_ID) if mbus_id else electricity_meter_id(entry)
+        )
         device_name = DEVICE_NAME_ELECTRICITY
         if entity_description.is_gas:
             if serial_id:
