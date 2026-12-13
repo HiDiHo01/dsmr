@@ -4,10 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 from dsmr import DsmrState
-from dsmr.binary_sensor import CurrentWarning
+from dsmr.binary_sensor import CurrentWarning, PreWarning
+from dsmr.load_sensor import LoadSensor
 from dsmr.phase_monitoring import complete_topology, phase_samples
 from dsmr.physical_connection import configured_connection
-from dsmr.pre_warning import headroom, phase_load
+from dsmr.pre_warning import headroom, phase_load, pre_warning
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.parsers import TelegramParser
 
@@ -78,6 +79,30 @@ def test_configured_profile(
     assert aggregate.is_on is (True if version == "5B" else None)
     assert aggregate.available is (version == "5B")
     assert aggregate.extra_state_attributes["aggregate_exceeded"] is None
+    # Actual load and pre-warning entities consume the same profile-specific data.
+    expected_states = {1: False if has_current else None, 3: (26 / limits[1] >= 0.8 if has_current else None)}
+    for phase, limit in zip((1, 3), limits, strict=True):
+        load = LoadSensor(entry, "phase_load", phase)
+        remaining = LoadSensor(entry, "available_current", phase)
+        early = PreWarning(entry, phase)
+        load.update_samples(samples, False)
+        remaining.update_samples(samples, False)
+        early._update_warning(samples, expected_states, (80, 5), False)
+        expected_current = 0 if phase == 1 else 26
+        assert load.native_value == (expected_current / limit * 100 if has_current else None)
+        assert remaining.native_value == (max(0, limit - expected_current) if has_current else None)
+        assert pre_warning(phase_load(samples[phase]), None, 80, 5) is expected_states[phase]
+        assert early.is_on is expected_states[phase]
+        assert early.available is load.available is remaining.available is has_current
+        assert early.extra_state_attributes["current_limit"] == limit
+        assert early.extra_state_attributes["activation_threshold"] == 80
+        assert early.extra_state_attributes["reset_threshold"] == 75
+    highest = LoadSensor(entry, "highest_loaded_phase", None)
+    highest.update_samples(samples, False)
+    assert not highest.available
+    early_all = PreWarning(entry, None)
+    early_all._update_warning(samples, expected_states, (80, 5), False)
+    assert early_all.is_on is (True if version == "5B" else None)
     assert entry.runtime_data.observed_phases == {2}
     disconnected = phase_samples(entry, None)
     assert tuple(sample.limit for sample in disconnected.values()) == (30, 35)

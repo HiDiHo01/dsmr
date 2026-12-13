@@ -2146,3 +2146,136 @@ def test_three_phase_overload_warning_transitions(tmp_path: Path) -> None:
             assert hass.states.is_state(overall_id, "off")
 
     asyncio.run(scenario())
+
+
+def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> None:
+    """Verify relative load, independent latches and persisted threshold edits."""
+
+    async def scenario() -> None:
+        """Exercise the real parser, options flow and HA entity registry."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 20, "L2": 40, "L3": 25},
+                "source": "user_configured",
+            },
+        }
+        async with _meter(tmp_path, physical_options=options) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            registry = er.async_get(hass)
+            warnings = [
+                _warning_id(hass, f"current_limit_pre_warning_l{phase}")
+                for phase in (1, 2, 3)
+            ]
+            aggregate = _warning_id(hass, "current_limit_pre_warning")
+            highest = _entity_id(hass, "highest_loaded_phase")
+            load_ids = [_entity_id(hass, f"phase_load_l{phase}") for phase in (1, 2, 3)]
+            headroom_ids = [
+                _entity_id(hass, f"available_current_l{phase}") for phase in (1, 2, 3)
+            ]
+            assert highest is not None and all(load_ids) and all(headroom_ids)
+            all_ids = [*warnings, aggregate, highest, *load_ids, *headroom_ids]
+            originals = {entity_id: registry.async_get(entity_id) for entity_id in all_ids}
+            (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+            for registered in originals.values():
+                assert registered is not None and registered.device_id == device.id
+                assert registered.entity_category == EntityCategory.DIAGNOSTIC
+                assert registered.disabled_by is None
+            assert all(hass.states.is_state(entity_id, STATE_UNAVAILABLE) for entity_id in all_ids)
+            registry.async_update_entity(warnings[0], name="Custom pre-warning")
+
+            async def send_currents(values: tuple[int | None, int | None, int | None]) -> None:
+                """Deliver native RMS values independently of directional power."""
+                lines = [
+                    f"1-0:{obis}.7.0({value:03d}*A)"
+                    for obis, value in zip((31, 51, 71), values, strict=True)
+                    if value is not None
+                ]
+                await _send_lines(hass, reader, *lines)
+
+            await send_currents((0, 0, 0))
+            for phase in (1, 2, 3):
+                raw_id = _entity_id(hass, f"instantaneous_current_l{phase}")
+                assert raw_id is not None
+                registry.async_update_entity(raw_id, disabled_by=er.RegistryEntryDisabler.USER)
+            await hass.async_block_till_done()
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+
+            cases = [
+                ((0, 0, 0), ("off", "off", "off"), "off", "L1"),
+                ((16, 31, 0), ("on", "off", "off"), "on", "L1"),
+                ((15, 32, 0), ("on", "on", "off"), "on", "L2"),
+                ((14, 30, 0), ("off", "on", "off"), "on", "L2"),
+                ((15, 29, 20), ("off", "off", "on"), "on", "L3"),
+                ((15, 29, None), ("off", "off", STATE_UNAVAILABLE), STATE_UNAVAILABLE, STATE_UNAVAILABLE),
+                ((15, 29, 19), ("off", "off", "off"), "off", "L3"),
+                ((16, 32, 20), ("on", "on", "on"), "on", "L1"),
+                ((None, 32, 20), (STATE_UNAVAILABLE, "on", "on"), "on", STATE_UNAVAILABLE),
+                ((15, 29, 0), ("off", "off", "off"), "off", "L1"),
+                ((21, 40, 25), ("on", "on", "on"), "on", "L1"),
+            ]
+            for currents, expected, overall_state, highest_state in cases:
+                await send_currents(currents)
+                assert [hass.states.get(entity_id).state for entity_id in warnings] == list(expected)
+                assert hass.states.is_state(aggregate, overall_state)
+                assert hass.states.is_state(highest, highest_state)
+                for index, (current, limit) in enumerate(zip(currents, (20, 40, 25), strict=True)):
+                    assert hass.states.get(warnings[index]).attributes["current_limit"] == limit
+                    if current is None:
+                        assert hass.states.is_state(load_ids[index], STATE_UNAVAILABLE)
+                        assert hass.states.is_state(headroom_ids[index], STATE_UNAVAILABLE)
+                    else:
+                        assert float(hass.states.get(load_ids[index]).state) == pytest.approx(current / limit * 100)
+                        assert float(hass.states.get(headroom_ids[index]).state) == max(0, limit - current)
+                        assert hass.states.get(warnings[index]).attributes["load"] == pytest.approx(current / limit * 100)
+
+            # A disconnect resets all latches, including values within the reset band.
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert all(hass.states.is_state(entity_id, STATE_UNAVAILABLE) for entity_id in all_ids)
+            await send_currents((15, 30, 19))
+            assert all(hass.states.is_state(entity_id, "off") for entity_id in [*warnings, aggregate])
+
+            # Persist a new threshold pair through the actual options flow.
+            flow = await hass.config_entries.options.async_init(entry.entry_id)
+            result = await hass.config_entries.options.async_configure(
+                flow["flow_id"], {
+                    "connection_action": "keep", "pre_warning_threshold": "90",
+                    "pre_warning_hysteresis": "90", CONF_TIME_BETWEEN_UPDATE: 0,
+                },
+            )
+            assert result["errors"] == {"pre_warning_hysteresis": "invalid_thresholds"}
+            assert "pre_warning_threshold" not in entry.options
+            result = await hass.config_entries.options.async_configure(
+                flow["flow_id"], {
+                    "connection_action": "keep", "pre_warning_threshold": "90",
+                    "pre_warning_hysteresis": "0", CONF_TIME_BETWEEN_UPDATE: 0,
+                },
+            )
+            assert result["type"] == "create_entry"
+            await hass.async_block_till_done()
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            assert entry.options["pre_warning_threshold"] == 90
+            assert entry.options["pre_warning_hysteresis"] == 0
+            assert entry.options["physical_connection"] == options["physical_connection"]
+            await send_currents((18, 36, 23))
+            assert all(hass.states.is_state(entity_id, "on") for entity_id in [*warnings, aggregate])
+            await send_currents((17, 35, 22))
+            assert all(hass.states.is_state(entity_id, "off") for entity_id in [*warnings, aggregate])
+            for entity_id in warnings:
+                attrs = hass.states.get(entity_id).attributes
+                assert attrs["activation_threshold"] == attrs["reset_threshold"] == 90
+            for entity_id, original in originals.items():
+                current_entry = registry.async_get(entity_id)
+                assert current_entry.id == original.id and current_entry.device_id == device.id
+            assert registry.async_get(warnings[0]).name == "Custom pre-warning"
+            for phase in (1, 2, 3):
+                raw_id = _entity_id(hass, f"instantaneous_current_l{phase}")
+                assert registry.async_get(raw_id).disabled_by is er.RegistryEntryDisabler.USER
+                assert hass.states.get(raw_id) is None
+            assert len(dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)) == 1
+
+    asyncio.run(scenario())

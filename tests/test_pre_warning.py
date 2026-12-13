@@ -1,5 +1,14 @@
 """Exercise the early-warning thresholds and load arithmetic."""
 
+from types import SimpleNamespace
+
+import pytest
+from dsmr.load_sensor import LoadSensor
+from dsmr.phase_monitoring import PhaseSample
+from dsmr.pre_warning import pre_warning, thresholds
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import EntityCategory, UnitOfElectricCurrent
+
 
 def test_pre_warning_boundaries_and_reset() -> None:
     from dsmr.phase_monitoring import PhaseSample
@@ -108,3 +117,79 @@ def test_network_meter_load_discovery_and_reconnect(tmp_path):
         patch("homeassistant.helpers.frame._hass.hass", None),
     ):
         asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("activation", "band"),
+    [(None, 5), (float("inf"), 5), ("invalid", 5), (80, True), (80, None),
+     (80, float("inf")), (80, "invalid"), (80, 81)],
+)
+def test_invalid_pre_warning_options(activation: object, band: object) -> None:
+    """Reject invalid or nonfinite activation and reset settings."""
+    assert thresholds(activation, band) is None
+
+
+@pytest.mark.parametrize("prior", [None, False, True])
+def test_zero_hysteresis(prior: bool | None) -> None:
+    """The activation and reset boundary coincide when hysteresis is zero."""
+    assert pre_warning(80.0, prior, 80, 0) is True
+    assert pre_warning(79.999, prior, 80, 0) is False
+    assert pre_warning(None, prior, 80, 0) is None
+
+
+@pytest.mark.parametrize(
+    ("currents", "complete", "expected"),
+    [
+        ((0, 0, 0), True, "L1"),
+        ((10, 20, 12.5), True, "L1"),
+        ((9.9999, 20, 12.5), True, "L2"),
+        ((10, 20.0001, 12.5), True, "L2"),
+        ((10, 19, 13), True, "L3"),
+        ((None, 20, 12.5), True, None),
+        ((10, 20, 12.5), False, None),
+    ],
+)
+def test_load_metadata_and_unrounded_ranking(
+    currents: tuple[float | None, float | None, float | None],
+    complete: bool,
+    expected: str | None,
+) -> None:
+    """Rank unrounded relative loads, with stable phase order for exact ties."""
+    entry = SimpleNamespace(data={"serial_id": "test-meter"}, entry_id="test-entry")
+    samples = {
+        phase: PhaseSample(current, limit, "user_configured")
+        for phase, (current, limit) in reversed(list(enumerate(
+            zip(currents, (20, 40, 25), strict=True), start=1
+        )))
+    }
+    highest = LoadSensor(entry, "highest_loaded_phase", None)
+    highest.update_samples(samples, complete)
+    assert highest.native_value == expected
+    assert highest.available is (expected is not None)
+    assert highest.device_class is SensorDeviceClass.ENUM
+    assert highest.options == ["L1", "L2", "L3"]
+    assert highest.state_class is None
+    assert highest.native_unit_of_measurement is None
+    for phase, sample in samples.items():
+        for key, unit, device_class, precision in (
+            ("phase_load", "%", None, 1),
+            ("available_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, 3),
+        ):
+            entity = LoadSensor(entry, key, phase)
+            entity.update_samples(samples, complete)
+            assert entity.native_unit_of_measurement == unit
+            assert entity.device_class is device_class
+            assert entity.suggested_display_precision == precision
+            assert entity.state_class is SensorStateClass.MEASUREMENT
+            assert entity.entity_category is EntityCategory.DIAGNOSTIC
+            assert entity.entity_registry_enabled_default and not entity.should_poll
+            assert entity.unique_id == f"test-meter_{key}_l{phase}"
+            assert entity.device_info == highest.device_info
+            assert entity.available is (sample.current is not None)
+            assert entity.extra_state_attributes["limit_source"] == "user_configured"
+            if sample.current is not None:
+                expected_value = (
+                    sample.current / sample.limit * 100
+                    if key == "phase_load" else max(0, sample.limit - sample.current)
+                )
+                assert entity.native_value == expected_value
