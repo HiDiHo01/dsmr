@@ -773,6 +773,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Faser med målt strøm"},
+            "current_activity_phase_count": {"name": "Faser med strømaktivitet"},
             "installed_phase_count": {"name": "Installerede faser"},
             "supervision_current_total": {"name": "Samlet tærskel for elektronisk strømovervågning"},
       "electricity_phase_count": {

@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
+            "current_activity_phase_count": {"name": "Akım etkinliği olan fazlar"},
             "installed_phase_count": {"name": "Kurulu fazlar"},
             "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},
       "electricity_phase_count": {

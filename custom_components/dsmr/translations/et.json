@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Mõõdetud vooluga faasid"},
+            "current_activity_phase_count": {"name": "Vooluaktiivsusega faasid"},
             "installed_phase_count": {"name": "Paigaldatud faasid"},
             "supervision_current_total": {"name": "Elektroonilise vooluseire kogulävi"},
       "electricity_phase_count": {

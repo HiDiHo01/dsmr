@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Fáze s měřeným proudem"},
+            "current_activity_phase_count": {"name": "Fáze s proudovou aktivitou"},
             "installed_phase_count": {"name": "Instalované fáze"},
             "supervision_current_total": {"name": "Celkový práh elektronického dohledu nad proudem"},
       "electricity_phase_count": {

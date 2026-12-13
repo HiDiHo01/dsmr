@@ -802,12 +802,24 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             late_entities = add_entities.call_args.args[0]
             assert {item.entity_description.key for item in late_entities} == {
                 "installed_phase_count",
+                "current_activity_phase_count",
                 "calculated_current_l2",
                 "calculated_current_l3",
             }
+            activity = next(
+                item for item in late_entities
+                if item.entity_description.key == "current_activity_phase_count"
+            )
+            assert activity.native_value == 3
             callback({})
             callback(_telegram())
             assert add_entities.call_count == 4
+            assert activity.native_value == 3
+            assert sum(
+                isinstance(entity, sensor_module.DSMRCurrentActivityPhaseCount)
+                for call in add_entities.call_args_list
+                for entity in call.args[0]
+            ) == 1
 
             # Neither first-telegram discovery nor reconnect may add them again.
             protocol_entities = [
@@ -1394,3 +1406,141 @@ def test_native_total_resolution_conflicting_identity() -> None:
     assert entity.suggested_display_precision == 3
     entity.update_data(initial)
     assert entity.suggested_display_precision == 3
+
+
+@pytest.mark.parametrize(
+    ("currents", "imported", "exported", "expected"),
+    [
+        ((0, 0, 0), (0, 0, 0), (0, 0, 0), 0),
+        ((1, 0, 0), (200, 0, 0), (0, 0, 0), 1),
+        ((1, 0, 0), (200, Decimal("58.6"), 0), (0, 0, 0), 2),
+        ((1, 0, 0), (200, 0, 0), (0, Decimal("58.6"), 0), 2),
+        ((1, 0, Decimal("0.001")), (200, 1, 0), (0, 0, 0), 3),
+        ((Decimal("1e-1000"), 0, 0), (0, 0, 0), (0, 0, 0), 1),
+        ((0, 0, 0), (0, Decimal("1e-1000"), 0), (0, 0, 0), 1),
+        ((Decimal("-0.000"), 0, 0), (0, 0, 0), (0, 0, 0), 0),
+        ((1, None, 0), (None, 1, 0), (None, 0, 0), 2),
+    ],
+)
+def test_current_activity_phase_count(
+    currents: tuple[object, object, object],
+    imported: tuple[object, object, object],
+    exported: tuple[object, object, object],
+    expected: int,
+) -> None:
+    """Count positive RMS or active-current evidence once per channel."""
+    telegram = _telegram(
+        voltages=(200, 200, 200), currents=currents,
+        imported=imported, exported=exported,
+    )
+    assert sensor_module._current_activity_phase_count(telegram, "5") == expected
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "INSTANTANEOUS_CURRENT_L2",
+        "INSTANTANEOUS_VOLTAGE_L2",
+        "INSTANTANEOUS_ACTIVE_POWER_L2_POSITIVE",
+        "INSTANTANEOUS_ACTIVE_POWER_L2_NEGATIVE",
+    ],
+)
+@pytest.mark.parametrize(
+    "value",
+    [None, False, "invalid", "0", -1, Decimal("-1e-1000"),
+     Decimal("NaN"), Decimal("sNaN"), float("inf")],
+)
+def test_current_activity_invalid_idle_evidence(reference: str, value: object) -> None:
+    """Missing or invalid inputs cannot prove an idle applicable channel."""
+    telegram = _telegram(currents=(1, 0, 0), imported=(200, 0, 0), exported=(0, 0, 0))
+    register = getattr(telegram, reference)
+    register.value = value
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+    register.value = 230 if "VOLTAGE" in reference else 0
+    assert sensor_module._current_activity_phase_count(telegram, "5") == 1
+    register.unit = "invalid"
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+    delattr(telegram, reference)
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+
+
+def test_current_activity_conflicting_power_and_verified_idle() -> None:
+    """Require valid directional evidence and verified four-zero exceptions."""
+    telegram = _telegram(
+        voltages=(230, 200, 0), currents=(1, 0, 0),
+        imported=(230, Decimal("58.6"), 0), exported=(0, 0, 0),
+    )
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+    _identify_am550(telegram)
+    assert sensor_module._current_activity_phase_count(telegram, "5") == 2
+    measured = sensor_module.DSMRCurrentPhaseCount(
+        sensor_module.PHASE_COUNT_DESCRIPTION, _entry(), telegram, None, None
+    )
+    assert measured.native_value == 1
+    assert _sensor("calculated_current_l2", telegram).native_value == pytest.approx(0.293)
+    telegram.INSTANTANEOUS_ACTIVE_POWER_L2_NEGATIVE.value = Decimal("1e-1000")
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+    telegram.INSTANTANEOUS_CURRENT_L2.value = Decimal("0.25")
+    assert sensor_module._current_activity_phase_count(telegram, "5") == 2
+    telegram.INSTANTANEOUS_ACTIVE_POWER_L3_POSITIVE.value = Decimal("1e-1000")
+    assert sensor_module._current_activity_phase_count(telegram, "5") is None
+    assert sensor_module._current_activity_phase_count(None, "5") is None
+    assert sensor_module._current_activity_phase_count({}, "5") is None
+
+
+@pytest.mark.parametrize(
+    ("version", "native_supported", "estimate_supported"),
+    [
+        ("2.2", False, False), ("4", True, False), ("5", True, True),
+        ("5B", True, True), ("5L", True, True), ("5S", True, True),
+        ("Q3D", False, False), ("5EONHU", True, False),
+    ],
+)
+def test_current_activity_released_profiles(
+    version: str, native_supported: bool, estimate_supported: bool
+) -> None:
+    """Exercise released maps, including native-only and unsupported profiles."""
+    spec = dict(PARSER_VERSIONS[version][0])
+    spec["general_global_cipher"] = False
+    names = {item["value_name"] for item in spec["objects"]}
+    lines = []
+    for phase in (1, 2, 3):
+        prefix = 20 * phase
+        current = f"INSTANTANEOUS_CURRENT_L{phase}"
+        voltage = f"INSTANTANEOUS_VOLTAGE_L{phase}"
+        positive = f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE"
+        negative = f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE"
+        assert (current in names) is native_supported
+        assert ({voltage, positive, negative} <= names) is estimate_supported
+        for reference, line in (
+            (current, f"1-0:{prefix + 11}.7.0({'001' if phase == 1 else '000'}*A)"),
+            (voltage, f"1-0:{prefix + 12}.7.0(229.0*V)"),
+            (positive, f"1-0:{prefix + 1}.7.0({'00.067' if phase == 2 else '00.000'}*kW)"),
+            (negative, f"1-0:{prefix + 2}.7.0(00.000*kW)"),
+        ):
+            if reference in names:
+                lines.append(line)
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    parser = TelegramParser(spec)
+    checksum = f"{parser.crc16(body):04X}" if spec["checksum_support"] else ""
+    telegram = parser.parse(f"{body}{checksum}\r\n")
+    expected = 2 if estimate_supported else 1 if native_supported else None
+    assert sensor_module._current_activity_phase_count(telegram, version) == expected
+    # Even manually attached unsupported register objects must not create capability.
+    if not native_supported:
+        assert sensor_module._current_activity_phase_count(_telegram(), version) is None
+
+
+def test_current_activity_belgian_ambiguity() -> None:
+    """Never use reference-phase placeholders to infer inactivity."""
+    telegram = _telegram(
+        voltages=(230, 0, 230), currents=(1, 0, 1),
+        imported=(0, 0, 0), exported=(0, 0, 0),
+    )
+    assert sensor_module._current_activity_phase_count(telegram, "5B") is None
+    telegram.INSTANTANEOUS_CURRENT_L2.value = 1
+    assert sensor_module._current_activity_phase_count(telegram, "5B") == 3
+    telegram.INSTANTANEOUS_CURRENT_L3.value = 0
+    assert sensor_module._current_activity_phase_count(telegram, "5B") is None
+    telegram.INSTANTANEOUS_VOLTAGE_L2.value = 230
+    assert sensor_module._current_activity_phase_count(telegram, "5B") == 2

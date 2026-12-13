@@ -786,6 +786,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "פאזות עם זרם מדוד"},
+            "current_activity_phase_count": {"name": "פאזות עם פעילות זרם"},
             "installed_phase_count": {"name": "פאזות מותקנות"},
             "supervision_current_total": {"name": "סף כולל לניטור זרם אלקטרוני"},
       "electricity_phase_count": {

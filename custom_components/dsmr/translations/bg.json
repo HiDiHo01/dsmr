@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Фази с измерен ток"},
+            "current_activity_phase_count": {"name": "Фази с токова активност"},
             "installed_phase_count": {"name": "Инсталирани фази"},
             "supervision_current_total": {"name": "Общ електронен праг за контрол на тока"},
       "electricity_phase_count": {

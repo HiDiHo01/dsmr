@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Fases amb corrent mesurat"},
+            "current_activity_phase_count": {"name": "Fases amb activitat de corrent"},
             "installed_phase_count": {"name": "Fases instal·lades"},
             "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},
       "electricity_phase_count": {

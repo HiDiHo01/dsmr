@@ -172,6 +172,13 @@ Derived keys are synthetic, so the
 update callback publishes both invalidation and recovery on every accepted
 telegram and on disconnect. See [current sensor calculations](docs/sensors.md#phase-current-and-derived-totals).
 
+The [current activity phase count](docs/sensors.md#current-activity-phase-count)
+reuses the phase diagnostic discovery/update lifecycle. Unlike the native
+RMS-only count, a supported positive P/U estimate may establish activity.
+All three channels must be classifiable from one accepted snapshot; positive
+evidence wins, but unknown is not idle. The new entity never feeds topology,
+supervision or overload logic. No extra listener, polling or storage is needed.
+
 Do not create other entities for unsupported or absent OBIS objects. DSMR
 variants can differ in the registers they provide, even when the displayed
 measurement has the same meaning.

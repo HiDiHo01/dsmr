@@ -750,6 +750,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Фази со измерена струја"},
+            "current_activity_phase_count": {"name": "Фази со струјна активност"},
             "installed_phase_count": {"name": "Инсталирани фази"},
             "supervision_current_total": {"name": "Вкупен праг на електронски надзор на струјата"},
       "electricity_phase_count": {

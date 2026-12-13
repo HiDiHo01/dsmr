@@ -809,6 +809,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Phase mat gemoossenem Stroum"},
+            "current_activity_phase_count": {"name": "Phase mat Stroumaktivitéit"},
             "installed_phase_count": {"name": "Installéiert Phasen"},
             "supervision_current_total": {"name": "Gesamtschwell vun der elektronescher Stroumiwwerwaachung"},
       "electricity_phase_count": {

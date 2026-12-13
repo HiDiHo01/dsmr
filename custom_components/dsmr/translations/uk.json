@@ -787,6 +787,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Фази з виміряним струмом"},
+            "current_activity_phase_count": {"name": "Фази зі струмовою активністю"},
             "installed_phase_count": {"name": "Встановлені фази"},
             "supervision_current_total": {"name": "Сумарний поріг електронного контролю струму"},
       "electricity_phase_count": {
