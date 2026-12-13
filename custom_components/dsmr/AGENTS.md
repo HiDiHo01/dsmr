@@ -138,6 +138,22 @@ For source strings and translations, also read
   See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals)
   and [review regression in PR #71](https://github.com/HiDiHo01/dsmr/pull/71#discussion_r4906557421).
 
+## Phase voltage display precision
+
+- Only the existing L1/L2/L3 voltage entities suggest zero decimals for a
+  decoded exact numeric zero in V; otherwise suggest the description default
+  of one decimal. Inspect the original register with the exact-zero helper,
+  never the already rounded native value, a threshold, bool or string zero.
+  Keep native values, availability, IDs and other sensor contracts unchanged.
+- Reuse the native-resolution domain-scoped registry marker update helper.
+  Voltage precision reflects the current accepted snapshot, not sticky
+  capability: reconcile to one at setup/disconnect or missing/invalid data,
+  then synchronize each existing entry-owned record on accepted updates,
+  before first discovery. Initial options cover newly created records.
+  Preserve user precision/units and unrelated options; do not create phantom
+  voltage sensors or force private Core calls. Repeated same precision is
+  a no-op. See [sensor reference](../../docs/sensors.md#phase-voltage-display-precision).
+
 ## Entity identity, metadata and privacy
 
 - Preserve entity keys, unique IDs, translation keys, registry preferences,

@@ -4012,3 +4012,106 @@ def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
                 assert registered.options[DOMAIN]["native_current_resolution"] == "decimal_required"
 
     asyncio.run(scenario())
+
+
+def test_phase_voltage_precision_registry_lifecycle(tmp_path: Path) -> None:
+    """Check actual stored HA suggestions, identity and preferences through reload."""
+
+    async def scenario() -> None:
+        """Exercise mixed phases using the accepted telegram/registry lifecycle."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            registry = er.async_get(hass)
+            keys = tuple(f"instantaneous_voltage_l{phase}" for phase in (1, 2, 3))
+
+            async def send(values: tuple[str | None, ...]) -> None:
+                """Send explicit voltage objects without fabricating missing ones."""
+                lines = [
+                    f"1-0:{20 * phase + 12}.7.0({value}*V)"
+                    for phase, value in enumerate(values, 1)
+                    if value is not None
+                ]
+                await _send_lines(hass, reader, *lines, "1-0:1.7.0(00.001*kW)")
+
+            # Initial zeros must be discoverable without enabling diagnostics.
+            await send(("000.0", "230.5", "000.0"))
+            originals: dict[str, er.RegistryEntry] = {}
+            for key in keys:
+                entity_id = _entity_id(hass, key)
+                assert entity_id is not None
+                original = registry.async_get(entity_id)
+                assert original is not None
+                assert original.disabled_by == er.RegistryEntryDisabler.INTEGRATION
+                assert original.entity_category == EntityCategory.DIAGNOSTIC
+                originals[key] = original
+                registry.async_update_entity(entity_id, disabled_by=None)
+
+            custom = originals[keys[1]].entity_id
+            registry.async_update_entity_options(custom, "sensor", {"display_precision": 2})
+            options = dict(registry.async_get(custom).options.get(DOMAIN, {}))
+            options["unrelated"] = "keep"
+            registry.async_update_entity_options(custom, DOMAIN, options)
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+
+            def assert_precision(
+                precisions: tuple[int, ...], values: tuple[float | None, ...]
+            ) -> None:
+                """Inspect both registered suggestion and unchanged native data."""
+                for key, precision, value in zip(keys, precisions, values, strict=True):
+                    original = originals[key]
+                    registered = registry.async_get(original.entity_id)
+                    assert registered is not None
+                    assert registered.id == original.id
+                    assert registered.unique_id == original.unique_id
+                    assert registered.device_id == original.device_id
+                    assert registered.entity_category == original.entity_category
+                    assert registered.options["sensor"]["suggested_display_precision"] == precision
+                    assert registered.options[DOMAIN]["phase_voltage_precision"] == precision
+                    (entity,) = (
+                        platform.entities[original.entity_id]
+                        for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                        if original.entity_id in platform.entities
+                    )
+                    assert isinstance(entity, sensor.DSMRPhaseVoltageSensor)
+                    assert entity.suggested_display_precision == precision
+                    assert entity.native_value == value
+                    if value is not None:
+                        assert float(hass.states.get(original.entity_id).state) == value
+                    assert entity.native_unit_of_measurement == "V"
+                    assert entity.state_class is SensorStateClass.MEASUREMENT
+                assert registry.async_get(custom).options["sensor"]["display_precision"] == 2
+                assert registry.async_get(custom).options[DOMAIN]["unrelated"] == "keep"
+
+            await send(("000.0", "230.5", "000.0"))
+            assert_precision((0, 1, 0), (0, 230.5, 0))
+            await send(("230.5", "000.0", "231.2"))
+            assert_precision((1, 0, 1), (230.5, 0, 231.2))
+            await send(("000.0", "231.2", "000.0"))
+            assert_precision((0, 1, 0), (0, 231.2, 0))
+            stable_entries = {
+                key: registry.async_get(original.entity_id)
+                for key, original in originals.items()
+            }
+            await send(("000.0", "230.0", "000.0"))
+            assert_precision((0, 1, 0), (0, 230, 0))
+            for key, original in originals.items():
+                assert registry.async_get(original.entity_id) is stable_entries[key]
+            await send((None, "000.0", "231.2"))
+            assert_precision((1, 0, 1), (None, 0, 231.2))
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            for original in originals.values():
+                assert hass.states.is_state(original.entity_id, STATE_UNAVAILABLE)
+            await send(("231.2", "000.0", "230.5"))
+            assert_precision((1, 0, 1), (231.2, 0, 230.5))
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            for original in originals.values():
+                assert registry.async_get(original.entity_id).options[DOMAIN]["phase_voltage_precision"] == 1
+            await send(("000.0", "231.2", "000.0"))
+            assert_precision((0, 1, 0), (0, 231.2, 0))
+            await send(("231.2", "000.0", "230.5"))
+            assert_precision((1, 0, 1), (231.2, 0, 230.5))
+
+    asyncio.run(scenario())

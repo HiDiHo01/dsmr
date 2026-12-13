@@ -208,6 +208,10 @@ M-Bus device discovery depends on the device type and channel information suppli
 
 ### Diagnostic and phase sensors
 
+The existing phase voltage sensors suggest zero display decimals for an exact
+reported 0 V and one decimal otherwise. User settings take precedence; see
+[phase voltage display precision](docs/sensors.md#phase-voltage-display-precision).
+
 Where supported by the meter, additional entities can expose information such as:
 
 - Instantaneous voltage on phases L1, L2, and L3.

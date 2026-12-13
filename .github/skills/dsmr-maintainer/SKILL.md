@@ -417,6 +417,25 @@ tracked by #43. This covers the extended in-memory reload scenario, not
 a physical meter, converted-unit test, browser test, separate process
 restart, completed subsequent automated review or later commit.
 
+### Validate phase voltage display precision (issue #42)
+
+1. Check actual released voltage maps and use the exact-zero raw-register
+   helper. Only valid numeric zero in V suggests 0; all other readings and
+   no sample suggest 1. Do not alter native rounding or availability.
+2. Reuse PR #71's public registry option marker synchronization, preserving
+   user precision/units and unrelated options. Reset stale markers at setup,
+   reconcile each accepted snapshot, initialize new registrations, and
+   avoid no-op writes. Unlike native-current capability, never retain a
+   voltage-zero classification across missing data.
+3. Verify all three phases, mixed and live zero/nonzero transitions, initial
+   zero, near-zero, invalid/missing input, repeated evidence, disconnect,
+   reload, stable registry IDs and unchanged native measurements. Exercise
+   all eight released profile maps. Label actual UI/hardware separately.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_sensor.py tests/test_phase_count.py -k phase_voltage_precision
+```
+
 ### Maintain issue and review evidence
 
 1. Read the current issue, open/merged related PRs and current main. Compare
