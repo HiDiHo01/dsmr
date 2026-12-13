@@ -60,7 +60,7 @@
         "name": "Áramhatár túllépve L1",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L1{measurement_type}"
+            "name": "Áramerősség L1"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L1"
@@ -102,7 +102,7 @@
         "name": "Áramhatár túllépve L2",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L2{measurement_type}"
+            "name": "Áramerősség L2"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L2"
@@ -144,7 +144,7 @@
         "name": "Áramhatár túllépve L3",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L3{measurement_type}"
+            "name": "Áramerősség L3"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L3"
@@ -200,7 +200,7 @@
         "name": "Áramhatár-előjelzés L1",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L1{measurement_type}"
+            "name": "Áramerősség L1"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L1"
@@ -242,7 +242,7 @@
         "name": "Áramhatár-előjelzés L2",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L2{measurement_type}"
+            "name": "Áramerősség L2"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L2"
@@ -284,7 +284,7 @@
         "name": "Áramhatár-előjelzés L3",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L3{measurement_type}"
+            "name": "Áramerősség L3"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L3"
@@ -527,7 +527,7 @@
         "name": "Fázisterhelés L1",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L1{measurement_type}"
+            "name": "Áramerősség L1"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L1"
@@ -569,7 +569,7 @@
         "name": "Rendelkezésre álló áram L1",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L1{measurement_type}"
+            "name": "Áramerősség L1"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L1"
@@ -611,7 +611,7 @@
         "name": "Fázisterhelés L2",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L2{measurement_type}"
+            "name": "Áramerősség L2"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L2"
@@ -653,7 +653,7 @@
         "name": "Rendelkezésre álló áram L2",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L2{measurement_type}"
+            "name": "Áramerősség L2"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L2"
@@ -695,7 +695,7 @@
         "name": "Fázisterhelés L3",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L3{measurement_type}"
+            "name": "Áramerősség L3"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L3"
@@ -737,7 +737,7 @@
         "name": "Rendelkezésre álló áram L3",
         "state_attributes": {
           "current": {
-            "name": "Áramerősség L3{measurement_type}"
+            "name": "Áramerősség L3"
           },
           "current_limit": {
             "name": "Tényleges felügyeleti határérték L3"

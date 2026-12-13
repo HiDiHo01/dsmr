@@ -60,7 +60,7 @@
         "name": "Przekroczony limit prądu L1",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L1{measurement_type}"
+            "name": "Aktualna faza L1"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L1"
@@ -102,7 +102,7 @@
         "name": "Przekroczony limit prądu L2",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L2{measurement_type}"
+            "name": "Aktualna faza L2"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L2"
@@ -144,7 +144,7 @@
         "name": "Przekroczony limit prądu L3",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L3{measurement_type}"
+            "name": "Aktualna faza L3"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L3"
@@ -200,7 +200,7 @@
         "name": "Ostrzeżenie wstępne o limicie prądu L1",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L1{measurement_type}"
+            "name": "Aktualna faza L1"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L1"
@@ -242,7 +242,7 @@
         "name": "Ostrzeżenie wstępne o limicie prądu L2",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L2{measurement_type}"
+            "name": "Aktualna faza L2"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L2"
@@ -284,7 +284,7 @@
         "name": "Ostrzeżenie wstępne o limicie prądu L3",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L3{measurement_type}"
+            "name": "Aktualna faza L3"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L3"
@@ -527,7 +527,7 @@
         "name": "Obciążenie fazy L1",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L1{measurement_type}"
+            "name": "Aktualna faza L1"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L1"
@@ -569,7 +569,7 @@
         "name": "Dostępny prąd L1",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L1{measurement_type}"
+            "name": "Aktualna faza L1"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L1"
@@ -611,7 +611,7 @@
         "name": "Obciążenie fazy L2",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L2{measurement_type}"
+            "name": "Aktualna faza L2"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L2"
@@ -653,7 +653,7 @@
         "name": "Dostępny prąd L2",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L2{measurement_type}"
+            "name": "Aktualna faza L2"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L2"
@@ -695,7 +695,7 @@
         "name": "Obciążenie fazy L3",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L3{measurement_type}"
+            "name": "Aktualna faza L3"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L3"
@@ -737,7 +737,7 @@
         "name": "Dostępny prąd L3",
         "state_attributes": {
           "current": {
-            "name": "Aktualna faza L3{measurement_type}"
+            "name": "Aktualna faza L3"
           },
           "current_limit": {
             "name": "Efektywny limit monitorowania L3"

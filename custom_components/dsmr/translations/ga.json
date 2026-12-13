@@ -19,7 +19,7 @@
         "name": "Sáraíodh teorainn an tsrutha L1",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L1{measurement_type}"
+            "name": "Sruth chéim L1"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L1"
@@ -61,7 +61,7 @@
         "name": "Sáraíodh teorainn an tsrutha L2",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L2{measurement_type}"
+            "name": "Sruth chéim L2"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L2"
@@ -103,7 +103,7 @@
         "name": "Sáraíodh teorainn an tsrutha L3",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L3{measurement_type}"
+            "name": "Sruth chéim L3"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L3"
@@ -159,7 +159,7 @@
         "name": "Réamhrabhadh srutha L1",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L1{measurement_type}"
+            "name": "Sruth chéim L1"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L1"
@@ -201,7 +201,7 @@
         "name": "Réamhrabhadh srutha L2",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L2{measurement_type}"
+            "name": "Sruth chéim L2"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L2"
@@ -243,7 +243,7 @@
         "name": "Réamhrabhadh srutha L3",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L3{measurement_type}"
+            "name": "Sruth chéim L3"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L3"
@@ -486,7 +486,7 @@
         "name": "Ualach na pas L1",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L1{measurement_type}"
+            "name": "Sruth chéim L1"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L1"
@@ -528,7 +528,7 @@
         "name": "Sruth atá ar fáil L1",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L1{measurement_type}"
+            "name": "Sruth chéim L1"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L1"
@@ -570,7 +570,7 @@
         "name": "Ualach na pas L2",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L2{measurement_type}"
+            "name": "Sruth chéim L2"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L2"
@@ -612,7 +612,7 @@
         "name": "Sruth atá ar fáil L2",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L2{measurement_type}"
+            "name": "Sruth chéim L2"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L2"
@@ -654,7 +654,7 @@
         "name": "Ualach na pas L3",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L3{measurement_type}"
+            "name": "Sruth chéim L3"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L3"
@@ -696,7 +696,7 @@
         "name": "Sruth atá ar fáil L3",
         "state_attributes": {
           "current": {
-            "name": "Sruth chéim L3{measurement_type}"
+            "name": "Sruth chéim L3"
           },
           "current_limit": {
             "name": "Teorainn éifeachtach monatóireachta L3"

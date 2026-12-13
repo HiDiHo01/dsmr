@@ -60,7 +60,7 @@
         "name": "Prekročený prúdový limit L1",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L1{measurement_type}"
+            "name": "Prúd fáza L1"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L1"
@@ -102,7 +102,7 @@
         "name": "Prekročený prúdový limit L2",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L2{measurement_type}"
+            "name": "Prúd fáza L2"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L2"
@@ -144,7 +144,7 @@
         "name": "Prekročený prúdový limit L3",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L3{measurement_type}"
+            "name": "Prúd fáza L3"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L3"
@@ -200,7 +200,7 @@
         "name": "Predbežné upozornenie na prúd L1",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L1{measurement_type}"
+            "name": "Prúd fáza L1"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L1"
@@ -242,7 +242,7 @@
         "name": "Predbežné upozornenie na prúd L2",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L2{measurement_type}"
+            "name": "Prúd fáza L2"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L2"
@@ -284,7 +284,7 @@
         "name": "Predbežné upozornenie na prúd L3",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L3{measurement_type}"
+            "name": "Prúd fáza L3"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L3"
@@ -527,7 +527,7 @@
         "name": "Zaťaženie fázy L1",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L1{measurement_type}"
+            "name": "Prúd fáza L1"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L1"
@@ -569,7 +569,7 @@
         "name": "Dostupný prúd L1",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L1{measurement_type}"
+            "name": "Prúd fáza L1"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L1"
@@ -611,7 +611,7 @@
         "name": "Zaťaženie fázy L2",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L2{measurement_type}"
+            "name": "Prúd fáza L2"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L2"
@@ -653,7 +653,7 @@
         "name": "Dostupný prúd L2",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L2{measurement_type}"
+            "name": "Prúd fáza L2"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L2"
@@ -695,7 +695,7 @@
         "name": "Zaťaženie fázy L3",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L3{measurement_type}"
+            "name": "Prúd fáza L3"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L3"
@@ -737,7 +737,7 @@
         "name": "Dostupný prúd L3",
         "state_attributes": {
           "current": {
-            "name": "Prúd fáza L3{measurement_type}"
+            "name": "Prúd fáza L3"
           },
           "current_limit": {
             "name": "Efektívny limit monitorovania L3"

@@ -56,7 +56,7 @@
         "name": "Limită de curent depășită L1",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L1{measurement_type}"
+            "name": "Curent pe faza L1"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L1"
@@ -98,7 +98,7 @@
         "name": "Limită de curent depășită L2",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L2{measurement_type}"
+            "name": "Curent pe faza L2"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L2"
@@ -140,7 +140,7 @@
         "name": "Limită de curent depășită L3",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L3{measurement_type}"
+            "name": "Curent pe faza L3"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L3"
@@ -196,7 +196,7 @@
         "name": "Preavertizare limită de curent L1",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L1{measurement_type}"
+            "name": "Curent pe faza L1"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L1"
@@ -238,7 +238,7 @@
         "name": "Preavertizare limită de curent L2",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L2{measurement_type}"
+            "name": "Curent pe faza L2"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L2"
@@ -280,7 +280,7 @@
         "name": "Preavertizare limită de curent L3",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L3{measurement_type}"
+            "name": "Curent pe faza L3"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L3"
@@ -523,7 +523,7 @@
         "name": "Încărcarea fazei L1",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L1{measurement_type}"
+            "name": "Curent pe faza L1"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L1"
@@ -565,7 +565,7 @@
         "name": "Curent disponibil L1",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L1{measurement_type}"
+            "name": "Curent pe faza L1"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L1"
@@ -607,7 +607,7 @@
         "name": "Încărcarea fazei L2",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L2{measurement_type}"
+            "name": "Curent pe faza L2"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L2"
@@ -649,7 +649,7 @@
         "name": "Curent disponibil L2",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L2{measurement_type}"
+            "name": "Curent pe faza L2"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L2"
@@ -691,7 +691,7 @@
         "name": "Încărcarea fazei L3",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L3{measurement_type}"
+            "name": "Curent pe faza L3"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L3"
@@ -733,7 +733,7 @@
         "name": "Curent disponibil L3",
         "state_attributes": {
           "current": {
-            "name": "Curent pe faza L3{measurement_type}"
+            "name": "Curent pe faza L3"
           },
           "current_limit": {
             "name": "Limită efectivă de monitorizare L3"

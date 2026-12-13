@@ -19,7 +19,7 @@
         "name": "Vượt giới hạn dòng điện L1",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L1{measurement_type}"
+            "name": "Dòng điện pha L1"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L1"
@@ -61,7 +61,7 @@
         "name": "Vượt giới hạn dòng điện L2",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L2{measurement_type}"
+            "name": "Dòng điện pha L2"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L2"
@@ -103,7 +103,7 @@
         "name": "Vượt giới hạn dòng điện L3",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L3{measurement_type}"
+            "name": "Dòng điện pha L3"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L3"
@@ -159,7 +159,7 @@
         "name": "Cảnh báo sớm giới hạn dòng điện L1",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L1{measurement_type}"
+            "name": "Dòng điện pha L1"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L1"
@@ -201,7 +201,7 @@
         "name": "Cảnh báo sớm giới hạn dòng điện L2",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L2{measurement_type}"
+            "name": "Dòng điện pha L2"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L2"
@@ -243,7 +243,7 @@
         "name": "Cảnh báo sớm giới hạn dòng điện L3",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L3{measurement_type}"
+            "name": "Dòng điện pha L3"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L3"
@@ -486,7 +486,7 @@
         "name": "Tải pha L1",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L1{measurement_type}"
+            "name": "Dòng điện pha L1"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L1"
@@ -528,7 +528,7 @@
         "name": "Dòng điện khả dụng L1",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L1{measurement_type}"
+            "name": "Dòng điện pha L1"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L1"
@@ -570,7 +570,7 @@
         "name": "Tải pha L2",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L2{measurement_type}"
+            "name": "Dòng điện pha L2"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L2"
@@ -612,7 +612,7 @@
         "name": "Dòng điện khả dụng L2",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L2{measurement_type}"
+            "name": "Dòng điện pha L2"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L2"
@@ -654,7 +654,7 @@
         "name": "Tải pha L3",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L3{measurement_type}"
+            "name": "Dòng điện pha L3"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L3"
@@ -696,7 +696,7 @@
         "name": "Dòng điện khả dụng L3",
         "state_attributes": {
           "current": {
-            "name": "Dòng điện pha L3{measurement_type}"
+            "name": "Dòng điện pha L3"
           },
           "current_limit": {
             "name": "Giới hạn giám sát hiệu dụng L3"

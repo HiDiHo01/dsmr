@@ -60,7 +60,7 @@
         "name": "Превишена граница на тока L1",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L1{measurement_type}"
+            "name": "Ток на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L1"
@@ -102,7 +102,7 @@
         "name": "Превишена граница на тока L2",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L2{measurement_type}"
+            "name": "Ток на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L2"
@@ -144,7 +144,7 @@
         "name": "Превишена граница на тока L3",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L3{measurement_type}"
+            "name": "Ток на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L3"
@@ -200,7 +200,7 @@
         "name": "Предупреждение за ток L1",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L1{measurement_type}"
+            "name": "Ток на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L1"
@@ -242,7 +242,7 @@
         "name": "Предупреждение за ток L2",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L2{measurement_type}"
+            "name": "Ток на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L2"
@@ -284,7 +284,7 @@
         "name": "Предупреждение за ток L3",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L3{measurement_type}"
+            "name": "Ток на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L3"
@@ -527,7 +527,7 @@
         "name": "Натоварване на фазата L1",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L1{measurement_type}"
+            "name": "Ток на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L1"
@@ -569,7 +569,7 @@
         "name": "Наличен ток L1",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L1{measurement_type}"
+            "name": "Ток на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L1"
@@ -611,7 +611,7 @@
         "name": "Натоварване на фазата L2",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L2{measurement_type}"
+            "name": "Ток на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L2"
@@ -653,7 +653,7 @@
         "name": "Наличен ток L2",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L2{measurement_type}"
+            "name": "Ток на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L2"
@@ -695,7 +695,7 @@
         "name": "Натоварване на фазата L3",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L3{measurement_type}"
+            "name": "Ток на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L3"
@@ -737,7 +737,7 @@
         "name": "Наличен ток L3",
         "state_attributes": {
           "current": {
-            "name": "Ток на фаза L3{measurement_type}"
+            "name": "Ток на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за наблюдение L3"

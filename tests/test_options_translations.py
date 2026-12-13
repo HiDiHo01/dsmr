@@ -103,4 +103,8 @@ def test_monitoring_source_translations(locale: Path) -> None:
         expected = _flatten(source["entity"][domain][key]["state_attributes"])
         actual = _flatten(target["entity"][domain][key]["state_attributes"])
         assert expected.keys() == actual.keys()
-        assert all(value.strip() for value in actual.values())
+        for name, value in actual.items():
+            assert value.strip(), f"{locale.name}: empty {key}.{name}"
+            if name.endswith(".name"):
+                assert not _placeholders(expected[name]), f"strings.json: {key}.{name}"
+                assert not _placeholders(value), f"{locale.name}: {key}.{name}"

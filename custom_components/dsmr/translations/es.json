@@ -60,7 +60,7 @@
         "name": "Límite de corriente superado L1",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L1{measurement_type}"
+            "name": "Corriente de la fase L1"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L1"
@@ -102,7 +102,7 @@
         "name": "Límite de corriente superado L2",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L2{measurement_type}"
+            "name": "Corriente de la fase L2"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L2"
@@ -144,7 +144,7 @@
         "name": "Límite de corriente superado L3",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L3{measurement_type}"
+            "name": "Corriente de la fase L3"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L3"
@@ -200,7 +200,7 @@
         "name": "Preaviso de límite de corriente L1",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L1{measurement_type}"
+            "name": "Corriente de la fase L1"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L1"
@@ -242,7 +242,7 @@
         "name": "Preaviso de límite de corriente L2",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L2{measurement_type}"
+            "name": "Corriente de la fase L2"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L2"
@@ -284,7 +284,7 @@
         "name": "Preaviso de límite de corriente L3",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L3{measurement_type}"
+            "name": "Corriente de la fase L3"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L3"
@@ -527,7 +527,7 @@
         "name": "Carga de fase L1",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L1{measurement_type}"
+            "name": "Corriente de la fase L1"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L1"
@@ -569,7 +569,7 @@
         "name": "Corriente disponible L1",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L1{measurement_type}"
+            "name": "Corriente de la fase L1"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L1"
@@ -611,7 +611,7 @@
         "name": "Carga de fase L2",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L2{measurement_type}"
+            "name": "Corriente de la fase L2"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L2"
@@ -653,7 +653,7 @@
         "name": "Corriente disponible L2",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L2{measurement_type}"
+            "name": "Corriente de la fase L2"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L2"
@@ -695,7 +695,7 @@
         "name": "Carga de fase L3",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L3{measurement_type}"
+            "name": "Corriente de la fase L3"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L3"
@@ -737,7 +737,7 @@
         "name": "Corriente disponible L3",
         "state_attributes": {
           "current": {
-            "name": "Corriente de la fase L3{measurement_type}"
+            "name": "Corriente de la fase L3"
           },
           "current_limit": {
             "name": "Límite efectivo de supervisión L3"

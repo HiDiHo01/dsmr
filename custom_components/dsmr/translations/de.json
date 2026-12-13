@@ -60,7 +60,7 @@
         "name": "Stromgrenze überschritten L1",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L1{measurement_type}"
+            "name": "Stromstärke Phase L1"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L1"
@@ -102,7 +102,7 @@
         "name": "Stromgrenze überschritten L2",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L2{measurement_type}"
+            "name": "Stromstärke Phase L2"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L2"
@@ -144,7 +144,7 @@
         "name": "Stromgrenze überschritten L3",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L3{measurement_type}"
+            "name": "Stromstärke Phase L3"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L3"
@@ -200,7 +200,7 @@
         "name": "Vorwarnung zur Stromgrenze L1",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L1{measurement_type}"
+            "name": "Stromstärke Phase L1"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L1"
@@ -242,7 +242,7 @@
         "name": "Vorwarnung zur Stromgrenze L2",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L2{measurement_type}"
+            "name": "Stromstärke Phase L2"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L2"
@@ -284,7 +284,7 @@
         "name": "Vorwarnung zur Stromgrenze L3",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L3{measurement_type}"
+            "name": "Stromstärke Phase L3"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L3"
@@ -527,7 +527,7 @@
         "name": "Phasenauslastung L1",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L1{measurement_type}"
+            "name": "Stromstärke Phase L1"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L1"
@@ -569,7 +569,7 @@
         "name": "Verfügbarer Strom L1",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L1{measurement_type}"
+            "name": "Stromstärke Phase L1"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L1"
@@ -611,7 +611,7 @@
         "name": "Phasenauslastung L2",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L2{measurement_type}"
+            "name": "Stromstärke Phase L2"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L2"
@@ -653,7 +653,7 @@
         "name": "Verfügbarer Strom L2",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L2{measurement_type}"
+            "name": "Stromstärke Phase L2"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L2"
@@ -695,7 +695,7 @@
         "name": "Phasenauslastung L3",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L3{measurement_type}"
+            "name": "Stromstärke Phase L3"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L3"
@@ -737,7 +737,7 @@
         "name": "Verfügbarer Strom L3",
         "state_attributes": {
           "current": {
-            "name": "Stromstärke Phase L3{measurement_type}"
+            "name": "Stromstärke Phase L3"
           },
           "current_limit": {
             "name": "Effektiver Überwachungsgrenzwert L3"

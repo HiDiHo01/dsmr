@@ -55,7 +55,7 @@
         "name": "חריגה ממגבלת הזרם L1",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L1{measurement_type}"
+            "name": "זרם בפאזה L1"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L1"
@@ -97,7 +97,7 @@
         "name": "חריגה ממגבלת הזרם L2",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L2{measurement_type}"
+            "name": "זרם בפאזה L2"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L2"
@@ -139,7 +139,7 @@
         "name": "חריגה ממגבלת הזרם L3",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L3{measurement_type}"
+            "name": "זרם בפאזה L3"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L3"
@@ -195,7 +195,7 @@
         "name": "התראה מוקדמת על מגבלת הזרם L1",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L1{measurement_type}"
+            "name": "זרם בפאזה L1"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L1"
@@ -237,7 +237,7 @@
         "name": "התראה מוקדמת על מגבלת הזרם L2",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L2{measurement_type}"
+            "name": "זרם בפאזה L2"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L2"
@@ -279,7 +279,7 @@
         "name": "התראה מוקדמת על מגבלת הזרם L3",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L3{measurement_type}"
+            "name": "זרם בפאזה L3"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L3"
@@ -522,7 +522,7 @@
         "name": "עומס פאזה L1",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L1{measurement_type}"
+            "name": "זרם בפאזה L1"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L1"
@@ -564,7 +564,7 @@
         "name": "זרם זמין L1",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L1{measurement_type}"
+            "name": "זרם בפאזה L1"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L1"
@@ -606,7 +606,7 @@
         "name": "עומס פאזה L2",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L2{measurement_type}"
+            "name": "זרם בפאזה L2"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L2"
@@ -648,7 +648,7 @@
         "name": "זרם זמין L2",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L2{measurement_type}"
+            "name": "זרם בפאזה L2"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L2"
@@ -690,7 +690,7 @@
         "name": "עומס פאזה L3",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L3{measurement_type}"
+            "name": "זרם בפאזה L3"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L3"
@@ -732,7 +732,7 @@
         "name": "זרם זמין L3",
         "state_attributes": {
           "current": {
-            "name": "זרם בפאזה L3{measurement_type}"
+            "name": "זרם בפאזה L3"
           },
           "current_limit": {
             "name": "מגבלת ניטור אפקטיבית L3"

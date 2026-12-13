@@ -114,7 +114,7 @@
         "name": "Strømgrense overskredet L1",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L1{measurement_type}"
+            "name": "Strøm fase L1"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L1"
@@ -156,7 +156,7 @@
         "name": "Strømgrense overskredet L2",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L2{measurement_type}"
+            "name": "Strøm fase L2"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L2"
@@ -198,7 +198,7 @@
         "name": "Strømgrense overskredet L3",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L3{measurement_type}"
+            "name": "Strøm fase L3"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L3"
@@ -254,7 +254,7 @@
         "name": "Forvarsel om strømgrense L1",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L1{measurement_type}"
+            "name": "Strøm fase L1"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L1"
@@ -296,7 +296,7 @@
         "name": "Forvarsel om strømgrense L2",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L2{measurement_type}"
+            "name": "Strøm fase L2"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L2"
@@ -338,7 +338,7 @@
         "name": "Forvarsel om strømgrense L3",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L3{measurement_type}"
+            "name": "Strøm fase L3"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L3"
@@ -581,7 +581,7 @@
         "name": "Fasebelastning L1",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L1{measurement_type}"
+            "name": "Strøm fase L1"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L1"
@@ -623,7 +623,7 @@
         "name": "Tilgjengelig strøm L1",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L1{measurement_type}"
+            "name": "Strøm fase L1"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L1"
@@ -665,7 +665,7 @@
         "name": "Fasebelastning L2",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L2{measurement_type}"
+            "name": "Strøm fase L2"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L2"
@@ -707,7 +707,7 @@
         "name": "Tilgjengelig strøm L2",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L2{measurement_type}"
+            "name": "Strøm fase L2"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L2"
@@ -749,7 +749,7 @@
         "name": "Fasebelastning L3",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L3{measurement_type}"
+            "name": "Strøm fase L3"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L3"
@@ -791,7 +791,7 @@
         "name": "Tilgjengelig strøm L3",
         "state_attributes": {
           "current": {
-            "name": "Strøm fase L3{measurement_type}"
+            "name": "Strøm fase L3"
           },
           "current_limit": {
             "name": "Effektiv overvåkingsgrense L3"

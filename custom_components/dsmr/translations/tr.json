@@ -60,7 +60,7 @@
         "name": "Akım sınırı aşıldı L1",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L1{measurement_type}"
+            "name": "Akım faz L1"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L1"
@@ -102,7 +102,7 @@
         "name": "Akım sınırı aşıldı L2",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L2{measurement_type}"
+            "name": "Akım faz L2"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L2"
@@ -144,7 +144,7 @@
         "name": "Akım sınırı aşıldı L3",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L3{measurement_type}"
+            "name": "Akım faz L3"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L3"
@@ -200,7 +200,7 @@
         "name": "Akım sınırı ön uyarısı L1",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L1{measurement_type}"
+            "name": "Akım faz L1"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L1"
@@ -242,7 +242,7 @@
         "name": "Akım sınırı ön uyarısı L2",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L2{measurement_type}"
+            "name": "Akım faz L2"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L2"
@@ -284,7 +284,7 @@
         "name": "Akım sınırı ön uyarısı L3",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L3{measurement_type}"
+            "name": "Akım faz L3"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L3"
@@ -527,7 +527,7 @@
         "name": "Faz yükü L1",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L1{measurement_type}"
+            "name": "Akım faz L1"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L1"
@@ -569,7 +569,7 @@
         "name": "Kullanılabilir akım L1",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L1{measurement_type}"
+            "name": "Akım faz L1"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L1"
@@ -611,7 +611,7 @@
         "name": "Faz yükü L2",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L2{measurement_type}"
+            "name": "Akım faz L2"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L2"
@@ -653,7 +653,7 @@
         "name": "Kullanılabilir akım L2",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L2{measurement_type}"
+            "name": "Akım faz L2"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L2"
@@ -695,7 +695,7 @@
         "name": "Faz yükü L3",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L3{measurement_type}"
+            "name": "Akım faz L3"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L3"
@@ -737,7 +737,7 @@
         "name": "Kullanılabilir akım L3",
         "state_attributes": {
           "current": {
-            "name": "Akım faz L3{measurement_type}"
+            "name": "Akım faz L3"
           },
           "current_limit": {
             "name": "Etkin izleme sınırı L3"
