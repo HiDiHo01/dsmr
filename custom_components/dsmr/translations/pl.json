@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Efektywny limit monitorowania L1",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "physical_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Efektywny limit monitorowania L2",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "physical_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Efektywny limit monitorowania L3",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "physical_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Skonfigurowane fazy przyłącza",
         "state_attributes": {

@@ -358,4 +358,16 @@ If a rating fails validation or you forget to confirm, the form keeps your enter
 
 These diagnostic entities are enabled by default, associated with the electricity meter, and have no measurement state class. The native numeric values are not rounded; whole amperes have suggested display precision zero. The `source` attribute distinguishes `user_configured` from `mijn_liander_confirmed`; neither represents independently verified hardware. Static values are independent of telegram availability, load, voltage and supported protocol. New entities are created only for configured values. Clearing configuration or removing a phase retains previously registered entities and makes their inapplicable values unavailable. Reconfiguring restores the same registry identities.
 
-Effective monitoring limits and warning/load integration remain subsequent steps in #47. Existing electronic supervision and warning semantics remain unchanged; these static sensors cannot replace electrical protection.
+### Effective monitoring limits
+
+The diagnostic sensors `effective_current_limit_l1/l2/l3` expose the smaller of the applicable physical rating and the active electronic supervision threshold, in A without rounding. A single valid source is sufficient; neither means unavailable. They have no measurement state class and do not measure actual current.
+
+For example, a confirmed 35 A main fuse with a 25 A electronic setting yields 25 A; if the meter disconnects or omits/deactivates its threshold, the result falls back to 35 A. Electronic-only values become unavailable. Every accepted telegram replaces the previous electronic contribution (subject to the configured update interval); disconnect/reconnect transitions bypass that interval. Explicitly configured phase labels determine applicability when present. Without configuration, a Belgian shared threshold applies only to phases with existing positive-current evidence; Hungarian independent registers provide phase-specific electronic settings without asserting physical topology. Other profiles have no verified electronic threshold.
+
+Attributes: `source` identifies the participating source(s), `limiting_source` identifies the smaller source (both on exact equality), `physical_rating` and `electronic_threshold` contain the individual values or null, and `physical_source` preserves manual or user-confirmed Liander provenance. Source values are `user_configured`, `mijn_liander_confirmed`, `meter_supervision`, and `both`. Clearing or reducing configuration retains registered entity IDs; availability is recalculated from applicable sources. No rating is inferred from measured current or voltage.
+
+#### Optional Mijn Liander suggestions
+
+Use the existing DSMR Options Flow to import an eligible local Mijn Liander capacity suggestion. Confirm the correct installation, phase labels and rating before saving. Effective limits then use the saved `mijn_liander_confirmed` physical snapshot exactly like a manually configured rating, retaining its provenance even when Mijn Liander is absent or unavailable. Changes to provider states do not update a confirmed rating automatically; reimport and confirm explicitly to change it. Clearing removes the physical contribution. No second provider integration, API request, dependency or polling is added by the effective limit resolver.
+
+Existing electronic supervision, warning and load entities remain unchanged. Warning/load integration is step 4 of #47. Neither static nor effective limits are certified electrical protection.

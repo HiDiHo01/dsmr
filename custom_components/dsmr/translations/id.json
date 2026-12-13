@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Batas pemantauan efektif L1",
+        "state_attributes": {
+          "source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "limiting_source": {
+            "name": "Sumber pembatas",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "physical_rating": {
+            "name": "Arus nominal sekering utama"
+          },
+          "physical_source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Ambang pengawasan elektronik"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Batas pemantauan efektif L2",
+        "state_attributes": {
+          "source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "limiting_source": {
+            "name": "Sumber pembatas",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "physical_rating": {
+            "name": "Arus nominal sekering utama"
+          },
+          "physical_source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Ambang pengawasan elektronik"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Batas pemantauan efektif L3",
+        "state_attributes": {
+          "source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "limiting_source": {
+            "name": "Sumber pembatas",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)",
+              "meter_supervision": "Pengawasan meter",
+              "both": "Kedua sumber"
+            }
+          },
+          "physical_rating": {
+            "name": "Arus nominal sekering utama"
+          },
+          "physical_source": {
+            "name": "Sumber",
+            "state": {
+              "user_configured": "Dikonfigurasi pengguna",
+              "mijn_liander_confirmed": "Mijn Liander (dikonfirmasi pengguna)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Ambang pengawasan elektronik"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Fase sambungan terkonfigurasi",
         "state_attributes": {

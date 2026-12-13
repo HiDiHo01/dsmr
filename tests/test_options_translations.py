@@ -64,3 +64,16 @@ def test_static_connection_sensor_translations(locale: Path) -> None:
         assert source_leaves.keys() == target_leaves.keys()
         for name, value in target_leaves.items():
             assert value.strip(), f"{locale.name}: empty {key}.{name}"
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_effective_limit_translations(locale: Path) -> None:
+    """Require every effective limit name and source attribute translation."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    for phase in (1, 2, 3):
+        key = f"effective_current_limit_l{phase}"
+        source_leaves = _flatten(source["entity"]["sensor"][key])
+        target_leaves = _flatten(target["entity"]["sensor"][key])
+        assert source_leaves.keys() == target_leaves.keys()
+        assert all(value.strip() for value in target_leaves.values())

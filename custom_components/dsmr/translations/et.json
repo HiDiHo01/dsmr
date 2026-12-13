@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Tegelik jälgimispiir L1",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "limiting_source": {
+            "name": "Piirav allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "physical_rating": {
+            "name": "Peakaitsme nimivool"
+          },
+          "physical_source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroonilise jälgimise lävi"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Tegelik jälgimispiir L2",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "limiting_source": {
+            "name": "Piirav allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "physical_rating": {
+            "name": "Peakaitsme nimivool"
+          },
+          "physical_source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroonilise jälgimise lävi"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Tegelik jälgimispiir L3",
+        "state_attributes": {
+          "source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "limiting_source": {
+            "name": "Piirav allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)",
+              "meter_supervision": "Arvesti järelevalve",
+              "both": "Mõlemad allikad"
+            }
+          },
+          "physical_rating": {
+            "name": "Peakaitsme nimivool"
+          },
+          "physical_source": {
+            "name": "Allikas",
+            "state": {
+              "user_configured": "Kasutaja seadistatud",
+              "mijn_liander_confirmed": "Mijn Liander (kasutaja kinnitatud)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroonilise jälgimise lävi"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Seadistatud ühendusfaasid",
         "state_attributes": {

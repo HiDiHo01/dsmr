@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "有效监控限值 L1",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "limiting_source": {
+            "name": "限制来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "physical_rating": {
+            "name": "主熔断器额定电流"
+          },
+          "physical_source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "电子监控阈值"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "有效监控限值 L2",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "limiting_source": {
+            "name": "限制来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "physical_rating": {
+            "name": "主熔断器额定电流"
+          },
+          "physical_source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "电子监控阈值"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "有效监控限值 L3",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "limiting_source": {
+            "name": "限制来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）",
+              "meter_supervision": "电表监控",
+              "both": "两个来源"
+            }
+          },
+          "physical_rating": {
+            "name": "主熔断器额定电流"
+          },
+          "physical_source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          },
+          "electronic_threshold": {
+            "name": "电子监控阈值"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "已配置的接入相数",
         "state_attributes": {

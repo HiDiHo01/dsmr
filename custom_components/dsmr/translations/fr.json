@@ -122,6 +122,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Limite effective de surveillance L1",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Source limitante",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre du fusible principal"
+          },
+          "physical_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Seuil de surveillance électronique"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Limite effective de surveillance L2",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Source limitante",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre du fusible principal"
+          },
+          "physical_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Seuil de surveillance électronique"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Limite effective de surveillance L3",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Source limitante",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)",
+              "meter_supervision": "Surveillance du compteur",
+              "both": "Les deux sources"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre du fusible principal"
+          },
+          "physical_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Seuil de surveillance électronique"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Phases de raccordement configurées",
         "state_attributes": {

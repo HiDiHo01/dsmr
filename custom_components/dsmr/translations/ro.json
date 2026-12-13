@@ -64,6 +64,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Limită efectivă de monitorizare L1",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "physical_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Limită efectivă de monitorizare L2",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "physical_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Limită efectivă de monitorizare L3",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "physical_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Faze de racordare configurate",
         "state_attributes": {

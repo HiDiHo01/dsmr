@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Ενεργό όριο επιτήρησης L1",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "limiting_source": {
+            "name": "Πηγή περιορισμού",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "physical_rating": {
+            "name": "Ονομαστικό ρεύμα κύριας ασφάλειας"
+          },
+          "physical_source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Όριο ηλεκτρονικής επιτήρησης"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Ενεργό όριο επιτήρησης L2",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "limiting_source": {
+            "name": "Πηγή περιορισμού",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "physical_rating": {
+            "name": "Ονομαστικό ρεύμα κύριας ασφάλειας"
+          },
+          "physical_source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Όριο ηλεκτρονικής επιτήρησης"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Ενεργό όριο επιτήρησης L3",
+        "state_attributes": {
+          "source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "limiting_source": {
+            "name": "Πηγή περιορισμού",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)",
+              "meter_supervision": "Επιτήρηση μετρητή",
+              "both": "Και οι δύο πηγές"
+            }
+          },
+          "physical_rating": {
+            "name": "Ονομαστικό ρεύμα κύριας ασφάλειας"
+          },
+          "physical_source": {
+            "name": "Πηγή",
+            "state": {
+              "user_configured": "Ρύθμιση από χρήστη",
+              "mijn_liander_confirmed": "Mijn Liander (επιβεβαίωση από χρήστη)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Όριο ηλεκτρονικής επιτήρησης"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Διαμορφωμένες φάσεις σύνδεσης",
         "state_attributes": {

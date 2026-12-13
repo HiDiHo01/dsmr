@@ -1220,6 +1220,15 @@ def test_static_connection_without_telegram(tmp_path: Path, version: str) -> Non
                 "main_fuse_configuration": "L1 25.125 A, L3 35 A",
             }
             assert _entity_id(hass, "main_fuse_rating_l2") is None
+            assert _entity_id(hass, "effective_current_limit_l2") is None
+            for phase, rating in (("l1", 25.125), ("l3", 35.0)):
+                effective_id = _entity_id(hass, f"effective_current_limit_{phase}")
+                assert effective_id is not None
+                effective = hass.states.get(effective_id)
+                assert effective is not None and float(effective.state) == rating
+                assert effective.attributes["source"] == "mijn_liander_confirmed"
+                assert effective.attributes["physical_source"] == "mijn_liander_confirmed"
+                assert effective.attributes["electronic_threshold"] is None
             for key, value in expected.items():
                 entity_id = _entity_id(hass, key)
                 assert entity_id is not None
@@ -1378,6 +1387,19 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                 assert first_registered.device_id != second_registered.device_id
                 assert first_registered.config_entry_id == first.entry_id
                 assert second_registered.config_entry_id == second.entry_id
+                first_effective = _entity_id(hass, "effective_current_limit_l2")
+                second_effective = registry.async_get_entity_id(
+                    "sensor", DOMAIN, "test-meter-second_effective_current_limit_l2"
+                )
+                assert first_effective is not None and second_effective is not None
+                assert float(hass.states.get(first_effective).state) == 35
+                assert float(hass.states.get(second_effective).state) == 35
+                assert hass.states.get(first_effective).attributes["source"] == (
+                    "user_configured"
+                )
+                assert hass.states.get(second_effective).attributes["source"] == (
+                    "mijn_liander_confirmed"
+                )
 
                 assert await hass.config_entries.async_unload(second.entry_id)
                 registry.async_update_entity(
@@ -1399,8 +1421,186 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                 assert current.disabled_by is er.RegistryEntryDisabler.USER
                 assert hass.states.get(second_total) is None
                 assert float(hass.states.get(first_total).state) == 100
+                assert float(hass.states.get(first_effective).state) == 35
+                assert hass.states.is_state(second_effective, STATE_UNAVAILABLE)
             finally:
                 if second.state is ConfigEntryState.LOADED:
                     assert await hass.config_entries.async_unload(second.entry_id)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("version", ["5B", "5EONHU"])
+def test_effective_limit_lifecycle(tmp_path: Path, version: str) -> None:
+    """Publish source transitions through real telegrams and option reloads."""
+
+    async def scenario() -> None:
+        """Check static fallback, missing register, disconnect and registry identity."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 35.0, "L3": 25.125},
+                "source": "mijn_liander_confirmed",
+            }
+        }
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            key = "effective_current_limit_l1"
+            entity_id = _entity_id(hass, key)
+            assert entity_id is not None
+            registry = er.async_get(hass)
+            original = registry.async_get(entity_id)
+            assert original is not None
+            assert _entity_id(hass, "effective_current_limit_l2") is None
+            assert float(hass.states.get(entity_id).state) == 35
+            registry.async_update_entity(entity_id, name="Custom monitoring limit")
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)",
+                "1-0:51.4.0(035*A)", "1-0:71.4.0(040*A)",
+            )
+            state = hass.states.get(entity_id)
+            assert state is not None and float(state.state) == 25
+            assert state.attributes["source"] == "both"
+            assert state.attributes["limiting_source"] == "meter_supervision"
+            assert state.attributes["physical_rating"] == 35
+            assert state.attributes["electronic_threshold"] == 25
+            assert _entity_id(hass, "effective_current_limit_l2") is None
+            await _send_lines(hass, reader, "1-0:31.7.0(001*A)")
+            state = hass.states.get(entity_id)
+            assert state is not None and float(state.state) == 35
+            assert state.attributes["electronic_threshold"] is None
+            assert state.attributes["source"] == "mijn_liander_confirmed"
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)"
+            )
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert float(hass.states.get(entity_id).state) == 35
+            assert hass.states.get(entity_id).attributes["electronic_threshold"] is None
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(035*A)"
+            )
+            assert hass.states.get(entity_id).attributes["limiting_source"] == "both"
+            hass.config_entries.async_update_entry(
+                entry, options={CONF_TIME_BETWEEN_UPDATE: 0}
+            )
+            await hass.async_block_till_done()
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            assert "source" not in hass.states.get(entity_id).attributes
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(001*A)", "1-0:31.4.0(025*A)"
+            )
+            assert float(hass.states.get(entity_id).state) == 25
+            assert hass.states.get(entity_id).attributes["source"] == "meter_supervision"
+            current = registry.async_get(entity_id)
+            assert current is not None
+            assert current.id == original.id and current.device_id == original.device_id
+            assert current.name == "Custom monitoring limit"
+            reader.connection_lost(None)
+            await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+
+    asyncio.run(scenario())
+
+
+def test_optional_liander_effective_limit_import(tmp_path: Path) -> None:
+    """Use only the explicitly accepted local suggestion, including reimport."""
+
+    async def scenario() -> None:
+        """Exercise the real options flow with synthetic provider snapshots."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            options = hass.config_entries.options
+            suggestion = CapacitySuggestion(
+                "sensor.capacity", "provider-entry", "provider-device",
+                "3x25A", 3, 25.0, 3, "",
+            )
+            sources = {suggestion.entity_id: suggestion}
+            with patch.object(
+                config_flow, "async_capacity_suggestions", return_value=sources
+            ) as discover:
+                for rating, phase_labels in ((25.0, ["L1", "L2", "L3"]), (35.0, ["L2"])):
+                    flow = await options.async_init(entry.entry_id)
+                    flow_id = flow["flow_id"]
+                    form = await options.async_configure(
+                        flow_id, {**_form_defaults(flow), "connection_action": "liander"}
+                    )
+                    assert form["step_id"] == "liander_source"
+                    proposal = await options.async_configure(
+                        flow_id, {"source_entity": suggestion.entity_id}
+                    )
+                    assert proposal["step_id"] == "liander_confirm"
+                    assert _form_defaults(proposal)["confirm"] is False
+                    previous = dict(entry.options)
+                    retry = await options.async_configure(
+                        flow_id, {"source_action": "accept", "phases": phase_labels,
+                                  "confirm": False}
+                    )
+                    assert retry["errors"] == {"confirm": "confirmation_required"}
+                    assert dict(entry.options) == previous
+                    result = await options.async_configure(
+                        flow_id, {"source_action": "accept", "phases": phase_labels,
+                                  "confirm": True}
+                    )
+                    assert result["type"] == "create_entry"
+                    await hass.async_block_till_done()
+                    reader = await _connect(connections)
+                    await hass.async_block_till_done()
+                    assert entry.options["physical_connection"] == {
+                        "ratings": dict.fromkeys(phase_labels, rating),
+                        "source": "mijn_liander_confirmed",
+                    }
+                    entity_id = _entity_id(hass, "effective_current_limit_l2")
+                    assert entity_id is not None
+                    state = hass.states.get(entity_id)
+                    assert state is not None and float(state.state) == rating
+                    assert state.attributes["source"] == "mijn_liander_confirmed"
+                    assert state.attributes["physical_source"] == "mijn_liander_confirmed"
+                    # Change/disappearance of the provider never changes a saved rating.
+                    sources.clear()
+                    discovery_calls = discover.call_count
+                    await _send_lines(hass, reader, "1-0:1.7.0(00.100*kW)")
+                    assert float(hass.states.get(entity_id).state) == rating
+                    assert discover.call_count == discovery_calls
+                    if rating == 25.0:
+                        suggestion = replace(
+                            suggestion, raw="1x35A", phase_count=1,
+                            rating=35.0, reported_count=1
+                        )
+                        sources[suggestion.entity_id] = suggestion
+
+                # Removed phases retain their registry IDs but no stale limits.
+                assert hass.states.is_state(
+                    _entity_id(hass, "effective_current_limit_l1"), STATE_UNAVAILABLE
+                )
+                assert hass.states.is_state(
+                    _entity_id(hass, "effective_current_limit_l3"), STATE_UNAVAILABLE
+                )
+                discovery_calls = discover.call_count
+                assert await hass.config_entries.async_reload(entry.entry_id)
+                await _connect(connections)
+                await hass.async_block_till_done()
+                assert float(hass.states.get(entity_id).state) == 35
+                assert discover.call_count == discovery_calls
+
+                # With no eligible source, keep the manual action usable.
+                flow = await options.async_init(entry.entry_id)
+                action_selector = next(
+                    value for marker, value in flow["data_schema"].schema.items()
+                    if str(marker) == "connection_action"
+                )
+                assert "liander" not in action_selector.config["options"]
+                assert "manual" in action_selector.config["options"]
+                result = await options.async_configure(
+                    flow["flow_id"], {**_form_defaults(flow), "connection_action": "clear"}
+                )
+                assert result["type"] == "create_entry"
+                await hass.async_block_till_done()
+                await hass.async_block_till_done()
+                assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
 
     asyncio.run(scenario())

@@ -54,6 +54,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Dejanska meja nadzora L1",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "limiting_source": {
+            "name": "Omejujoči vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "physical_rating": {
+            "name": "Nazivni tok glavne varovalke"
+          },
+          "physical_source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag elektronskega nadzora"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Dejanska meja nadzora L2",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "limiting_source": {
+            "name": "Omejujoči vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "physical_rating": {
+            "name": "Nazivni tok glavne varovalke"
+          },
+          "physical_source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag elektronskega nadzora"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Dejanska meja nadzora L3",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "limiting_source": {
+            "name": "Omejujoči vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)",
+              "meter_supervision": "Nadzor števca",
+              "both": "Oba vira"
+            }
+          },
+          "physical_rating": {
+            "name": "Nazivni tok glavne varovalke"
+          },
+          "physical_source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Prag elektronskega nadzora"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfigurirane priključne faze",
         "state_attributes": {

@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Ефективна граница за наблюдение L1",
+        "state_attributes": {
+          "source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничаващ източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинален ток на главния предпазител"
+          },
+          "physical_source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг на електронно наблюдение"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Ефективна граница за наблюдение L2",
+        "state_attributes": {
+          "source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничаващ източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинален ток на главния предпазител"
+          },
+          "physical_source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг на електронно наблюдение"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Ефективна граница за наблюдение L3",
+        "state_attributes": {
+          "source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничаващ източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)",
+              "meter_supervision": "Наблюдение от електромера",
+              "both": "Двата източника"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинален ток на главния предпазител"
+          },
+          "physical_source": {
+            "name": "Източник",
+            "state": {
+              "user_configured": "Зададено от потребителя",
+              "mijn_liander_confirmed": "Mijn Liander (потвърдено от потребителя)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Праг на електронно наблюдение"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Конфигурирани фази на захранването",
         "state_attributes": {

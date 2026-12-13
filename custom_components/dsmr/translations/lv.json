@@ -44,6 +44,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Efektīvā uzraudzības robeža L1",
+        "state_attributes": {
+          "source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "limiting_source": {
+            "name": "Ierobežojošais avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "physical_rating": {
+            "name": "Galvenā drošinātāja nominālā strāva"
+          },
+          "physical_source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskās uzraudzības slieksnis"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Efektīvā uzraudzības robeža L2",
+        "state_attributes": {
+          "source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "limiting_source": {
+            "name": "Ierobežojošais avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "physical_rating": {
+            "name": "Galvenā drošinātāja nominālā strāva"
+          },
+          "physical_source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskās uzraudzības slieksnis"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Efektīvā uzraudzības robeža L3",
+        "state_attributes": {
+          "source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "limiting_source": {
+            "name": "Ierobežojošais avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)",
+              "meter_supervision": "Skaitītāja uzraudzība",
+              "both": "Abi avoti"
+            }
+          },
+          "physical_rating": {
+            "name": "Galvenā drošinātāja nominālā strāva"
+          },
+          "physical_source": {
+            "name": "Avots",
+            "state": {
+              "user_configured": "Lietotāja konfigurēts",
+              "mijn_liander_confirmed": "Mijn Liander (lietotāja apstiprināts)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskās uzraudzības slieksnis"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfigurētās pieslēguma fāzes",
         "state_attributes": {

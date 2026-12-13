@@ -81,6 +81,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "მონიტორინგის ეფექტური ზღვარი L1",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "physical_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "მონიტორინგის ეფექტური ზღვარი L2",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "physical_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "მონიტორინგის ეფექტური ზღვარი L3",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "physical_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "კონფიგურირებული მიერთების ფაზები",
         "state_attributes": {

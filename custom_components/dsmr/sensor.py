@@ -70,6 +70,7 @@ from .const import (
     EVENT_TELEGRAM,
     LOGGER,
 )
+from .effective_limit_sensor import EffectiveLimitMonitor
 from .meter_identification import (
     ElectricityMeterIdentification,
     identify_electricity_meter,
@@ -1542,6 +1543,7 @@ async def async_setup_entry(
                 async_add_entities(discovered)
 
         supervision.update(telegram)
+        effective_limits.update(telegram)
 
     @Throttle(min_time_between_updates)
     def _update_throttled(telegram: Telegram) -> None:
@@ -1565,6 +1567,7 @@ async def async_setup_entry(
             _apply_telegram(telegram)
 
     supervision = SupervisionMonitor(entry, async_add_entities)
+    effective_limits = EffectiveLimitMonitor(hass, entry, async_add_entities)
 
     # Creates an asyncio.Protocol factory for reading DSMR telegrams from
     # serial and calls update_entities_telegram to update entities on arrival

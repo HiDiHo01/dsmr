@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effektiver Überwachungsgrenzwert L1",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstrom der Hauptsicherung"
+          },
+          "physical_source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronischer Überwachungsschwellenwert"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effektiver Überwachungsgrenzwert L2",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstrom der Hauptsicherung"
+          },
+          "physical_source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronischer Überwachungsschwellenwert"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effektiver Überwachungsgrenzwert L3",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)",
+              "meter_supervision": "Zählerüberwachung",
+              "both": "Beide Quellen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nennstrom der Hauptsicherung"
+          },
+          "physical_source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektronischer Überwachungsschwellenwert"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfigurierte Anschlussphasen",
         "state_attributes": {

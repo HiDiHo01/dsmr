@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Efektyvioji stebėjimo riba L1",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "limiting_source": {
+            "name": "Ribojantis šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "physical_rating": {
+            "name": "Pagrindinio saugiklio vardinė srovė"
+          },
+          "physical_source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroninės stebėsenos slenkstis"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Efektyvioji stebėjimo riba L2",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "limiting_source": {
+            "name": "Ribojantis šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "physical_rating": {
+            "name": "Pagrindinio saugiklio vardinė srovė"
+          },
+          "physical_source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroninės stebėsenos slenkstis"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Efektyvioji stebėjimo riba L3",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "limiting_source": {
+            "name": "Ribojantis šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)",
+              "meter_supervision": "Skaitiklio stebėsena",
+              "both": "Abu šaltiniai"
+            }
+          },
+          "physical_rating": {
+            "name": "Pagrindinio saugiklio vardinė srovė"
+          },
+          "physical_source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroninės stebėsenos slenkstis"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Sukonfigūruotos prijungimo fazės",
         "state_attributes": {

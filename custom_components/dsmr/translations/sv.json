@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effektiv övervakningsgräns L1",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "physical_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effektiv övervakningsgräns L2",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "physical_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effektiv övervakningsgräns L3",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "physical_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Konfigurerade anslutningsfaser",
         "state_attributes": {

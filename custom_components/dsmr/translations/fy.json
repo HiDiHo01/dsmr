@@ -27,6 +27,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Effektive tafersjochlimyt L1",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Beheinende boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nominale stroom haadfeiligens"
+          },
+          "physical_source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroanyske tafersjochdrompel"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Effektive tafersjochlimyt L2",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Beheinende boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nominale stroom haadfeiligens"
+          },
+          "physical_source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroanyske tafersjochdrompel"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Effektive tafersjochlimyt L3",
+        "state_attributes": {
+          "source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Beheinende boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide boarnen"
+            }
+          },
+          "physical_rating": {
+            "name": "Nominale stroom haadfeiligens"
+          },
+          "physical_source": {
+            "name": "Boarne",
+            "state": {
+              "user_configured": "Troch brûker ynsteld",
+              "mijn_liander_confirmed": "Mijn Liander (troch brûker befêstige)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Elektroanyske tafersjochdrompel"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Ynstelde oanslutingsfazen",
         "state_attributes": {

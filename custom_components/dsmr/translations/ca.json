@@ -68,6 +68,114 @@
       }
     },
         "sensor": {
+      "effective_current_limit_l1": {
+        "name": "Límit efectiu de supervisió L1",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "physical_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "effective_current_limit_l2": {
+        "name": "Límit efectiu de supervisió L2",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "physical_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "effective_current_limit_l3": {
+        "name": "Límit efectiu de supervisió L3",
+        "state_attributes": {
+          "source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "physical_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
       "configured_phase_count": {
         "name": "Fases de connexió configurades",
         "state_attributes": {
