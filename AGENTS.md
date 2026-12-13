@@ -238,13 +238,16 @@ than silently weakening a requirement.
   review threads and CI before reporting or updating a PR. Never use a green
   baseline, earlier head, bot summary or mergeability flag as evidence that
   the current head passed. Inspect failed test output and warning summaries.
-- Distinguish an incorrect test expectation from a production regression.
+- Distinguish fixture setup failures, incorrect expectations and production
+  regressions. If setup stops early, inspect the first loader or setup error
+  in the captured logs. Rerun the same test after each fix and identify any
+  later checks that still have not run. For temporary integrations, follow
+  the [synthetic provider tests](tests/AGENTS.md#synthetic-provider-tests).
   Verify the failing assertion against the intended contract, actual
-  implementation and supported Home Assistant API. Repair the assertion at
-  the correct observation boundary; do not weaken valid existing behavior
-  assertions, change production behavior solely to make a test green, or
-  mask the failure. Rerun the affected tests and full suite because an early
-  failure may have prevented later lifecycle assertions from executing.
+  implementation and supported Home Assistant API. If the expectation is
+  wrong, repair it at the correct observation boundary. Do not weaken valid
+  assertions, mask failures or change production behavior solely to make a
+  test pass. Finish with the affected tests and the full suite.
 - When maintaining issues, reconcile their current scope with the actual
   implementation, merged and open PRs, and immutable CI evidence. Clearly
   distinguish implementation, automated acceptance, merge, hardware,
