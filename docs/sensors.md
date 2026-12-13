@@ -51,6 +51,17 @@ Pre-warnings activate at 80% by default and clear strictly below 75%. Each phase
 The tariff 3 and tariff 4 entities are restricted to the variants that provide
 those registers. Some variants provide native cumulative total registers.
 
+### Directional phase power
+
+The per-phase import and export active-power sensors become unavailable when
+the corresponding voltage register in the same measurement snapshot reports
+exactly 0 V. Other phases and the voltage sensor itself remain unaffected.
+Positive voltage with zero power is a valid idle reading. A missing, invalid
+or unsupported voltage is not interpreted as zero; the directional power
+sensors retain their normal behavior. This works even when the voltage
+entities are disabled. Recovery follows the existing measurement interval.
+It does not determine installed phase topology or affect cumulative energy.
+
 ### Canonical import and export totals
 
 The integration exposes one canonical import total and one canonical export

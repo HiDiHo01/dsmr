@@ -1,5 +1,6 @@
 """Tests for DSMR sensor value handling."""
 
+from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -12,6 +13,8 @@ from dsmr.sensor import (
     DSMRVersionSensor,
     _get_dsmr_device_model,
 )
+from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory
 
@@ -848,3 +851,111 @@ def test_invalid_configured_protocol_profile(profile: object) -> None:
     entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": profile})
     entity = DSMRConfiguredSensor(entry)
     assert entity.native_value is None and not entity.available
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+@pytest.mark.parametrize(
+    ("voltage", "unit", "available"),
+    [
+        (Decimal("0.000"), "V", False),
+        (0, "V", False),
+        (-0.0, "V", False),
+        ("0.0", "V", False),
+        (Decimal("230.1"), "V", True),
+        (Decimal("0.00001"), "V", True),
+        (Decimal("1e-1000"), "V", True),
+        (None, "V", True),
+        (False, "V", True),
+        ("invalid", "V", True),
+        (Decimal("-1"), "V", True),
+        (Decimal("NaN"), "V", True),
+        (Decimal("sNaN"), "V", True),
+        (float("inf"), "V", True),
+        (0, "A", True),
+        (0, None, True),
+    ],
+)
+def test_directional_phase_power_zero_voltage(
+    phase: int, direction: str, voltage: object, unit: str | None, available: bool
+) -> None:
+    """Only explicit native zero disables the corresponding directional entity."""
+    key = f"instantaneous_active_power_l{phase}_{direction}"
+    description = next(item for item in sensor_module.SENSORS if item.key == key)
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        entry_id="test-entry",
+    )
+    telegram = SimpleNamespace(
+        **{
+            description.obis_reference: SimpleNamespace(value=Decimal("0.123"), unit="kW"),
+            f"INSTANTANEOUS_VOLTAGE_L{phase}": SimpleNamespace(value=voltage, unit=unit),
+        }
+    )
+    entity = DSMREntity(description, entry, telegram, SensorDeviceClass.POWER, "kW")
+    assert entity.available is available
+    assert entity.native_value == pytest.approx(0.123)
+    assert entity.unique_id == f"test-meter_{key}"
+    assert entity.device_class is SensorDeviceClass.POWER
+    assert entity.state_class is SensorStateClass.MEASUREMENT
+
+    # A missing voltage is not a stale zero; positive voltage preserves idle power.
+    setattr(telegram, description.obis_reference, SimpleNamespace(value=0, unit="kW"))
+    delattr(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}")
+    entity.update_data(telegram)
+    assert entity.available
+    assert entity.native_value == 0
+    entity.update_data(None)
+    assert not entity.available
+
+
+@pytest.mark.parametrize(
+    ("version", "has_voltage", "directions"),
+    [
+        ("2.2", False, ()),
+        ("4", False, ("positive", "negative")),
+        ("5", True, ("positive", "negative")),
+        ("5B", True, ("positive", "negative")),
+        ("5L", True, ("positive", "negative")),
+        ("5S", True, ("positive", "negative")),
+        ("Q3D", False, ("positive",)),
+        ("5EONHU", True, ()),
+    ],
+)
+@pytest.mark.parametrize("phase", [1, 2, 3])
+def test_directional_power_parser_profiles(
+    version: str, has_voltage: bool, directions: tuple[str, ...], phase: int
+) -> None:
+    """Exercise only registers actually supported by the released parser map."""
+    specification = PARSER_VERSIONS[version][0]
+    names = {item["value_name"] for item in specification["objects"]}
+    voltage_ref = f"INSTANTANEOUS_VOLTAGE_L{phase}"
+    assert (voltage_ref in names) is has_voltage
+    entry = SimpleNamespace(
+        data={"serial_id": "test-meter", "dsmr_version": version},
+        entry_id="test-entry",
+    )
+    for voltage in ("000.0", "230.0", None):
+        lines = []
+        if has_voltage and voltage is not None:
+            lines.append(f"1-0:{20 * phase + 12}.7.0({voltage}*V)")
+        for direction, offset in (("positive", 1), ("negative", 2)):
+            key = f"instantaneous_active_power_l{phase}_{direction}"
+            assert (key.upper() in names) is (direction in directions)
+            if direction in directions:
+                lines.append(f"1-0:{20 * phase + offset}.7.0(00.000*kW)")
+        body = "\r\n".join(["/TEST", "", *lines, "!"])
+        parser = TelegramParser(specification)
+        checksum = f"{parser.crc16(body):04X}" if specification["checksum_support"] else ""
+        telegram = parser.parse(f"{body}{checksum}\r\n")
+        for direction in ("positive", "negative"):
+            key = f"instantaneous_active_power_l{phase}_{direction}"
+            description = next(item for item in sensor_module.SENSORS if item.key == key)
+            supported = sensor_module.is_supported_description(telegram, description, version)
+            assert supported is (direction in directions)
+            if supported:
+                entity = DSMREntity(
+                    description, entry, telegram, SensorDeviceClass.POWER, "kW"
+                )
+                assert entity.available is not (has_voltage and voltage == "000.0")
+                assert entity.native_value == 0

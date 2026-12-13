@@ -138,6 +138,13 @@ creates one total when a native total register is present, or a tariff-based
 fallback for supported versions when that register is absent. A fallback remains
 unavailable until every applicable tariff value is present and valid.
 
+The six directional phase power entities evaluate exact zero voltage from
+the same measurement snapshot, independently of the voltage entity's enabled
+state. Only an explicit, valid 0 V invalidates the corresponding import and
+export power. Missing or invalid voltage preserves the existing behavior.
+Voltage-driven availability transitions are published even when the power
+register is omitted. See [directional phase power](docs/sensors.md#directional-phase-power).
+
 DSMR `5` phase current has a second, independent derived path. The first and
 subsequent accepted telegrams discover optional derived entities when their
 input objects appear, without adding duplicate entities. Individual phase
