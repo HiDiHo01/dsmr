@@ -5,7 +5,7 @@ import json
 import logging
 import sys
 from collections.abc import AsyncGenerator, Callable, Iterator
-from contextlib import ExitStack, asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager, nullcontext
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -29,6 +29,7 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
 )
 from homeassistant.const import (
+    ATTR_RESTORED,
     CONF_HOST,
     CONF_PORT,
     CONF_PROTOCOL,
@@ -39,11 +40,13 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import InvalidData
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers import entity_registry as er
 
 import custom_components
+from custom_components import dsmr
 from custom_components.dsmr import DsmrState, config_flow, sensor
 from custom_components.dsmr.connectivity import TelegramWatchdog
 from custom_components.dsmr.const import (
@@ -3172,6 +3175,23 @@ def test_p1_electricity_device_identity(tmp_path: Path, serial_id: str | None) -
     asyncio.run(scenario())
 
 
+def _assert_protocol_activity(
+    hass: HomeAssistant, entity_id: str, *, enabled: bool
+) -> None:
+    """Distinguish a live sensor from a restored state left by older Core."""
+    active = any(
+        entity_id in platform.entities
+        for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+    )
+    assert active == enabled
+    state = hass.states.get(entity_id)
+    if enabled:
+        assert state is not None and not state.attributes.get(ATTR_RESTORED)
+    elif state is not None:
+        assert state.state == STATE_UNAVAILABLE
+        assert state.attributes.get(ATTR_RESTORED) is True
+
+
 @pytest.mark.parametrize("with_diagnostic", [False, True])
 def test_p1_legacy_blank_serial_migration(
     tmp_path: Path, with_diagnostic: bool
@@ -3239,8 +3259,172 @@ def test_p1_legacy_blank_serial_migration(
                     registry.async_get(detected).disabled_by
                     is er.RegistryEntryDisabler.USER
                 )
-                assert hass.states.get(detected) is None
+                _assert_protocol_activity(hass, detected, enabled=False)
                 assert await hass.config_entries.async_unload(entry.entry_id)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("canonical", [False, True])
+@pytest.mark.parametrize("preference", ["device", "integration", "area", "explicit"])
+def test_p1_move_preferences(tmp_path: Path, canonical: bool, preference: str) -> None:
+    """Keep effective settings when moving a legacy or already prefixed entity."""
+
+    async def scenario() -> None:
+        """Check the registry and published states across two setup cycles."""
+        async with _meter(tmp_path, serial_id="") as (hass, entry, connections):
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            devices = dr.async_get(hass)
+            registry = er.async_get(hass)
+            (target,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+            source = devices.async_get_or_create(
+                config_entry_id=entry.entry_id, identifiers={(DOMAIN, "")}
+            )
+            area = ar.async_get(hass).async_get_or_create("Source area")
+            override = ar.async_get(hass).async_get_or_create("Entity area")
+            devices.async_update_device(source.id, area_id=area.id)
+            key = f"{entry.entry_id}_dsmr_version"
+            entity_id = registry.async_get_entity_id("sensor", DOMAIN, key)
+            assert entity_id
+            previous = registry.async_update_entity(entity_id, device_id=source.id)
+            if not canonical:
+                registry.async_update_entity(entity_id, new_unique_id="_dsmr_version")
+            if preference in {"device", "integration"}:
+                disabler = (
+                    dr.DeviceEntryDisabler.USER
+                    if preference == "device"
+                    else dr.DeviceEntryDisabler.INTEGRATION
+                )
+                devices.async_update_device(source.id, disabled_by=disabler)
+                await hass.async_block_till_done()
+                assert (
+                    registry.async_get(entity_id).disabled_by
+                    is er.RegistryEntryDisabler.DEVICE
+                )
+            if preference == "explicit":
+                registry.async_update_entity(
+                    entity_id,
+                    area_id=override.id,
+                    name="Custom protocol",
+                    disabled_by=er.RegistryEntryDisabler.USER,
+                )
+
+            for _ in range(2):
+                assert await hass.config_entries.async_setup(entry.entry_id)
+                await _connect(connections)
+                await hass.async_block_till_done()
+                current = registry.async_get(entity_id)
+                assert current.id == previous.id and current.unique_id == key
+                assert current.device_id == target.id
+                expected_disabler = {
+                    "area": None,
+                    "device": er.RegistryEntryDisabler.USER,
+                    "integration": er.RegistryEntryDisabler.INTEGRATION,
+                    "explicit": er.RegistryEntryDisabler.USER,
+                }[preference]
+                assert current.disabled_by is expected_disabler
+                _assert_protocol_activity(hass, entity_id, enabled=preference == "area")
+                expected_area = override.id if preference == "explicit" else area.id
+                assert current.area_id == expected_area
+                if hasattr(er, "async_get_effective_area_id"):
+                    assert (
+                        er.async_get_effective_area_id(hass, current) == expected_area
+                    )
+                if preference == "explicit":
+                    assert current.name == "Custom protocol"
+                assert devices.async_get(target.id).area_id is None
+                assert not devices.async_get(target.id).disabled
+                diagnostic = registry.async_get_entity_id(
+                    "binary_sensor", DOMAIN, f"{entry.entry_id}_p1_meter_connected"
+                )
+                assert diagnostic and hass.states.is_state(diagnostic, "off")
+                assert await hass.config_entries.async_unload(entry.entry_id)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("existing_target", [False, True])
+def test_p1_shared_source_owners(tmp_path: Path, existing_target: bool) -> None:
+    """Move this entry's reading without renaming or deleting a shared device."""
+
+    async def scenario() -> None:
+        """Use two actual owners on legacy Core and simulate shared ownership on newer Core."""
+        async with _meter(tmp_path, serial_id="") as (hass, entry, connections):
+            await _send_lines(hass, await _connect(connections), "1-0:1.7.0(00.001*kW)")
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            devices = dr.async_get(hass)
+            registry = er.async_get(hass)
+            (meter,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+            blank = {(DOMAIN, "")}
+            if existing_target:
+                source = devices.async_get_or_create(
+                    config_entry_id=entry.entry_id, identifiers=blank
+                )
+            else:
+                devices.async_update_device(meter.id, new_identifiers=blank)
+                source = devices.async_get(meter.id)
+            key = f"{entry.entry_id}_current_electricity_usage"
+            power = registry.async_get_entity_id("sensor", DOMAIN, key)
+            assert power
+            original = registry.async_update_entity(
+                power,
+                new_unique_id="_current_electricity_usage",
+                device_id=source.id,
+                name="Original power",
+            )
+            other = _new_meter_entry("5", 0, None, serial_id="other-synthetic")
+            await hass.config_entries.async_add(other)
+            try:
+                await _connect(connections)
+                await hass.async_block_till_done()
+                modern = hasattr(source, "config_entry_id")
+                foreign = None
+                if not modern:
+                    shared = devices.async_get_or_create(
+                        config_entry_id=other.entry_id, identifiers=blank
+                    )
+                    assert shared.id == source.id
+                    assert shared.config_entries == {entry.entry_id, other.entry_id}
+                    if not existing_target:
+                        foreign = registry.async_get_or_create(
+                            "sensor",
+                            DOMAIN,
+                            "_instantaneous_voltage_l1",
+                            config_entry=other,
+                            device_id=source.id,
+                            suggested_object_id="other_meter_voltage",
+                        )
+                # Modern Core gives every device one owner. Only substitute that
+                # ownership check, leaving registry updates and discovery real.
+                with (
+                    patch.object(
+                        dsmr, "_device_is_exclusively_owned", return_value=False
+                    )
+                    if modern
+                    else nullcontext()
+                ):
+                    assert await hass.config_entries.async_setup(entry.entry_id)
+                await _send_lines(
+                    hass, await _connect(connections), "1-0:1.7.0(00.124*kW)"
+                )
+                assert registry.async_get_entity_id("sensor", DOMAIN, key) == power
+                current = registry.async_get(power)
+                assert current.id == original.id and current.name == "Original power"
+                assert hass.states.is_state(power, "0.124")
+                assert current.device_id != source.id
+                assert devices.async_get(current.device_id).identifiers == {
+                    (DOMAIN, entry.entry_id)
+                }
+                preserved = devices.async_get(source.id)
+                assert preserved and preserved.identifiers == blank
+                if not modern:
+                    assert preserved.config_entries == {entry.entry_id, other.entry_id}
+                if foreign is not None:
+                    assert registry.async_get(foreign.entity_id) == foreign
+            finally:
+                assert await hass.config_entries.async_unload(other.entry_id)
 
     asyncio.run(scenario())
 
