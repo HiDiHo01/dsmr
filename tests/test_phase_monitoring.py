@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from dsmr import DsmrState
+from dsmr.binary_sensor import CurrentWarning
 from dsmr.phase_monitoring import complete_topology, phase_samples
 from dsmr.physical_connection import configured_connection
 from dsmr.pre_warning import headroom, phase_load
@@ -45,7 +46,7 @@ def test_configured_profile(
     checksum = f"{TelegramParser.crc16(body):04X}" if spec["checksum_support"] else ""
     telegram = TelegramParser(spec).parse(f"{body}{checksum}\r\n")
     entry = SimpleNamespace(
-        data={"dsmr_version": version},
+        data={"dsmr_version": version, "serial_id": "test-meter"},
         runtime_data=DsmrState(
             observed_phases={2},
             physical_connection=configured_connection({
@@ -64,6 +65,19 @@ def test_configured_profile(
     assert phase_load(samples[1]) == (0 if has_current else None)
     assert headroom(samples[1]) == (limits[0] if has_current else None)
     assert samples[3].exceeded is (26 > limits[1] if has_current else None)
+    # Exercise the actual binary entity as well as the shared sampler.
+    for phase in (1, 3):
+        warning = CurrentWarning(entry, phase)
+        warning.update_samples(samples, complete_topology(entry))
+        expected = (phase == 3 and version == "5B") if has_current else None
+        assert warning.is_on is expected
+        assert warning.available is has_current
+        assert warning.extra_state_attributes["current_limit"] == samples[phase].limit
+    aggregate = CurrentWarning(entry, None)
+    aggregate.update_samples(samples, complete_topology(entry))
+    assert aggregate.is_on is (True if version == "5B" else None)
+    assert aggregate.available is (version == "5B")
+    assert aggregate.extra_state_attributes["aggregate_exceeded"] is None
     assert entry.runtime_data.observed_phases == {2}
     disconnected = phase_samples(entry, None)
     assert tuple(sample.limit for sample in disconnected.values()) == (30, 35)
