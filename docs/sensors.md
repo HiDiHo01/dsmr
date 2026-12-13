@@ -224,12 +224,31 @@ magnitudes or contradictory meter evidence conservatively retain three
 decimals. The classification is shared per setup entry and saved as a
 nonidentifying marker in the existing native-total registry entries. Only
 negative evidence is trusted across reload/restart; a newly configured
-entry starts fresh. Positive capability
-must be re-established after reload, and is retained through missing
-samples and reconnect. If no native total has ever been registered,
-negative evidence cannot yet be persisted across reload.
-User-selected display precision and units remain under HA control; no
-rounding of the underlying current calculation is introduced.
+entry starts fresh. Positive capability must be re-established after reload
+and is retained through missing samples and reconnect within that setup.
+If no native total has ever been registered, negative evidence cannot yet
+be persisted across reload.
+
+For the three native totals, the default suggestion follows these
+transitions (in the native ampere unit):
+
+| Accepted data or setup event | Capability | Suggested decimals |
+| --- | --- | --- |
+| First complete telegram without verified identity | Unknown | 3 |
+| Verified whole-ampere meter and no contrary evidence | Whole | 0 |
+| Missing identification or reconnect in the same setup | Retain evidence | Unchanged |
+| Reload after whole-ampere classification, followed by unidentified complete data | Unknown | 3 |
+| Re-identification after that reload | Whole | 0 |
+| Fractional or contradictory evidence | Decimal required | 3 |
+| Reload with saved decimal-required evidence | Decimal required | 3 |
+
+Setup reconciles the saved capability marker before discovery, so a later
+verified telegram refreshes Core's stored precision suggestion even if the
+previous setup used whole amperes. While no valid measurement is available,
+the sensor remains unavailable. User-selected display precision and units
+remain under HA control and can change the displayed result; the table
+describes the integration's default in A, not a forced frontend setting.
+No rounding of the underlying current calculation is introduced.
 
 The phase calculation converts each directional power reading from kW to W
 (or accepts W), checks both directions, and uses

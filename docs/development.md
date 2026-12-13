@@ -157,6 +157,35 @@ Check the actual released profile maps and regional measurement semantics
 before changing availability. Document protocol limitations and record
 hardware acceptance separately from CI evidence.
 
+## Capability-dependent sensor metadata review
+
+Review both the runtime classification and the registry lifecycle before
+changing a display suggestion. In Core 2026.12.2, see
+[`SensorEntity.async_internal_added_to_hass` and `async_registry_entry_updated`](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/sensor/entity.py).
+Core refreshes its adjusted stored suggestion on entity addition and
+registry updates. A change to an integration property alone does not ensure
+that the stored suggestion is refreshed.
+
+The [PR #71 finding](https://github.com/HiDiHo01/dsmr/pull/71#discussion_r4906557421)
+illustrates the danger of a persisted positive marker surviving into a
+fresh unknown setup generation. Restore negative evidence, reconcile the
+integration-owned marker before discovery, update live evidence at the
+accepted-telegram boundary, then publish and synchronize using the public
+registry option API. Keep user-owned options intact.
+
+Run the targeted real-HA reader/registry regression:
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py -k native_total_resolution_registry_lifecycle -W default::DeprecationWarning -W default::PendingDeprecationWarning
+```
+
+Check the actual registered suggestion as well as native values and
+published states; retain all old lifecycle assertions. See the
+[maintainer procedure](../.github/skills/dsmr-maintainer/SKILL.md#validate-native-total-resolution-issue-40)
+and [regression rules](../tests/AGENTS.md#native-current-resolution-regressions).
+Then run the full quality checks above. Record exact-head CI evidence,
+untested unit conversions, hardware and persisted-process restart separately.
+
 ## Tests and fixtures
 
 Tests must not contain real meter serial numbers, equipment identifiers,

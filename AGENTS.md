@@ -79,6 +79,13 @@ than silently weakening a requirement.
 - Preserve cumulative meter semantics. Do not silently convert missing or invalid register values
   to zero, reset cumulative values, or combine import and export into a single Energy Dashboard
   source.
+- When sensor metadata depends on runtime capability, reconcile persisted
+  integration-owned metadata with the fresh setup generation before discovery.
+  A matching persisted marker is not proof that Core has refreshed its
+  effective suggestion. Verify the supported registry event lifecycle, preserve
+  user overrides and unit conversion, and avoid redundant writes. Follow the
+  [native resolution example](custom_components/dsmr/AGENTS.md#native-current-total-resolution)
+  and its [reload regressions](tests/AGENTS.md#native-current-resolution-regressions).
 - Keep entity unique IDs stable. If a migration is necessary, make it explicit, idempotent, and
   covered by tests.
 - Keep device identifiers and diagnostic output free of unnecessary personal data, credentials,

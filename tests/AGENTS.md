@@ -129,6 +129,20 @@ Scope: tests and fixtures beneath this directory. Read
 - At the real HA reader/registry boundary assert default suggestion changes,
   explicit user overrides, reconnect/reload and retained negative evidence.
   Do not assert only the entity property; inspect the stored suggestion.
+- Reproduce the stale-marker boundary from PR #71: establish `whole` and
+  precision 0; reload; assert saved markers are reset to `unknown` before
+  reception; send a complete unidentified first telegram and assert both
+  entity and registry suggestions are 3; send a verified telegram and
+  assert both are 0. Check native type/value, published state, all three
+  registry IDs, device associations, custom display precision and unrelated
+  DSMR options. Do not send an identified first telegram as the only reload
+  case; that masks the regression.
+- Check unchanged repeated telegrams leave registry records unchanged;
+  preserve reconnect and fractional contradiction/downgrade assertions,
+  including reload with sticky `decimal_required`. Test non-default units
+  when changing unit-adjustment logic. Distinguish tested option preservation
+  from untested converted-unit behavior, and reload from a true persisted
+  process restart. See the [maintainer procedure](../.github/skills/dsmr-maintainer/SKILL.md#validate-native-total-resolution-issue-40).
 
 ## Synthetic provider tests
 

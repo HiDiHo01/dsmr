@@ -386,12 +386,36 @@ PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py test
 2. Keep whole-ampere conversion restricted to the three native totals.
    Observe contrary evidence before float conversion; persist nonidentifying
    negative evidence in entry-owned totals, preserve user overrides.
-3. Exercise parser profile, integer/decimal, mixed direction, disconnect,
-   reload and registry metadata regressions; record untested hardware.
+3. Restore only sticky negative evidence from the three entry-owned native
+   totals. Reconcile `native_current_resolution` at setup before discovery.
+   Inspect `_sync_native_current_resolution` and `_apply_telegram`: after
+   accepted evidence changes, publish current entity data and update only
+   changed DSMR markers via the public registry API. Core refreshes the
+   unit-adjusted suggestion on add/registry events. Never invoke private
+   Core precision methods or overwrite sensor options.
+4. Reproduce PR #71's [stale-marker regression](https://github.com/HiDiHo01/dsmr/pull/71#discussion_r4906557421):
+   verified whole/0 → reload → unknown marker → unidentified complete
+   telegram/3 → verified telegram/0. Inspect the actual stored suggestion
+   and native entity properties, registry IDs, state, custom user precision
+   and unrelated DSMR options. An identified first telegram alone hides
+   the bug. Repeated unchanged evidence must keep registry records unchanged.
+5. Keep the fractional contradiction and reconnect/reload tests, all eight
+   actual profile maps, mixed directions, availability and all P/U metadata.
+   Verify unit-adjusted behavior separately if changing that logic; report
+   actual browser, physical hardware and true persisted restart separately.
 
 ```bash
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py -k native_total_resolution_registry_lifecycle -W default::DeprecationWarning -W default::PendingDeprecationWarning
 PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py -k 'native_total or current_metadata'
 ```
+
+Historical evidence: [fix b999559](https://github.com/HiDiHo01/dsmr/commit/b9995590e9484252ba0e6d2226c7cd0f442f8932),
+[CI 49172635151](https://github.com/HiDiHo01/dsmr/actions/runs/49172635151),
+1405 tests passed in both minimum/latest jobs, Ruff and pip check passed,
+Python 3.14.10, Core 2026.12.2, parser 1.13.0; five upstream deprecations
+tracked by #43. This covers the extended in-memory reload scenario, not
+a physical meter, converted-unit test, browser test, separate process
+restart, completed subsequent automated review or later commit.
 
 ### Maintain issue and review evidence
 

@@ -118,9 +118,25 @@ For source strings and translations, also read
   Share evidence per entry, persist negative evidence only in the existing
   totals' DSMR registry options, and re-establish positive capability on
   reload. Keep missing live inputs unavailable; no stale measurements.
-- Registry suggestions must follow the actual HA registry lifecycle and unit
-  adjustment. Preserve user display precision and other options; avoid
-  redundant writes. See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals).
+- Before first-telegram discovery in each setup generation, restore sticky
+  `decimal_required` evidence from entry-owned native total registry records.
+  Reconcile their DSMR-scoped `native_current_resolution` markers to the
+  fresh classification (`unknown` or `decimal_required`), not a previous
+  `whole` assumption. A late identification must trigger a real registry
+  change even when the previous generation used the same positive capability.
+- Update the live classification at the accepted snapshot boundary, then
+  publish current entity data and synchronize changed markers using
+  `EntityRegistry.async_update_entity_options`. Core computes the adjusted
+  suggested precision through its sensor registry lifecycle. Do not call
+  private Core precision methods, write hard-coded adjusted suggestions,
+  replace unrelated domain options or override user precision/units.
+  Preserve no-op guards after reconciliation; repeated identical evidence
+  must not cause registry mutations. No stale current measurements.
+- Positive capability survives a reconnect within the same setup generation,
+  but not reload. Negative evidence survives reload when a native total
+  registry record exists; no persistence is guaranteed before registration.
+  See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals)
+  and [review regression in PR #71](https://github.com/HiDiHo01/dsmr/pull/71#discussion_r4906557421).
 
 ## Entity identity, metadata and privacy
 

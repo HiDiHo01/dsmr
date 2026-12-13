@@ -233,7 +233,10 @@ measured RMS current. Native current totals add the reported phase magnitudes;
 their directional totals classify each magnitude by the phase's active-power
 direction. Verified whole-ampere Dutch DSMR 5 AM550-TD2.04 totals use exact
 integers and suggest zero display decimals; other or uncertain meters keep
-three decimals without rounding. User-selected precision remains unchanged.
+three decimals without rounding. After reload, an unidentified telegram
+temporarily uses the three-decimal default until capability is re-established.
+Saved contradictory evidence keeps the decimal default. User-selected
+precision and units remain unchanged.
 Neither kind of total is neutral current or a fuse rating. See
 [current sensor calculations and limitations](docs/sensors.md#phase-current-and-derived-totals).
 
