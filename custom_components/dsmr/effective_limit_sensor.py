@@ -11,7 +11,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import DsmrConfigEntry
 from .const import CONF_DSMR_VERSION, CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN
 from .effective_limit import EffectiveLimit, resolve_effective_limit
-from .physical_connection import configured_connection
 
 
 class EffectiveLimitMonitor:
@@ -26,7 +25,7 @@ class EffectiveLimitMonitor:
         """Restore existing registry identities and publish configured limits."""
         self._entry = entry
         self._add = add
-        self._physical = configured_connection(entry.options)
+        self._physical = entry.runtime_data.physical_connection
         self._serial = entry.data[CONF_SERIAL_ID]
         if self._serial is None:
             self._serial = entry.entry_id
@@ -46,7 +45,7 @@ class EffectiveLimitMonitor:
         # validated RMS reader; the monitor itself is imported by that platform.
         from .phase_monitoring import monitoring_phases
 
-        evidence = monitoring_phases(self._entry, telegram)
+        evidence = monitoring_phases(self._entry)
         additions = []
         for phase in (1, 2, 3):
             limit = resolve_effective_limit(

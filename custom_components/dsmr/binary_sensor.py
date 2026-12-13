@@ -13,7 +13,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
 from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
-from .effective_limit import EffectiveLimit
 from .phase_monitoring import (
     UNKNOWN_SAMPLE,
     PhaseSample,
@@ -136,7 +135,7 @@ def _setup_pre_warnings(
     """Reset latches on missing inputs or changed effective limits."""
     settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
     previous: dict[int, bool | None] = {}
-    previous_limits: dict[int, EffectiveLimit | None] = {}
+    previous_limits: dict[int, float | None] = {}
     entities: dict[int | None, PreWarning] = {}
 
     @callback
@@ -147,9 +146,10 @@ def _setup_pre_warnings(
         additions = []
         for phase in (1, 2, 3):
             sample = samples.get(phase, UNKNOWN_SAMPLE)
-            prior = previous.get(phase) if previous_limits.get(phase) == sample.effective else None
-            previous[phase] = pre_warning(phase_load(sample), prior, *settings) if settings else None
-            previous_limits[phase] = sample.effective
+            load = phase_load(sample)
+            prior = previous.get(phase) if previous_limits.get(phase) == sample.limit else None
+            previous[phase] = pre_warning(load, prior, *settings) if settings else None
+            previous_limits[phase] = sample.limit if load is not None else None
             if phase in samples:
                 states[phase] = previous[phase]
             key = f"current_limit_pre_warning_l{phase}"

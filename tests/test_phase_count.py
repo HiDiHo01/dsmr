@@ -1698,9 +1698,22 @@ def test_configured_monitoring_lifecycle(tmp_path: Path, version: str) -> None:
             assert hass.states.is_state(highest, "L1")
             assert hass.states.get(warning).attributes["total_limit"] == 65
 
-            # Changing from both sources back to the physical rating must reset
-            # hysteresis rather than carry a latch under a different threshold.
+            # Keep hysteresis when provenance changes but the effective
+            # numerical limit stays 25 A, then reset on a genuine limit change.
             if version in {"5B", "5EONHU"}:
+                for threshold in (30, 35):
+                    await _send_lines(
+                        hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(010*A)",
+                        f"1-0:31.4.0({threshold:03d}*A)",
+                        "1-0:71.4.0(040*A)",
+                    )
+                    assert hass.states.is_state(early, "on")
+                    assert hass.states.get(phase).attributes["electronic_threshold"] == threshold
+                    assert hass.states.get(phase).attributes["current_limit"] == 25
+                await _send_lines(
+                    hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(010*A)"
+                )
+                assert hass.states.is_state(early, "on")
                 await _send_lines(
                     hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(010*A)",
                     "1-0:31.4.0(020*A)", "1-0:71.4.0(040*A)",
@@ -1769,10 +1782,111 @@ def test_unconfigured_idle_monitoring(tmp_path: Path, version: str) -> None:
                 assert _entity_id(hass, "phase_load_l2") is None
             else:
                 assert float(hass.states.get(_entity_id(hass, "phase_load_l2")).state) == 0
+            # A partial report retains evidence, but never caches the RMS
+            # current or threshold. The ambiguous Belgian L2 stays excluded.
+            await _send_lines(hass, reader, "1-0:31.4.0(025*A)", "1-0:31.7.0(000*A)")
+            assert hass.states.is_state(phase, "off")
+            assert float(hass.states.get(load).state) == 0
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert entry.runtime_data.observed_phases == set()
+            await _send_lines(hass, reader, "1-0:31.7.0(000*A)")
+            assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, "1-0:31.4.0(025*A)")
+            assert hass.states.is_state(load, STATE_UNAVAILABLE)
+            if version == "5B":
+                await _send_lines(
+                    hass, reader, "1-0:31.4.0(999*A)", "1-0:31.7.0(000*A)"
+                )
+                assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+            await _send_lines(
+                hass, reader, "1-0:31.4.0(025*A)", "1-0:31.7.0(000*A)",
+                "1-0:32.7.0(230.0*V)",
+            )
+            assert hass.states.is_state(phase, "off")
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert not entry.runtime_data.monitoring_channels
+            assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, "1-0:31.4.0(025*A)", "1-0:31.7.0(000*A)")
+            assert hass.states.is_state(
+                phase, STATE_UNAVAILABLE if version == "5B" else "off"
+            )
             await _send_lines(hass, reader, "1-0:31.4.0(025*A)", "1-0:31.7.0(026*A)")
             assert hass.states.is_state(warning, "on")
             await _send_lines(hass, reader, "1-0:31.4.0(025*A)")
             assert hass.states.is_state(warning, STATE_UNAVAILABLE)
             assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("change", ["rating", "topology", "clear"])
+def test_monitoring_configuration_generation(tmp_path: Path, change: str) -> None:
+    """Keep all monitoring consumers on one configuration until entry reload."""
+
+    async def scenario() -> None:
+        """Deliver accepted telegrams between option mutation and actual reload."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25}, "source": "user_configured"
+            }
+        }
+        async with _meter(
+            tmp_path, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, "1-0:31.7.0(030*A)")
+            warning = _warning_id(hass, "current_limit_exceeded_l1")
+            overall = _warning_id(hass, "current_limit_exceeded")
+            effective = _entity_id(hass, "effective_current_limit_l1")
+            physical = _entity_id(hass, "main_fuse_rating_l1")
+            load = _entity_id(hass, "phase_load_l1")
+            assert effective and physical and load
+            assert hass.states.is_state(warning, "on")
+            assert hass.states.is_state(overall, "on")
+            assert float(hass.states.get(effective).state) == 25
+            assert float(hass.states.get(physical).state) == 25
+            assert float(hass.states.get(load).state) == 120
+            updated = {CONF_TIME_BETWEEN_UPDATE: 0}
+            if change != "clear":
+                updated["physical_connection"] = {
+                    "ratings": {"L1" if change == "rating" else "L3": 35},
+                    "source": "mijn_liander_confirmed",
+                }
+            # Delay only the reload, not Home Assistant's actual option update
+            # or the reader. Verify old-generation entities before real reload.
+            with patch.object(hass.config_entries, "async_reload", return_value=True):
+                assert hass.config_entries.async_update_entry(entry, options=updated)
+                await _send_lines(hass, reader, "1-0:31.7.0(030*A)")
+                assert hass.states.is_state(warning, "on")
+                assert hass.states.is_state(overall, "on")
+                assert float(hass.states.get(effective).state) == 25
+                assert float(hass.states.get(physical).state) == 25
+                assert float(hass.states.get(load).state) == 120
+                assert hass.states.get(warning).attributes["limit_source"] == "user_configured"
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            if change == "rating":
+                await _send_lines(hass, reader, "1-0:31.7.0(030*A)")
+                assert hass.states.is_state(warning, "off")
+                assert hass.states.is_state(overall, "off")
+                assert float(hass.states.get(effective).state) == 35
+                assert float(hass.states.get(physical).state) == 35
+                assert float(hass.states.get(load).state) == pytest.approx(30 / 35 * 100)
+                assert hass.states.get(warning).attributes["limit_source"] == "mijn_liander_confirmed"
+            else:
+                await _send_lines(hass, reader, "1-0:71.7.0(030*A)")
+                for entity_id in (warning, effective, physical, load):
+                    assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                if change == "topology":
+                    assert hass.states.is_state(overall, "off")
+                    assert hass.states.is_state(
+                        _warning_id(hass, "current_limit_exceeded_l3"), "off"
+                    )
+                    assert float(hass.states.get(
+                        _entity_id(hass, "effective_current_limit_l3")
+                    ).state) == 35
+                else:
+                    assert hass.states.is_state(overall, STATE_UNAVAILABLE)
 
     asyncio.run(scenario())

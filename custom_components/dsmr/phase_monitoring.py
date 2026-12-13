@@ -7,9 +7,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from . import DsmrConfigEntry, sensor
+from .connection import supervision_limit
 from .const import CONF_DSMR_VERSION, CONF_SERIAL_ID, DOMAIN
 from .effective_limit import EffectiveLimit, resolve_effective_limit
-from .physical_connection import configured_connection
 
 
 @dataclass(frozen=True)
@@ -51,27 +51,42 @@ def overall(states: list[bool | None]) -> bool | None:
     return False if states and None not in states else None
 
 
-def monitoring_phases(entry: DsmrConfigEntry, telegram: Telegram | None) -> set[int]:
-    """Allow idle channels with supporting evidence without asserting topology."""
-    observed = set(entry.runtime_data.observed_phases)
+def update_monitoring_evidence(
+    entry: DsmrConfigEntry, telegram: Telegram | None
+) -> None:
+    """Track channel evidence once per accepted snapshot, never cache readings."""
+    channels = entry.runtime_data.monitoring_channels
+    if telegram is None:
+        channels.clear()
+        return
     version = entry.data[CONF_DSMR_VERSION]
     if version not in {"5B", "5EONHU"}:
-        return observed
+        return
     for phase in (1, 2, 3):
         current = sensor.measured_current(telegram, version, phase)
         if current is None:
             continue
+        if version == "5EONHU":
+            if supervision_limit(telegram, version, phase) is not None:
+                channels.add(phase)
+            continue
+        # A Belgian shared threshold does not identify an idle channel.
+        # Positive voltage proves channel evidence, not installed topology.
         voltage = sensor._current_reading(
             telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}
         )
-        if current > 0 or voltage or version == "5EONHU":
-            observed.add(phase)
-    return observed
+        if current > 0 or voltage:
+            channels.add(phase)
+
+
+def monitoring_phases(entry: DsmrConfigEntry) -> set[int]:
+    """Combine independent monitoring evidence and positive-current history."""
+    return entry.runtime_data.observed_phases | entry.runtime_data.monitoring_channels
 
 
 def complete_topology(entry: DsmrConfigEntry) -> bool:
     """Require confirmed labels or all three historically current-carrying phases."""
-    physical = configured_connection(entry.options)
+    physical = entry.runtime_data.physical_connection
     observed = entry.runtime_data.observed_phases
     if physical is None:
         return observed == {1, 2, 3}
@@ -86,8 +101,8 @@ def phase_samples(
 ) -> dict[int, PhaseSample]:
     """Build applicable samples, retaining missing readings for confirmed phases."""
     version = entry.data[CONF_DSMR_VERSION]
-    physical = configured_connection(entry.options)
-    evidence = monitoring_phases(entry, telegram)
+    physical = entry.runtime_data.physical_connection
+    evidence = monitoring_phases(entry)
     phases = (
         {int(label[1]) for label in physical.phases}
         if physical is not None else evidence

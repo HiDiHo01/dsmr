@@ -10,7 +10,7 @@ from homeassistant.helpers.typing import StateType
 
 from . import DsmrConfigEntry
 from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN
-from .physical_connection import PHASES, PhysicalConnection, configured_connection
+from .physical_connection import PHASES, PhysicalConnection
 
 _PHASE_KEYS = {f"main_fuse_rating_{phase.lower()}": phase for phase in PHASES}
 _STATIC_KEYS = (
@@ -50,7 +50,7 @@ def setup_physical_connection_sensors(
     serial = entry.data[CONF_SERIAL_ID]
     if serial is None:
         serial = entry.entry_id
-    connection = configured_connection(entry.options)
+    connection = entry.runtime_data.physical_connection
     registry = er.async_get(hass)
     registered = {
         item.unique_id
