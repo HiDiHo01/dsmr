@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Akım sınırı aşıldı"
+        "name": "Akım sınırı aşıldı",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Kaynak (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sınırlayıcı kaynak (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Ana sigorta anma akımı — Kaynak (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Akım sınırı aşıldı L1"
+        "name": "Akım sınırı aşıldı L1",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L1"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Akım sınırı aşıldı L2"
+        "name": "Akım sınırı aşıldı L2",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L2"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Akım sınırı aşıldı L3"
+        "name": "Akım sınırı aşıldı L3",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L3"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Akım sınırı ön uyarısı"
+        "name": "Akım sınırı ön uyarısı",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Kaynak (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sınırlayıcı kaynak (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Ana sigorta anma akımı — Kaynak (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Akım sınırı ön uyarısı L1"
+        "name": "Akım sınırı ön uyarısı L1",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L1"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Akım sınırı ön uyarısı L2"
+        "name": "Akım sınırı ön uyarısı L2",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L2"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Akım sınırı ön uyarısı L3"
+        "name": "Akım sınırı ön uyarısı L3",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L3"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "En yüklü faz", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Faz yükü L1"},
-      "available_current_l1": {"name": "Kullanılabilir akım L1"},
-      "phase_load_l2": {"name": "Faz yükü L2"},
-      "available_current_l2": {"name": "Kullanılabilir akım L2"},
-      "phase_load_l3": {"name": "Faz yükü L3"},
-      "available_current_l3": {"name": "Kullanılabilir akım L3"},
+      "highest_loaded_phase": {
+        "name": "En yüklü faz",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Kaynak (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sınırlayıcı kaynak (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Ana sigorta anma akımı — Kaynak (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Faz yükü L1",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L1"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Kullanılabilir akım L1",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L1"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Faz yükü L2",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L2"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Kullanılabilir akım L2",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L2"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Faz yükü L3",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L3"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Kullanılabilir akım L3",
+        "state_attributes": {
+          "current": {
+            "name": "Akım faz L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Etkin izleme sınırı L3"
+          },
+          "limit_source": {
+            "name": "Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "limiting_source": {
+            "name": "Sınırlayıcı kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)",
+              "meter_supervision": "Sayaç denetimi",
+              "both": "Her iki kaynak"
+            }
+          },
+          "physical_source": {
+            "name": "Ana sigorta anma akımı — Kaynak",
+            "state": {
+              "user_configured": "Kullanıcı tarafından yapılandırıldı",
+              "mijn_liander_confirmed": "Mijn Liander (kullanıcı tarafından onaylandı)"
+            }
+          },
+          "physical_rating": {
+            "name": "Ana sigorta anma akımı"
+          },
+          "electronic_threshold": {
+            "name": "Elektronik izleme eşiği"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Akım ölçülen fazlar"},
             "installed_phase_count": {"name": "Kurulu fazlar"},
             "supervision_current_total": {"name": "Toplam elektronik akım gözetim eşiği"},

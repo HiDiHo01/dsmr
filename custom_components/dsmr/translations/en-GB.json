@@ -42,21 +42,285 @@
     },
     "entity": {
     "binary_sensor": {
-      "current_limit_pre_warning": {"name": "Current limit pre-warning"},
-      "current_limit_pre_warning_l1": {"name": "Current limit pre-warning L1"},
-      "current_limit_pre_warning_l2": {"name": "Current limit pre-warning L2"},
-      "current_limit_pre_warning_l3": {"name": "Current limit pre-warning L3"},
+      "current_limit_pre_warning": {
+        "name": "Current limit pre-warning",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Source (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Limiting source (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Main fuse rating — Source (L1–L3)"
+          }
+        }
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Current limit pre-warning L1",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L1"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Current limit pre-warning L2",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L2"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Current limit pre-warning L3",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L3"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
       "current_limit_exceeded": {
-        "name": "Current limit exceeded (overall)"
+        "name": "Current limit exceeded (overall)",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Source (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Limiting source (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Main fuse rating — Source (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Current limit exceeded L1"
+        "name": "Current limit exceeded L1",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L1"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Current limit exceeded L2"
+        "name": "Current limit exceeded L2",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L2"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Current limit exceeded L3"
+        "name": "Current limit exceeded L3",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L3"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
       }
     },
         "sensor": {
@@ -240,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Highest-loaded phase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Phase load L1"},
-      "available_current_l1": {"name": "Available current L1"},
-      "phase_load_l2": {"name": "Phase load L2"},
-      "available_current_l2": {"name": "Available current L2"},
-      "phase_load_l3": {"name": "Phase load L3"},
-      "available_current_l3": {"name": "Available current L3"},
+      "highest_loaded_phase": {
+        "name": "Highest-loaded phase",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Source (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Limiting source (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Main fuse rating — Source (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Phase load L1",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L1"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Available current L1",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L1"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Phase load L2",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L2"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Available current L2",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L2"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Phase load L3",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L3"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Available current L3",
+        "state_attributes": {
+          "current": {
+            "name": "Current phase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effective monitoring limit L3"
+          },
+          "limit_source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "limiting_source": {
+            "name": "Limiting source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)",
+              "meter_supervision": "Meter supervision",
+              "both": "Both sources"
+            }
+          },
+          "physical_source": {
+            "name": "Main fuse rating — Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          },
+          "physical_rating": {
+            "name": "Main fuse rating"
+          },
+          "electronic_threshold": {
+            "name": "Electronic supervision threshold"
+          }
+        }
+      },
 
             "current_carrying_phase_count": {"name": "Phases with measured current"},
             "installed_phase_count": {"name": "Installed phases"},

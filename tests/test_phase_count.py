@@ -1387,6 +1387,16 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                 assert first_registered.device_id != second_registered.device_id
                 assert first_registered.config_entry_id == first.entry_id
                 assert second_registered.config_entry_id == second.entry_id
+                first_load = _entity_id(hass, "phase_load_l2")
+                second_load = registry.async_get_entity_id(
+                    "sensor", DOMAIN, "test-meter-second_phase_load_l2"
+                )
+                assert first_load is not None and second_load is not None
+                assert hass.states.is_state(first_load, STATE_UNAVAILABLE)
+                assert hass.states.is_state(second_load, STATE_UNAVAILABLE)
+                second_load_registered = registry.async_get(second_load)
+                assert second_load_registered is not None
+
                 first_effective = _entity_id(hass, "effective_current_limit_l2")
                 second_effective = registry.async_get_entity_id(
                     "sensor", DOMAIN, "test-meter-second_effective_current_limit_l2"
@@ -1404,6 +1414,9 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                 assert await hass.config_entries.async_unload(second.entry_id)
                 registry.async_update_entity(
                     second_total, disabled_by=er.RegistryEntryDisabler.USER
+                )
+                registry.async_update_entity(
+                    second_load, disabled_by=er.RegistryEntryDisabler.USER
                 )
                 assert await hass.config_entries.async_setup(second.entry_id)
                 await _connect(connections)
@@ -1423,6 +1436,12 @@ def test_static_connection_entry_isolation(tmp_path: Path) -> None:
                 assert float(hass.states.get(first_total).state) == 100
                 assert float(hass.states.get(first_effective).state) == 35
                 assert hass.states.is_state(second_effective, STATE_UNAVAILABLE)
+                load_registration = registry.async_get(second_load)
+                assert load_registration is not None
+                assert load_registration.id == second_load_registered.id
+                assert load_registration.disabled_by is er.RegistryEntryDisabler.USER
+                assert hass.states.get(second_load) is None
+                assert hass.states.is_state(first_load, STATE_UNAVAILABLE)
             finally:
                 if second.state is ConfigEntryState.LOADED:
                     assert await hass.config_entries.async_unload(second.entry_id)
@@ -1602,5 +1621,158 @@ def test_optional_liander_effective_limit_import(tmp_path: Path) -> None:
                 await hass.async_block_till_done()
                 await hass.async_block_till_done()
                 assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+
+    asyncio.run(scenario())
+
+
+def _warning_id(hass: HomeAssistant, key: str) -> str:
+    """Resolve the actual warning identity without depending on translations."""
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "binary_sensor", DOMAIN, f"{METER}_{key}"
+    )
+    assert entity_id is not None
+    return entity_id
+
+
+@pytest.mark.parametrize("version", ["5", "5B", "5EONHU"])
+def test_configured_monitoring_lifecycle(tmp_path: Path, version: str) -> None:
+    """Monitor configured phases at idle, partial data, overload and reconnect."""
+
+    async def scenario() -> None:
+        """Drive the real reader and HA entity platforms with confirmed ratings."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25.0, "L3": 40.0},
+                "source": "mijn_liander_confirmed",
+            }
+        }
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            warning = _warning_id(hass, "current_limit_exceeded")
+            phase = _warning_id(hass, "current_limit_exceeded_l1")
+            early = _warning_id(hass, "current_limit_pre_warning_l1")
+            early_all = _warning_id(hass, "current_limit_pre_warning")
+            load = _entity_id(hass, "phase_load_l1")
+            headroom = _entity_id(hass, "available_current_l1")
+            highest = _entity_id(hass, "highest_loaded_phase")
+            assert load and headroom and highest
+            registry = er.async_get(hass)
+            original = registry.async_get(phase)
+            assert original is not None
+            registry.async_update_entity(phase, name="Custom overload")
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert hass.states.is_state(load, STATE_UNAVAILABLE)
+            assert _entity_id(hass, "phase_load_l2") is None
+            assert registry.async_get_entity_id(
+                "binary_sensor", DOMAIN, f"{METER}_current_limit_exceeded_l2"
+            ) is None
+
+            # No electronic limit: a confirmed rating works on every supported
+            # profile that reports native current, including a valid idle sample.
+            await _send_lines(hass, reader, "1-0:31.7.0(000*A)", "1-0:71.7.0(000*A)")
+            assert hass.states.is_state(warning, "off")
+            assert hass.states.is_state(early_all, "off")
+            assert float(hass.states.get(load).state) == 0
+            assert float(hass.states.get(headroom).state) == 25
+            assert hass.states.is_state(highest, "L1")
+            assert hass.states.get(phase).attributes["limit_source"] == "mijn_liander_confirmed"
+            assert entry.runtime_data.observed_phases == set()
+
+            # Missing L3 must not make the overall warning falsely safe.
+            await _send_lines(hass, reader, "1-0:31.7.0(025*A)")
+            assert hass.states.is_state(phase, "off")
+            assert hass.states.is_state(early, "on")
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert hass.states.is_state(highest, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, "1-0:31.7.0(026*A)")
+            assert hass.states.is_state(warning, "on")
+            assert float(hass.states.get(load).state) == 104
+            assert float(hass.states.get(headroom).state) == 0
+
+            # Independent relative load, not absolute current.
+            await _send_lines(hass, reader, "1-0:31.7.0(020*A)", "1-0:71.7.0(030*A)")
+            assert hass.states.is_state(warning, "off")
+            assert hass.states.is_state(highest, "L1")
+            assert hass.states.get(warning).attributes["total_limit"] == 65
+
+            # Changing from both sources back to the physical rating must reset
+            # hysteresis rather than carry a latch under a different threshold.
+            if version in {"5B", "5EONHU"}:
+                await _send_lines(
+                    hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(010*A)",
+                    "1-0:31.4.0(020*A)", "1-0:71.4.0(040*A)",
+                )
+                assert hass.states.is_state(early, "on")
+                attrs = hass.states.get(phase).attributes
+                assert attrs["limit_source"] == "both"
+                assert attrs["limiting_source"] == "meter_supervision"
+                assert attrs["physical_source"] == "mijn_liander_confirmed"
+                assert float(hass.states.get(headroom).state) == 1
+                await _send_lines(
+                    hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(010*A)"
+                )
+                assert hass.states.is_state(early, "off")
+                assert hass.states.get(phase).attributes["limit_source"] == "mijn_liander_confirmed"
+
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert hass.states.is_state(early, STATE_UNAVAILABLE)
+            assert hass.states.is_state(load, STATE_UNAVAILABLE)
+            assert float(hass.states.get(_entity_id(hass, "effective_current_limit_l1")).state) == 25
+            await _send_lines(hass, reader, "1-0:31.7.0(019*A)", "1-0:71.7.0(000*A)")
+            assert hass.states.is_state(early, "off")
+
+            # Clearing the configuration restores meter-only behavior and the
+            # existing registry identity rather than deleting an entity.
+            hass.config_entries.async_update_entry(
+                entry, options={CONF_TIME_BETWEEN_UPDATE: 0}
+            )
+            await hass.async_block_till_done()
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(phase, STATE_UNAVAILABLE)
+            assert hass.states.is_state(load, STATE_UNAVAILABLE)
+            current = registry.async_get(phase)
+            assert current is not None and current.id == original.id
+            assert current.name == "Custom overload"
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("version", ["5B", "5EONHU"])
+def test_unconfigured_idle_monitoring(tmp_path: Path, version: str) -> None:
+    """Allow an evidenced idle channel without claiming complete topology."""
+
+    async def scenario() -> None:
+        """Verify unknown aggregate and Belgian ambiguous forced-zero L2."""
+        async with _meter(tmp_path, version=version) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(
+                hass, reader, "1-0:31.4.0(025*A)", "1-0:51.4.0(025*A)",
+                "1-0:31.7.0(000*A)", "1-0:32.7.0(230.0*V)",
+                "1-0:51.7.0(000*A)", "1-0:52.7.0(000.0*V)",
+            )
+            phase = _warning_id(hass, "current_limit_exceeded_l1")
+            warning = _warning_id(hass, "current_limit_exceeded")
+            load = _entity_id(hass, "phase_load_l1")
+            assert load is not None
+            assert hass.states.is_state(phase, "off")
+            assert float(hass.states.get(load).state) == 0
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert entry.runtime_data.observed_phases == set()
+            assert _entity_id(hass, "highest_loaded_phase") is None
+            if version == "5B":
+                assert _entity_id(hass, "phase_load_l2") is None
+            else:
+                assert float(hass.states.get(_entity_id(hass, "phase_load_l2")).state) == 0
+            await _send_lines(hass, reader, "1-0:31.4.0(025*A)", "1-0:31.7.0(026*A)")
+            assert hass.states.is_state(warning, "on")
+            await _send_lines(hass, reader, "1-0:31.4.0(025*A)")
+            assert hass.states.is_state(warning, STATE_UNAVAILABLE)
+            assert hass.states.is_state(phase, STATE_UNAVAILABLE)
 
     asyncio.run(scenario())

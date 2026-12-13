@@ -12,16 +12,19 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
-from .const import (
-    CONF_SERIAL_ID,
-    DEVICE_NAME_ELECTRICITY,
-    DOMAIN,
-    EVENT_TELEGRAM,
+from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
+from .effective_limit import EffectiveLimit
+from .phase_monitoring import (
+    UNKNOWN_SAMPLE,
+    PhaseSample,
+    complete_topology,
+    overall,
+    phase_samples,
+    phase_source_attributes,
+    registered_monitoring_keys,
 )
-from .phase_monitoring import PhaseSample, overall, phase_samples
 from .pre_warning import ACTIVATION, HYSTERESIS, phase_load, pre_warning, thresholds
 from .sensor import _current_sum
-from .supervision_total import total_limit
 
 
 async def async_setup_entry(
@@ -30,28 +33,35 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
-    entities = []
-    discovered: set[int] = set()
+    registered = registered_monitoring_keys(hass, entry, "binary_sensor")
+    entities: dict[int | None, CurrentWarning] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
+        """Discover applicable or registered warnings and publish one snapshot."""
         samples = phase_samples(entry, telegram)
-        new = sorted(i for i, sample in samples.items() if sample.limit is not None and i not in discovered)
-        discovered.update(new)
-        additions = [CurrentWarning(entry, i) for i in new]
-        if additions and not entities:
-            additions.append(CurrentWarning(entry, None))
-        entities.extend(additions)
+        additions = []
+        for phase in (1, 2, 3):
+            key = f"current_limit_exceeded_l{phase}"
+            if phase not in entities and (
+                samples.get(phase, UNKNOWN_SAMPLE).limit is not None or key in registered
+            ):
+                entities[phase] = CurrentWarning(entry, phase)
+                additions.append(entities[phase])
+        if None not in entities and (entities or "current_limit_exceeded" in registered):
+            entities[None] = CurrentWarning(entry, None)
+            additions.append(entities[None])
+        complete = complete_topology(entry)
+        for entity in entities.values():
+            entity.update_samples(samples, complete)
         if additions:
             async_add_entities(additions)
-        for entity in entities:
-            entity.update_samples(samples)
 
     entry.async_on_unload(
         async_dispatcher_connect(hass, EVENT_TELEGRAM.format(entry.entry_id), update)
     )
     update(entry.runtime_data.telegram)
-    _setup_pre_warnings(hass, entry, async_add_entities)
+    _setup_pre_warnings(hass, entry, async_add_entities, registered)
 
 
 class CurrentWarning(BinarySensorEntity):
@@ -65,6 +75,7 @@ class CurrentWarning(BinarySensorEntity):
     _key = "current_limit_exceeded"
 
     def __init__(self, entry: DsmrConfigEntry, phase: int | None) -> None:
+        """Preserve existing entity identity and electricity device association."""
         self.phase = phase
         suffix = "" if phase is None else f"_l{phase}"
         self._attr_translation_key = f"{self._key}{suffix}"
@@ -75,62 +86,82 @@ class CurrentWarning(BinarySensorEntity):
         )
 
     @callback
-    def update_samples(self, samples: dict[int, PhaseSample]) -> None:
+    def update_samples(
+        self, samples: dict[int, PhaseSample], complete: bool | None = None
+    ) -> None:
         """Update the warning and diagnostics atomically."""
         if self.phase is not None:
-            sample = samples[self.phase]
+            sample = samples.get(self.phase, UNKNOWN_SAMPLE)
             self._attr_is_on = sample.exceeded
             self._attr_extra_state_attributes = {
-                "phase": f"L{self.phase}",
-                "current": sample.current,
-                "current_limit": sample.limit,
-                "limit_source": sample.source,
+                "phase": f"L{self.phase}", **sample.attributes(),
             }
         else:
-            currents = [s.current for s in samples.values()]
-            current = (
-                _current_sum(c for c in currents if c is not None)
-                if len(currents) == 3 and None not in currents
-                else None
-            )
-            limit = total_limit([s.limit for s in samples.values()]) if len(samples) == 3 else None
-            aggregate = (
-                current > limit if current is not None and limit is not None else None
-            )
-            self._attr_is_on = overall([s.exceeded for s in samples.values()] + [aggregate] + ([None] if len(samples) < 3 else []))
-            self._attr_extra_state_attributes = {
-                "exceeded_phases": [f"L{i}" for i, s in samples.items() if s.exceeded],
-                "aggregate_exceeded": aggregate,
-                "total_current": current,
-                "total_limit": limit,
-                "phase_currents": {f"L{i}": s.current for i, s in samples.items()},
-                "phase_limits": {f"L{i}": s.limit for i, s in samples.items()},
-            }
+            self._update_overall(samples, len(samples) == 3 if complete is None else complete)
         self._attr_available = self._attr_is_on is not None
         if self.hass is not None:
             self.async_write_ha_state()
 
+    def _update_overall(self, samples: dict[int, PhaseSample], complete: bool) -> None:
+        """Report false only with complete valid comparisons; true wins."""
+        currents = [sample.current for sample in samples.values()]
+        limits = [sample.limit for sample in samples.values()]
+        current = (
+            _current_sum(value for value in currents if value is not None)
+            if complete and currents and None not in currents else None
+        )
+        limit = (
+            _current_sum(value for value in limits if value is not None)
+            if complete and limits and None not in limits else None
+        )
+        aggregate = current > limit if current is not None and limit is not None else None
+        self._attr_is_on = overall([s.exceeded for s in samples.values()] + [aggregate])
+        self._attr_extra_state_attributes = {
+            "exceeded_phases": [f"L{i}" for i, s in samples.items() if s.exceeded],
+            "aggregate_exceeded": aggregate,
+            "total_current": current,
+            "total_limit": limit,
+            "phase_currents": {f"L{i}": s.current for i, s in samples.items()},
+            "phase_limits": {f"L{i}": s.limit for i, s in samples.items()},
+            **phase_source_attributes(samples),
+        }
 
-def _setup_pre_warnings(hass: HomeAssistant, entry: DsmrConfigEntry, add: AddConfigEntryEntitiesCallback) -> None:
-    """Reset latches on missing inputs; add entities only after demonstrated supervision."""
+
+def _setup_pre_warnings(
+    hass: HomeAssistant,
+    entry: DsmrConfigEntry,
+    add: AddConfigEntryEntitiesCallback,
+    registered: set[str],
+) -> None:
+    """Reset latches on missing inputs or changed effective limits."""
     settings = thresholds(entry.options.get(ACTIVATION, 80), entry.options.get(HYSTERESIS, 5))
     previous: dict[int, bool | None] = {}
+    previous_limits: dict[int, EffectiveLimit | None] = {}
     entities: dict[int | None, PreWarning] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
+        """Update independent phase latches before publishing aggregate state."""
         samples = phase_samples(entry, telegram)
+        states = {}
         additions = []
-        for phase, sample in samples.items():
-            previous[phase] = pre_warning(phase_load(sample), previous.get(phase), *settings) if settings else None
-            if sample.limit is not None and phase not in entities:
+        for phase in (1, 2, 3):
+            sample = samples.get(phase, UNKNOWN_SAMPLE)
+            prior = previous.get(phase) if previous_limits.get(phase) == sample.effective else None
+            previous[phase] = pre_warning(phase_load(sample), prior, *settings) if settings else None
+            previous_limits[phase] = sample.effective
+            if phase in samples:
+                states[phase] = previous[phase]
+            key = f"current_limit_pre_warning_l{phase}"
+            if phase not in entities and (sample.limit is not None or key in registered):
                 entities[phase] = PreWarning(entry, phase)
                 additions.append(entities[phase])
-        if additions and None not in entities:
+        if None not in entities and (entities or "current_limit_pre_warning" in registered):
             entities[None] = PreWarning(entry, None)
             additions.append(entities[None])
+        complete = complete_topology(entry)
         for entity in entities.values():
-            entity._update_warning(samples, previous, settings)
+            entity._update_warning(samples, states, settings, complete)
         if additions:
             add(additions)
 
@@ -139,22 +170,31 @@ def _setup_pre_warnings(hass: HomeAssistant, entry: DsmrConfigEntry, add: AddCon
 
 
 class PreWarning(CurrentWarning):
-    """Report the independently latched warning state of an installed phase."""
+    """Report the independently latched warning state of an applicable phase."""
 
     _key = "current_limit_pre_warning"
 
     @callback
-    def _update_warning(self, samples: dict[int, PhaseSample], states: dict[int, bool | None],
-                       settings: tuple[float, float] | None) -> None:
-        self._attr_is_on = overall(list(states.values()) + ([None] if len(states) < 3 else [])) if self.phase is None else states[self.phase]
+    def _update_warning(
+        self, samples: dict[int, PhaseSample], states: dict[int, bool | None],
+        settings: tuple[float, float] | None, complete: bool,
+    ) -> None:
+        """Expose the current warning and provenance, including incomplete states."""
+        self._attr_is_on = (
+            overall(list(states.values()) + ([] if complete else [None]))
+            if self.phase is None else states.get(self.phase)
+        )
         self._attr_available = self._attr_is_on is not None
-        attributes = {
+        attributes: dict[str, object] = {
             "activation_threshold": settings[0] if settings else None,
             "reset_threshold": settings[0] - settings[1] if settings else None,
         }
         if self.phase is not None:
-            sample = samples[self.phase]
-            attributes.update(current=sample.current, current_limit=sample.limit, load=phase_load(sample))
+            sample = samples.get(self.phase, UNKNOWN_SAMPLE)
+            attributes.update(sample.attributes())
+            attributes.update(phase=f"L{self.phase}", load=phase_load(sample))
+        else:
+            attributes.update(phase_source_attributes(samples))
         self._attr_extra_state_attributes = attributes
         if self.hass is not None:
             self.async_write_ha_state()

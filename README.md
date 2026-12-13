@@ -21,7 +21,7 @@ Physical connection ratings require verified fuse data. See [electronic supervis
 
 The sensors created for a particular installation depend on the DSMR version and on the OBIS objects actually present in the received telegram. The integration does not create entities for measurements that the meter does not provide.
 
-Independent meter supervision warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
+Independent effective-limit warnings can [trigger Home Assistant automations](docs/sensors.md#overload-warnings).
 
 ## Requirements
 
@@ -340,4 +340,4 @@ Validated Dutch equipment serials can identify electricity devices even when the
 The electricity meter can also report its [energized and reported phase channels](docs/sensors.md#number-of-phases).
 [Meter-reported supervision limits](docs/sensors.md#maximum-current-per-phase) are shown when available (Belgian shared and Hungarian independent thresholds). Belgian threshold validation uses the reported eMUCS version where verified. These electronic settings are not verified physical fuse ratings; no physical rating is inferred for unsupported profiles.
 
-Optional physical connection metadata can be recorded through DSMR Options. Choose the documented installed phase labels and common or individual main fuse ratings, or explicitly confirm a local Mijn Liander suggestion. If the meter or source changes while you select it, choose the source again. No automatic physical rating or phase assignment is inferred. Confirmed ratings appear as static diagnostic sensors even without a P1 telegram; separate [effective monitoring limits](docs/sensors.md#effective-monitoring-limits) combine applicable physical and electronic limits without modifying the existing electronic supervision or warnings. See [physical connection configuration](docs/sensors.md#physical-connection-configuration).
+Optional physical connection metadata can be recorded through DSMR Options. Choose the documented installed phase labels and common or individual main fuse ratings, or explicitly confirm a local Mijn Liander suggestion. If the meter or source changes while you select it, choose the source again. No automatic physical rating or phase assignment is inferred. Confirmed ratings appear as static diagnostic sensors even without a P1 telegram; separate [effective monitoring limits](docs/sensors.md#effective-monitoring-limits) combine applicable physical and electronic limits without modifying the existing meter-only electronic supervision entities. The [warning and load entities](docs/sensors.md#phase-load-and-pre-warnings) use the effective limit when physical ratings have been confirmed. See [physical connection configuration](docs/sensors.md#physical-connection-configuration).

@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "전류 한도 초과"
+        "name": "전류 한도 초과",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "출처 (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "제한 출처 (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "주 퓨즈 정격 전류 — 출처 (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "전류 한도 초과 L1"
+        "name": "전류 한도 초과 L1",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L1"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "전류 한도 초과 L2"
+        "name": "전류 한도 초과 L2",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L2"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "전류 한도 초과 L3"
+        "name": "전류 한도 초과 L3",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L3"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "전류 한도 사전 경고"
+        "name": "전류 한도 사전 경고",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "출처 (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "제한 출처 (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "주 퓨즈 정격 전류 — 출처 (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "전류 한도 사전 경고 L1"
+        "name": "전류 한도 사전 경고 L1",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L1"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "전류 한도 사전 경고 L2"
+        "name": "전류 한도 사전 경고 L2",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L2"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "전류 한도 사전 경고 L3"
+        "name": "전류 한도 사전 경고 L3",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L3"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "부하율이 가장 높은 상", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "상 부하율 L1"},
-      "available_current_l1": {"name": "사용 가능한 전류 L1"},
-      "phase_load_l2": {"name": "상 부하율 L2"},
-      "available_current_l2": {"name": "사용 가능한 전류 L2"},
-      "phase_load_l3": {"name": "상 부하율 L3"},
-      "available_current_l3": {"name": "사용 가능한 전류 L3"},
+      "highest_loaded_phase": {
+        "name": "부하율이 가장 높은 상",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "출처 (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "제한 출처 (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "주 퓨즈 정격 전류 — 출처 (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "상 부하율 L1",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L1"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "사용 가능한 전류 L1",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L1"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "상 부하율 L2",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L2"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "사용 가능한 전류 L2",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L2"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "상 부하율 L3",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L3"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "사용 가능한 전류 L3",
+        "state_attributes": {
+          "current": {
+            "name": "전류 위상 L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "유효 감시 한계 L3"
+          },
+          "limit_source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "limiting_source": {
+            "name": "제한 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)",
+              "meter_supervision": "계량기 감시",
+              "both": "두 출처 모두"
+            }
+          },
+          "physical_source": {
+            "name": "주 퓨즈 정격 전류 — 출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          },
+          "physical_rating": {
+            "name": "주 퓨즈 정격 전류"
+          },
+          "electronic_threshold": {
+            "name": "전자 감시 임계값"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "전류가 측정된 상"},
             "installed_phase_count": {"name": "설치된 상"},
             "supervision_current_total": {"name": "전자식 전류 감시 임계값 합계"},

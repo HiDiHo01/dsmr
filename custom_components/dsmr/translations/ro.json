@@ -39,28 +39,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Limită de curent depășită"
+        "name": "Limită de curent depășită",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Sursă (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sursă limitativă (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Curent nominal al siguranței principale — Sursă (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Limită de curent depășită L1"
+        "name": "Limită de curent depășită L1",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L1"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Limită de curent depășită L2"
+        "name": "Limită de curent depășită L2",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L2"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Limită de curent depășită L3"
+        "name": "Limită de curent depășită L3",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L3"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Preavertizare limită de curent"
+        "name": "Preavertizare limită de curent",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Sursă (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sursă limitativă (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Curent nominal al siguranței principale — Sursă (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Preavertizare limită de curent L1"
+        "name": "Preavertizare limită de curent L1",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L1"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Preavertizare limită de curent L2"
+        "name": "Preavertizare limită de curent L2",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L2"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Preavertizare limită de curent L3"
+        "name": "Preavertizare limită de curent L3",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L3"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
       }
     },
         "sensor": {
@@ -244,13 +500,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Faza cu sarcina maximă", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Încărcarea fazei L1"},
-      "available_current_l1": {"name": "Curent disponibil L1"},
-      "phase_load_l2": {"name": "Încărcarea fazei L2"},
-      "available_current_l2": {"name": "Curent disponibil L2"},
-      "phase_load_l3": {"name": "Încărcarea fazei L3"},
-      "available_current_l3": {"name": "Curent disponibil L3"},
+      "highest_loaded_phase": {
+        "name": "Faza cu sarcina maximă",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Sursă (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Sursă limitativă (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Curent nominal al siguranței principale — Sursă (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Încărcarea fazei L1",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L1"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Curent disponibil L1",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L1"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Încărcarea fazei L2",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L2"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Curent disponibil L2",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L2"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Încărcarea fazei L3",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L3"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Curent disponibil L3",
+        "state_attributes": {
+          "current": {
+            "name": "Curent pe faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limită efectivă de monitorizare L3"
+          },
+          "limit_source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "limiting_source": {
+            "name": "Sursă limitativă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)",
+              "meter_supervision": "Supravegherea contorului",
+              "both": "Ambele surse"
+            }
+          },
+          "physical_source": {
+            "name": "Curent nominal al siguranței principale — Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          },
+          "physical_rating": {
+            "name": "Curent nominal al siguranței principale"
+          },
+          "electronic_threshold": {
+            "name": "Prag de supraveghere electronică"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Faze cu curent măsurat"},
             "installed_phase_count": {"name": "Faze instalate"},
             "supervision_current_total": {"name": "Prag total de supraveghere electronică a curentului"},

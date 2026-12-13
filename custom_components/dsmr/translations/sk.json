@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Prekročený prúdový limit"
+        "name": "Prekročený prúdový limit",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Zdroj (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Obmedzujúci zdroj (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Prekročený prúdový limit L1"
+        "name": "Prekročený prúdový limit L1",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L1"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Prekročený prúdový limit L2"
+        "name": "Prekročený prúdový limit L2",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L2"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Prekročený prúdový limit L3"
+        "name": "Prekročený prúdový limit L3",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L3"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Predbežné upozornenie na prúd"
+        "name": "Predbežné upozornenie na prúd",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Zdroj (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Obmedzujúci zdroj (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Predbežné upozornenie na prúd L1"
+        "name": "Predbežné upozornenie na prúd L1",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L1"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Predbežné upozornenie na prúd L2"
+        "name": "Predbežné upozornenie na prúd L2",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L2"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Predbežné upozornenie na prúd L3"
+        "name": "Predbežné upozornenie na prúd L3",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L3"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Najviac zaťažená fáza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Zaťaženie fázy L1"},
-      "available_current_l1": {"name": "Dostupný prúd L1"},
-      "phase_load_l2": {"name": "Zaťaženie fázy L2"},
-      "available_current_l2": {"name": "Dostupný prúd L2"},
-      "phase_load_l3": {"name": "Zaťaženie fázy L3"},
-      "available_current_l3": {"name": "Dostupný prúd L3"},
+      "highest_loaded_phase": {
+        "name": "Najviac zaťažená fáza",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Zdroj (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Obmedzujúci zdroj (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Zaťaženie fázy L1",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L1"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Dostupný prúd L1",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L1"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Zaťaženie fázy L2",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L2"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Dostupný prúd L2",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L2"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Zaťaženie fázy L3",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L3"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Dostupný prúd L3",
+        "state_attributes": {
+          "current": {
+            "name": "Prúd fáza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektívny limit monitorovania L3"
+          },
+          "limit_source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "limiting_source": {
+            "name": "Obmedzujúci zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)",
+              "meter_supervision": "Dohľad elektromera",
+              "both": "Oba zdroje"
+            }
+          },
+          "physical_source": {
+            "name": "Menovitý prúd hlavnej poistky — Zdroj",
+            "state": {
+              "user_configured": "Nastavené používateľom",
+              "mijn_liander_confirmed": "Mijn Liander (potvrdené používateľom)"
+            }
+          },
+          "physical_rating": {
+            "name": "Menovitý prúd hlavnej poistky"
+          },
+          "electronic_threshold": {
+            "name": "Prahová hodnota elektronického dohľadu"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Fázy s nameraným prúdom"},
             "installed_phase_count": {"name": "Inštalované fázy"},
             "supervision_current_total": {"name": "Celkový prah elektronického dohľadu nad prúdom"},

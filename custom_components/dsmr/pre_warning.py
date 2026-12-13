@@ -7,7 +7,7 @@ from .phase_monitoring import PhaseSample
 
 
 def phase_load(sample: PhaseSample) -> float | None:
-    """Return the unrounded percentage of the supervision threshold."""
+    """Return the unrounded percentage of the applicable monitoring limit."""
     if sample.current is None or sample.limit is None:
         return None
     value = sample.current / sample.limit * 100

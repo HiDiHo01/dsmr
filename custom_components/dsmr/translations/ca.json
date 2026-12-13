@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Límit de corrent superat"
+        "name": "Límit de corrent superat",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Font (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Font limitant (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Calibre del fusible principal — Font (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Límit de corrent superat L1"
+        "name": "Límit de corrent superat L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L1"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Límit de corrent superat L2"
+        "name": "Límit de corrent superat L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L2"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Límit de corrent superat L3"
+        "name": "Límit de corrent superat L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L3"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Preavís de corrent"
+        "name": "Preavís de corrent",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Font (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Font limitant (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Calibre del fusible principal — Font (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Preavís de corrent L1"
+        "name": "Preavís de corrent L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L1"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Preavís de corrent L2"
+        "name": "Preavís de corrent L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L2"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Preavís de corrent L3"
+        "name": "Preavís de corrent L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L3"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Fase més carregada", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Càrrega de fase L1"},
-      "available_current_l1": {"name": "Corrent disponible L1"},
-      "phase_load_l2": {"name": "Càrrega de fase L2"},
-      "available_current_l2": {"name": "Corrent disponible L2"},
-      "phase_load_l3": {"name": "Càrrega de fase L3"},
-      "available_current_l3": {"name": "Corrent disponible L3"},
+      "highest_loaded_phase": {
+        "name": "Fase més carregada",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Font (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Font limitant (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Calibre del fusible principal — Font (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Càrrega de fase L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L1"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Corrent disponible L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L1"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Càrrega de fase L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L2"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Corrent disponible L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de la fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L2"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Càrrega de fase L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L3"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Corrent disponible L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrent de fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Límit efectiu de supervisió L3"
+          },
+          "limit_source": {
+            "name": "Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "limiting_source": {
+            "name": "Font limitant",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)",
+              "meter_supervision": "Supervisió del comptador",
+              "both": "Ambdues fonts"
+            }
+          },
+          "physical_source": {
+            "name": "Calibre del fusible principal — Font",
+            "state": {
+              "user_configured": "Configurat per l’usuari",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat per l’usuari)"
+            }
+          },
+          "physical_rating": {
+            "name": "Calibre del fusible principal"
+          },
+          "electronic_threshold": {
+            "name": "Llindar de supervisió electrònica"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Fases amb corrent mesurat"},
             "installed_phase_count": {"name": "Fases instal·lades"},
             "supervision_current_total": {"name": "Llindar total de supervisió electrònica del corrent"},

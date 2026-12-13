@@ -2,28 +2,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Надмината граница на струја"
+        "name": "Надмината граница на струја",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Извор (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничувачки извор (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинална струја на главниот осигурувач — Извор (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Надмината граница на струја L1"
+        "name": "Надмината граница на струја L1",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L1"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Надмината граница на струја L2"
+        "name": "Надмината граница на струја L2",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L2"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Надмината граница на струја L3"
+        "name": "Надмината граница на струја L3",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L3"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Предупредување за граница на струја"
+        "name": "Предупредување за граница на струја",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Извор (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничувачки извор (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинална струја на главниот осигурувач — Извор (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Предупредување за граница на струја L1"
+        "name": "Предупредување за граница на струја L1",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L1"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Предупредување за граница на струја L2"
+        "name": "Предупредување за граница на струја L2",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L2"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Предупредување за граница на струја L3"
+        "name": "Предупредување за граница на струја L3",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L3"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
       }
     },
         "sensor": {
@@ -207,13 +463,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Најоптоварена фаза", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Оптоварување на фаза L1"},
-      "available_current_l1": {"name": "Достапна струја L1"},
-      "phase_load_l2": {"name": "Оптоварување на фаза L2"},
-      "available_current_l2": {"name": "Достапна струја L2"},
-      "phase_load_l3": {"name": "Оптоварување на фаза L3"},
-      "available_current_l3": {"name": "Достапна струја L3"},
+      "highest_loaded_phase": {
+        "name": "Најоптоварена фаза",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Извор (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничувачки извор (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинална струја на главниот осигурувач — Извор (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Оптоварување на фаза L1",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L1"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Достапна струја L1",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L1"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Оптоварување на фаза L2",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L2"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Достапна струја L2",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L2"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Оптоварување на фаза L3",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L3"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Достапна струја L3",
+        "state_attributes": {
+          "current": {
+            "name": "Струја на фаза L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Ефективна граница за надзор L3"
+          },
+          "limit_source": {
+            "name": "Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничувачки извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)",
+              "meter_supervision": "Надзор од броилото",
+              "both": "Двата извора"
+            }
+          },
+          "physical_source": {
+            "name": "Номинална струја на главниот осигурувач — Извор",
+            "state": {
+              "user_configured": "Конфигурирано од корисникот",
+              "mijn_liander_confirmed": "Mijn Liander (потврдено од корисникот)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинална струја на главниот осигурувач"
+          },
+          "electronic_threshold": {
+            "name": "Праг за електронски надзор"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Фази со измерена струја"},
             "installed_phase_count": {"name": "Инсталирани фази"},
             "supervision_current_total": {"name": "Вкупен праг на електронски надзор на струјата"},

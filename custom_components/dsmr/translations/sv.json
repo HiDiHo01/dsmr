@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Strömgräns överskriden"
+        "name": "Strömgräns överskriden",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Källa (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begränsande källa (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Huvudsäkringens märkström — Källa (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Strömgräns överskriden L1"
+        "name": "Strömgräns överskriden L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L1"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Strömgräns överskriden L2"
+        "name": "Strömgräns överskriden L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L2"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Strömgräns överskriden L3"
+        "name": "Strömgräns överskriden L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L3"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Förvarning för strömgräns"
+        "name": "Förvarning för strömgräns",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Källa (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begränsande källa (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Huvudsäkringens märkström — Källa (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Förvarning för strömgräns L1"
+        "name": "Förvarning för strömgräns L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L1"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Förvarning för strömgräns L2"
+        "name": "Förvarning för strömgräns L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L2"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Förvarning för strömgräns L3"
+        "name": "Förvarning för strömgräns L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L3"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Högst belastade fas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Fasbelastning L1"},
-      "available_current_l1": {"name": "Tillgänglig ström L1"},
-      "phase_load_l2": {"name": "Fasbelastning L2"},
-      "available_current_l2": {"name": "Tillgänglig ström L2"},
-      "phase_load_l3": {"name": "Fasbelastning L3"},
-      "available_current_l3": {"name": "Tillgänglig ström L3"},
+      "highest_loaded_phase": {
+        "name": "Högst belastade fas",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Källa (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begränsande källa (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Huvudsäkringens märkström — Källa (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Fasbelastning L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L1"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Tillgänglig ström L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L1"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Fasbelastning L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L2"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Tillgänglig ström L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L2"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Fasbelastning L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L3"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Tillgänglig ström L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ström fas L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effektiv övervakningsgräns L3"
+          },
+          "limit_source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "limiting_source": {
+            "name": "Begränsande källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)",
+              "meter_supervision": "Mätarövervakning",
+              "both": "Båda källorna"
+            }
+          },
+          "physical_source": {
+            "name": "Huvudsäkringens märkström — Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          },
+          "physical_rating": {
+            "name": "Huvudsäkringens märkström"
+          },
+          "electronic_threshold": {
+            "name": "Elektroniskt övervakningströskelvärde"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Faser med uppmätt ström"},
             "installed_phase_count": {"name": "Installerade faser"},
             "supervision_current_total": {"name": "Sammanlagd tröskel för elektronisk strömövervakning"},

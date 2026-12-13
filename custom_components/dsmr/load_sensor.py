@@ -1,4 +1,4 @@
-"""Push-based phase utilization diagnostics for supported meter supervision."""
+"""Push-based phase utilization diagnostics for applicable current limits."""
 
 from dsmr_parser.objects import Telegram
 from homeassistant.components.sensor import (
@@ -14,22 +14,37 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
 from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
-from .phase_monitoring import PhaseSample, phase_samples
+from .phase_monitoring import (
+    UNKNOWN_SAMPLE,
+    PhaseSample,
+    complete_topology,
+    phase_samples,
+    phase_source_attributes,
+    registered_monitoring_keys,
+)
 from .pre_warning import headroom, phase_load
 
 
 def setup_load_sensors(
     hass: HomeAssistant, entry: DsmrConfigEntry, add: AddConfigEntryEntitiesCallback
 ) -> None:
-    """Discover load entities only after receiving the relevant supervision threshold."""
+    """Discover applicable or registered load entities for this meter."""
+    registered = registered_monitoring_keys(hass, entry, "sensor")
     entities: dict[tuple[str, int | None], LoadSensor] = {}
 
     @callback
     def update(telegram: Telegram | None) -> None:
         samples = phase_samples(entry, telegram)
-        phases = [i for i, value in samples.items() if value.limit is not None]
-        keys = [(key, i) for i in phases for key in ("phase_load", "available_current")]
-        if len(phases) == 3:
+        complete = complete_topology(entry)
+        keys = [
+            (key, phase)
+            for phase in (1, 2, 3)
+            for key in ("phase_load", "available_current")
+            if samples.get(phase, UNKNOWN_SAMPLE).limit is not None
+            or f"{key}_l{phase}" in registered
+        ]
+        if (complete and samples and all(s.limit is not None for s in samples.values())
+            or "highest_loaded_phase" in registered):
             keys.append(("highest_loaded_phase", None))
         additions = []
         for key in keys:
@@ -37,7 +52,7 @@ def setup_load_sensors(
                 entities[key] = LoadSensor(entry, *key)
                 additions.append(entities[key])
         for entity in entities.values():
-            entity.update_samples(samples)
+            entity.update_samples(samples, complete)
         if additions:
             add(additions)
 
@@ -77,13 +92,21 @@ class LoadSensor(SensorEntity):
                 self._attr_suggested_display_precision = 1
 
     @callback
-    def update_samples(self, samples: dict[int, PhaseSample]) -> None:
+    def update_samples(
+        self, samples: dict[int, PhaseSample], complete: bool | None = None
+    ) -> None:
+        """Publish relative load or headroom without inventing missing readings."""
         value = None
         if self._phase is None:
             loads = [(phase_load(samples[i]), i) for i in sorted(samples)]
-            if len(loads) == 3 and all(load is not None for load, _ in loads):
+            if (len(samples) == 3 if complete is None else complete) and loads and all(
+                load is not None for load, _ in loads
+            ):
                 value = f"L{max(loads, key=lambda pair: pair[0])[1]}"
-        elif (sample := samples.get(self._phase)) is not None:
+            self._attr_extra_state_attributes = phase_source_attributes(samples)
+        else:
+            sample = samples.get(self._phase, UNKNOWN_SAMPLE)
+            self._attr_extra_state_attributes = sample.attributes()
             value = (
                 headroom(sample)
                 if self._kind == "available_current"

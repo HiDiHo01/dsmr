@@ -42,21 +42,285 @@
     },
     "entity": {
     "binary_sensor": {
-      "current_limit_pre_warning": {"name": "Voorwaarschuwing maximale stroom"},
-      "current_limit_pre_warning_l1": {"name": "Voorwaarschuwing maximale stroom fase L1"},
-      "current_limit_pre_warning_l2": {"name": "Voorwaarschuwing maximale stroom fase L2"},
-      "current_limit_pre_warning_l3": {"name": "Voorwaarschuwing maximale stroom fase L3"},
+      "current_limit_pre_warning": {
+        "name": "Voorwaarschuwing maximale stroom",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Bron (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begrenzende bron (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Hoofdzekering fase — Bron (L1–L3)"
+          }
+        }
+      },
+      "current_limit_pre_warning_l1": {
+        "name": "Voorwaarschuwing maximale stroom fase L1",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L1"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "current_limit_pre_warning_l2": {
+        "name": "Voorwaarschuwing maximale stroom fase L2",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L2"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "current_limit_pre_warning_l3": {
+        "name": "Voorwaarschuwing maximale stroom fase L3",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L3"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
       "current_limit_exceeded": {
-        "name": "Maximale stroom overschreden"
+        "name": "Maximale stroom overschreden",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Bron (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begrenzende bron (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Hoofdzekering fase — Bron (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Maximale stroom overschreden fase L1"
+        "name": "Maximale stroom overschreden fase L1",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L1"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Maximale stroom overschreden fase L2"
+        "name": "Maximale stroom overschreden fase L2",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L2"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Maximale stroom overschreden fase L3"
+        "name": "Maximale stroom overschreden fase L3",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L3"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
       }
     },
         "sensor": {
@@ -240,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Hoogst belaste fase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Fasebelasting L1"},
-      "available_current_l1": {"name": "Beschikbare stroom fase L1"},
-      "phase_load_l2": {"name": "Fasebelasting L2"},
-      "available_current_l2": {"name": "Beschikbare stroom fase L2"},
-      "phase_load_l3": {"name": "Fasebelasting L3"},
-      "available_current_l3": {"name": "Beschikbare stroom fase L3"},
+      "highest_loaded_phase": {
+        "name": "Hoogst belaste fase",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Bron (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Begrenzende bron (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Hoofdzekering fase — Bron (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Fasebelasting L1",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L1"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Beschikbare stroom fase L1",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L1"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Fasebelasting L2",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L2"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Beschikbare stroom fase L2",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L2"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Fasebelasting L3",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L3"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Beschikbare stroom fase L3",
+        "state_attributes": {
+          "current": {
+            "name": "Stroom fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Effectieve bewakingslimiet fase L3"
+          },
+          "limit_source": {
+            "name": "Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "limiting_source": {
+            "name": "Begrenzende bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)",
+              "meter_supervision": "Meterbewaking",
+              "both": "Beide bronnen"
+            }
+          },
+          "physical_source": {
+            "name": "Hoofdzekering fase — Bron",
+            "state": {
+              "user_configured": "Door gebruiker geconfigureerd",
+              "mijn_liander_confirmed": "Mijn Liander (door gebruiker bevestigd)"
+            }
+          },
+          "physical_rating": {
+            "name": "Hoofdzekering fase"
+          },
+          "electronic_threshold": {
+            "name": "Elektronische bewakingsdrempel"
+          }
+        }
+      },
 
             "current_carrying_phase_count": {"name": "Fasen met gemeten stroom"},
             "installed_phase_count": {"name": "Geïnstalleerde fasen"},
