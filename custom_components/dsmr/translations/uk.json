@@ -38,6 +38,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Лічильник P1 підключено"
+      },
       "current_limit_exceeded": {
         "name": "Перевищено межу струму",
         "state_attributes": {

@@ -42,6 +42,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 meter connected"
+      },
       "current_limit_pre_warning": {
         "name": "Current limit pre-warning",
         "state_attributes": {

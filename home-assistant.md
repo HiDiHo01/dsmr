@@ -68,6 +68,14 @@ The sensor update throttle is configured by the `time_between_update` option.
 Its default is 30 seconds. A value of zero disables the minimum interval; do not
 silently replace a user-selected value with another interval.
 
+The entry-owned P1 connectivity watchdog observes nonempty parser-accepted
+telegrams before this throttle. Its monotonic 120-second deadline uses a
+single event-loop timer and a separate dispatcher signal for liveness changes.
+Disconnect, reader termination, unload and shutdown invalidate the timer.
+The binary sensor reads the current entry generation at setup, even when
+reception starts first; it never restores an old ON state. See
+[P1 connectivity](docs/sensors.md#p1-connectivity).
+
 ## Configuration flow and connection behavior
 
 The config flow supports two connection types:

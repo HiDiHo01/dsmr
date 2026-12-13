@@ -12,6 +12,7 @@ LOGGER = logging.getLogger(__package__)
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
 EVENT_TELEGRAM = "dsmr_accepted_telegram_{}"
+EVENT_P1_CONNECTIVITY = "dsmr_p1_connectivity_{}"
 CONF_DSMR_VERSION = "dsmr_version"
 CONF_TIME_BETWEEN_UPDATE = "time_between_update"
 
@@ -22,6 +23,7 @@ DEFAULT_DSMR_VERSION = "2.2"
 DEFAULT_PORT = "/dev/ttyUSB0"
 DEFAULT_PRECISION = 3
 DEFAULT_RECONNECT_INTERVAL = 30
+P1_CONNECTIVITY_TIMEOUT = 120
 DEFAULT_TIME_BETWEEN_UPDATE = 30
 
 DEVICE_NAME_ELECTRICITY = "Electricity Meter"

@@ -1,6 +1,9 @@
 {
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Công tơ P1 đã kết nối"
+      },
       "current_limit_exceeded": {
         "name": "Vượt giới hạn dòng điện",
         "state_attributes": {

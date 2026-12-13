@@ -55,6 +55,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 მრიცხველი დაკავშირებულია"
+      },
       "current_limit_exceeded": {
         "name": "დენის ზღვარი გადაჭარბებულია",
         "state_attributes": {

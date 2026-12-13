@@ -1,4 +1,4 @@
-"""Push-based current warnings on the existing electricity device."""
+"""Push-based connectivity and current warnings on the electricity device."""
 
 from dsmr_parser.objects import Telegram
 from homeassistant.components.binary_sensor import (
@@ -12,7 +12,13 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import DsmrConfigEntry
-from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN, EVENT_TELEGRAM
+from .const import (
+    CONF_SERIAL_ID,
+    DEVICE_NAME_ELECTRICITY,
+    DOMAIN,
+    EVENT_P1_CONNECTIVITY,
+    EVENT_TELEGRAM,
+)
 from .phase_monitoring import (
     UNKNOWN_SAMPLE,
     PhaseSample,
@@ -32,6 +38,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Subscribe to the existing reader and replay its most recent snapshot."""
+    async_add_entities([P1ConnectivitySensor(entry)])
     registered = registered_monitoring_keys(hass, entry, "binary_sensor")
     entities: dict[int | None, CurrentWarning] = {}
 
@@ -61,6 +68,49 @@ async def async_setup_entry(
     )
     update(entry.runtime_data.telegram)
     _setup_pre_warnings(hass, entry, async_add_entities, registered)
+
+
+class P1ConnectivitySensor(BinarySensorEntity):
+    """Report recent parser-accepted P1 telegrams, including during failures."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+    _attr_available = True
+    _attr_entity_registry_enabled_default = True
+    _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_translation_key = "p1_meter_connected"
+
+    def __init__(self, entry: DsmrConfigEntry) -> None:
+        """Bind the diagnostic to this entry generation and electricity device."""
+        self._entry_id = entry.entry_id
+        self._runtime = entry.runtime_data
+        serial = entry.data.get(CONF_SERIAL_ID) or entry.entry_id
+        self._attr_unique_id = f"{serial}_{self._attr_translation_key}"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, serial)}, name=DEVICE_NAME_ELECTRICITY
+        )
+
+    @property
+    def is_on(self) -> bool:
+        """Read current liveness even if reception preceded platform setup."""
+        return self._runtime.p1_connected
+
+    async def async_added_to_hass(self) -> None:
+        """Subscribe only while the entity is registered and enabled."""
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass,
+                EVENT_P1_CONNECTIVITY.format(self._entry_id),
+                self._async_connectivity_changed,
+            )
+        )
+
+    @callback
+    def _async_connectivity_changed(self, _connected: bool) -> None:
+        """Publish the current entry-owned state after a transition."""
+        self.async_write_ha_state()
 
 
 class CurrentWarning(BinarySensorEntity):

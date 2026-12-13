@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Μετρητής P1 συνδεδεμένος"
+      },
       "current_limit_exceeded": {
         "name": "Υπέρβαση ορίου ρεύματος",
         "state_attributes": {

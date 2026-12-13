@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 skaitiklis prijungtas"
+      },
       "current_limit_exceeded": {
         "name": "Viršyta srovės riba",
         "state_attributes": {

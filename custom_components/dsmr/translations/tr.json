@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 sayacı bağlı"
+      },
       "current_limit_exceeded": {
         "name": "Akım sınırı aşıldı",
         "state_attributes": {

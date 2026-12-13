@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Měřič P1 připojen"
+      },
       "current_limit_exceeded": {
         "name": "Překročený proudový limit",
         "state_attributes": {

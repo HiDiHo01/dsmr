@@ -68,9 +68,11 @@ from .const import (
     DOMAIN,
     DSMR_PROTOCOL,
     DSMR_VERSIONS,
+    EVENT_P1_CONNECTIVITY,
     EVENT_TELEGRAM,
     LOGGER,
 )
+from .connectivity import TelegramWatchdog
 from .effective_limit_sensor import EffectiveLimitMonitor
 from .meter_identification import (
     ElectricityMeterIdentification,
@@ -1556,10 +1558,31 @@ async def async_setup_entry(
         """Rate-limit normal telegrams without delaying connection transitions."""
         _apply_telegram(telegram)
 
+    runtime = entry.runtime_data
+
+    @callback
+    def publish_connectivity(connected: bool) -> None:
+        """Publish only liveness transitions, independently of measurements."""
+        runtime.p1_connected = connected
+        async_dispatcher_send(
+            hass, EVENT_P1_CONNECTIVITY.format(entry.entry_id), connected
+        )
+
+    watchdog = TelegramWatchdog(hass.loop, publish_connectivity)
+    entry.async_on_unload(watchdog.close)
+
     @callback
     def update_entities_telegram(telegram: Telegram | None) -> None:
         """Refresh entities; disconnects and reconnects bypass the throttle."""
         nonlocal force_next_telegram, voltage_seen
+        # The parser callback precedes measurement throttling. Empty parsed
+        # frames do not renew liveness; the reconnect placeholder is not a frame.
+        if isinstance(telegram, Telegram):
+            if next(iter(telegram), None) is not None:
+                watchdog.received()
+        elif not telegram:
+            watchdog.reset()
+
         if telegram:
             if not voltage_seen:
                 voltage_seen = any(
@@ -1686,7 +1709,15 @@ async def async_setup_entry(
     task = asyncio.create_task(connect_and_reconnect())
 
     @callback
+    def reader_finished(_task: asyncio.Task[None]) -> None:
+        """Cancel liveness even when the reader stops during retry sleep."""
+        watchdog.close()
+
+    task.add_done_callback(reader_finished)
+
+    @callback
     def _async_stop(_: Event) -> None:
+        watchdog.close()
         cancel_pending_discovery()
         task.cancel()
 

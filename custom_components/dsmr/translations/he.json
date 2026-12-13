@@ -37,6 +37,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "מונה P1 מחובר"
+      },
       "current_limit_exceeded": {
         "name": "חריגה ממגבלת הזרם",
         "state_attributes": {

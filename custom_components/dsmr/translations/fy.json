@@ -1,6 +1,9 @@
 {
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1-meter ferbûn"
+      },
       "current_limit_exceeded": {
         "name": "Stroomgrins oerskreaun",
         "state_attributes": {

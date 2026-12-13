@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 mérő csatlakoztatva"
+      },
       "current_limit_exceeded": {
         "name": "Áramhatár túllépve",
         "state_attributes": {

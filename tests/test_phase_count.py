@@ -13,10 +13,12 @@ from unittest.mock import Mock, patch
 
 import pytest
 from dsmr_parser.clients.protocol import DSMRProtocol, create_dsmr_protocol
+from dsmr_parser.clients.rfxtrx_protocol import create_rfxtrx_dsmr_protocol
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.objects import CosemObject, Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant import bootstrap, loader
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.config_entries import (
     HANDLERS,
@@ -27,7 +29,9 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
 )
 from homeassistant.const import (
+    CONF_HOST,
     CONF_PORT,
+    CONF_PROTOCOL,
     STATE_UNAVAILABLE,
     EntityCategory,
     EntityStateAttribute,
@@ -41,12 +45,15 @@ from homeassistant.helpers import entity_registry as er
 
 import custom_components
 from custom_components.dsmr import DsmrState, config_flow, sensor
+from custom_components.dsmr.connectivity import TelegramWatchdog
 from custom_components.dsmr.const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     CONF_TIME_BETWEEN_UPDATE,
     DOMAIN,
     DSMR_VERSIONS,
+    P1_CONNECTIVITY_TIMEOUT,
+    RFXTRX_DSMR_PROTOCOL,
 )
 from custom_components.dsmr.liander_suggestion import CapacitySuggestion
 from custom_components.dsmr.physical_connection_sensor import PhysicalConnectionSensor
@@ -57,9 +64,21 @@ METER = "test-meter"
 
 
 def _new_meter_entry(
-    version: str, interval: int, physical_options: dict[str, object] | None
+    version: str,
+    interval: int,
+    physical_options: dict[str, object] | None,
+    reader_path: str = "serial",
 ) -> ConfigEntry[DsmrState]:
     """Create the initial meter entry only for a new installation."""
+    data: dict[str, object] = {
+        CONF_PORT: "synthetic",
+        CONF_SERIAL_ID: METER,
+        CONF_DSMR_VERSION: version,
+    }
+    if reader_path.endswith("tcp"):
+        data.update({CONF_HOST: "127.0.0.1", CONF_PORT: 1234})
+    if reader_path.startswith("rfxtrx"):
+        data[CONF_PROTOCOL] = RFXTRX_DSMR_PROTOCOL
     return ConfigEntry(
         domain=DOMAIN,
         title="Synthetic meter",
@@ -69,11 +88,7 @@ def _new_meter_entry(
         unique_id=None,
         discovery_keys=MappingProxyType({}),
         subentries_data=(),
-        data={
-            CONF_PORT: "synthetic",
-            CONF_SERIAL_ID: METER,
-            CONF_DSMR_VERSION: version,
-        },
+        data=data,
         options={CONF_TIME_BETWEEN_UPDATE: interval, **(physical_options or {})},
     )
 
@@ -86,6 +101,7 @@ async def _meter(
     interval: int = 0,
     physical_options: dict[str, object] | None = None,
     restore: bool = False,
+    reader_path: str = "serial",
 ) -> AsyncGenerator[
     tuple[HomeAssistant, ConfigEntry[DsmrState], asyncio.Queue[DSMRProtocol]], None
 ]:
@@ -93,14 +109,20 @@ async def _meter(
     connections: asyncio.Queue[DSMRProtocol] = asyncio.Queue()
 
     async def open_reader(
-        _port: str,
-        profile: str,
-        receive: Callable[[Telegram], None],
-        *,
+        *args: object,
         loop: asyncio.AbstractEventLoop,
+        keep_alive_interval: int | None = None,
     ) -> tuple[asyncio.Transport, DSMRProtocol]:
-        """Expose each connection and unblock the reader when its transport closes."""
-        factory, _ = create_dsmr_protocol(profile, receive, loop)
+        """Expose each connection with the matching released protocol factory."""
+        # Omit parser keep-alive here to control the integration watchdog alone.
+        profile, receive = args[-2:]
+        assert isinstance(profile, str) and callable(receive)
+        create_protocol = (
+            create_rfxtrx_dsmr_protocol
+            if reader_path.startswith("rfxtrx")
+            else create_dsmr_protocol
+        )
+        factory, _ = create_protocol(profile, receive, loop)
         protocol = factory()
         transport = Mock(spec=asyncio.Transport)
         transport.close.side_effect = lambda: protocol.connection_lost(None)
@@ -114,6 +136,9 @@ async def _meter(
         patch("homeassistant.core._hass.hass", None),
         patch("homeassistant.helpers.frame._hass.hass", None),
         patch.object(sensor, "create_dsmr_reader", open_reader),
+        patch.object(sensor, "create_tcp_dsmr_reader", open_reader),
+        patch.object(sensor, "create_rfxtrx_dsmr_reader", open_reader),
+        patch.object(sensor, "create_rfxtrx_tcp_dsmr_reader", open_reader),
         patch.object(sensor, "DEFAULT_RECONNECT_INTERVAL", 0),
     ):
         hass = HomeAssistant(str(config_dir))
@@ -127,7 +152,9 @@ async def _meter(
                 (entry,) = hass.config_entries.async_entries(DOMAIN)
                 assert await hass.config_entries.async_setup(entry.entry_id)
             else:
-                entry = _new_meter_entry(version, interval, physical_options)
+                entry = _new_meter_entry(
+                    version, interval, physical_options, reader_path
+                )
                 await hass.config_entries.async_add(entry)
             assert entry.state is ConfigEntryState.LOADED
             yield hass, entry, connections
@@ -3052,5 +3079,117 @@ def test_protocol_version_lifecycle(tmp_path: Path) -> None:
             assert hass.states.is_state(detected, "4.0")
             for key, registered in original.items():
                 assert registry.async_get(key).id == registered.id
+
+    asyncio.run(scenario())
+
+
+
+@pytest.mark.parametrize(
+    ("version", "reader_path"),
+    [(version, "serial") for version in sorted(DSMR_VERSIONS)]
+    + [("5", path) for path in ("tcp", "rfxtrx_serial", "rfxtrx_tcp")],
+)
+def test_p1_connectivity_lifecycle(tmp_path: Path, version: str, reader_path: str) -> None:
+    """Use actual parser/reader framing and a controlled monotonic watchdog."""
+
+    async def scenario() -> None:
+        """Verify freshness, throttling, silence, reconnect and reload."""
+        clock = Mock(spec=asyncio.AbstractEventLoop)
+        clock.time.return_value = 0.0
+        clock.call_at.side_effect = lambda *_args: Mock(spec=asyncio.TimerHandle)
+
+        def create_watchdog(
+            _loop: asyncio.AbstractEventLoop, publish: Callable[[bool], None]
+        ) -> TelegramWatchdog:
+            """Replace only the watchdog clock, not HA or reader scheduling."""
+            return TelegramWatchdog(clock, publish)
+
+        checksum_support = PARSER_VERSIONS[version][0]["checksum_support"]
+
+        async def send_frame(
+            reader: DSMRProtocol, *lines: str, bad_crc: bool = False
+        ) -> None:
+            """Send a framed telegram through the selected protocol."""
+            body = "\r\n".join(["/TEST", "", *lines, "!"])
+            crc = TelegramParser.crc16(body)
+            checksum = f"{crc ^ int(bad_crc):04X}" if checksum_support else ""
+            payload = f"{body}{checksum}\r\n".encode()
+            if reader_path.startswith("rfxtrx"):
+                payload = bytes((len(payload) + 3, 0x62, 0x01, 0)) + payload
+            reader.data_received(payload)
+            await hass.async_block_till_done()
+
+        with patch.object(sensor, "TelegramWatchdog", create_watchdog):
+            async with _meter(
+                tmp_path, version=version, interval=300, reader_path=reader_path
+            ) as (hass, entry, connections):
+                reader = await _connect(connections)
+                await hass.async_block_till_done()
+                registry = er.async_get(hass)
+                entity_id = registry.async_get_entity_id(
+                    "binary_sensor", DOMAIN, f"{METER}_p1_meter_connected"
+                )
+                assert entity_id and hass.states.is_state(entity_id, "off")
+                original = registry.async_get(entity_id)
+                assert original is not None
+                assert original.entity_category == EntityCategory.DIAGNOSTIC
+                assert original.disabled_by is None
+                (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+                assert original.device_id == device.id
+                assert hass.states.get(entity_id).attributes["device_class"] == (
+                    BinarySensorDeviceClass.CONNECTIVITY
+                )
+                # An empty accepted frame cannot establish liveness.
+                await send_frame(reader)
+                assert hass.states.is_state(entity_id, "off")
+                await send_frame(reader, "1-0:1.7.0(00.000*kW)")
+                assert hass.states.is_state(entity_id, "on")
+                power = _entity_id(hass, "current_electricity_usage")
+                assert power and float(hass.states.get(power).state) == 0
+                first_deadline, expire, generation = clock.call_at.call_args.args
+                assert first_deadline == P1_CONNECTIVITY_TIMEOUT
+
+                clock.time.return_value = 100.0
+                await send_frame(reader, "1-0:1.7.0(00.100*kW)")
+                assert hass.states.is_state(entity_id, "on")
+                assert float(hass.states.get(power).state) == 0
+                clock.time.return_value = 120.0
+                expire(generation)
+                deadline, expire, generation = clock.call_at.call_args.args
+                assert deadline == 220.0
+
+                clock.time.return_value = 200.0
+                if checksum_support:
+                    await send_frame(reader, "1-0:1.7.0(00.900*kW)", bad_crc=True)
+                    assert hass.states.is_state(entity_id, "on")
+                # Silence does not need another reader event to turn OFF.
+                clock.time.return_value = 220.0
+                expire(generation)
+                await hass.async_block_till_done()
+                assert hass.states.is_state(entity_id, "off")
+                assert float(hass.states.get(power).state) == 0
+                await send_frame(reader, "1-0:1.7.0(00.200*kW)")
+                assert hass.states.is_state(entity_id, "on")
+                assert float(hass.states.get(power).state) == 0
+                expire(generation)  # Old callback cannot invalidate new reception.
+                await hass.async_block_till_done()
+                assert hass.states.is_state(entity_id, "on")
+
+                reader.connection_lost(None)
+                reader = await _connect(connections)
+                await hass.async_block_till_done()
+                assert hass.states.is_state(entity_id, "off")
+                await send_frame(reader, "1-0:1.7.0(00.300*kW)")
+                assert hass.states.is_state(entity_id, "on")
+                assert float(hass.states.get(power).state) == pytest.approx(0.3)
+                assert await hass.config_entries.async_reload(entry.entry_id)
+                reader = await _connect(connections)
+                await hass.async_block_till_done()
+                assert hass.states.is_state(entity_id, "off")
+                assert registry.async_get(entity_id).id == original.id
+                await send_frame(reader, "1-0:1.7.0(00.000*kW)")
+                assert hass.states.is_state(entity_id, "on")
+                assert await hass.config_entries.async_unload(entry.entry_id)
+                assert entry.state is ConfigEntryState.NOT_LOADED
 
     asyncio.run(scenario())

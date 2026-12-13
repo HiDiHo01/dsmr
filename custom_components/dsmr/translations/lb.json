@@ -60,6 +60,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1-Zieler verbonnen"
+      },
       "current_limit_exceeded": {
         "name": "Stroumgrenz iwwerschratt",
         "state_attributes": {

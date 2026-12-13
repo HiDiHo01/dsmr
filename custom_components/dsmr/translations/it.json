@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Contatore P1 connesso"
+      },
       "current_limit_exceeded": {
         "name": "Limite di corrente superato",
         "state_attributes": {

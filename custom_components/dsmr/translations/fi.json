@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1-mittari yhdistetty"
+      },
       "current_limit_exceeded": {
         "name": "Virtaraja ylitetty",
         "state_attributes": {
