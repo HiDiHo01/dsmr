@@ -108,6 +108,19 @@ Scope: tests and fixtures beneath this directory. Read
   their distinct semantics. Record real hardware separately from decoded
   parser and in-memory reader evidence.
 
+## Calculated phase zero regression tests
+
+- Cover all three phases, exact numeric zeros (including signed Decimal
+  zero), every missing/invalid/nonzero input, tiny nonzero Decimal values,
+  W/kW, identity evidence and all eight actual parser maps. Unknown or
+  ambiguous profiles must not acquire the new exception.
+- Assert positive-voltage P/U still works without native current and
+  aggregate P/U still invalidates a previously required zero-voltage
+  phase even when the individual estimate is zero.
+- Verify publication, recovery, disabled sources, registry identity and
+  lifecycle at the actual reader boundary. Label untested transports or
+  physical hardware explicitly.
+
 ## Synthetic provider tests
 
 - To test provider discovery end to end, use the real HA loader, config

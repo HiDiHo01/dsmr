@@ -9,6 +9,7 @@ from collections.abc import Callable, Generator, Iterable
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from datetime import timedelta
+from decimal import Decimal
 from enum import IntEnum
 from functools import partial
 
@@ -129,9 +130,11 @@ _PHASE_POWER_UNITS: dict[str, dict[str, float]] = {
     "kW": {"W": 0.001, "kW": 1},
 }
 NATIVE_PHASE_KEYS = frozenset(f"instantaneous_current_l{i}" for i in CURRENT_PHASES)
-CALCULATED_CURRENT_KEYS = frozenset(
-    {f"calculated_current_l{phase}" for phase in CURRENT_PHASES}
-    | {
+_CALCULATED_PHASE_KEYS = frozenset(
+    f"calculated_current_l{phase}" for phase in CURRENT_PHASES
+)
+CALCULATED_CURRENT_KEYS = _CALCULATED_PHASE_KEYS | frozenset(
+    {
         "calculated_current_total",
         "calculated_current_import_total",
         "calculated_current_export_total",
@@ -1256,6 +1259,43 @@ class _CurrentTopology:
         return False
 
 
+def _is_exact_zero_register(
+    telegram: Telegram, reference: str, units: tuple[str, ...]
+) -> bool:
+    """Check a decoded numeric zero without rounding or float underflow."""
+    register = get_dsmr_object(telegram, 0, reference)
+    if getattr(register, "unit", None) not in units:
+        return False
+    value = getattr(register, "value", None)
+    if isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
+        return False
+    return Decimal(value).is_zero()
+
+
+def _has_verified_zero_phase(
+    telegram: Telegram | None, version: str, phase: int
+) -> bool:
+    """Allow corroborated zero only for verified independent phase registers."""
+    if telegram is None or version != "5":
+        return False
+
+    # Limit the exception to the documented Dutch AM550-TD2.04 mapping.
+    # Do not interpret regional or unidentified meter placeholders as zero.
+    meter = identify_electricity_meter(telegram)
+    if meter is None or meter.model != "AM550-TD2.04":
+        return False
+
+    return all(
+        _is_exact_zero_register(telegram, reference, units)
+        for reference, units in (
+            (f"INSTANTANEOUS_VOLTAGE_L{phase}", ("V",)),
+            (f"INSTANTANEOUS_CURRENT_L{phase}", ("A",)),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", ("W", "kW")),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", ("W", "kW")),
+        )
+    )
+
+
 def _calculated_phase_currents(
     telegram: Telegram | None, phase: int
 ) -> tuple[float, float] | None:
@@ -1299,7 +1339,7 @@ def _derived_current_value(
     telegram: Telegram | None, key: str, phases: tuple[int, ...] | None
 ) -> float | None:
     """Calculate an independent P/U or native-current entity from one telegram."""
-    if key in {f"calculated_current_l{phase}" for phase in CURRENT_PHASES}:
+    if key in _CALCULATED_PHASE_KEYS:
         components = _calculated_phase_currents(telegram, int(key[-1]))
         return _current_sum(iter(components)) if components is not None else None
     if phases is None or telegram is None:
@@ -2298,7 +2338,15 @@ class DSMRDerivedCurrentSensor(DSMREntity):
         phases = _profile_phases(self.telegram, version, key, self._topology)
         if version == "5B" and phases is None:
             return None
-        return _derived_current_value(self.telegram, key, phases)
+        result = _derived_current_value(self.telegram, key, phases)
+        # Keep the aggregate P/U and topology contracts strictly unchanged.
+        if (
+            result is None
+            and key in _CALCULATED_PHASE_KEYS
+            and _has_verified_zero_phase(self.telegram, version, int(key[-1]))
+        ):
+            return 0.0
+        return result
 
     @property
     def available(self) -> bool:

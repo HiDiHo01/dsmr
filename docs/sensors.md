@@ -243,13 +243,25 @@ objects first appear, without duplicating existing sensors. Totals are
 discovered only after topology is confirmed and the required objects are
 present for every confirmed phase. Individual calculated phase sensors are
 discovered whenever their voltage and both power objects exist, including
-at 0 V. They remain unavailable until valid positive voltage and valid
-directional power values are received. The same entity recovers when its
+at 0 V. They normally remain unavailable until valid positive voltage and valid
+directional power values are received. For Dutch DSMR 5 meters identified
+from the current telegram as Iskraemeco AM550-TD2.04 (E0054), a narrow
+exception returns 0 A on an individual phase only when its voltage,
+meter-reported current, import power and export power are all explicitly
+valid exact zero in that same telegram. This is a corroborated reported
+zero-state convention, not division by zero, an RMS fallback or proof of
+physical absence. Meter quantization can hide small currents. Missing
+identity, missing or invalid readings, nonzero inputs, and unverified meter
+or regional channel semantics retain the existing unavailable behavior.
+No aggregate current calculation uses this exception. The register
+definitions are in [DSMR 5.0.2 §7.1, p. 26](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf);
+the existing verified meter mapping and AM550-T connection documentation
+are described below. Fluvius 5B restrictions remain unchanged. The same entity recovers when its
 voltage returns, without duplicate discovery. Discovery does not imply
 that the phase is electrically active or should be included in a total.
 Totals need every required phase input in the *same* accepted telegram.
 Native current magnitudes are calculated independently of voltage, and
-P/U estimates independently of reported current magnitudes. However, the
+positive-voltage P/U estimates independently of reported current magnitudes. However, the
 shared topology validation can invalidate totals of either kind if a
 0 V phase reports contradictory current or power.
 Invalid inputs, unsupported units, conflicts, nonfinite results and disconnects

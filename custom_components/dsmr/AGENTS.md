@@ -91,6 +91,21 @@ For source strings and translations, also read
   [sensor reference](../../docs/sensors.md#directional-phase-power) and
   [issue #67](https://github.com/HiDiHo01/dsmr/issues/67).
 
+## Calculated phase-current zero-state convention
+
+- Keep P/U estimates separate from reported current. Positive-voltage P/U
+  never requires a native current reading. At zero voltage, 0/0 is undefined;
+  only the individual calculated phase entity may return a corroborated zero.
+- For issue #69, require Dutch DSMR 5 and a current-telegram verified
+  AM550-TD2.04 (E0054) identification, with exact finite numeric zero in
+  the corresponding V, A, import and export W/kW registers. Do not round,
+  use float underflow, reuse values or infer a meter from its protocol alone.
+  Other models/profiles, missing identity, invalid data and ambiguous
+  Fluvius channels retain prior behavior until independently verified.
+- Keep the exception outside the aggregate P/U helper, preserve all topology
+  and required-input rules, and do not claim physical zero below meter
+  resolution. See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals).
+
 ## Entity identity, metadata and privacy
 
 - Preserve entity keys, unique IDs, translation keys, registry preferences,

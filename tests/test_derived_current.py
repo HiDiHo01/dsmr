@@ -12,6 +12,8 @@ import pytest
 from dsmr import DsmrState
 from dsmr import sensor as sensor_module
 from dsmr_parser import telegram_specifications
+from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, UnitOfElectricCurrent
@@ -52,13 +54,13 @@ def _telegram(
 
 
 def _sensor(
-    key: str, telegram: SimpleNamespace
+    key: str, telegram: SimpleNamespace | Telegram, version: str = "5"
 ) -> sensor_module.DSMRDerivedCurrentSensor:
     """Instantiate one derived entity without enabling its source entities."""
     description = next(
         item for item in sensor_module.DERIVED_CURRENT_SENSORS if item.key == key
     )
-    return sensor_module.DSMRDerivedCurrentSensor(description, _entry(), telegram)
+    return sensor_module.DSMRDerivedCurrentSensor(description, _entry(version), telegram)
 
 
 def test_current_metadata_and_existing_identity() -> None:
@@ -267,7 +269,10 @@ def test_only_l2_is_connected_and_discovered() -> None:
 
 
 @pytest.mark.parametrize("inactive_phase", [1, 2, 3])
-def test_zero_voltage_phase_is_discovered_and_recovers(inactive_phase: int) -> None:
+@pytest.mark.parametrize("verified", [False, True])
+def test_zero_voltage_phase_is_discovered_and_recovers(
+    inactive_phase: int, verified: bool
+) -> None:
     """Discover phases by register presence, independently of live voltage."""
     phases = (1, 2, 3)
     voltages = tuple(0 if phase == inactive_phase else 230 for phase in phases)
@@ -279,6 +284,8 @@ def test_zero_voltage_phase_is_discovered_and_recovers(inactive_phase: int) -> N
         imported=imported,
         exported=(0, 0, 0),
     )
+    if verified:
+        _identify_am550(telegram)
     entry = _entry()
     entities = list(
         sensor_module.create_derived_current_entities(telegram, entry, "5")
@@ -287,8 +294,8 @@ def test_zero_voltage_phase_is_discovered_and_recovers(inactive_phase: int) -> N
     assert by_key.keys() == sensor_module.DERIVED_CURRENT_KEYS
     target = by_key[f"calculated_current_l{inactive_phase}"]
     unique_id = target.unique_id
-    assert target.native_value is None
-    assert not target.available
+    assert target.native_value == (0 if verified else None)
+    assert target.available is verified
     assert target.entity_description.entity_registry_enabled_default is False
     assert by_key["calculated_current_total"].native_value == 6
     assert by_key["instantaneous_current_total"].native_value == 6
@@ -306,8 +313,8 @@ def test_zero_voltage_phase_is_discovered_and_recovers(inactive_phase: int) -> N
         )
     )
     target.update_data(telegram)
-    assert target.native_value is None
-    assert not target.available
+    assert target.native_value == (0 if verified else None)
+    assert target.available is verified
 
 
 @pytest.mark.parametrize(
@@ -1008,3 +1015,177 @@ def test_swedish_rms_requires_matching_telegram_profile() -> None:
         setattr(telegram, key, SimpleNamespace(value=0))
     assert sensor_module._has_rms_profile(telegram, "5S")
     assert not sensor_module._has_rms_profile(telegram, "5")
+
+
+def _identify_am550(telegram: SimpleNamespace) -> None:
+    """Attach the verified meter type with a wholly synthetic identifier."""
+    telegram.EQUIPMENT_IDENTIFIER = SimpleNamespace(
+        value=("E0054" + "0" * 12).encode("ascii").hex()
+    )
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize("power_unit", ["W", "kW"])
+@pytest.mark.parametrize("zero", [0, -0.0, Decimal("-0.000")])
+def test_verified_phase_zero(phase: int, power_unit: str, zero: object) -> None:
+    """Corroborated zero is valid without rounding or changing other phases."""
+    telegram = _telegram(
+        voltages=(zero, zero, zero),
+        currents=(zero, zero, zero),
+        imported=(zero, zero, zero),
+        exported=(zero, zero, zero),
+        power_unit=power_unit,
+    )
+    _identify_am550(telegram)
+    entity = _sensor(f"calculated_current_l{phase}", telegram)
+    assert entity.native_value == 0
+    assert entity.available
+    assert entity.unique_id == f"test-meter_calculated_current_l{phase}"
+    assert entity.suggested_display_precision == 3
+    assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
+    assert entity.device_class is SensorDeviceClass.CURRENT
+    assert entity.state_class is SensorStateClass.MEASUREMENT
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize(
+    ("reference", "unit"),
+    [
+        ("INSTANTANEOUS_VOLTAGE_L{}", "V"),
+        ("INSTANTANEOUS_CURRENT_L{}", "A"),
+        ("INSTANTANEOUS_ACTIVE_POWER_L{}_POSITIVE", "kW"),
+        ("INSTANTANEOUS_ACTIVE_POWER_L{}_NEGATIVE", "kW"),
+    ],
+)
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        "absent", None, False, "invalid", "0", Decimal("NaN"), Decimal("sNaN"),
+        Decimal("Infinity"), Decimal("-1"), Decimal("-1e-1000"), Decimal("1e-1000"),
+        "wrong-unit",
+    ],
+)
+def test_verified_phase_zero_requires_exact_registers(
+    phase: int, reference: str, unit: str, invalid: object
+) -> None:
+    """Reject missing, malformed, contradictory or underflowing zero evidence."""
+    telegram = _telegram(
+        voltages=(0, 0, 0), currents=(0, 0, 0),
+        imported=(0, 0, 0), exported=(0, 0, 0), power_unit="kW",
+    )
+    _identify_am550(telegram)
+    ref = reference.format(phase)
+    entity = _sensor(f"calculated_current_l{phase}", telegram)
+    assert entity.native_value == 0
+    if isinstance(invalid, str) and invalid == "absent":
+        delattr(telegram, ref)
+    else:
+        setattr(
+            telegram, ref,
+            SimpleNamespace(
+                value=0 if isinstance(invalid, str) and invalid == "wrong-unit" else invalid,
+                unit="invalid" if isinstance(invalid, str) and invalid == "wrong-unit" else unit,
+            ),
+        )
+    entity.update_data(telegram)
+    assert entity.native_value is None
+    assert not entity.available
+    for other in (1, 2, 3):
+        if other != phase:
+            assert _sensor(f"calculated_current_l{other}", telegram).native_value == 0
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize("version", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+@pytest.mark.parametrize("model_code", ["E0054", "E9999", None])
+def test_zero_phase_requires_verified_meter_and_profile(
+    phase: int, version: str, model_code: str | None
+) -> None:
+    """Do not enable the convention from a configured profile or zero alone."""
+    telegram = _telegram(
+        voltages=(0, 0, 0), currents=(0, 0, 0),
+        imported=(0, 0, 0), exported=(0, 0, 0),
+    )
+    if model_code is not None:
+        telegram.EQUIPMENT_IDENTIFIER = SimpleNamespace(
+            value=(model_code + "0" * 12).encode("ascii").hex()
+        )
+    entity = _sensor(f"calculated_current_l{phase}", telegram, version)
+    expected = 0 if version == "5" and model_code == "E0054" else None
+    assert entity.native_value == expected
+    assert entity.available is (expected is not None)
+    entity.update_data(None)
+    assert not entity.available
+
+
+@pytest.mark.parametrize("version", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+def test_zero_phase_released_parser_profiles(version: str) -> None:
+    """Use only the registers supported by each released parser specification."""
+    spec = PARSER_VERSIONS[version][0]
+    names = {item["value_name"] for item in spec["objects"]}
+    lines = []
+    if "EQUIPMENT_IDENTIFIER" in names:
+        lines.append(f"0-0:96.1.1({('E0054' + '0' * 12).encode('ascii').hex()})")
+    for phase in (1, 2, 3):
+        for reference, offset, reading in (
+            (f"INSTANTANEOUS_VOLTAGE_L{phase}", 12, "000.0*V"),
+            (f"INSTANTANEOUS_CURRENT_L{phase}", 11, "000*A"),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", 1, "00.000*kW"),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", 2, "00.000*kW"),
+        ):
+            if reference in names:
+                lines.append(f"1-0:{20 * phase + offset}.7.0({reading})")
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    parser = TelegramParser(spec)
+    checksum = f"{parser.crc16(body):04X}" if spec["checksum_support"] else ""
+    telegram = parser.parse(f"{body}{checksum}\r\n")
+    entities = {
+        entity.entity_description.key: entity
+        for entity in sensor_module.create_derived_current_entities(
+            telegram, _entry(version), version
+        )
+    }
+    for phase in (1, 2, 3):
+        key = f"calculated_current_l{phase}"
+        if version in ("5", "5L", "5S"):
+            assert key in entities
+            assert entities[key].native_value == (0 if version == "5" else None)
+        else:
+            assert key not in entities
+
+
+def test_verified_zero_phase_does_not_change_aggregate_outage() -> None:
+    """A previously active phase remains required by all P/U aggregates."""
+    active = _telegram()
+    _identify_am550(active)
+    keys = (
+        "calculated_current_l3", "calculated_current_total",
+        "calculated_current_import_total", "calculated_current_export_total",
+        "instantaneous_current_total",
+    )
+    entities = {key: _sensor(key, active) for key in keys}
+    outage = _telegram(
+        voltages=(230, 230, 0), currents=(3, 5, 0),
+        imported=(690, 0, 0), exported=(0, 1150, 0),
+    )
+    _identify_am550(outage)
+    for entity in entities.values():
+        entity.update_data(outage)
+    assert entities["calculated_current_l3"].native_value == 0
+    for key in keys[1:4]:
+        assert not entities[key].available
+    assert entities["instantaneous_current_total"].native_value == 8
+    for entity in entities.values():
+        entity.update_data(active)
+    assert entities["calculated_current_total"].native_value == 10
+
+
+def test_verified_zero_phase_keeps_normal_positive_voltage_calculation() -> None:
+    """Never require a native-current measurement when P/U is computable."""
+    telegram = _telegram(
+        voltages=(Decimal("0.001"), 230, 230),
+        imported=(Decimal("0.001"), 0, 460),
+    )
+    _identify_am550(telegram)
+    del telegram.INSTANTANEOUS_CURRENT_L1
+    assert _sensor("calculated_current_l1", telegram).native_value == 1
