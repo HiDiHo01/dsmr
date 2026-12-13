@@ -26,7 +26,7 @@ Independent effective-limit warnings can [trigger Home Assistant automations](do
 
 ## Requirements
 
-- A running Home Assistant installation.
+- Home Assistant Core **2026.12.2 or newer**. Earlier versions are unsupported.
 - A smart meter with an accessible P1 interface.
 - A compatible serial P1 adapter or a network P1 reader exposing a TCP connection.
 - The DSMR version used by the meter.
@@ -317,7 +317,7 @@ ruff check .
 PYTHONPATH=custom_components python -m pytest
 ```
 
-The Python version shown here describes the current CI workflow; it is not a declaration of the minimum supported Python or Home Assistant version.
+The minimum supported Home Assistant Core version is 2026.12.2, declared in `hacs.json` and `requirements_test.txt`. CI validates the minimum and latest stable Core on Python 3.14; the interpreter used by CI is not a separate Python compatibility guarantee.
 
 For implementation details and engineering guidance, see [AGENTS.md](AGENTS.md), [AI_POLICY.md](AI_POLICY.md), and [home-assistant.md](home-assistant.md).
 

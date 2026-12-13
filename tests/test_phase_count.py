@@ -5,7 +5,7 @@ import json
 import logging
 import sys
 from collections.abc import AsyncGenerator, Callable, Iterator
-from contextlib import ExitStack, asynccontextmanager, nullcontext
+from contextlib import ExitStack, asynccontextmanager
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -3178,7 +3178,7 @@ def test_p1_electricity_device_identity(tmp_path: Path, serial_id: str | None) -
 def _assert_protocol_activity(
     hass: HomeAssistant, entity_id: str, *, enabled: bool
 ) -> None:
-    """Distinguish a live sensor from a restored state left by older Core."""
+    """Distinguish a live sensor from a restored state placeholder."""
     active = any(
         entity_id in platform.entities
         for platform in entity_platform.async_get_platforms(hass, DOMAIN)
@@ -3328,10 +3328,7 @@ def test_p1_move_preferences(tmp_path: Path, canonical: bool, preference: str) -
                 _assert_protocol_activity(hass, entity_id, enabled=preference == "area")
                 expected_area = override.id if preference == "explicit" else area.id
                 assert current.area_id == expected_area
-                if hasattr(er, "async_get_effective_area_id"):
-                    assert (
-                        er.async_get_effective_area_id(hass, current) == expected_area
-                    )
+                assert er.async_get_effective_area_id(hass, current) == expected_area
                 if preference == "explicit":
                     assert current.name == "Custom protocol"
                 assert devices.async_get(target.id).area_id is None
@@ -3350,7 +3347,7 @@ def test_p1_shared_source_owners(tmp_path: Path, existing_target: bool) -> None:
     """Move this entry's reading without renaming or deleting a shared device."""
 
     async def scenario() -> None:
-        """Use two actual owners on legacy Core and simulate shared ownership on newer Core."""
+        """Exercise defensive migration and real isolation of two entry-owned devices."""
         async with _meter(tmp_path, serial_id="") as (hass, entry, connections):
             await _send_lines(hass, await _connect(connections), "1-0:1.7.0(00.001*kW)")
             assert await hass.config_entries.async_unload(entry.entry_id)
@@ -3379,31 +3376,15 @@ def test_p1_shared_source_owners(tmp_path: Path, existing_target: bool) -> None:
             try:
                 await _connect(connections)
                 await hass.async_block_till_done()
-                modern = hasattr(source, "config_entry_id")
-                foreign = None
-                if not modern:
-                    shared = devices.async_get_or_create(
-                        config_entry_id=other.entry_id, identifiers=blank
-                    )
-                    assert shared.id == source.id
-                    assert shared.config_entries == {entry.entry_id, other.entry_id}
-                    if not existing_target:
-                        foreign = registry.async_get_or_create(
-                            "sensor",
-                            DOMAIN,
-                            "_instantaneous_voltage_l1",
-                            config_entry=other,
-                            device_id=source.id,
-                            suggested_object_id="other_meter_voltage",
-                        )
-                # Modern Core gives every device one owner. Only substitute that
-                # ownership check, leaving registry updates and discovery real.
-                with (
-                    patch.object(
-                        dsmr, "_device_is_exclusively_owned", return_value=False
-                    )
-                    if modern
-                    else nullcontext()
+                other_device = devices.async_get_or_create(
+                    config_entry_id=other.entry_id, identifiers=blank
+                )
+                assert other_device.id != source.id
+                assert other_device.config_entry_id == other.entry_id
+                # A nonexclusive source is defensive only on single-owner Core.
+                # Preserve the migration safety regression without a legacy API.
+                with patch.object(
+                    dsmr, "_device_is_exclusively_owned", return_value=False
                 ):
                     assert await hass.config_entries.async_setup(entry.entry_id)
                 await _send_lines(
@@ -3419,10 +3400,11 @@ def test_p1_shared_source_owners(tmp_path: Path, existing_target: bool) -> None:
                 }
                 preserved = devices.async_get(source.id)
                 assert preserved and preserved.identifiers == blank
-                if not modern:
-                    assert preserved.config_entries == {entry.entry_id, other.entry_id}
-                if foreign is not None:
-                    assert registry.async_get(foreign.entity_id) == foreign
+                assert preserved.config_entry_id == entry.entry_id
+                other_preserved = devices.async_get(other_device.id)
+                assert other_preserved is not None
+                assert other_preserved.config_entry_id == other.entry_id
+                assert other_preserved.identifiers == blank
             finally:
                 assert await hass.config_entries.async_unload(other.entry_id)
 

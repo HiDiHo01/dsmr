@@ -46,13 +46,8 @@ def electricity_meter_id(entry: ConfigEntry) -> str:
 
 
 def _device_is_exclusively_owned(device: DeviceEntry, entry: ConfigEntry) -> bool:
-    """Check device ownership without using deprecated APIs on modern Core."""
-    if hasattr(device, "config_entry_id"):
-        return device.config_entry_id == entry.entry_id
-
-    # Legacy Core (e.g. 2026.7) exposes only the set of owning entries.
-    # Remove this branch when the supported baseline guarantees config_entry_id.
-    return device.config_entries == {entry.entry_id}
+    """Check the device's single config-entry owner."""
+    return device.config_entry_id == entry.entry_id
 
 
 def _is_electricity_record(item: er.RegistryEntry, entry: ConfigEntry) -> bool:

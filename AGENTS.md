@@ -41,6 +41,11 @@ than silently weakening a requirement.
 
 ## Home Assistant integration standards
 
+- Minimum supported Home Assistant Core: **2026.12.2** (`hacs.json` and
+  `requirements_test.txt`). Do not retain runtime API fallbacks for earlier
+  Core releases. Preserve migrations of previously stored registry data and
+  all DSMR protocol variants. CI checks the minimum and latest stable Core.
+
 - Target the Home Assistant and Python versions explicitly declared by repository metadata
   and CI. If neither source declares a compatibility baseline, treat the baseline as unknown:
   do not infer it from the integration version, dependencies, or the locally installed runtime.
