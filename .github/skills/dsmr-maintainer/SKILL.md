@@ -213,6 +213,51 @@ Verified examples:
   passed 738 tests. Both fixes were test-only; the referenced results
   validate those heads, not a future main or PR revision.
 
+### Diagnose synthetic provider setup
+
+Use the [provider test rules](../../../tests/AGENTS.md#synthetic-provider-tests)
+and the `liander_config_dir` fixture in [test_phase_count.py](../../../tests/test_phase_count.py).
+Check the installed Core version before applying these HA 2026.12.2 details.
+
+1. Run the single test below. Compare the first error in the captured HA
+   logs with the entry state. Rerun the test after each correction.
+2. For `Integration not found`, check the manifest and the paths visible to
+   [Core's loader](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/loader.py#L359-L380).
+   It scans `custom_components.__path__`. The package may already be imported
+   when HA briefly mounts the config directory. Create the provider under
+   `tmp_path/custom_components/mijn_liander/` and call
+   `monkeypatch.syspath_prepend(str(tmp_path))` before HA discovers integrations.
+   Keep the directory importable through shutdown.
+3. For `Platform mijn_liander.config_flow not found`, check `config_flow.py`
+   and the manifest's `config_flow` flag. Even for a prebuilt entry,
+   [Core imports the flow before migration](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/config_entries.py#L972-L992).
+   Register a minimal `ConfigFlow` subclass for the provider domain and match
+   the entry's major and minor versions. Keep setup and unload local.
+4. Before importing, use `monkeypatch.delitem(..., raising=False)` to remove
+   existing provider bindings for the test. It records only keys that exist.
+   Schedule `cleanup.callback(namespace.pop, key, None)` on an `ExitStack`
+   to remove new keys before pytest restores prior values. Limit cleanup to
+   temporary paths in `sys.path_importer_cache`, provider and flow modules in
+   `sys.modules`, the parent package attribute and the domain's `HANDLERS`
+   entry. Compare paths and object identities before and after the fixture.
+   Exercise normal and interrupted exits with and without prior bindings.
+5. Once setup succeeds, verify selection through reload, then run both
+   focused modules and the [required checks](../../../tests/AGENTS.md#required-checks).
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py::test_liander_registry_selection_and_confirmation
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py tests/test_liander_suggestion.py
+```
+
+In [PR #64](https://github.com/HiDiHo01/dsmr/pull/64), the
+[initial run](https://github.com/HiDiHo01/dsmr/actions/runs/49086148294/job/150991923836)
+stopped at discovery. Fixing the import path exposed the missing flow locally.
+[Fix cacabc2](https://github.com/HiDiHo01/dsmr/commit/cacabc2a50ccf2b551c8506b261a172fc5ce8581)
+passed [Ruff and 747 tests](https://github.com/HiDiHo01/dsmr/actions/runs/49087175977/job/150995269549)
+on Python 3.14.10, HA 2026.12.2 and dsmr-parser 1.13.0. This run exercised a
+synthetic provider and an in-memory reload. Live accounts and a fresh HA
+restart with persisted storage require separate verification.
+
 ### Validate parser capabilities and monitoring contracts
 
 1. Inspect the released parser profile mapping and supported DSMR set, not

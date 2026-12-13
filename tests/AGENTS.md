@@ -75,13 +75,39 @@ Scope: tests and fixtures beneath this directory. Read
 - For registry tests, resolve actual entities using stable unique IDs and
   assert identity, device, category, enabled defaults and metadata. Preserve
   explicit user disabling, custom names and display preferences across
-  reload. Ensure disabled source entities still provide valid internal
-  calculations through the accepted telegram. Distinguish reload tests from
+  reload. Verify that disabling a DSMR measurement entity leaves its accepted
+  telegram data usable for internal calculations. Distinguish reload tests from
   a persisted restart in a fresh Home Assistant instance.
 - When a regression test fails, preserve the complete existing behavioral
   assertion set. Move assertions to the appropriate public or internal
   boundary rather than deleting them. Document which later scenarios were
   blocked and rerun after the fix.
+
+## Synthetic provider tests
+
+- To test provider discovery end to end, use the real HA loader, config
+  entries, device and entity registries, states and DSMR Options Flow. Keep
+  the provider offline. Assert each eligible entry reaches
+  `ConfigEntryState.LOADED` before registering its synthetic sensors.
+  Mocked suggestions cover flow logic only.
+- Isolate temporary imports and flow registrations. On success and failure,
+  remove fixture-created bindings and restore any previous values. See the
+  [setup and teardown procedure](../.github/skills/dsmr-maintainer/SKILL.md#diagnose-synthetic-provider-setup).
+- With two Mijn Liander entries, verify the renamed capacity sensor still
+  belongs to the intended entry and electricity device. Exclude disabled
+  provider sensors, unrelated states and conflicting same-device phase counts.
+- Only a unique full Dutch meter-number match may preselect a source. Test
+  the same number on two sources, one in plain text and one in ASCII hex.
+  Require explicit selection in that case. At confirmation, a changed capacity
+  requires fresh consent. A changed meter, provider entry or device requires
+  reselection without a default if eligible sources remain. Verify cancellation
+  and stale submissions leave options intact.
+- Confirm an explicit phase and rating. Change the provider state and prove
+  the new suggestion is visible while the confirmed limit stays unchanged.
+  Unload the providers and reload DSMR. Compare all saved options against
+  the expected normalized ratings, provenance and unrelated settings.
+  Check that no provider identifiers were saved and manual setup remains
+  available.
 
 ## Required checks
 
