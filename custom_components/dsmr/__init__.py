@@ -71,18 +71,34 @@ def _is_electricity_record(item: er.RegistryEntry, entry: ConfigEntry) -> bool:
 
 @callback
 def _async_move_electricity_record(
-    registry: er.EntityRegistry, item: er.RegistryEntry, entry_id: str, device_id: str
+    registry: er.EntityRegistry,
+    item: er.RegistryEntry,
+    entry_id: str,
+    source: DeviceEntry,
+    target: DeviceEntry,
 ) -> None:
-    """Keep canonical IDs and skip collisions instead of replacing another record."""
-    if item.unique_id.startswith(entry_id):
-        if item.device_id != device_id:
-            registry.async_update_entity(item.entity_id, device_id=device_id)
-        return
-    new_id = f"{entry_id}{item.unique_id}"
-    if registry.async_get_entity_id(item.domain, DOMAIN, new_id) is None:
-        registry.async_update_entity(
-            item.entity_id, new_unique_id=new_id, device_id=device_id
-        )
+    """Keep effective preferences when moving a reading to the fallback meter."""
+    updates: dict[str, Any] = {}
+    if not item.unique_id.startswith(entry_id):
+        new_id = f"{entry_id}{item.unique_id}"
+        if registry.async_get_entity_id(item.domain, DOMAIN, new_id) is not None:
+            return
+        updates["new_unique_id"] = new_id
+
+    if source.id != target.id:
+        updates["device_id"] = target.id
+        if item.area_id is None and source.area_id and source.area_id != target.area_id:
+            updates["area_id"] = source.area_id
+        # Core recalculates DEVICE from the destination. Keep the original
+        # choice on this entity without disabling unrelated target entities.
+        if item.disabled_by is er.RegistryEntryDisabler.DEVICE and not target.disabled:
+            updates["disabled_by"] = (
+                er.RegistryEntryDisabler.INTEGRATION
+                if source.disabled_by is dr.DeviceEntryDisabler.INTEGRATION
+                else er.RegistryEntryDisabler.USER
+            )
+    if updates:
+        registry.async_update_entity(item.entity_id, **updates)
 
 
 @callback
@@ -91,7 +107,7 @@ def _async_migrate_blank_serial(hass: HomeAssistant, entry: DsmrConfigEntry) -> 
     devices = dr.async_get(hass)
     owned = dr.async_entries_for_config_entry(devices, entry.entry_id)
     source = next((item for item in owned if item.identifiers == {(DOMAIN, "")}), None)
-    if source is None or not _device_is_exclusively_owned(source, entry):
+    if source is None:
         return
 
     registry = er.async_get(hass)
@@ -102,10 +118,13 @@ def _async_migrate_blank_serial(hass: HomeAssistant, entry: DsmrConfigEntry) -> 
     if not electricity:
         return
 
+    # Legacy devices can have several owners. Move only this entry's records
+    # and reserve device-level changes for an exclusively owned source.
+    exclusive = _device_is_exclusively_owned(source, entry)
     fallback = (DOMAIN, entry.entry_id)
     target = next((item for item in owned if fallback in item.identifiers), None)
     if target is None:
-        if len(electricity) == len(attached):
+        if exclusive and len(electricity) == len(attached):
             devices.async_update_device(source.id, new_identifiers={fallback})
             target = source
         else:
@@ -116,11 +135,12 @@ def _async_migrate_blank_serial(hass: HomeAssistant, entry: DsmrConfigEntry) -> 
                 name=DEVICE_NAME_ELECTRICITY,
             )
     for item in electricity:
-        _async_move_electricity_record(registry, item, entry.entry_id, target.id)
+        _async_move_electricity_record(registry, item, entry.entry_id, source, target)
 
     # Only retire an uncustomized, empty duplicate after moving all its records.
     if (
-        target.id != source.id
+        exclusive
+        and target.id != source.id
         and not (
             source.name_by_user or source.area_id or source.labels or source.disabled_by
         )

@@ -277,9 +277,15 @@ serial or the entry ID when the serial is missing or empty. Before forwarding
 platforms, setup migrates legacy empty-prefix electricity sensor IDs in place.
 It preserves the original device ID when the blank device belongs exclusively
 to that meter and the fallback identifier is free. If both devices already
-exist, the migration moves the legacy readings to the existing fallback.
-It only removes an empty, uncustomized duplicate. It keeps existing target
-identities and M-Bus channel keys intact.
+exist, the migration moves this entry's readings to the existing fallback.
+Shared devices retain their identifiers and other owners' entities. Only
+an exclusively owned, empty, uncustomized duplicate can be removed. Existing
+target identities and M-Bus channel keys stay intact.
+
+On a move, an inherited area becomes an entity setting if the target would
+change it. A reading disabled through its source device stays disabled on
+an enabled target through an entity setting. Explicit entity preferences
+and other readings on the target remain unchanged.
 
 M-Bus entities use a distinct format and do not include the entity-description
 key:
