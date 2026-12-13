@@ -169,6 +169,12 @@ local checks from GitHub Actions. If a check cannot run, say why.
 
 ## Technical procedures and learned lessons
 
+For registration regressions, capture shallow copies of each submitted entity
+batch at mock call time rather than counting mutable mock arguments later.
+Raw sensors are discovered from the first telegram: include required raw
+source registers in initial lifecycle fixtures, while preserving incomplete
+derived-entity discovery evidence. See [test guidance](../../../tests/AGENTS.md#current-activity-phase-count-regressions).
+
 The normative rules are in [AGENTS.md](../../../AGENTS.md) and
 [tests/AGENTS.md](../../../tests/AGENTS.md). Use these procedures as execution
 guidance, not as permission to alter unrelated production behavior.

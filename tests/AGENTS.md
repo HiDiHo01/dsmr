@@ -165,6 +165,9 @@ Scope: tests and fixtures beneath this directory. Read
   samples, incomplete/invalid evidence and actual parser profile maps.
 - Never count a missing or ambiguous channel as inactive. Test Belgian
   reference-zero and native-only limitations; use current telegrams only.
+- Snapshot mutable entity batches when observing mock registration calls; later
+  discovery extends the initial list. Include raw registers needed for disabled-source
+  assertions in the first telegram without making incomplete activity classifiable.
 - Exercise late discovery, no duplicates, disabled sources, stable identity,
   throttle, disconnect/reload and real reader publication. Label hardware,
   encrypted transport, independent entries and restart evidence separately.

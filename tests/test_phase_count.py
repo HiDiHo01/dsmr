@@ -4157,7 +4157,7 @@ def test_current_activity_phase_count_lifecycle(tmp_path: Path, reader_path: str
                     reader.data_received(bytes((len(chunk) + 3, 0x62, 0x01, 0)) + chunk)
                 await hass.async_block_till_done()
 
-            await send("1-0:1.7.0(00.000*kW)")
+            await send("1-0:1.7.0(00.000*kW)", "1-0:51.7.0(000*A)")
             assert _entity_id(hass, key) is None
             await send(*_activity_lines())
             original = _assert_identity(hass, entry.entry_id, key)
