@@ -54,16 +54,20 @@ def resolve_effective_limit(
         return None
     if electronic is None:
         assert rating is not None and physical_source is not None
-        return EffectiveLimit(rating, physical_source, physical_source, rating,
-                              physical_source, None)
+        return EffectiveLimit(
+            rating, physical_source, physical_source, rating, physical_source, None
+        )
     if rating is None:
-        return EffectiveLimit(electronic, METER_SOURCE, METER_SOURCE, None,
-                              None, electronic)
+        return EffectiveLimit(
+            electronic, METER_SOURCE, METER_SOURCE, None, None, electronic
+        )
     assert physical_source is not None
     limiting_source = BOTH_SOURCES
     if rating < electronic:
         limiting_source = physical_source
     elif electronic < rating:
         limiting_source = METER_SOURCE
-    return EffectiveLimit(min(rating, electronic), BOTH_SOURCES, limiting_source,
-                          rating, physical_source, electronic)
+    return EffectiveLimit(
+        min(rating, electronic), BOTH_SOURCES, limiting_source,
+        rating, physical_source, electronic
+    )

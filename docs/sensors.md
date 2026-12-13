@@ -366,4 +366,8 @@ For example, a confirmed 35 A main fuse with a 25 A electronic setting yields 25
 
 Attributes: `source` identifies the participating source(s), `limiting_source` identifies the smaller source (both on exact equality), `physical_rating` and `electronic_threshold` contain the individual values or null, and `physical_source` preserves manual or user-confirmed Liander provenance. Source values are `user_configured`, `mijn_liander_confirmed`, `meter_supervision`, and `both`. Clearing or reducing configuration retains registered entity IDs; availability is recalculated from applicable sources. No rating is inferred from measured current or voltage.
 
+#### Optional Mijn Liander suggestions
+
+Use the existing DSMR Options Flow to import an eligible local Mijn Liander capacity suggestion. Confirm the correct installation, phase labels and rating before saving. Effective limits then use the saved `mijn_liander_confirmed` physical snapshot exactly like a manually configured rating, retaining its provenance even when Mijn Liander is absent or unavailable. Changes to provider states do not update a confirmed rating automatically; reimport and confirm explicitly to change it. Clearing removes the physical contribution. No second provider integration, API request, dependency or polling is added by the effective limit resolver.
+
 Existing electronic supervision, warning and load entities remain unchanged. Warning/load integration is step 4 of #47. Neither static nor effective limits are certified electrical protection.

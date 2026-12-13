@@ -20,7 +20,13 @@ from dsmr_parser.parsers import TelegramParser
         (None, None, None, None, None),
     ],
 )
-def test_sources(physical_rating, electronic, expected, source, limiting) -> None:
+def test_sources(
+    physical_rating: float | None,
+    electronic: float | None,
+    expected: float | None,
+    source: str | None,
+    limiting: str | None,
+) -> None:
     """Preserve native precision and distinguish equality from a sole source."""
     physical = (
         validate_connection(["L1"], {"L1": physical_rating}, "user_configured")
@@ -60,7 +66,9 @@ def test_sources(physical_rating, electronic, expected, source, limiting) -> Non
         (None, "invalid", "A", None),
     ],
 )
-def test_belgian_fallback(version, raw, unit, expected) -> None:
+def test_belgian_fallback(
+    version: str | None, raw: object, unit: str, expected: float | None
+) -> None:
     """Drop invalid and deactivated electronic contributions, not physical ratings."""
     physical = validate_connection(["L3"], {"L3": 35.0}, "mijn_liander_confirmed")
     telegram = SimpleNamespace(
