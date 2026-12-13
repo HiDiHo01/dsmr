@@ -60,7 +60,7 @@
         "name": "Limite de corrente excedido L1",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L1{measurement_type}"
+            "name": "Fase atual L1"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L1"
@@ -102,7 +102,7 @@
         "name": "Limite de corrente excedido L2",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L2{measurement_type}"
+            "name": "Fase atual L2"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L2"
@@ -144,7 +144,7 @@
         "name": "Limite de corrente excedido L3",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L3{measurement_type}"
+            "name": "Fase atual L3"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L3"
@@ -200,7 +200,7 @@
         "name": "Pré-aviso de limite de corrente L1",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L1{measurement_type}"
+            "name": "Fase atual L1"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L1"
@@ -242,7 +242,7 @@
         "name": "Pré-aviso de limite de corrente L2",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L2{measurement_type}"
+            "name": "Fase atual L2"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L2"
@@ -284,7 +284,7 @@
         "name": "Pré-aviso de limite de corrente L3",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L3{measurement_type}"
+            "name": "Fase atual L3"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L3"
@@ -527,7 +527,7 @@
         "name": "Carga da fase L1",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L1{measurement_type}"
+            "name": "Fase atual L1"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L1"
@@ -569,7 +569,7 @@
         "name": "Corrente disponível L1",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L1{measurement_type}"
+            "name": "Fase atual L1"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L1"
@@ -611,7 +611,7 @@
         "name": "Carga da fase L2",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L2{measurement_type}"
+            "name": "Fase atual L2"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L2"
@@ -653,7 +653,7 @@
         "name": "Corrente disponível L2",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L2{measurement_type}"
+            "name": "Fase atual L2"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L2"
@@ -695,7 +695,7 @@
         "name": "Carga da fase L3",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L3{measurement_type}"
+            "name": "Fase atual L3"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L3"
@@ -737,7 +737,7 @@
         "name": "Corrente disponível L3",
         "state_attributes": {
           "current": {
-            "name": "Fase atual L3{measurement_type}"
+            "name": "Fase atual L3"
           },
           "current_limit": {
             "name": "Limite efetivo de monitoramento L3"

@@ -60,7 +60,7 @@
         "name": "Strömgräns överskriden L1",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L1{measurement_type}"
+            "name": "Ström fas L1"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L1"
@@ -102,7 +102,7 @@
         "name": "Strömgräns överskriden L2",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L2{measurement_type}"
+            "name": "Ström fas L2"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L2"
@@ -144,7 +144,7 @@
         "name": "Strömgräns överskriden L3",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L3{measurement_type}"
+            "name": "Ström fas L3"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L3"
@@ -200,7 +200,7 @@
         "name": "Förvarning för strömgräns L1",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L1{measurement_type}"
+            "name": "Ström fas L1"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L1"
@@ -242,7 +242,7 @@
         "name": "Förvarning för strömgräns L2",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L2{measurement_type}"
+            "name": "Ström fas L2"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L2"
@@ -284,7 +284,7 @@
         "name": "Förvarning för strömgräns L3",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L3{measurement_type}"
+            "name": "Ström fas L3"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L3"
@@ -527,7 +527,7 @@
         "name": "Fasbelastning L1",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L1{measurement_type}"
+            "name": "Ström fas L1"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L1"
@@ -569,7 +569,7 @@
         "name": "Tillgänglig ström L1",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L1{measurement_type}"
+            "name": "Ström fas L1"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L1"
@@ -611,7 +611,7 @@
         "name": "Fasbelastning L2",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L2{measurement_type}"
+            "name": "Ström fas L2"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L2"
@@ -653,7 +653,7 @@
         "name": "Tillgänglig ström L2",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L2{measurement_type}"
+            "name": "Ström fas L2"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L2"
@@ -695,7 +695,7 @@
         "name": "Fasbelastning L3",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L3{measurement_type}"
+            "name": "Ström fas L3"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L3"
@@ -737,7 +737,7 @@
         "name": "Tillgänglig ström L3",
         "state_attributes": {
           "current": {
-            "name": "Ström fas L3{measurement_type}"
+            "name": "Ström fas L3"
           },
           "current_limit": {
             "name": "Effektiv övervakningsgräns L3"

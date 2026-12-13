@@ -60,7 +60,7 @@
         "name": "Voolupiir ületatud L1",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L1{measurement_type}"
+            "name": "Vool faas L1"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L1"
@@ -102,7 +102,7 @@
         "name": "Voolupiir ületatud L2",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L2{measurement_type}"
+            "name": "Vool faas L2"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L2"
@@ -144,7 +144,7 @@
         "name": "Voolupiir ületatud L3",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L3{measurement_type}"
+            "name": "Vool faas L3"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L3"
@@ -200,7 +200,7 @@
         "name": "Voolupiiri eelhoiatus L1",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L1{measurement_type}"
+            "name": "Vool faas L1"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L1"
@@ -242,7 +242,7 @@
         "name": "Voolupiiri eelhoiatus L2",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L2{measurement_type}"
+            "name": "Vool faas L2"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L2"
@@ -284,7 +284,7 @@
         "name": "Voolupiiri eelhoiatus L3",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L3{measurement_type}"
+            "name": "Vool faas L3"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L3"
@@ -527,7 +527,7 @@
         "name": "Faasi koormus L1",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L1{measurement_type}"
+            "name": "Vool faas L1"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L1"
@@ -569,7 +569,7 @@
         "name": "Saadaolev vool L1",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L1{measurement_type}"
+            "name": "Vool faas L1"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L1"
@@ -611,7 +611,7 @@
         "name": "Faasi koormus L2",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L2{measurement_type}"
+            "name": "Vool faas L2"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L2"
@@ -653,7 +653,7 @@
         "name": "Saadaolev vool L2",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L2{measurement_type}"
+            "name": "Vool faas L2"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L2"
@@ -695,7 +695,7 @@
         "name": "Faasi koormus L3",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L3{measurement_type}"
+            "name": "Vool faas L3"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L3"
@@ -737,7 +737,7 @@
         "name": "Saadaolev vool L3",
         "state_attributes": {
           "current": {
-            "name": "Vool faas L3{measurement_type}"
+            "name": "Vool faas L3"
           },
           "current_limit": {
             "name": "Tegelik jälgimispiir L3"

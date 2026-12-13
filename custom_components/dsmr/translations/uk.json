@@ -56,7 +56,7 @@
         "name": "Перевищено межу струму L1",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L1{measurement_type}"
+            "name": "Струм фази L1"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L1"
@@ -98,7 +98,7 @@
         "name": "Перевищено межу струму L2",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L2{measurement_type}"
+            "name": "Струм фази L2"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L2"
@@ -140,7 +140,7 @@
         "name": "Перевищено межу струму L3",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L3{measurement_type}"
+            "name": "Струм фази L3"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L3"
@@ -196,7 +196,7 @@
         "name": "Попередження про межу струму L1",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L1{measurement_type}"
+            "name": "Струм фази L1"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L1"
@@ -238,7 +238,7 @@
         "name": "Попередження про межу струму L2",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L2{measurement_type}"
+            "name": "Струм фази L2"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L2"
@@ -280,7 +280,7 @@
         "name": "Попередження про межу струму L3",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L3{measurement_type}"
+            "name": "Струм фази L3"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L3"
@@ -523,7 +523,7 @@
         "name": "Навантаження фази L1",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L1{measurement_type}"
+            "name": "Струм фази L1"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L1"
@@ -565,7 +565,7 @@
         "name": "Доступний струм L1",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L1{measurement_type}"
+            "name": "Струм фази L1"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L1"
@@ -607,7 +607,7 @@
         "name": "Навантаження фази L2",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L2{measurement_type}"
+            "name": "Струм фази L2"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L2"
@@ -649,7 +649,7 @@
         "name": "Доступний струм L2",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L2{measurement_type}"
+            "name": "Струм фази L2"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L2"
@@ -691,7 +691,7 @@
         "name": "Навантаження фази L3",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L3{measurement_type}"
+            "name": "Струм фази L3"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L3"
@@ -733,7 +733,7 @@
         "name": "Доступний струм L3",
         "state_attributes": {
           "current": {
-            "name": "Струм фази L3{measurement_type}"
+            "name": "Струм фази L3"
           },
           "current_limit": {
             "name": "Ефективна межа моніторингу L3"

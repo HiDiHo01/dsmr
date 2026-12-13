@@ -60,7 +60,7 @@
         "name": "Překročený proudový limit L1",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 1{measurement_type}"
+            "name": "Proud - fáze 1"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L1"
@@ -102,7 +102,7 @@
         "name": "Překročený proudový limit L2",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 2{measurement_type}"
+            "name": "Proud - fáze 2"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L2"
@@ -144,7 +144,7 @@
         "name": "Překročený proudový limit L3",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 3{measurement_type}"
+            "name": "Proud - fáze 3"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L3"
@@ -200,7 +200,7 @@
         "name": "Předběžné upozornění na proud L1",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 1{measurement_type}"
+            "name": "Proud - fáze 1"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L1"
@@ -242,7 +242,7 @@
         "name": "Předběžné upozornění na proud L2",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 2{measurement_type}"
+            "name": "Proud - fáze 2"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L2"
@@ -284,7 +284,7 @@
         "name": "Předběžné upozornění na proud L3",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 3{measurement_type}"
+            "name": "Proud - fáze 3"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L3"
@@ -527,7 +527,7 @@
         "name": "Zatížení fáze L1",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 1{measurement_type}"
+            "name": "Proud - fáze 1"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L1"
@@ -569,7 +569,7 @@
         "name": "Dostupný proud L1",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 1{measurement_type}"
+            "name": "Proud - fáze 1"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L1"
@@ -611,7 +611,7 @@
         "name": "Zatížení fáze L2",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 2{measurement_type}"
+            "name": "Proud - fáze 2"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L2"
@@ -653,7 +653,7 @@
         "name": "Dostupný proud L2",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 2{measurement_type}"
+            "name": "Proud - fáze 2"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L2"
@@ -695,7 +695,7 @@
         "name": "Zatížení fáze L3",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 3{measurement_type}"
+            "name": "Proud - fáze 3"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L3"
@@ -737,7 +737,7 @@
         "name": "Dostupný proud L3",
         "state_attributes": {
           "current": {
-            "name": "Proud - fáze 3{measurement_type}"
+            "name": "Proud - fáze 3"
           },
           "current_limit": {
             "name": "Efektivní limit sledování L3"

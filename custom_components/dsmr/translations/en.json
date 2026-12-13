@@ -60,7 +60,7 @@
         "name": "Current limit pre-warning L1",
         "state_attributes": {
           "current": {
-            "name": "Current phase L1{measurement_type}"
+            "name": "Current phase L1"
           },
           "current_limit": {
             "name": "Effective monitoring limit L1"
@@ -102,7 +102,7 @@
         "name": "Current limit pre-warning L2",
         "state_attributes": {
           "current": {
-            "name": "Current phase L2{measurement_type}"
+            "name": "Current phase L2"
           },
           "current_limit": {
             "name": "Effective monitoring limit L2"
@@ -144,7 +144,7 @@
         "name": "Current limit pre-warning L3",
         "state_attributes": {
           "current": {
-            "name": "Current phase L3{measurement_type}"
+            "name": "Current phase L3"
           },
           "current_limit": {
             "name": "Effective monitoring limit L3"
@@ -200,7 +200,7 @@
         "name": "Current limit exceeded L1",
         "state_attributes": {
           "current": {
-            "name": "Current phase L1{measurement_type}"
+            "name": "Current phase L1"
           },
           "current_limit": {
             "name": "Effective monitoring limit L1"
@@ -242,7 +242,7 @@
         "name": "Current limit exceeded L2",
         "state_attributes": {
           "current": {
-            "name": "Current phase L2{measurement_type}"
+            "name": "Current phase L2"
           },
           "current_limit": {
             "name": "Effective monitoring limit L2"
@@ -284,7 +284,7 @@
         "name": "Current limit exceeded L3",
         "state_attributes": {
           "current": {
-            "name": "Current phase L3{measurement_type}"
+            "name": "Current phase L3"
           },
           "current_limit": {
             "name": "Effective monitoring limit L3"
@@ -527,7 +527,7 @@
         "name": "Phase load L1",
         "state_attributes": {
           "current": {
-            "name": "Current phase L1{measurement_type}"
+            "name": "Current phase L1"
           },
           "current_limit": {
             "name": "Effective monitoring limit L1"
@@ -569,7 +569,7 @@
         "name": "Available current L1",
         "state_attributes": {
           "current": {
-            "name": "Current phase L1{measurement_type}"
+            "name": "Current phase L1"
           },
           "current_limit": {
             "name": "Effective monitoring limit L1"
@@ -611,7 +611,7 @@
         "name": "Phase load L2",
         "state_attributes": {
           "current": {
-            "name": "Current phase L2{measurement_type}"
+            "name": "Current phase L2"
           },
           "current_limit": {
             "name": "Effective monitoring limit L2"
@@ -653,7 +653,7 @@
         "name": "Available current L2",
         "state_attributes": {
           "current": {
-            "name": "Current phase L2{measurement_type}"
+            "name": "Current phase L2"
           },
           "current_limit": {
             "name": "Effective monitoring limit L2"
@@ -695,7 +695,7 @@
         "name": "Phase load L3",
         "state_attributes": {
           "current": {
-            "name": "Current phase L3{measurement_type}"
+            "name": "Current phase L3"
           },
           "current_limit": {
             "name": "Effective monitoring limit L3"
@@ -737,7 +737,7 @@
         "name": "Available current L3",
         "state_attributes": {
           "current": {
-            "name": "Current phase L3{measurement_type}"
+            "name": "Current phase L3"
           },
           "current_limit": {
             "name": "Effective monitoring limit L3"

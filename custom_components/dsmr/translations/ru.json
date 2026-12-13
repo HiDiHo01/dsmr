@@ -60,7 +60,7 @@
         "name": "Превышение предела тока L1",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L1){measurement_type}"
+            "name": "Ток (фаза L1)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L1"
@@ -102,7 +102,7 @@
         "name": "Превышение предела тока L2",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L2){measurement_type}"
+            "name": "Ток (фаза L2)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L2"
@@ -144,7 +144,7 @@
         "name": "Превышение предела тока L3",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L3){measurement_type}"
+            "name": "Ток (фаза L3)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L3"
@@ -200,7 +200,7 @@
         "name": "Предупреждение о пределе тока L1",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L1){measurement_type}"
+            "name": "Ток (фаза L1)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L1"
@@ -242,7 +242,7 @@
         "name": "Предупреждение о пределе тока L2",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L2){measurement_type}"
+            "name": "Ток (фаза L2)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L2"
@@ -284,7 +284,7 @@
         "name": "Предупреждение о пределе тока L3",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L3){measurement_type}"
+            "name": "Ток (фаза L3)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L3"
@@ -527,7 +527,7 @@
         "name": "Нагрузка фазы L1",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L1){measurement_type}"
+            "name": "Ток (фаза L1)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L1"
@@ -569,7 +569,7 @@
         "name": "Доступный ток L1",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L1){measurement_type}"
+            "name": "Ток (фаза L1)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L1"
@@ -611,7 +611,7 @@
         "name": "Нагрузка фазы L2",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L2){measurement_type}"
+            "name": "Ток (фаза L2)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L2"
@@ -653,7 +653,7 @@
         "name": "Доступный ток L2",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L2){measurement_type}"
+            "name": "Ток (фаза L2)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L2"
@@ -695,7 +695,7 @@
         "name": "Нагрузка фазы L3",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L3){measurement_type}"
+            "name": "Ток (фаза L3)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L3"
@@ -737,7 +737,7 @@
         "name": "Доступный ток L3",
         "state_attributes": {
           "current": {
-            "name": "Ток (фаза L3){measurement_type}"
+            "name": "Ток (фаза L3)"
           },
           "current_limit": {
             "name": "Эффективный предел контроля L3"

@@ -114,7 +114,7 @@
         "name": "Limite de courant dépassée L1",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L1{measurement_type}"
+            "name": "Courant de la phase L1"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L1"
@@ -156,7 +156,7 @@
         "name": "Limite de courant dépassée L2",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L2{measurement_type}"
+            "name": "Courant de la phase L2"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L2"
@@ -198,7 +198,7 @@
         "name": "Limite de courant dépassée L3",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L3{measurement_type}"
+            "name": "Courant de la phase L3"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L3"
@@ -254,7 +254,7 @@
         "name": "Préalerte de courant L1",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L1{measurement_type}"
+            "name": "Courant de la phase L1"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L1"
@@ -296,7 +296,7 @@
         "name": "Préalerte de courant L2",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L2{measurement_type}"
+            "name": "Courant de la phase L2"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L2"
@@ -338,7 +338,7 @@
         "name": "Préalerte de courant L3",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L3{measurement_type}"
+            "name": "Courant de la phase L3"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L3"
@@ -581,7 +581,7 @@
         "name": "Charge de la phase L1",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L1{measurement_type}"
+            "name": "Courant de la phase L1"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L1"
@@ -623,7 +623,7 @@
         "name": "Courant disponible L1",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L1{measurement_type}"
+            "name": "Courant de la phase L1"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L1"
@@ -665,7 +665,7 @@
         "name": "Charge de la phase L2",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L2{measurement_type}"
+            "name": "Courant de la phase L2"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L2"
@@ -707,7 +707,7 @@
         "name": "Courant disponible L2",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L2{measurement_type}"
+            "name": "Courant de la phase L2"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L2"
@@ -749,7 +749,7 @@
         "name": "Charge de la phase L3",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L3{measurement_type}"
+            "name": "Courant de la phase L3"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L3"
@@ -791,7 +791,7 @@
         "name": "Courant disponible L3",
         "state_attributes": {
           "current": {
-            "name": "Courant de la phase L3{measurement_type}"
+            "name": "Courant de la phase L3"
           },
           "current_limit": {
             "name": "Limite effective de surveillance L3"

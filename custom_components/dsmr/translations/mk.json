@@ -19,7 +19,7 @@
         "name": "Надмината граница на струја L1",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L1{measurement_type}"
+            "name": "Струја на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L1"
@@ -61,7 +61,7 @@
         "name": "Надмината граница на струја L2",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L2{measurement_type}"
+            "name": "Струја на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L2"
@@ -103,7 +103,7 @@
         "name": "Надмината граница на струја L3",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L3{measurement_type}"
+            "name": "Струја на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L3"
@@ -159,7 +159,7 @@
         "name": "Предупредување за граница на струја L1",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L1{measurement_type}"
+            "name": "Струја на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L1"
@@ -201,7 +201,7 @@
         "name": "Предупредување за граница на струја L2",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L2{measurement_type}"
+            "name": "Струја на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L2"
@@ -243,7 +243,7 @@
         "name": "Предупредување за граница на струја L3",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L3{measurement_type}"
+            "name": "Струја на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L3"
@@ -486,7 +486,7 @@
         "name": "Оптоварување на фаза L1",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L1{measurement_type}"
+            "name": "Струја на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L1"
@@ -528,7 +528,7 @@
         "name": "Достапна струја L1",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L1{measurement_type}"
+            "name": "Струја на фаза L1"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L1"
@@ -570,7 +570,7 @@
         "name": "Оптоварување на фаза L2",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L2{measurement_type}"
+            "name": "Струја на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L2"
@@ -612,7 +612,7 @@
         "name": "Достапна струја L2",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L2{measurement_type}"
+            "name": "Струја на фаза L2"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L2"
@@ -654,7 +654,7 @@
         "name": "Оптоварување на фаза L3",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L3{measurement_type}"
+            "name": "Струја на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L3"
@@ -696,7 +696,7 @@
         "name": "Достапна струја L3",
         "state_attributes": {
           "current": {
-            "name": "Струја на фаза L3{measurement_type}"
+            "name": "Струја на фаза L3"
           },
           "current_limit": {
             "name": "Ефективна граница за надзор L3"

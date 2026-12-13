@@ -60,7 +60,7 @@
         "name": "電流超限 L1",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L1{measurement_type}"
+            "name": "電流相位 L1"
           },
           "current_limit": {
             "name": "有效監控限值 L1"
@@ -102,7 +102,7 @@
         "name": "電流超限 L2",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L2{measurement_type}"
+            "name": "電流相位 L2"
           },
           "current_limit": {
             "name": "有效監控限值 L2"
@@ -144,7 +144,7 @@
         "name": "電流超限 L3",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L3{measurement_type}"
+            "name": "電流相位 L3"
           },
           "current_limit": {
             "name": "有效監控限值 L3"
@@ -200,7 +200,7 @@
         "name": "電流限值預警 L1",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L1{measurement_type}"
+            "name": "電流相位 L1"
           },
           "current_limit": {
             "name": "有效監控限值 L1"
@@ -242,7 +242,7 @@
         "name": "電流限值預警 L2",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L2{measurement_type}"
+            "name": "電流相位 L2"
           },
           "current_limit": {
             "name": "有效監控限值 L2"
@@ -284,7 +284,7 @@
         "name": "電流限值預警 L3",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L3{measurement_type}"
+            "name": "電流相位 L3"
           },
           "current_limit": {
             "name": "有效監控限值 L3"
@@ -527,7 +527,7 @@
         "name": "相負載率 L1",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L1{measurement_type}"
+            "name": "電流相位 L1"
           },
           "current_limit": {
             "name": "有效監控限值 L1"
@@ -569,7 +569,7 @@
         "name": "可用電流 L1",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L1{measurement_type}"
+            "name": "電流相位 L1"
           },
           "current_limit": {
             "name": "有效監控限值 L1"
@@ -611,7 +611,7 @@
         "name": "相負載率 L2",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L2{measurement_type}"
+            "name": "電流相位 L2"
           },
           "current_limit": {
             "name": "有效監控限值 L2"
@@ -653,7 +653,7 @@
         "name": "可用電流 L2",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L2{measurement_type}"
+            "name": "電流相位 L2"
           },
           "current_limit": {
             "name": "有效監控限值 L2"
@@ -695,7 +695,7 @@
         "name": "相負載率 L3",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L3{measurement_type}"
+            "name": "電流相位 L3"
           },
           "current_limit": {
             "name": "有效監控限值 L3"
@@ -737,7 +737,7 @@
         "name": "可用電流 L3",
         "state_attributes": {
           "current": {
-            "name": "電流相位 L3{measurement_type}"
+            "name": "電流相位 L3"
           },
           "current_limit": {
             "name": "有效監控限值 L3"

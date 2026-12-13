@@ -19,7 +19,7 @@
         "name": "Stroomgrins oerskreaun L1",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L1{measurement_type}"
+            "name": "Stroom faze L1"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L1"
@@ -61,7 +61,7 @@
         "name": "Stroomgrins oerskreaun L2",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L2{measurement_type}"
+            "name": "Stroom faze L2"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L2"
@@ -103,7 +103,7 @@
         "name": "Stroomgrins oerskreaun L3",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L3{measurement_type}"
+            "name": "Stroom faze L3"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L3"
@@ -159,7 +159,7 @@
         "name": "Foarwarskôging foar stroomgrins L1",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L1{measurement_type}"
+            "name": "Stroom faze L1"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L1"
@@ -201,7 +201,7 @@
         "name": "Foarwarskôging foar stroomgrins L2",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L2{measurement_type}"
+            "name": "Stroom faze L2"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L2"
@@ -243,7 +243,7 @@
         "name": "Foarwarskôging foar stroomgrins L3",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L3{measurement_type}"
+            "name": "Stroom faze L3"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L3"
@@ -486,7 +486,7 @@
         "name": "Fazebelêsting L1",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L1{measurement_type}"
+            "name": "Stroom faze L1"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L1"
@@ -528,7 +528,7 @@
         "name": "Beskikbere stroom L1",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L1{measurement_type}"
+            "name": "Stroom faze L1"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L1"
@@ -570,7 +570,7 @@
         "name": "Fazebelêsting L2",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L2{measurement_type}"
+            "name": "Stroom faze L2"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L2"
@@ -612,7 +612,7 @@
         "name": "Beskikbere stroom L2",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L2{measurement_type}"
+            "name": "Stroom faze L2"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L2"
@@ -654,7 +654,7 @@
         "name": "Fazebelêsting L3",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L3{measurement_type}"
+            "name": "Stroom faze L3"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L3"
@@ -696,7 +696,7 @@
         "name": "Beskikbere stroom L3",
         "state_attributes": {
           "current": {
-            "name": "Stroom faze L3{measurement_type}"
+            "name": "Stroom faze L3"
           },
           "current_limit": {
             "name": "Effektive tafersjochlimyt L3"

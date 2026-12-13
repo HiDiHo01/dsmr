@@ -60,7 +60,7 @@
         "name": "Virtaraja ylitetty L1",
         "state_attributes": {
           "current": {
-            "name": "Nykyinen vaihe L1{measurement_type}"
+            "name": "Nykyinen vaihe L1"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L1"
@@ -102,7 +102,7 @@
         "name": "Virtaraja ylitetty L2",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L2{measurement_type}"
+            "name": "Virta vaihe L2"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L2"
@@ -144,7 +144,7 @@
         "name": "Virtaraja ylitetty L3",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L3{measurement_type}"
+            "name": "Virta vaihe L3"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L3"
@@ -200,7 +200,7 @@
         "name": "Virtarajan ennakkovaroitus L1",
         "state_attributes": {
           "current": {
-            "name": "Nykyinen vaihe L1{measurement_type}"
+            "name": "Nykyinen vaihe L1"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L1"
@@ -242,7 +242,7 @@
         "name": "Virtarajan ennakkovaroitus L2",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L2{measurement_type}"
+            "name": "Virta vaihe L2"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L2"
@@ -284,7 +284,7 @@
         "name": "Virtarajan ennakkovaroitus L3",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L3{measurement_type}"
+            "name": "Virta vaihe L3"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L3"
@@ -527,7 +527,7 @@
         "name": "Vaiheen kuormitus L1",
         "state_attributes": {
           "current": {
-            "name": "Nykyinen vaihe L1{measurement_type}"
+            "name": "Nykyinen vaihe L1"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L1"
@@ -569,7 +569,7 @@
         "name": "Käytettävissä oleva virta L1",
         "state_attributes": {
           "current": {
-            "name": "Nykyinen vaihe L1{measurement_type}"
+            "name": "Nykyinen vaihe L1"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L1"
@@ -611,7 +611,7 @@
         "name": "Vaiheen kuormitus L2",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L2{measurement_type}"
+            "name": "Virta vaihe L2"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L2"
@@ -653,7 +653,7 @@
         "name": "Käytettävissä oleva virta L2",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L2{measurement_type}"
+            "name": "Virta vaihe L2"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L2"
@@ -695,7 +695,7 @@
         "name": "Vaiheen kuormitus L3",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L3{measurement_type}"
+            "name": "Virta vaihe L3"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L3"
@@ -737,7 +737,7 @@
         "name": "Käytettävissä oleva virta L3",
         "state_attributes": {
           "current": {
-            "name": "Virta vaihe L3{measurement_type}"
+            "name": "Virta vaihe L3"
           },
           "current_limit": {
             "name": "Tehollinen valvontaraja L3"

@@ -73,7 +73,7 @@
         "name": "დენის ზღვარი გადაჭარბებულია L1",
         "state_attributes": {
           "current": {
-            "name": "L1 ფაზის დენი{measurement_type}"
+            "name": "L1 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L1"
@@ -115,7 +115,7 @@
         "name": "დენის ზღვარი გადაჭარბებულია L2",
         "state_attributes": {
           "current": {
-            "name": "L2 ფაზის დენი{measurement_type}"
+            "name": "L2 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L2"
@@ -157,7 +157,7 @@
         "name": "დენის ზღვარი გადაჭარბებულია L3",
         "state_attributes": {
           "current": {
-            "name": "L3 ფაზის დენი{measurement_type}"
+            "name": "L3 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L3"
@@ -213,7 +213,7 @@
         "name": "დენის ზღვრის წინასწარი გაფრთხილება L1",
         "state_attributes": {
           "current": {
-            "name": "L1 ფაზის დენი{measurement_type}"
+            "name": "L1 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L1"
@@ -255,7 +255,7 @@
         "name": "დენის ზღვრის წინასწარი გაფრთხილება L2",
         "state_attributes": {
           "current": {
-            "name": "L2 ფაზის დენი{measurement_type}"
+            "name": "L2 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L2"
@@ -297,7 +297,7 @@
         "name": "დენის ზღვრის წინასწარი გაფრთხილება L3",
         "state_attributes": {
           "current": {
-            "name": "L3 ფაზის დენი{measurement_type}"
+            "name": "L3 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L3"
@@ -540,7 +540,7 @@
         "name": "ფაზის დატვირთვა L1",
         "state_attributes": {
           "current": {
-            "name": "L1 ფაზის დენი{measurement_type}"
+            "name": "L1 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L1"
@@ -582,7 +582,7 @@
         "name": "ხელმისაწვდომი დენი L1",
         "state_attributes": {
           "current": {
-            "name": "L1 ფაზის დენი{measurement_type}"
+            "name": "L1 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L1"
@@ -624,7 +624,7 @@
         "name": "ფაზის დატვირთვა L2",
         "state_attributes": {
           "current": {
-            "name": "L2 ფაზის დენი{measurement_type}"
+            "name": "L2 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L2"
@@ -666,7 +666,7 @@
         "name": "ხელმისაწვდომი დენი L2",
         "state_attributes": {
           "current": {
-            "name": "L2 ფაზის დენი{measurement_type}"
+            "name": "L2 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L2"
@@ -708,7 +708,7 @@
         "name": "ფაზის დატვირთვა L3",
         "state_attributes": {
           "current": {
-            "name": "L3 ფაზის დენი{measurement_type}"
+            "name": "L3 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L3"
@@ -750,7 +750,7 @@
         "name": "ხელმისაწვდომი დენი L3",
         "state_attributes": {
           "current": {
-            "name": "L3 ფაზის დენი{measurement_type}"
+            "name": "L3 ფაზის დენი"
           },
           "current_limit": {
             "name": "მონიტორინგის ეფექტური ზღვარი L3"

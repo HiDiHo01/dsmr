@@ -60,7 +60,7 @@
         "name": "Viršyta srovės riba L1",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L1{measurement_type}"
+            "name": "Srovės fazė L1"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L1"
@@ -102,7 +102,7 @@
         "name": "Viršyta srovės riba L2",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L2{measurement_type}"
+            "name": "Srovės fazė L2"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L2"
@@ -144,7 +144,7 @@
         "name": "Viršyta srovės riba L3",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L3{measurement_type}"
+            "name": "Srovės fazė L3"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L3"
@@ -200,7 +200,7 @@
         "name": "Išankstinis srovės įspėjimas L1",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L1{measurement_type}"
+            "name": "Srovės fazė L1"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L1"
@@ -242,7 +242,7 @@
         "name": "Išankstinis srovės įspėjimas L2",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L2{measurement_type}"
+            "name": "Srovės fazė L2"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L2"
@@ -284,7 +284,7 @@
         "name": "Išankstinis srovės įspėjimas L3",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L3{measurement_type}"
+            "name": "Srovės fazė L3"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L3"
@@ -527,7 +527,7 @@
         "name": "Fazės apkrova L1",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L1{measurement_type}"
+            "name": "Srovės fazė L1"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L1"
@@ -569,7 +569,7 @@
         "name": "Galima srovė L1",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L1{measurement_type}"
+            "name": "Srovės fazė L1"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L1"
@@ -611,7 +611,7 @@
         "name": "Fazės apkrova L2",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L2{measurement_type}"
+            "name": "Srovės fazė L2"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L2"
@@ -653,7 +653,7 @@
         "name": "Galima srovė L2",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L2{measurement_type}"
+            "name": "Srovės fazė L2"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L2"
@@ -695,7 +695,7 @@
         "name": "Fazės apkrova L3",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L3{measurement_type}"
+            "name": "Srovės fazė L3"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L3"
@@ -737,7 +737,7 @@
         "name": "Galima srovė L3",
         "state_attributes": {
           "current": {
-            "name": "Srovės fazė L3{measurement_type}"
+            "name": "Srovės fazė L3"
           },
           "current_limit": {
             "name": "Efektyvioji stebėjimo riba L3"

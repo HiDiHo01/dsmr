@@ -60,7 +60,7 @@
         "name": "Límit de corrent superat L1",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L1{measurement_type}"
+            "name": "Corrent de la fase L1"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L1"
@@ -102,7 +102,7 @@
         "name": "Límit de corrent superat L2",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L2{measurement_type}"
+            "name": "Corrent de la fase L2"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L2"
@@ -144,7 +144,7 @@
         "name": "Límit de corrent superat L3",
         "state_attributes": {
           "current": {
-            "name": "Corrent de fase L3{measurement_type}"
+            "name": "Corrent de fase L3"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L3"
@@ -200,7 +200,7 @@
         "name": "Preavís de corrent L1",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L1{measurement_type}"
+            "name": "Corrent de la fase L1"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L1"
@@ -242,7 +242,7 @@
         "name": "Preavís de corrent L2",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L2{measurement_type}"
+            "name": "Corrent de la fase L2"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L2"
@@ -284,7 +284,7 @@
         "name": "Preavís de corrent L3",
         "state_attributes": {
           "current": {
-            "name": "Corrent de fase L3{measurement_type}"
+            "name": "Corrent de fase L3"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L3"
@@ -527,7 +527,7 @@
         "name": "Càrrega de fase L1",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L1{measurement_type}"
+            "name": "Corrent de la fase L1"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L1"
@@ -569,7 +569,7 @@
         "name": "Corrent disponible L1",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L1{measurement_type}"
+            "name": "Corrent de la fase L1"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L1"
@@ -611,7 +611,7 @@
         "name": "Càrrega de fase L2",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L2{measurement_type}"
+            "name": "Corrent de la fase L2"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L2"
@@ -653,7 +653,7 @@
         "name": "Corrent disponible L2",
         "state_attributes": {
           "current": {
-            "name": "Corrent de la fase L2{measurement_type}"
+            "name": "Corrent de la fase L2"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L2"
@@ -695,7 +695,7 @@
         "name": "Càrrega de fase L3",
         "state_attributes": {
           "current": {
-            "name": "Corrent de fase L3{measurement_type}"
+            "name": "Corrent de fase L3"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L3"
@@ -737,7 +737,7 @@
         "name": "Corrent disponible L3",
         "state_attributes": {
           "current": {
-            "name": "Corrent de fase L3{measurement_type}"
+            "name": "Corrent de fase L3"
           },
           "current_limit": {
             "name": "Límit efectiu de supervisió L3"

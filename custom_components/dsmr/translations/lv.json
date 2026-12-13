@@ -36,7 +36,7 @@
         "name": "Pārsniegta strāvas robeža L1",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L1{measurement_type}"
+            "name": "Strāva fāzē L1"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L1"
@@ -78,7 +78,7 @@
         "name": "Pārsniegta strāvas robeža L2",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L2{measurement_type}"
+            "name": "Strāva fāzē L2"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L2"
@@ -120,7 +120,7 @@
         "name": "Pārsniegta strāvas robeža L3",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L3{measurement_type}"
+            "name": "Strāva fāzē L3"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L3"
@@ -176,7 +176,7 @@
         "name": "Strāvas robežas priekšbrīdinājums L1",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L1{measurement_type}"
+            "name": "Strāva fāzē L1"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L1"
@@ -218,7 +218,7 @@
         "name": "Strāvas robežas priekšbrīdinājums L2",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L2{measurement_type}"
+            "name": "Strāva fāzē L2"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L2"
@@ -260,7 +260,7 @@
         "name": "Strāvas robežas priekšbrīdinājums L3",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L3{measurement_type}"
+            "name": "Strāva fāzē L3"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L3"
@@ -503,7 +503,7 @@
         "name": "Fāzes slodze L1",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L1{measurement_type}"
+            "name": "Strāva fāzē L1"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L1"
@@ -545,7 +545,7 @@
         "name": "Pieejamā strāva L1",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L1{measurement_type}"
+            "name": "Strāva fāzē L1"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L1"
@@ -587,7 +587,7 @@
         "name": "Fāzes slodze L2",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L2{measurement_type}"
+            "name": "Strāva fāzē L2"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L2"
@@ -629,7 +629,7 @@
         "name": "Pieejamā strāva L2",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L2{measurement_type}"
+            "name": "Strāva fāzē L2"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L2"
@@ -671,7 +671,7 @@
         "name": "Fāzes slodze L3",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L3{measurement_type}"
+            "name": "Strāva fāzē L3"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L3"
@@ -713,7 +713,7 @@
         "name": "Pieejamā strāva L3",
         "state_attributes": {
           "current": {
-            "name": "Strāva fāzē L3{measurement_type}"
+            "name": "Strāva fāzē L3"
           },
           "current_limit": {
             "name": "Efektīvā uzraudzības robeža L3"
