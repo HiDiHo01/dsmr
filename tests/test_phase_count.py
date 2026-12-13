@@ -3749,7 +3749,7 @@ def test_directional_phase_power_throttling(tmp_path: Path) -> None:
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("reader_path", ["serial", "tcp"])
+@pytest.mark.parametrize("reader_path", ["serial", "tcp", "rfxtrx_serial", "rfxtrx_tcp"])
 def test_verified_zero_calculated_current_lifecycle(tmp_path: Path, reader_path: str) -> None:
     """Verify the three published zero estimates, recovery and registry identity."""
 
@@ -3778,7 +3778,14 @@ def test_verified_zero_calculated_current_lifecycle(tmp_path: Path, reader_path:
                     ))
                 body = "\r\n".join(["/TEST", "", *lines, "!"])
                 payload = f"{body}{TelegramParser.crc16(body):04X}\r\n".encode()
-                reader.data_received(payload)
+                if reader_path.startswith("rfxtrx"):
+                    # RFXtrx frames have a one-byte length. The released reader
+                    # forwards each fragment to the same DSMR stream parser.
+                    for offset in range(0, len(payload), 252):
+                        chunk = payload[offset:offset + 252]
+                        reader.data_received(bytes((len(chunk) + 3, 0x62, 0x01, 0)) + chunk)
+                else:
+                    reader.data_received(payload)
                 await hass.async_block_till_done()
 
             def assert_values(expected: tuple[int | None, int | None, int | None]) -> None:
@@ -3843,5 +3850,49 @@ def test_verified_zero_calculated_current_lifecycle(tmp_path: Path, reader_path:
                 item for item in er.async_entries_for_config_entry(registry, entry.entry_id)
                 if item.unique_id in {original.unique_id for original in originals.values()}
             ]) == 3
+
+    asyncio.run(scenario())
+
+
+def test_verified_zero_calculated_current_throttling(tmp_path: Path) -> None:
+    """Keep normal throttling and invalidate a reconnect without measurements."""
+
+    async def scenario() -> None:
+        """Publish the zero convention only at the accepted snapshot boundary."""
+        async with _meter(tmp_path, interval=3600) as (hass, entry, connections):
+            reader = await _connect(connections)
+            registry = er.async_get(hass)
+            identifier = f"0-0:96.1.1({('E0054' + '0' * 12).encode('ascii').hex()})"
+            zero = (
+                identifier, "1-0:72.7.0(000.0*V)", "1-0:71.7.0(000*A)",
+                "1-0:61.7.0(00.000*kW)", "1-0:62.7.0(00.000*kW)",
+            )
+            positive = (
+                identifier, "1-0:72.7.0(230.0*V)", "1-0:71.7.0(003*A)",
+                "1-0:61.7.0(00.690*kW)", "1-0:62.7.0(00.000*kW)",
+            )
+            await _send_lines(hass, reader, *zero)
+            entity_id = _entity_id(hass, "calculated_current_l3")
+            assert entity_id is not None
+            registry.async_update_entity(entity_id, disabled_by=None)
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *zero)
+            assert float(hass.states.get(entity_id).state) == 0
+            await _send_lines(hass, reader, *positive)
+            assert float(hass.states.get(entity_id).state) == 0
+
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, *positive)
+            assert float(hass.states.get(entity_id).state) == 3
+            await _send_lines(hass, reader, *zero)
+            assert float(hass.states.get(entity_id).state) == 3
+
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *zero)
+            assert float(hass.states.get(entity_id).state) == 0
 
     asyncio.run(scenario())

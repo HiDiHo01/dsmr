@@ -256,8 +256,8 @@ or regional channel semantics retain the existing unavailable behavior.
 No aggregate current calculation uses this exception. The register
 definitions are in [DSMR 5.0.2 §7.1, p. 26](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf);
 the existing verified meter mapping and AM550-T connection documentation
-are described below. Fluvius 5B restrictions remain unchanged. The same entity recovers when its
-voltage returns, without duplicate discovery. Discovery does not imply
+are described below. Fluvius 5B restrictions remain unchanged. The same
+entity recovers when its voltage returns, without duplicate discovery. Discovery does not imply
 that the phase is electrically active or should be included in a total.
 Totals need every required phase input in the *same* accepted telegram.
 Native current magnitudes are calculated independently of voltage, and

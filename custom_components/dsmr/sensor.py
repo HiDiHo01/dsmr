@@ -1269,7 +1269,9 @@ def _is_exact_zero_register(
     value = getattr(register, "value", None)
     if isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
         return False
-    return Decimal(value).is_zero()
+    # from_float avoids the Decimal context's FloatOperation trap.
+    number = Decimal.from_float(value) if isinstance(value, float) else Decimal(value)
+    return number.is_zero()
 
 
 def _has_verified_zero_phase(

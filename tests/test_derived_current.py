@@ -1080,11 +1080,12 @@ def test_verified_phase_zero_requires_exact_registers(
     if isinstance(invalid, str) and invalid == "absent":
         delattr(telegram, ref)
     else:
+        wrong_unit = isinstance(invalid, str) and invalid == "wrong-unit"
         setattr(
             telegram, ref,
             SimpleNamespace(
-                value=0 if isinstance(invalid, str) and invalid == "wrong-unit" else invalid,
-                unit="invalid" if isinstance(invalid, str) and invalid == "wrong-unit" else unit,
+                value=0 if wrong_unit else invalid,
+                unit="invalid" if wrong_unit else unit,
             ),
         )
     entity.update_data(telegram)
@@ -1189,3 +1190,22 @@ def test_verified_zero_phase_keeps_normal_positive_voltage_calculation() -> None
     _identify_am550(telegram)
     del telegram.INSTANTANEOUS_CURRENT_L1
     assert _sensor("calculated_current_l1", telegram).native_value == 1
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize(
+    "reference",
+    ["INSTANTANEOUS_CURRENT_L{}", "INSTANTANEOUS_ACTIVE_POWER_L{}_POSITIVE",
+     "INSTANTANEOUS_ACTIVE_POWER_L{}_NEGATIVE"],
+)
+def test_verified_phase_zero_rejects_nonzero_measurements(
+    phase: int, reference: str
+) -> None:
+    """Reject ordinary nonzero readings as well as tiny values."""
+    telegram = _telegram(
+        voltages=(0, 0, 0), currents=(0, 0, 0),
+        imported=(0, 0, 0), exported=(0, 0, 0),
+    )
+    _identify_am550(telegram)
+    getattr(telegram, reference.format(phase)).value = Decimal("1")
+    assert _sensor(f"calculated_current_l{phase}", telegram).native_value is None
