@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Total main fuse ratings",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Configured connection phases"
+          },
+          "phase_ratings": {
+            "name": "Main fuse ratings"
+          },
           "source": {
             "name": "Source",
             "state": {

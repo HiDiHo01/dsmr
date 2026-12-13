@@ -549,6 +549,12 @@
       "main_fuse_rating_total": {
         "name": "Sum av hovedsikringenes merkestrøm",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Konfigurerte tilkoblingsfaser"
+          },
+          "phase_ratings": {
+            "name": "Hovedsikringenes merkestrøm"
+          },
           "source": {
             "name": "Kilde",
             "state": {

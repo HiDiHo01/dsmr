@@ -213,7 +213,20 @@ current, a fuse rating or suitable for safety-critical overload monitoring.
 
 ## Maximum current (total)
 
-Three electrically evidenced phases and three applicable electronic supervision thresholds enable a separate total supervision sensor. A Belgian 25 A supervision setting applies to each phase on a confirmed polyphase installation, giving a total electronic threshold of 75 A. Hungarian per-phase settings are summed independently. Missing or deactivated supervision invalidates the aggregate. These thresholds provide no physical main-fuse rating. See [eMUCS P1 §3.2, note 3](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf).
+Two distinct diagnostics cover [issue #27](https://github.com/HiDiHo01/dsmr/issues/27):
+
+- `main_fuse_rating_total` sums every explicitly confirmed installed phase rating using the existing #47 configuration. It is available without a telegram, independent of temporary voltage loss or source-entity enablement, and becomes unavailable when configuration is cleared or invalid. Its attributes are `installed_phase_count`, `phase_ratings` (phase-to-amperage mapping) and `source` (manual or confirmed Mijn Liander). The native value is never rounded; whole amperes have suggested display precision zero.
+- `supervision_current_total` is the existing live electronic diagnostic, discovered only after all three phases have carried valid positive RMS current in the current config-entry generation and all three applicable electronic thresholds are valid. A Belgian 25 A shared threshold gives 75 A in that case; Hungarian independent thresholds are summed separately. Missing or deactivated supervision and disconnect make the live aggregate unavailable. A reload requires renewed evidence. Configured physical ratings do not substitute for the live registers or for this legacy evidence requirement. See [eMUCS P1 §3.2, note 3](https://partner.fluvius.be/sites/fluvius/files/2025-09/smart-metering-system-emucs-p1-v1-7.pdf).
+
+| Confirmed physical connection | Total main fuse ratings |
+| --- | ---: |
+| 1 × 25 A / 1 × 35 A | 25 A / 35 A |
+| 3 × 25 A / 3 × 35 A | 75 A / 105 A |
+| 3 × 40 A / 3 × 63 A / 3 × 80 A | 120 A / 189 A / 240 A |
+| L1 25 A, L2 35 A, L3 40 A | 100 A |
+| Unknown or invalid configuration | Unavailable (not discovered if never configured) |
+
+Neither sum is a single fuse rating, neutral current, RMS measurement or permission to exceed an individual phase limit. No automatic physical rating can be obtained from the supported P1 mappings (#26). The existing stable keys replace the originally proposed duplicate `max_current_total` key; no extra sensor or automatic fallback is needed.
 
 ## Entity metadata and history
 

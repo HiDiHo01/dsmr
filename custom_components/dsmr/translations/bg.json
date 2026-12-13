@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Сума на номиналните токове на главните предпазители",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Конфигурирани фази на захранването"
+          },
+          "phase_ratings": {
+            "name": "Номинални токове на главните предпазители"
+          },
           "source": {
             "name": "Източник",
             "state": {

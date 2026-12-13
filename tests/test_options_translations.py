@@ -64,6 +64,12 @@ def test_static_connection_sensor_translations(locale: Path) -> None:
         assert source_leaves.keys() == target_leaves.keys()
         for name, value in target_leaves.items():
             assert value.strip(), f"{locale.name}: empty {key}.{name}"
+            if name.startswith("state_attributes.") and name.endswith(".name"):
+                assert not _placeholders(source_leaves[name]), f"strings.json: {key}.{name}"
+                assert not _placeholders(value), f"{locale.name}: {key}.{name}"
+    total_attributes = target["entity"]["sensor"]["main_fuse_rating_total"]["state_attributes"]
+    assert total_attributes["installed_phase_count"]["name"] == target["entity"]["sensor"]["configured_phase_count"]["name"]
+    assert total_attributes["phase_ratings"]["name"] == target["options"]["step"]["physical_ratings"]["title"]
 
 
 @pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)

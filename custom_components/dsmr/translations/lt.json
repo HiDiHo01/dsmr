@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Pagrindinių saugiklių vardinių srovių suma",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Sukonfigūruotos prijungimo fazės"
+          },
+          "phase_ratings": {
+            "name": "Pagrindinių saugiklių vardinės srovės"
+          },
           "source": {
             "name": "Šaltinis",
             "state": {

@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 from dsmr.connection import supervision_limit
 from dsmr.sensor import create_limit_entities
+from dsmr.supervision_total import SupervisionMonitor
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
@@ -121,6 +122,26 @@ def test_supervision_parser_profiles(
         assert entity.native_value is None
         assert not entity.available
         assert entity.extra_state_attributes == {"limit_source": None}
+
+    # The electronic aggregate has the same capability boundary, even with
+    # a confirmed physical configuration and evidence of all three phases.
+    entry.runtime_data = SimpleNamespace(observed_phases={1, 2, 3})
+    totals = []
+    monitor = SupervisionMonitor(entry, totals.extend)
+    monitor.update(telegram)
+    if keys:
+        assert len(totals) == 1
+        assert totals[0].native_value == sum(value for value in expected if value is not None)
+        assert totals[0].extra_state_attributes["limit_source"] == "meter_supervision"
+        assert totals[0].unique_id == "synthetic-meter_supervision_current_total"
+        monitor.update(Telegram())
+        assert not totals[0].available
+        monitor.update(None)
+        assert not totals[0].available
+        monitor.update(telegram)
+        assert totals[0].available and len(totals) == 1
+    else:
+        assert not totals
 
     # Even explicitly supplied threshold attributes cannot authorize an
     # unsupported profile to register an equivalent or physical-fuse entity.

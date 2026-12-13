@@ -1290,6 +1290,11 @@ def test_static_connection_without_telegram(tmp_path: Path, version: str) -> Non
                     assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
                 if key == "main_fuse_rating_l3":
                     assert entity.suggested_display_precision == 0
+                if key == "main_fuse_rating_total":
+                    assert state.attributes["installed_phase_count"] == 2
+                    assert state.attributes["phase_ratings"] == {"L1": 25.125, "L3": 35.0}
+            assert _entity_id(hass, "max_current_total") is None
+            assert _entity_id(hass, "supervision_current_total") is None
 
     asyncio.run(scenario())
 
@@ -1320,10 +1325,17 @@ def test_static_connection_lifecycle(tmp_path: Path) -> None:
             phase = _entity_id(hass, "main_fuse_rating_l3")
             assert total is not None and phase is not None
             original = registry.async_get(phase)
-            assert original is not None
+            original_total = registry.async_get(total)
+            assert original is not None and original_total is not None
             registry.async_update_entity(phase, name="Custom fuse")
+            registry.async_update_entity(total, name="Custom total fuse")
             assert float(hass.states.get(total).state) == 75
+            assert hass.states.get(total).attributes["installed_phase_count"] == 3
+            assert hass.states.get(total).attributes["phase_ratings"] == {
+                "L1": 25.0, "L2": 25.0, "L3": 25.0
+            }
             await _send(hass, reader, 230, 0, 0)
+            assert float(hass.states.get(total).state) == 75
             reader.connection_lost(None)
             await _connect(connections)
             assert float(hass.states.get(total).state) == 75
@@ -1334,6 +1346,9 @@ def test_static_connection_lifecycle(tmp_path: Path) -> None:
             await _connect(connections)
             await hass.async_block_till_done()
             assert hass.states.is_state(total, STATE_UNAVAILABLE)
+            assert "installed_phase_count" not in hass.states.get(total).attributes
+            assert "phase_ratings" not in hass.states.get(total).attributes
+            assert "source" not in hass.states.get(total).attributes
             assert hass.states.is_state(phase, STATE_UNAVAILABLE)
             assert "source" not in hass.states.get(phase).attributes
             hass.config_entries.async_update_entry(
@@ -1350,6 +1365,13 @@ def test_static_connection_lifecycle(tmp_path: Path) -> None:
             await _connect(connections)
             await hass.async_block_till_done()
             assert float(hass.states.get(total).state) == 35
+            assert hass.states.get(total).attributes["installed_phase_count"] == 1
+            assert hass.states.get(total).attributes["phase_ratings"] == {"L3": 35.0}
+            current_total = registry.async_get(total)
+            assert current_total is not None
+            assert current_total.id == original_total.id
+            assert current_total.device_id == original_total.device_id
+            assert current_total.name == "Custom total fuse"
             assert float(hass.states.get(phase).state) == 35
             current = registry.async_get(phase)
             assert current is not None
@@ -1359,6 +1381,101 @@ def test_static_connection_lifecycle(tmp_path: Path) -> None:
             assert hass.states.is_state(
                 _entity_id(hass, "main_fuse_rating_l1"), STATE_UNAVAILABLE
             )
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("version", "thresholds", "expected", "updated_thresholds", "updated_total"),
+    [
+        ("5B", ("1-0:31.4.0(025*A)",), 75, ("1-0:31.4.0(035*A)",), 105),
+        (
+            "5EONHU",
+            ("1-0:31.4.0(025*A)", "1-0:51.4.0(035*A)", "1-0:71.4.0(040*A)"),
+            100,
+            ("1-0:31.4.0(020*A)", "1-0:51.4.0(030*A)", "1-0:71.4.0(040*A)"),
+            90,
+        ),
+    ],
+)
+@pytest.mark.parametrize("source", ["user_configured", "mijn_liander_confirmed"])
+def test_separate_current_totals(
+    tmp_path: Path,
+    version: str,
+    thresholds: tuple[str, ...],
+    expected: int,
+    updated_thresholds: tuple[str, ...],
+    updated_total: int,
+    source: str,
+) -> None:
+    """Keep live electronic and saved physical totals independent."""
+
+    async def scenario() -> None:
+        """Exercise actual parser, registry, reload and connection transitions."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 16.0, "L2": 20.0, "L3": 32.0},
+                "source": source,
+            }
+        }
+        currents = ("1-0:31.7.0(001*A)", "1-0:51.7.0(001*A)", "1-0:71.7.0(001*A)")
+        voltages = ("1-0:32.7.0(230.0*V)", "1-0:52.7.0(231.0*V)", "1-0:72.7.0(232.0*V)")
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *voltages, *thresholds)
+            physical_id = _entity_id(hass, "main_fuse_rating_total")
+            assert physical_id is not None
+            assert float(hass.states.get(physical_id).state) == 68
+            assert _entity_id(hass, "supervision_current_total") is None
+            await _send_lines(hass, reader, *voltages, *currents, *thresholds)
+            electronic_id = _entity_id(hass, "supervision_current_total")
+            assert electronic_id is not None and electronic_id != physical_id
+            registry = er.async_get(hass)
+            original = registry.async_get(electronic_id)
+            assert original is not None
+            assert original.unique_id == f"{METER}_supervision_current_total"
+            assert original.device_id == registry.async_get(physical_id).device_id
+            assert float(hass.states.get(electronic_id).state) == expected
+            assert hass.states.get(electronic_id).attributes["limit_source"] == "meter_supervision"
+            registry.async_update_entity(electronic_id, name="Custom electronic total")
+            # Disable source entities: calculations depend on telegrams, not entity states.
+            for phase in (1, 2, 3):
+                current_id = _entity_id(hass, f"instantaneous_current_l{phase}")
+                if current_id is not None:
+                    registry.async_update_entity(
+                        current_id, disabled_by=er.RegistryEntryDisabler.USER
+                    )
+            _assert_voltage_sensors_disabled(hass)
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *voltages, *currents, *thresholds)
+            assert float(hass.states.get(electronic_id).state) == expected
+            restored = registry.async_get(electronic_id)
+            assert restored is not None and restored.id == original.id
+            assert restored.name == "Custom electronic total"
+            # Loss of live voltage does not reduce a saved physical rating.
+            await _send_lines(hass, reader, voltages[0], *updated_thresholds)
+            assert float(hass.states.get(electronic_id).state) == updated_total
+            assert float(hass.states.get(physical_id).state) == 68
+            await _send_lines(hass, reader, voltages[0])
+            assert hass.states.is_state(electronic_id, STATE_UNAVAILABLE)
+            assert float(hass.states.get(physical_id).state) == 68
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(electronic_id, STATE_UNAVAILABLE)
+            assert float(hass.states.get(physical_id).state) == 68
+            await _send_lines(hass, reader, *voltages, *currents, *thresholds)
+            assert float(hass.states.get(electronic_id).state) == expected
+            physical_state = hass.states.get(physical_id)
+            assert float(physical_state.state) == 68
+            assert physical_state.attributes["source"] == source
+            assert physical_state.attributes["installed_phase_count"] == 3
+            assert physical_state.attributes["phase_ratings"] == {
+                "L1": 16.0, "L2": 20.0, "L3": 32.0
+            }
+            assert _entity_id(hass, "max_current_total") is None
 
     asyncio.run(scenario())
 

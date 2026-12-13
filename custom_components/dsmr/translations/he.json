@@ -490,6 +490,12 @@
       "main_fuse_rating_total": {
         "name": "סכום הזרמים הנקובים של הנתיכים הראשיים",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "מופעי חיבור מוגדרים"
+          },
+          "phase_ratings": {
+            "name": "זרמים נקובים של הנתיכים הראשיים"
+          },
           "source": {
             "name": "מקור",
             "state": {

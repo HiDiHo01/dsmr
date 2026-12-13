@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Soma das correntes nominais dos fusíveis principais",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Fases da ligação configuradas"
+          },
+          "phase_ratings": {
+            "name": "Calibres dos fusíveis principais"
+          },
           "source": {
             "name": "Origem",
             "state": {

@@ -17,17 +17,23 @@ from dsmr.physical_connection import (
 @pytest.mark.parametrize(
     ("phases", "ratings", "total"),
     [
+        (["L1"], {"L1": 25}, 25),
         (["L2"], {"L2": 35}, 35),
+        (["L1", "L2", "L3"], {"L1": 35, "L2": 35, "L3": 35}, 105),
+        (["L1", "L2", "L3"], {"L1": 40, "L2": 40, "L3": 40}, 120),
+        (["L1", "L2", "L3"], {"L1": 63, "L2": 63, "L3": 63}, 189),
+        (["L1", "L2", "L3"], {"L1": 80, "L2": 80, "L3": 80}, 240),
         (["L3", "L1", "L2"], {"L1": 25, "L2": 25, "L3": 25}, 75),
         (["L1", "L2", "L3"], {"L1": 25, "L2": 35, "L3": 40}, 100),
         (["L1", "L3"], {"L1": "25,125", "L3": "35.25"}, 60.375),
     ],
 )
+@pytest.mark.parametrize("source", [MANUAL_SOURCE, LIANDER_SOURCE])
 def test_configuration_round_trip(
-    phases: list[str], ratings: dict[str, object], total: float
+    phases: list[str], ratings: dict[str, object], total: float, source: str
 ) -> None:
     """Preserve exact selected labels and fractions without storing source IDs."""
-    result = validate_connection(phases, ratings, MANUAL_SOURCE)
+    result = validate_connection(phases, ratings, source)
     assert result is not None
     assert result.total == total
     assert result.phases == tuple(sorted(phases))

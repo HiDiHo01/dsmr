@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Főbiztosítók névleges áramainak összege",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Beállított csatlakozási fázisok"
+          },
+          "phase_ratings": {
+            "name": "Főbiztosítók névleges áramai"
+          },
           "source": {
             "name": "Forrás",
             "state": {
