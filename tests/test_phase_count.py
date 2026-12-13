@@ -408,8 +408,15 @@ def test_reported_phase_lifecycle(tmp_path: Path) -> None:
         ),
     ],
 )
+@pytest.mark.parametrize(
+    "source", [None, "user_configured", "mijn_liander_confirmed"]
+)
 def test_regional_limit_lifecycle(
-    tmp_path: Path, version: str, keys: tuple[str, ...], thresholds: tuple[str, ...]
+    tmp_path: Path,
+    version: str,
+    keys: tuple[str, ...],
+    thresholds: tuple[str, ...],
+    source: str | None,
 ) -> None:
     """Exercise late discovery, registry preferences and live threshold invalidation."""
 
@@ -417,12 +424,32 @@ def test_regional_limit_lifecycle(
         """Use actual parsed telegrams and the existing electricity meter device."""
         voltages = ("1-0:32.7.0(230.0*V)", "1-0:52.7.0(231.0*V)", "1-0:72.7.0(000.0*V)")
         expected = (25, 35, 40)[:len(keys)]
-        async with _meter(tmp_path, version=version) as (hass, entry, connections):
+        physical_options = (
+            {
+                "physical_connection": {
+                    "ratings": {"L1": 16.0, "L2": 20.0, "L3": 32.0},
+                    "source": source,
+                }
+            }
+            if source is not None
+            else None
+        )
+        async with _meter(
+            tmp_path, version=version, physical_options=physical_options
+        ) as (hass, entry, connections):
             reader = await _connect(connections)
             await _send_lines(hass, reader, *voltages)
             energized = _assert_identity(hass, entry.entry_id)
             assert hass.states.is_state(energized.entity_id, "2")
             assert all(_entity_id(hass, key) is None for key in keys)
+            static_id = _entity_id(hass, "main_fuse_rating_l1")
+            if source is None:
+                assert static_id is None
+            else:
+                assert static_id is not None
+                static_state = hass.states.get(static_id)
+                assert static_state is not None and float(static_state.state) == 16
+                assert static_state.attributes["source"] == source
             await _send_lines(hass, reader, *voltages, *thresholds)
             registry = er.async_get(hass)
             original = []
@@ -468,9 +495,13 @@ def test_regional_limit_lifecycle(
             _assert_voltage_sensors_disabled(hass)
             assert hass.states.is_state(energized.entity_id, "2")
 
-            # Omission must invalidate previously discovered thresholds.
+            # Omission must invalidate live thresholds, not saved ratings.
             await _send_lines(hass, reader, *voltages)
             assert all(hass.states.is_state(item.entity_id, STATE_UNAVAILABLE) for item in original)
+            if static_id is not None:
+                static_state = hass.states.get(static_id)
+                assert static_state is not None and float(static_state.state) == 16
+                assert static_state.attributes["source"] == source
             assert hass.states.is_state(energized.entity_id, "2")
             if version == "5B":
                 await _send_lines(hass, reader, *voltages, "1-0:31.4.0(999*A)")
@@ -482,6 +513,10 @@ def test_regional_limit_lifecycle(
             reader.connection_lost(None)
             reader = await _connect(connections)
             assert all(hass.states.is_state(item.entity_id, STATE_UNAVAILABLE) for item in original)
+            if static_id is not None:
+                static_state = hass.states.get(static_id)
+                assert static_state is not None and float(static_state.state) == 16
+                assert static_state.attributes["source"] == source
             await _send_lines(hass, reader, *voltages, *thresholds)
             for item, value in zip(original, expected, strict=True):
                 assert float(hass.states.get(item.entity_id).state) == value
