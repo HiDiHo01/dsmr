@@ -120,6 +120,8 @@ ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
 ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
 
 CURRENT_PHASES = (1, 2, 3)
+_ACTIVITY_NATIVE_ONLY_PROFILES = frozenset({"4", "5EONHU"})
+_ACTIVITY_ESTIMATE_PROFILES = frozenset({"5", "5B", "5L", "5S"})
 _PHASE_VOLTAGE_KEYS = frozenset(f"instantaneous_voltage_l{phase}" for phase in CURRENT_PHASES)
 _PHASE_VOLTAGE_PRECISION_OPTION = "phase_voltage_precision"
 _PHASE_POWER_KEYS = frozenset(
@@ -1610,6 +1612,11 @@ async def async_setup_entry(
             candidates.append(("reported_phase_count", DSMRReportedPhaseCount))
         if all(get_dsmr_object(telegram, 0, f"INSTANTANEOUS_CURRENT_L{i}") is not None for i in CURRENT_PHASES):
             candidates.append(("current_carrying_phase_count", DSMRCurrentPhaseCount))
+        if (
+            "current_activity_phase_count" not in count_keys
+            and _current_activity_phase_count(telegram, dsmr_version) is not None
+        ):
+            candidates.append(("current_activity_phase_count", DSMRCurrentActivityPhaseCount))
         if len(entry.runtime_data.observed_phases) == 3:
             candidates.append(("installed_phase_count", DSMRInstalledPhaseCount))
         result = []
@@ -2618,6 +2625,121 @@ class DSMRCurrentPhaseCount(DSMRPhaseCountSensor):
         if None in readings:
             return None
         return sum(value > 0 for value in readings if value is not None)
+
+
+def _activity_sign(
+    telegram: Telegram | None, reference: str, units: dict[str, float]
+) -> bool | None:
+    """Distinguish positive, exact zero and invalid decoded measurements."""
+    register = get_dsmr_object(telegram, 0, reference)
+    try:
+        value = getattr(register, "value", None)
+        if isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
+            return None
+        number = Decimal.from_float(value) if isinstance(value, float) else Decimal(value)
+        if not number.is_finite() or (number.is_signed() and not number.is_zero()):
+            return None
+        if _current_reading(telegram, reference, units) is None:
+            return None
+    except (AttributeError, IndexError, KeyError):
+        return None
+    return not number.is_zero()
+
+
+def _estimated_phase_activity(telegram: Telegram, phase: int) -> bool | None:
+    """Classify a supported P/U estimate without losing tiny positive evidence."""
+    voltage = _activity_sign(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1})
+    if voltage is not True:
+        return None
+    imported, exported = (
+        _activity_sign(
+            telegram, f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_{direction}",
+            {"W": 1, "kW": 1000},
+        )
+        for direction in ("POSITIVE", "NEGATIVE")
+    )
+    if imported is None or exported is None or (imported and exported):
+        return None
+    if _calculated_phase_currents(telegram, phase) is None:
+        return None
+    # Positive power / positive voltage is positive even if float underflows.
+    return imported or exported
+
+
+def _verified_idle_activity(telegram: Telegram, version: str, phase: int) -> bool:
+    """Require the existing exact-zero exception, with all raw objects valid."""
+    if version != "5":
+        return False
+    references = (
+        (f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}),
+        (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", {"W": 1, "kW": 1000}),
+        (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", {"W": 1, "kW": 1000}),
+    )
+    return all(
+        _activity_sign(telegram, reference, units) is False
+        for reference, units in references
+    ) and _has_verified_zero_phase(telegram, version, phase)
+
+
+def _phase_current_activity(
+    telegram: Telegram, version: str, phase: int, *, estimate_supported: bool
+) -> bool | None:
+    """Combine valid independent evidence without equating unknown with idle."""
+    measured = _activity_sign(telegram, f"INSTANTANEOUS_CURRENT_L{phase}", {"A": 1})
+    if measured is True:
+        return True
+    if version in _ACTIVITY_NATIVE_ONLY_PROFILES:
+        return measured
+    if not estimate_supported:
+        return None
+    estimate = _estimated_phase_activity(telegram, phase)
+    if estimate is True:
+        return True
+    if measured is False and estimate is False:
+        return False
+    if measured is False and _verified_idle_activity(telegram, version, phase):
+        return False
+    return None
+
+
+def _current_activity_phase_count(
+    telegram: Telegram | None, version: str
+) -> int | None:
+    """Count all three classifiable channels from the current accepted snapshot."""
+    if not telegram or version not in (
+        _ACTIVITY_NATIVE_ONLY_PROFILES | _ACTIVITY_ESTIMATE_PROFILES
+    ):
+        return None
+    # Match the existing per-phase P/U restriction for Belgian Aron wiring.
+    estimate_supported = version in _ACTIVITY_ESTIMATE_PROFILES and (
+        version != "5B"
+        or all(
+            _activity_sign(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1})
+            is True
+            and (_current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1}) or 0) > 0
+            for phase in CURRENT_PHASES
+        )
+    )
+    readings = [
+        _phase_current_activity(
+            telegram, version, phase, estimate_supported=estimate_supported
+        )
+        for phase in CURRENT_PHASES
+    ]
+    if None in readings:
+        return None
+    return sum(value is True for value in readings)
+
+
+class DSMRCurrentActivityPhaseCount(DSMRPhaseCountSensor):
+    """Count current activity without changing measured RMS or protection logic."""
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the number of channels with current evidence in this telegram."""
+        return _current_activity_phase_count(
+            self.telegram, self._entry.data[CONF_DSMR_VERSION]
+        )
 
 
 class DSMRInstalledPhaseCount(DSMRPhaseCountSensor):

@@ -150,3 +150,20 @@ def test_p1_connectivity_translations(locale: Path) -> None:
         assert actual["name"] == "P1 meter verbonden"
     elif locale.stem in {"en", "en-GB"}:
         assert actual["name"] == "P1 meter connected"
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_current_activity_phase_count_translations(locale: Path) -> None:
+    """Require a distinct localized activity label and source parity."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    key = "current_activity_phase_count"
+    expected = source["entity"]["sensor"][key]
+    actual = target["entity"]["sensor"][key]
+    assert expected.keys() == actual.keys() == {"name"}
+    assert actual["name"].strip() and not _placeholders(actual["name"])
+    assert actual["name"] != target["entity"]["sensor"]["current_carrying_phase_count"]["name"]
+    if locale.stem == "nl":
+        assert actual["name"] == "Fasen met stroomactiviteit"
+    elif locale.stem in {"en", "en-GB"}:
+        assert actual["name"] == "Phases with current activity"

@@ -4115,3 +4115,158 @@ def test_phase_voltage_precision_registry_lifecycle(tmp_path: Path) -> None:
             assert_precision((1, 0, 1), (231.2, 0, 230.5))
 
     asyncio.run(scenario())
+
+
+def _activity_lines(*, idle: bool = False) -> tuple[str, ...]:
+    """Build complete synthetic activity evidence, including identified zero L3."""
+    identifier = ("E0054" + "0" * 12).encode("ascii").hex()
+    lines = [f"0-0:96.1.1({identifier})"]
+    for phase, voltage, current, power in (
+        (1, "230.0", "000" if idle else "001", "00.000" if idle else "00.230"),
+        (2, "229.0", "000", "00.000" if idle else "00.067"),
+        (3, "000.0", "000", "00.000"),
+    ):
+        lines.extend((
+            f"1-0:{20 * phase + 12}.7.0({voltage}*V)",
+            f"1-0:{20 * phase + 11}.7.0({current}*A)",
+            f"1-0:{20 * phase + 1}.7.0({power}*kW)",
+            f"1-0:{20 * phase + 2}.7.0(00.000*kW)",
+        ))
+    return tuple(lines)
+
+
+@pytest.mark.parametrize("reader_path", ["serial", "tcp", "rfxtrx_serial", "rfxtrx_tcp"])
+def test_current_activity_phase_count_lifecycle(tmp_path: Path, reader_path: str) -> None:
+    """Publish complete counts without requiring enabled measurement entities."""
+
+    async def scenario() -> None:
+        """Exercise late discovery, invalidation, recovery and registry identity."""
+        async with _meter(tmp_path, reader_path=reader_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            key = "current_activity_phase_count"
+
+            async def send(*lines: str) -> None:
+                """Deliver the same telegram over the configured reader framing."""
+                if not reader_path.startswith("rfxtrx"):
+                    await _send_lines(hass, reader, *lines)
+                    return
+                body = "\r\n".join(["/TEST", "", *lines, "!"])
+                payload = f"{body}{TelegramParser.crc16(body):04X}\r\n".encode()
+                for offset in range(0, len(payload), 252):
+                    chunk = payload[offset:offset + 252]
+                    reader.data_received(bytes((len(chunk) + 3, 0x62, 0x01, 0)) + chunk)
+                await hass.async_block_till_done()
+
+            await send("1-0:1.7.0(00.000*kW)")
+            assert _entity_id(hass, key) is None
+            await send(*_activity_lines())
+            original = _assert_identity(hass, entry.entry_id, key)
+            measured = _entity_id(hass, "current_carrying_phase_count")
+            assert measured is not None
+            assert hass.states.is_state(measured, "1")
+            assert hass.states.is_state(original.entity_id, "2")
+            registry = er.async_get(hass)
+            for source_key in ("instantaneous_current_l2", "calculated_current_l2"):
+                source_id = _entity_id(hass, source_key)
+                assert source_id is not None
+                assert registry.async_get(source_id).disabled_by is not None
+            registry.async_update_entity(original.entity_id, name="Custom activity")
+            await send("1-0:31.7.0(001*A)")
+            assert hass.states.is_state(original.entity_id, STATE_UNAVAILABLE)
+            await send(*_activity_lines(idle=True))
+            assert hass.states.is_state(original.entity_id, "0")
+            assert hass.states.is_state(measured, "0")
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(original.entity_id, STATE_UNAVAILABLE)
+            await send(*_activity_lines())
+            assert hass.states.is_state(original.entity_id, "2")
+            old_task = entry.runtime_data.task
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            assert old_task is not None and old_task.done()
+            reader = await _connect(connections)
+            await send(*_activity_lines())
+            current = _assert_identity(hass, entry.entry_id, key)
+            assert current.id == original.id and current.device_id == original.device_id
+            assert current.entity_id == original.entity_id
+            assert current.name == "Custom activity"
+            assert hass.states.is_state(current.entity_id, "2")
+            assert hass.states.is_state(measured, "1")
+
+    asyncio.run(scenario())
+
+
+def test_current_activity_phase_count_throttling(tmp_path: Path) -> None:
+    """Keep normal throttling and invalidate immediately on disconnect."""
+
+    async def scenario() -> None:
+        """Apply the next accepted reconnect snapshot independently of the interval."""
+        async with _meter(tmp_path, interval=3600) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *_activity_lines())
+            registered = _assert_identity(hass, entry.entry_id, "current_activity_phase_count")
+            assert hass.states.is_state(registered.entity_id, "2")
+            await _send_lines(hass, reader, *_activity_lines(idle=True))
+            assert hass.states.is_state(registered.entity_id, "2")
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(registered.entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, *_activity_lines(idle=True))
+            assert hass.states.is_state(registered.entity_id, "0")
+
+    asyncio.run(scenario())
+
+
+def test_current_activity_phase_count_entry_isolation(tmp_path: Path) -> None:
+    """Keep live activity and registry preferences independent across entries."""
+
+    async def scenario() -> None:
+        """Combine a hybrid meter with a separate native-only meter."""
+        async with _meter(tmp_path) as (hass, first, connections):
+            first_reader = await _connect(connections)
+            await _send_lines(hass, first_reader, *_activity_lines())
+            key = "current_activity_phase_count"
+            first_registration = _assert_identity(hass, first.entry_id, key)
+            second = _new_meter_entry("4", 0, None, serial_id="test-meter-second")
+            await hass.config_entries.async_add(second)
+            try:
+                assert second.state is ConfigEntryState.LOADED
+                second_reader = await _connect(connections)
+                await _send_lines(
+                    hass, second_reader,
+                    "1-0:31.7.0(001*A)", "1-0:51.7.0(002*A)", "1-0:71.7.0(003*A)",
+                )
+                registry = er.async_get(hass)
+                second_id = registry.async_get_entity_id(
+                    "sensor", DOMAIN, f"test-meter-second_{key}"
+                )
+                assert second_id is not None
+                second_registration = registry.async_get(second_id)
+                assert second_registration is not None
+                assert second_registration.config_entry_id == second.entry_id
+                assert second_registration.device_id != first_registration.device_id
+                assert hass.states.is_state(second_id, "3")
+                assert hass.states.is_state(first_registration.entity_id, "2")
+                await _send_lines(hass, first_reader, *_activity_lines(idle=True))
+                assert hass.states.is_state(first_registration.entity_id, "0")
+                assert hass.states.is_state(second_id, "3")
+                assert await hass.config_entries.async_unload(second.entry_id)
+                registry.async_update_entity(
+                    second_id, disabled_by=er.RegistryEntryDisabler.USER
+                )
+                assert await hass.config_entries.async_setup(second.entry_id)
+                second_reader = await _connect(connections)
+                await _send_lines(
+                    hass, second_reader,
+                    "1-0:31.7.0(000*A)", "1-0:51.7.0(000*A)", "1-0:71.7.0(000*A)",
+                )
+                reloaded = registry.async_get(second_id)
+                assert reloaded is not None and reloaded.id == second_registration.id
+                assert reloaded.disabled_by is er.RegistryEntryDisabler.USER
+                assert hass.states.get(second_id) is None
+                assert hass.states.is_state(first_registration.entity_id, "0")
+            finally:
+                if second.state is ConfigEntryState.LOADED:
+                    assert await hass.config_entries.async_unload(second.entry_id)
+
+    asyncio.run(scenario())

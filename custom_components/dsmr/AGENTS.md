@@ -154,6 +154,24 @@ For source strings and translations, also read
   voltage sensors or force private Core calls. Repeated same precision is
   a no-op. See [sensor reference](../../docs/sensors.md#phase-voltage-display-precision).
 
+## Current activity phase count
+
+- Keep measured-current, calculated-current and current-activity counts
+  distinct. Current activity is informational: either valid positive raw
+  RMS or a supported positive P/U estimate counts once per phase. Do not
+  reuse it as installed-phase evidence or protection input.
+- Require classifiable evidence for all three channels; never omit a missing
+  channel to return a partial count. For P/U-capable profiles, an inactive
+  result requires exact valid RMS zero and a valid zero estimate (or the
+  existing verified all-four-zero exception). Native-only profiles use
+  measured evidence and retain their resolution limitation. Preserve the
+  Belgian reference-phase restriction. Inspect exact decoded signs before
+  float conversion, including negative/positive underflow.
+- Register once on the first classifiable complete snapshot, then publish
+  invalidation and recovery from accepted telegrams regardless of enabled
+  source entities. No historical measurements or new topology inference.
+  See [current activity](../../docs/sensors.md#current-activity-phase-count).
+
 ## Entity identity, metadata and privacy
 
 - Preserve entity keys, unique IDs, translation keys, registry preferences,

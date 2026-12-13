@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Фазы с измеренным током"},
+            "current_activity_phase_count": {"name": "Фазы с токовой активностью"},
             "installed_phase_count": {"name": "Установленные фазы"},
             "supervision_current_total": {"name": "Суммарный порог электронного контроля тока"},
       "electricity_phase_count": {

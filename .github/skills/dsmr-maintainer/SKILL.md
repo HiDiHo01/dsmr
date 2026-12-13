@@ -436,6 +436,24 @@ restart, completed subsequent automated review or later commit.
 PYTHONPATH=custom_components python -m pytest tests/test_sensor.py tests/test_phase_count.py -k phase_voltage_precision
 ```
 
+### Validate current activity phase count (issue #74)
+
+1. Compare exact decoded signs, not UI rounding; positive RMS or supported
+   positive P/U evidence counts once. Preserve the measured-only count,
+   independent topology and overload logic.
+2. Require complete classification of all three channels. Check native-only
+   profiles, missing/invalid input, Belgian reference-zero ambiguity and
+   the existing verified four-zero exception. Never infer idle from missing
+   data or an unsupported P/U calculation.
+3. Reproduce RMS 1/0/0 A plus L2 active-current estimate 0.293 A and verified
+   idle L3; count 2 while RMS count remains 1. Verify actual parser maps and
+   HA reader discovery, invalidation/recovery, registry identity and
+   throttling; report hardware, separate restart and locale review separately.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py tests/test_options_translations.py -k current_activity
+```
+
 ### Maintain issue and review evidence
 
 1. Read the current issue, open/merged related PRs and current main. Compare

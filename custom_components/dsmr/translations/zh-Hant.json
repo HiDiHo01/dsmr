@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "測得電流的相數"},
+            "current_activity_phase_count": {"name": "有電流活動的相"},
             "installed_phase_count": {"name": "已安裝相數"},
             "supervision_current_total": {"name": "電子電流監控閾值總和"},
       "electricity_phase_count": {

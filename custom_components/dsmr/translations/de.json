@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Phasen mit gemessenem Strom"},
+            "current_activity_phase_count": {"name": "Phasen mit Stromaktivität"},
             "installed_phase_count": {"name": "Installierte Phasen"},
             "supervision_current_total": {"name": "Gesamtschwelle der elektronischen Stromüberwachung"},
       "electricity_phase_count": {

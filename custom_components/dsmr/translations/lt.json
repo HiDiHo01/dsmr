@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Fazės su išmatuota srove"},
+            "current_activity_phase_count": {"name": "Fazės su srovės aktyvumu"},
             "installed_phase_count": {"name": "Įrengtos fazės"},
             "supervision_current_total": {"name": "Bendras elektroninės srovės priežiūros slenkstis"},
       "electricity_phase_count": {

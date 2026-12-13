@@ -791,6 +791,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "전류가 측정된 상"},
+            "current_activity_phase_count": {"name": "전류 활동이 있는 상"},
             "installed_phase_count": {"name": "설치된 상"},
             "supervision_current_total": {"name": "전자식 전류 감시 임계값 합계"},
       "electricity_phase_count": {

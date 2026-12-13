@@ -750,6 +750,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "Fazen mei mjitten stroom"},
+            "current_activity_phase_count": {"name": "Fazen mei stroomaktiviteit"},
             "installed_phase_count": {"name": "Ynstallearre fazen"},
             "supervision_current_total": {"name": "Totale drompel foar elektroanyske stroombewaking"},
       "electricity_phase_count": {

@@ -157,6 +157,18 @@ Scope: tests and fixtures beneath this directory. Read
   suggestion with actual browser rendering; check non-default units if
   conversion logic changes.
 
+## Current activity phase count regressions
+
+- Assert the reported RMS 1/0/0 A and approximately 0.293 A L2 estimate
+  gives activity 2 with independently corroborated inactive L3; measured
+  count remains 1. Cover overlap, direction, all-idle, tiny signed numeric
+  samples, incomplete/invalid evidence and actual parser profile maps.
+- Never count a missing or ambiguous channel as inactive. Test Belgian
+  reference-zero and native-only limitations; use current telegrams only.
+- Exercise late discovery, no duplicates, disabled sources, stable identity,
+  throttle, disconnect/reload and real reader publication. Label hardware,
+  encrypted transport, independent entries and restart evidence separately.
+
 ## Synthetic provider tests
 
 - To test provider discovery end to end, use the real HA loader, config

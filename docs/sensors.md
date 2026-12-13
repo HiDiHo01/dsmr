@@ -134,6 +134,34 @@ the net electricity balance as either source. See the
 
 **Number of phases present** (`reported_phase_count`) counts distinct phase channels with at least one valid, explicitly parsed voltage, current or directional active-power register in the accepted telegram. Explicit zeros count; omitted channels do not. A phase with only invalid retained readings makes the result unavailable. No phase evidence, disconnect or an empty telegram is unavailable. The parser can discard malformed lines before delivery; the count describes the accepted parsed snapshot, not discarded raw lines. A reported channel (including a meter-generated zero placeholder) does not prove a physically installed phase or main-fuse rating. Both diagnostics are independent of enabled source entities.
 
+### Current activity phase count
+
+**Phases with current activity** (`current_activity_phase_count`, Dutch
+**Fasen met stroomactiviteit**) is an enabled-by-default, unitless diagnostic
+integer (0–3). It counts a phase once if the current telegram contains valid
+positive measured RMS current or a supported positive P/U estimate. For
+example, reported 1/0/0 A and a 0.293 A estimate on L2 yield activity 2
+when L3 is independently established inactive; measured-current count stays 1.
+P/U estimates active current and do not measure total RMS current.
+
+All three channels must be classifiable. On 5, 5B, 5L and 5S, zero RMS
+alone cannot prove inactivity: require a valid zero calculated estimate as
+well, or the existing verified DSMR 5 AM550-TD2.04 all-four-zero exception.
+Positive RMS remains evidence without P/U. On 4 and 5EONHU only native
+current evidence is available to this count, with the meter's resolution
+limitations. On 2.2 and Q3D this diagnostic is not discovered. On Belgian
+5B ambiguous 3×230 V reports, positive independent RMS evidence is usable,
+but P/U and zero placeholders cannot establish inactivity; incomplete
+classification yields unavailable. Missing, invalid and disconnected data
+never become numerical zero. No phase is omitted based on historic topology
+or a zero reading. Exact decoded signs distinguish tiny nonzero readings
+even if native floating-point/display precision loses them.
+
+The sensor is discovered when all channels can first be classified, updates
+on accepted snapshots and is independent of disabled source entities.
+It does not establish installed phases, measure actual total RMS or drive
+fuse/overload monitoring. Existing phase diagnostics remain unchanged.
+
 ### Telegram capabilities and phase counts
 
 The voltage diagnostic counts positive voltage channels. The current diagnostic counts valid nonzero phase current magnitudes, including export. Three valid measured zeros yield 0. Missing data or a potentially disabled channel yields unavailable. Only demonstrated current on three distinct phases confirms three installed phases. One or two observed currents leave installation membership incomplete. A previously confirmed phase is retained during outages within the config-entry session.

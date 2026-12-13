@@ -804,6 +804,7 @@
         }
       },
             "current_carrying_phase_count": {"name": "ფაზები გაზომილი დენით"},
+            "current_activity_phase_count": {"name": "დენის აქტივობის მქონე ფაზები"},
             "installed_phase_count": {"name": "დაყენებული ფაზები"},
             "supervision_current_total": {"name": "დენის ელექტრონული ზედამხედველობის ჯამური ზღვარი"},
       "electricity_phase_count": {

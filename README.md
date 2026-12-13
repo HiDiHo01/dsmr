@@ -216,6 +216,8 @@ Where supported by the meter, additional entities can expose information such as
 
 - Instantaneous voltage on phases L1, L2, and L3.
 - Instantaneous current on phases L1, L2, and L3.
+- [Phases with current activity](docs/sensors.md#current-activity-phase-count):
+  valid positive measured or calculated evidence, separate from the RMS-only count.
 - Per-phase instantaneous power consumption and delivery.
 - Optional calculated phase, import, export, and combined current for DSMR 5
   telegrams with the required voltage and directional power registers.
