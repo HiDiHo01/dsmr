@@ -3926,7 +3926,7 @@ def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
                 await _send_lines(hass, reader, *lines)
 
             await send(identified=False)
-            originals = {}
+            originals: dict[str, er.RegistryEntry] = {}
             for key in keys:
                 entity_id = _entity_id(hass, key)
                 assert entity_id is not None

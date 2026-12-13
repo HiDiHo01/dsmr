@@ -1203,8 +1203,12 @@ def _contradicts_whole_ampere(telegram: Telegram, phase: int) -> bool:
     if getattr(register, "unit", None) != "A":
         return False
     value = getattr(register, "value", None)
-    if isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
+    if isinstance(value, bool):
         return False
+    if not isinstance(value, (Decimal, int, float)):
+        # Existing current arithmetic also accepts numeric strings. Their
+        # decoded format is not verified, so retain decimal precision.
+        return _native_phase_current(telegram, phase) is not None
     number = Decimal.from_float(value) if isinstance(value, float) else Decimal(value)
     if not number.is_finite() or number < 0:
         return False
@@ -1259,7 +1263,11 @@ def _native_total_registry_entries(
     prefix = electricity_meter_id(entry)
     unique_ids = {f"{prefix}_{key}" for key in NATIVE_CURRENT_TOTAL_KEYS}
     for item in er.async_entries_for_config_entry(registry, entry.entry_id):
-        if item.domain == SENSOR_DOMAIN and item.platform == DOMAIN and item.unique_id in unique_ids:
+        if (
+            item.domain == SENSOR_DOMAIN
+            and item.platform == DOMAIN
+            and item.unique_id in unique_ids
+        ):
             yield item
 
 
@@ -1287,7 +1295,9 @@ class _CurrentTopology:
     phases: tuple[int, ...] | None = None
     unresolved_phase_evidence: bool = False
     three_current_channels_proven: bool = False
-    native_resolution: _NativeCurrentResolution = field(default_factory=_NativeCurrentResolution)
+    native_resolution: _NativeCurrentResolution = field(
+        default_factory=_NativeCurrentResolution
+    )
 
     def update(self, telegram: Telegram | None) -> None:
         """Retain unresolved phase evidence until a complete consistent report."""
@@ -2421,7 +2431,9 @@ class DSMRDerivedCurrentSensor(DSMREntity):
         self._topology = topology if topology is not None else _CurrentTopology()
         if self._owns_topology:
             self._topology.update(telegram)
-            self._topology.native_resolution.update(telegram, entry.data[CONF_DSMR_VERSION])
+            self._topology.native_resolution.update(
+                telegram, entry.data[CONF_DSMR_VERSION]
+            )
 
     @property
     def suggested_display_precision(self) -> int:

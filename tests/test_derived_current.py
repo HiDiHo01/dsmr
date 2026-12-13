@@ -1257,7 +1257,7 @@ def test_native_total_precision_requires_verified_profile(
 @pytest.mark.parametrize(
     "sample",
     [Decimal("3.1254"), Decimal("3.000"), Decimal("3.00000000000000000001"),
-     Decimal("1e-1000"), 3.1254, 1000],
+     Decimal("1e-1000"), 3.1254, 1000, "3.1254", "3"],
 )
 def test_native_total_resolution_contradiction_is_sticky(sample: object) -> None:
     """Never infer precision from a float-rounded or a later integral sample."""
@@ -1339,3 +1339,58 @@ def test_native_total_resolution_released_parser(version: str, decimal_format: b
         assert entity.native_value == 9
         assert type(entity.native_value) is (int if whole else float)
         assert entity.suggested_display_precision == (0 if whole else 3)
+
+
+@pytest.mark.parametrize("identified", [False, True])
+def test_native_total_precision_zero_and_single_phase(identified: bool) -> None:
+    """An idle directional total follows capability, not its zero value."""
+    telegram = _telegram(
+        voltages=(0, 230, 0), currents=(0, 5, 0),
+        imported=(0, 1150, 0), exported=(0, 0, 0),
+    )
+    if identified:
+        _identify_am550(telegram)
+    for key, expected in (
+        ("instantaneous_current_total", 5),
+        ("instantaneous_current_import_total", 5),
+        ("instantaneous_current_export_total", 0),
+    ):
+        entity = _sensor(key, telegram)
+        assert entity.native_value == expected
+        assert type(entity.native_value) is (int if identified else float)
+        assert entity.suggested_display_precision == (0 if identified else 3)
+
+
+@pytest.mark.parametrize("sample", [None, False, "invalid", Decimal("NaN"), Decimal("Infinity"), -1])
+def test_whole_ampere_native_total_invalid_and_recovery(sample: object) -> None:
+    """Missing and invalid required inputs cannot become invented integer zero."""
+    initial = _telegram()
+    _identify_am550(initial)
+    invalid = _telegram(currents=(sample, 5, 2))
+    _identify_am550(invalid)
+    for key in sensor_module.NATIVE_CURRENT_TOTAL_KEYS:
+        entity = _sensor(key, initial)
+        entity.update_data(invalid)
+        assert entity.native_value is None
+        assert not entity.available
+        assert entity.suggested_display_precision == 0
+        entity.update_data(initial)
+        assert entity.available
+        assert type(entity.native_value) is int
+
+
+def test_native_total_resolution_conflicting_identity() -> None:
+    """A changed meter identifier cannot inherit the prior integer assumption."""
+    initial = _telegram()
+    _identify_am550(initial)
+    entity = _sensor("instantaneous_current_total", initial)
+    other = _telegram()
+    other.EQUIPMENT_IDENTIFIER = SimpleNamespace(
+        value=("E9999" + "0" * 12).encode("ascii").hex()
+    )
+    entity.update_data(other)
+    assert entity.native_value == 10
+    assert type(entity.native_value) is float
+    assert entity.suggested_display_precision == 3
+    entity.update_data(initial)
+    assert entity.suggested_display_precision == 3

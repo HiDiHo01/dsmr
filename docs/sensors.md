@@ -221,9 +221,10 @@ suggested decimals and the existing unrounded calculation. The parser
 decodes current as Decimal, not a capability flag. Fractional values,
 a decimal register format (even an integral decimal), out-of-format
 magnitudes or contradictory meter evidence conservatively retain three
-decimals. The classification is shared per setup entry and negative
-evidence is retained in existing native-total registry entries across
-reload/restart; a newly configured entry starts fresh. Positive capability
+decimals. The classification is shared per setup entry and saved as a
+nonidentifying marker in the existing native-total registry entries. Only
+negative evidence is trusted across reload/restart; a newly configured
+entry starts fresh. Positive capability
 must be re-established after reload, and is retained through missing
 samples and reconnect. If no native total has ever been registered,
 negative evidence cannot yet be persisted across reload.
