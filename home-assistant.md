@@ -308,11 +308,12 @@ identifiers do not publish measurements on that entity. When a matching serial
 entity and an unmigrated channel fallback coexist, reuse the serial entity on
 identified discovery without overwriting either record. On identifier-less
 rediscovery without a recorded binding, retain the existing fallback behavior.
-Device ownership uses
-`DeviceEntry.config_entry_id` on current Core. The isolated legacy fallback
-reads the owner set only when the singular API is absent (verified in Core
-2026.7.0); remove it once the declared compatibility baseline guarantees the
-singular API. Core marks `config_entries` for removal in 2027.10. See
+Home Assistant Core 2026.12.2 or newer is required. Device ownership uses
+`DeviceEntry.config_entry_id`, entry-scoped device lookup uses
+`async_get_device_by_identifier`, and entity migrations use
+`RegistryEntry.previous_unique_id`. Device metadata uses `DeviceInfo.as_dict()`.
+Core splits formerly shared devices into entry-owned devices; preserve the
+registry migrations for installations upgraded from older releases. See
 [meter identification](docs/sensors.md#identification-fields-available-to-the-integration).
 
 Treat entity keys and unique-ID construction as compatibility contracts:

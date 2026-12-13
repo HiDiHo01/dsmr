@@ -1,4 +1,4 @@
-homeassistant
+homeassistant>=2026.12.2
 dsmr-parser==1.13.0
 pyserial
 pytest

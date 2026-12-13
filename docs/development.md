@@ -40,7 +40,7 @@ The integration manifest declares the minimum runtime parser dependency:
 "requirements": ["dsmr-parser>=1.13.0"]
 ```
 
-The test requirements pin `dsmr-parser==1.13.0` to validate that minimum. The [1.13.0 release](https://github.com/ndokter/dsmr_parser/blob/v1.13.0/CHANGELOG.rst) adds optional `Telegram.p1_identification` without changing the register maps or dependency requirements. Home Assistant 2026.12.2 and Python 3.14.10 were tested with serialx 1.15.1 and dlms_cosem 21.3.2 in [CI](https://github.com/HiDiHo01/dsmr/actions/runs/49036682134/job/150833090382): 363 tests passed, Ruff passed, five existing upstream deprecation warnings (see [#43](https://github.com/HiDiHo01/dsmr/issues/43)). These are tested versions, not minimum supported versions of Core or Python.
+The test requirements pin `dsmr-parser==1.13.0` to validate that minimum. The [1.13.0 release](https://github.com/ndokter/dsmr_parser/blob/v1.13.0/CHANGELOG.rst) adds optional `Telegram.p1_identification` without changing the register maps or dependency requirements. Home Assistant 2026.12.2 and Python 3.14.10 were tested with serialx 1.15.1 and dlms_cosem 21.3.2 in [CI](https://github.com/HiDiHo01/dsmr/actions/runs/49036682134/job/150833090382): 363 tests passed, Ruff passed, five existing upstream deprecation warnings (see [#43](https://github.com/HiDiHo01/dsmr/issues/43)). This is historical CI evidence; the minimum supported Core is now 2026.12.2.
 
 Check the actual resolved versions in an activated development environment:
 
@@ -62,9 +62,10 @@ When changing parser usage:
    the integration has been tested against it.
 5. Keep diagnostics redaction aligned with any new identifying parser fields.
 
-The manifest currently does not declare a minimum Home Assistant or Python
-version. Do not invent a supported minimum or raise the compatibility floor
-without an explicit maintainer decision and corresponding metadata/CI changes.
+Home Assistant Core 2026.12.2 is the minimum supported version, declared in
+root `hacs.json` and `requirements_test.txt`. Earlier versions are unsupported.
+CI validates the minimum and the latest stable Core. Keep these declarations
+aligned when a maintainer approves a new baseline.
 
 ## Set up a local environment
 

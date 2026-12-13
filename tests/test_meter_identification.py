@@ -229,13 +229,12 @@ def test_late_identification_updates_registry_only_once(
     assert first_sensor.device_info["model"] == "AM550-TD2.04"
 
 
-def test_legacy_mapping_device_info_updates_registry(
+def test_device_info_serialization_updates_registry(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Handle older Home Assistant versions with dict-like DeviceInfo."""
+    """Use the supported DeviceInfo serialization when updating metadata."""
     registry = _DeviceRegistry()
     monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
-    monkeypatch.setattr(sensor_module, "DeviceInfo", lambda **fields: fields)
     sensor = _electricity_sensor(_telegram())
     sensor.hass = SimpleNamespace()
     sensor.async_write_ha_state = MagicMock()
@@ -439,20 +438,17 @@ def test_scoped_lookup_does_not_fall_back_for_missing_device() -> None:
     legacy_lookup.assert_not_called()
 
 
-@pytest.mark.parametrize("owned", [True, False])
-def test_legacy_lookup_requires_entry_ownership(owned: bool) -> None:
-    """Preserve compatibility without attaching a different entry's device."""
+def test_scoped_lookup_returns_entry_owned_device() -> None:
+    """Return a device only through the supported entry-scoped lookup."""
     entry = SimpleNamespace(entry_id="synthetic-entry")
-    device = SimpleNamespace(
-        config_entries={entry.entry_id} if owned else {"other-entry"}
-    )
+    device = _ModernOwnedDevice(entry.entry_id)
     lookup = MagicMock(return_value=device)
-    registry = SimpleNamespace(async_get_device=lookup)
+    registry = SimpleNamespace(async_get_device_by_identifier=lookup)
 
-    assert sensor_module._get_entry_device(registry, entry, "shared-id") is (
-        device if owned else None
+    assert sensor_module._get_entry_device(registry, entry, "shared-id") is device
+    lookup.assert_called_once_with(
+        identifier=("dsmr", "shared-id"), config_entry_id=entry.entry_id
     )
-    lookup.assert_called_once_with(identifiers={("dsmr", "shared-id")})
 
 
 def test_mbus_migration_uses_entry_scoped_lookup(
@@ -631,22 +627,6 @@ def test_modern_exclusive_device_ownership(owner: str | None, expected: bool) ->
     assert sensor_module._device_is_exclusively_owned(
         _ModernOwnedDevice(owner), entry
     ) is expected
-
-
-@pytest.mark.parametrize(
-    ("owners", "expected"),
-    [
-        ({"synthetic-entry"}, True),
-        ({"synthetic-entry", "other-entry"}, False),
-        ({"other-entry"}, False),
-        (set(), False),
-    ],
-)
-def test_legacy_exclusive_device_ownership(owners: set[str], expected: bool) -> None:
-    """Preserve the exclusive-owner check on older Core registries."""
-    entry = SimpleNamespace(entry_id="synthetic-entry")
-    device = SimpleNamespace(config_entries=owners)
-    assert sensor_module._device_is_exclusively_owned(device, entry) is expected
 
 
 @pytest.mark.parametrize(

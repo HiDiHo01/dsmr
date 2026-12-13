@@ -781,19 +781,10 @@ def device_class_and_uom(
 def _get_entry_device(
     registry: dr.DeviceRegistry, entry: ConfigEntry, device_serial: str
 ) -> dr.DeviceEntry | None:
-    """Find a main device in its owning config entry across registry API versions."""
-    lookup = getattr(registry, "async_get_device_by_identifier", None)
-    if callable(lookup):
-        return lookup(
-            identifier=(DOMAIN, device_serial), config_entry_id=entry.entry_id
-        )
-
-    # Older Home Assistant versions expose only the global identifier lookup.
-    # Never call this deprecated API when the entry-scoped lookup exists.
-    device = registry.async_get_device(identifiers={(DOMAIN, device_serial)})
-    if device is not None and entry.entry_id in device.config_entries:
-        return device
-    return None
+    """Find a main device in its owning config entry."""
+    return registry.async_get_device_by_identifier(
+        identifier=(DOMAIN, device_serial), config_entry_id=entry.entry_id
+    )
 
 
 def rename_old_gas_to_mbus(
@@ -968,7 +959,7 @@ def _matches_gas_target(
     if target is None or not _is_entry_gas_entity(target, entry):
         return False
 
-    previous = getattr(target, "previous_unique_id", None)
+    previous = target.previous_unique_id
     return not (
         previous
         and previous != fallback_id
@@ -1013,9 +1004,6 @@ def _resolve_gas_fallback(
             if _reuse_existing_gas_target(hass, entry, target_id, serial_id, fallback_id)
             else None
         )
-    if not hasattr(existing, "previous_unique_id"):
-        # Older registries cannot persist the previous UID; retain the fallback.
-        return ""
     return serial_id if _migrate_gas_fallback(hass, entry, existing, serial_id) else None
 
 
@@ -1029,7 +1017,7 @@ def _resolve_legacy_gas_serial(
         entity
         for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
         if _is_entry_gas_entity(entity, entry)
-        and getattr(entity, "previous_unique_id", None) == fallback_id
+        and entity.previous_unique_id == fallback_id
     ]
     if len(migrated) == 1:
         # Preserve the binding even on omission or a conflicting reported identifier.
@@ -1924,8 +1912,7 @@ class DSMREntity(SensorEntity):
         candidate = self._identified_meter
         if candidate is not None:
             if candidate.model is None and existing.serial_number in (None, candidate.equipment_identifier):
-                as_dict = getattr(self._attr_device_info, "as_dict", None)
-                info = as_dict() if callable(as_dict) else dict(self._attr_device_info)
+                info = self._attr_device_info.as_dict()
                 if existing.manufacturer:
                     info["manufacturer"] = existing.manufacturer
                 if existing.model and not existing.model.startswith("DSMR "):
@@ -1973,9 +1960,7 @@ class DSMREntity(SensorEntity):
         if device is None:
             return False
 
-        device_info = self.device_info
-        as_dict = getattr(device_info, "as_dict", None)
-        device_fields = as_dict() if callable(as_dict) else device_info
+        device_fields = self.device_info.as_dict()
         changes = {
             field: device_fields[field]
             for field in ("manufacturer", "model", "serial_number")
