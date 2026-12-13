@@ -57,10 +57,15 @@ def test_meter_thresholds() -> None:
         ("5EONHU", (25, 35, 40)),
     ],
 )
+@pytest.mark.parametrize(
+    "source", [None, "user_configured", "mijn_liander_confirmed"]
+)
 def test_supervision_parser_profiles(
-    version: str, expected: tuple[int | None, int | None, int | None]
+    version: str,
+    expected: tuple[int | None, int | None, int | None],
+    source: str | None,
 ) -> None:
-    """Verify all supported parser maps without inventing a physical rating."""
+    """Keep meter register discovery independent of confirmed physical ratings."""
     specification = dict(PARSER_VERSIONS[version][0])
     # Decoded payload for the encrypted profile; transport is unchanged.
     if specification.get("general_global_cipher"):
@@ -78,6 +83,16 @@ def test_supervision_parser_profiles(
     entry = SimpleNamespace(
         entry_id="synthetic-entry",
         data={"dsmr_version": version, "serial_id": "synthetic-meter"},
+    )
+    entry.options = (
+        {
+            "physical_connection": {
+                "ratings": {"L1": 16.0, "L2": 20.0, "L3": 32.0},
+                "source": source,
+            }
+        }
+        if source is not None
+        else {}
     )
     keys = {
         "5B": ("belgium_max_current_per_phase",),
@@ -101,6 +116,11 @@ def test_supervision_parser_profiles(
         assert entity.extra_state_attributes == {"limit_source": "meter_supervision"}
     assert create_limit_entities(entry, telegram, known=set(keys)) == []
     assert create_limit_entities(entry, Telegram()) == []
+    for entity in entities:
+        entity.telegram = Telegram()
+        assert entity.native_value is None
+        assert not entity.available
+        assert entity.extra_state_attributes == {"limit_source": None}
 
     # Even explicitly supplied threshold attributes cannot authorize an
     # unsupported profile to register an equivalent or physical-fuse entity.
