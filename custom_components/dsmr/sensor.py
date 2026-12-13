@@ -1558,6 +1558,9 @@ async def async_setup_entry(
         item.options.get(DOMAIN, {}).get(_NATIVE_RESOLUTION_OPTION) == _DECIMAL_REQUIRED
         for item in _native_total_registry_entries(registry, entry)
     )
+    # Positive capability must be established again for this setup. Reconcile
+    # the saved marker so a later unknown-to-whole transition notifies Core.
+    _sync_native_current_resolution(registry, entry, current_topology.native_resolution)
     add_entities_handler: Callable[[], None] | None
 
     count_keys: set[str] = set()

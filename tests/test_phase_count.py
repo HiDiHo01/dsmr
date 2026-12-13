@@ -3936,6 +3936,7 @@ def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
                 registry.async_update_entity(entity_id, disabled_by=None)
             custom = originals[keys[1]].entity_id
             registry.async_update_entity_options(custom, "sensor", {"display_precision": 2})
+            registry.async_update_entity_options(custom, DOMAIN, {"unrelated": "keep"})
             assert await hass.config_entries.async_reload(entry.entry_id)
             reader = await _connect(connections)
 
@@ -3959,6 +3960,7 @@ def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
                     assert entity.native_value == pytest.approx(value)
                     assert float(hass.states.get(original.entity_id).state) == pytest.approx(value)
                 assert registry.async_get(custom).options["sensor"]["display_precision"] == 2
+                assert registry.async_get(custom).options[DOMAIN]["unrelated"] == "keep"
 
             await send(identified=False)
             assert_precision(3, (10, 5, 5))
@@ -3974,8 +3976,29 @@ def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
             assert_precision(0, (10, 5, 5))
             assert await hass.config_entries.async_reload(entry.entry_id)
             reader = await _connect(connections)
+            # The prior setup saved "whole". The fresh setup must reset it
+            # before an unidentified first telegram is accepted.
+            for original in originals.values():
+                registered = registry.async_get(original.entity_id)
+                assert registered.options[DOMAIN]["native_current_resolution"] == "unknown"
+            await send(identified=False)
+            assert_precision(3, (10, 5, 5))
             await send()
             assert_precision(0, (10, 5, 5))
+            for original in originals.values():
+                registered = registry.async_get(original.entity_id)
+                assert registered.options[DOMAIN]["native_current_resolution"] == "whole"
+
+            # Repeated unchanged evidence must not mutate registry entries.
+            stable_entries = {
+                key: registry.async_get(original.entity_id)
+                for key, original in originals.items()
+            }
+            await send()
+            assert_precision(0, (10, 5, 5))
+            for key, original in originals.items():
+                assert registry.async_get(original.entity_id) is stable_entries[key]
+
             await send("003.1254")
             assert_precision(3, (10.1254, 5.1254, 5))
             await send()
