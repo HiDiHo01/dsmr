@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Przekroczony limit prądu"
+        "name": "Przekroczony limit prądu",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Źródło (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Źródło ograniczające (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Przekroczony limit prądu L1"
+        "name": "Przekroczony limit prądu L1",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L1"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Przekroczony limit prądu L2"
+        "name": "Przekroczony limit prądu L2",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L2"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Przekroczony limit prądu L3"
+        "name": "Przekroczony limit prądu L3",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L3"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Ostrzeżenie wstępne o limicie prądu"
+        "name": "Ostrzeżenie wstępne o limicie prądu",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Źródło (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Źródło ograniczające (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Ostrzeżenie wstępne o limicie prądu L1"
+        "name": "Ostrzeżenie wstępne o limicie prądu L1",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L1"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Ostrzeżenie wstępne o limicie prądu L2"
+        "name": "Ostrzeżenie wstępne o limicie prądu L2",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L2"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Ostrzeżenie wstępne o limicie prądu L3"
+        "name": "Ostrzeżenie wstępne o limicie prądu L3",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L3"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Najbardziej obciążona faza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Obciążenie fazy L1"},
-      "available_current_l1": {"name": "Dostępny prąd L1"},
-      "phase_load_l2": {"name": "Obciążenie fazy L2"},
-      "available_current_l2": {"name": "Dostępny prąd L2"},
-      "phase_load_l3": {"name": "Obciążenie fazy L3"},
-      "available_current_l3": {"name": "Dostępny prąd L3"},
+      "highest_loaded_phase": {
+        "name": "Najbardziej obciążona faza",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Źródło (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Źródło ograniczające (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Obciążenie fazy L1",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L1"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Dostępny prąd L1",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L1"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Obciążenie fazy L2",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L2"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Dostępny prąd L2",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L2"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Obciążenie fazy L3",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L3"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Dostępny prąd L3",
+        "state_attributes": {
+          "current": {
+            "name": "Aktualna faza L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Efektywny limit monitorowania L3"
+          },
+          "limit_source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "limiting_source": {
+            "name": "Źródło ograniczające",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)",
+              "meter_supervision": "Nadzór licznika",
+              "both": "Oba źródła"
+            }
+          },
+          "physical_source": {
+            "name": "Prąd znamionowy bezpiecznika głównego — Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          },
+          "physical_rating": {
+            "name": "Prąd znamionowy bezpiecznika głównego"
+          },
+          "electronic_threshold": {
+            "name": "Próg elektronicznego nadzoru"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Fazy ze zmierzonym prądem"},
             "installed_phase_count": {"name": "Zainstalowane fazy"},
             "supervision_current_total": {"name": "Łączny próg elektronicznego nadzoru prądu"},

@@ -56,28 +56,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "დენის ზღვარი გადაჭარბებულია"
+        "name": "დენის ზღვარი გადაჭარბებულია",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "წყარო (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "შემზღუდავი წყარო (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "დენის ზღვარი გადაჭარბებულია L1"
+        "name": "დენის ზღვარი გადაჭარბებულია L1",
+        "state_attributes": {
+          "current": {
+            "name": "L1 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L1"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "დენის ზღვარი გადაჭარბებულია L2"
+        "name": "დენის ზღვარი გადაჭარბებულია L2",
+        "state_attributes": {
+          "current": {
+            "name": "L2 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L2"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "დენის ზღვარი გადაჭარბებულია L3"
+        "name": "დენის ზღვარი გადაჭარბებულია L3",
+        "state_attributes": {
+          "current": {
+            "name": "L3 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L3"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "დენის ზღვრის წინასწარი გაფრთხილება"
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "წყარო (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "შემზღუდავი წყარო (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "დენის ზღვრის წინასწარი გაფრთხილება L1"
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L1",
+        "state_attributes": {
+          "current": {
+            "name": "L1 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L1"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "დენის ზღვრის წინასწარი გაფრთხილება L2"
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L2",
+        "state_attributes": {
+          "current": {
+            "name": "L2 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L2"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "დენის ზღვრის წინასწარი გაფრთხილება L3"
+        "name": "დენის ზღვრის წინასწარი გაფრთხილება L3",
+        "state_attributes": {
+          "current": {
+            "name": "L3 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L3"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
       }
     },
         "sensor": {
@@ -261,13 +517,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "ყველაზე დატვირთული ფაზა", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "ფაზის დატვირთვა L1"},
-      "available_current_l1": {"name": "ხელმისაწვდომი დენი L1"},
-      "phase_load_l2": {"name": "ფაზის დატვირთვა L2"},
-      "available_current_l2": {"name": "ხელმისაწვდომი დენი L2"},
-      "phase_load_l3": {"name": "ფაზის დატვირთვა L3"},
-      "available_current_l3": {"name": "ხელმისაწვდომი დენი L3"},
+      "highest_loaded_phase": {
+        "name": "ყველაზე დატვირთული ფაზა",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "წყარო (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "შემზღუდავი წყარო (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "ფაზის დატვირთვა L1",
+        "state_attributes": {
+          "current": {
+            "name": "L1 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L1"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "ხელმისაწვდომი დენი L1",
+        "state_attributes": {
+          "current": {
+            "name": "L1 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L1"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "ფაზის დატვირთვა L2",
+        "state_attributes": {
+          "current": {
+            "name": "L2 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L2"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "ხელმისაწვდომი დენი L2",
+        "state_attributes": {
+          "current": {
+            "name": "L2 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L2"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "ფაზის დატვირთვა L3",
+        "state_attributes": {
+          "current": {
+            "name": "L3 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L3"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "ხელმისაწვდომი დენი L3",
+        "state_attributes": {
+          "current": {
+            "name": "L3 ფაზის დენი{measurement_type}"
+          },
+          "current_limit": {
+            "name": "მონიტორინგის ეფექტური ზღვარი L3"
+          },
+          "limit_source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "limiting_source": {
+            "name": "შემზღუდავი წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)",
+              "meter_supervision": "მრიცხველის მონიტორინგი",
+              "both": "ორივე წყარო"
+            }
+          },
+          "physical_source": {
+            "name": "მთავარი მცველის ნომინალური დენი — წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          },
+          "physical_rating": {
+            "name": "მთავარი მცველის ნომინალური დენი"
+          },
+          "electronic_threshold": {
+            "name": "ელექტრონული მონიტორინგის ზღვარი"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "ფაზები გაზომილი დენით"},
             "installed_phase_count": {"name": "დაყენებული ფაზები"},
             "supervision_current_total": {"name": "დენის ელექტრონული ზედამხედველობის ჯამური ზღვარი"},

@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Превышение предела тока"
+        "name": "Превышение предела тока",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Источник (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничивающий источник (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинальный ток главного предохранителя — Источник (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Превышение предела тока L1"
+        "name": "Превышение предела тока L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L1){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L1"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Превышение предела тока L2"
+        "name": "Превышение предела тока L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L2){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L2"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Превышение предела тока L3"
+        "name": "Превышение предела тока L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L3){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L3"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Предупреждение о пределе тока"
+        "name": "Предупреждение о пределе тока",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Источник (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничивающий источник (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинальный ток главного предохранителя — Источник (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Предупреждение о пределе тока L1"
+        "name": "Предупреждение о пределе тока L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L1){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L1"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Предупреждение о пределе тока L2"
+        "name": "Предупреждение о пределе тока L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L2){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L2"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Предупреждение о пределе тока L3"
+        "name": "Предупреждение о пределе тока L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L3){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L3"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Наиболее нагруженная фаза", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Нагрузка фазы L1"},
-      "available_current_l1": {"name": "Доступный ток L1"},
-      "phase_load_l2": {"name": "Нагрузка фазы L2"},
-      "available_current_l2": {"name": "Доступный ток L2"},
-      "phase_load_l3": {"name": "Нагрузка фазы L3"},
-      "available_current_l3": {"name": "Доступный ток L3"},
+      "highest_loaded_phase": {
+        "name": "Наиболее нагруженная фаза",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Источник (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Ограничивающий источник (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Номинальный ток главного предохранителя — Источник (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Нагрузка фазы L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L1){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L1"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Доступный ток L1",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L1){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L1"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Нагрузка фазы L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L2){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L2"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Доступный ток L2",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L2){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L2"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Нагрузка фазы L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L3){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L3"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Доступный ток L3",
+        "state_attributes": {
+          "current": {
+            "name": "Ток (фаза L3){measurement_type}"
+          },
+          "current_limit": {
+            "name": "Эффективный предел контроля L3"
+          },
+          "limit_source": {
+            "name": "Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "limiting_source": {
+            "name": "Ограничивающий источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)",
+              "meter_supervision": "Контроль счётчиком",
+              "both": "Оба источника"
+            }
+          },
+          "physical_source": {
+            "name": "Номинальный ток главного предохранителя — Источник",
+            "state": {
+              "user_configured": "Настроено пользователем",
+              "mijn_liander_confirmed": "Mijn Liander (подтверждено пользователем)"
+            }
+          },
+          "physical_rating": {
+            "name": "Номинальный ток главного предохранителя"
+          },
+          "electronic_threshold": {
+            "name": "Порог электронного контроля"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Фазы с измеренным током"},
             "installed_phase_count": {"name": "Установленные фазы"},
             "supervision_current_total": {"name": "Суммарный порог электронного контроля тока"},

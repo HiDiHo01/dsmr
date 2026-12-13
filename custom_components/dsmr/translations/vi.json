@@ -2,28 +2,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Vượt giới hạn dòng điện"
+        "name": "Vượt giới hạn dòng điện",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Nguồn (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Nguồn giới hạn (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Dòng định mức cầu chì chính — Nguồn (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Vượt giới hạn dòng điện L1"
+        "name": "Vượt giới hạn dòng điện L1",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L1"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Vượt giới hạn dòng điện L2"
+        "name": "Vượt giới hạn dòng điện L2",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L2"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Vượt giới hạn dòng điện L3"
+        "name": "Vượt giới hạn dòng điện L3",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L3"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Cảnh báo sớm giới hạn dòng điện"
+        "name": "Cảnh báo sớm giới hạn dòng điện",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Nguồn (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Nguồn giới hạn (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Dòng định mức cầu chì chính — Nguồn (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Cảnh báo sớm giới hạn dòng điện L1"
+        "name": "Cảnh báo sớm giới hạn dòng điện L1",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L1"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Cảnh báo sớm giới hạn dòng điện L2"
+        "name": "Cảnh báo sớm giới hạn dòng điện L2",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L2"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Cảnh báo sớm giới hạn dòng điện L3"
+        "name": "Cảnh báo sớm giới hạn dòng điện L3",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L3"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
       }
     },
         "sensor": {
@@ -207,13 +463,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Pha có tải cao nhất", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Tải pha L1"},
-      "available_current_l1": {"name": "Dòng điện khả dụng L1"},
-      "phase_load_l2": {"name": "Tải pha L2"},
-      "available_current_l2": {"name": "Dòng điện khả dụng L2"},
-      "phase_load_l3": {"name": "Tải pha L3"},
-      "available_current_l3": {"name": "Dòng điện khả dụng L3"},
+      "highest_loaded_phase": {
+        "name": "Pha có tải cao nhất",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Nguồn (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Nguồn giới hạn (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Dòng định mức cầu chì chính — Nguồn (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Tải pha L1",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L1"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Dòng điện khả dụng L1",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L1"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Tải pha L2",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L2"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Dòng điện khả dụng L2",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L2"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Tải pha L3",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L3"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Dòng điện khả dụng L3",
+        "state_attributes": {
+          "current": {
+            "name": "Dòng điện pha L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Giới hạn giám sát hiệu dụng L3"
+          },
+          "limit_source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "limiting_source": {
+            "name": "Nguồn giới hạn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)",
+              "meter_supervision": "Giám sát công tơ",
+              "both": "Cả hai nguồn"
+            }
+          },
+          "physical_source": {
+            "name": "Dòng định mức cầu chì chính — Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          },
+          "physical_rating": {
+            "name": "Dòng định mức cầu chì chính"
+          },
+          "electronic_threshold": {
+            "name": "Ngưỡng giám sát điện tử"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Các pha có dòng điện đo được"},
             "installed_phase_count": {"name": "Các pha đã lắp"},
             "supervision_current_total": {"name": "Tổng ngưỡng giám sát dòng điện điện tử"},

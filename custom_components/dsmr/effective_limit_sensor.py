@@ -42,6 +42,11 @@ class EffectiveLimitMonitor:
     @callback
     def update(self, telegram: Telegram | None) -> None:
         """Resolve from the accepted snapshot, dropping invalid electronic data."""
+        # Import lazily because phase monitoring uses the sensor platform's
+        # validated RMS reader; the monitor itself is imported by that platform.
+        from .phase_monitoring import monitoring_phases
+
+        evidence = monitoring_phases(self._entry, telegram)
         additions = []
         for phase in (1, 2, 3):
             limit = resolve_effective_limit(
@@ -49,7 +54,7 @@ class EffectiveLimitMonitor:
                 telegram,
                 self._entry.data[CONF_DSMR_VERSION],
                 phase,
-                self._entry.runtime_data.observed_phases,
+                evidence,
             )
             entity = self._entities.get(phase)
             if entity is None:

@@ -11,9 +11,9 @@ restrictions are defined in
 
 ## Phase load and pre-warnings
 
-Load is the native measured current divided by its active electronic supervision threshold, as a percentage. Available current is the nonnegative difference in amperes. For 26 A on a 25 A phase these read 104% and 0 A. Highest-loaded phase compares unrounded percentages across all installed phases and chooses the first in L1–L3 order on a tie. Missing data makes that comparison unavailable.
+Load is the native measured RMS current divided by its applicable [effective monitoring limit](#effective-monitoring-limits), as a percentage. Without confirmed physical configuration, it remains relative to the active electronic supervision threshold. Available current is the nonnegative difference in amperes. For 26 A on a 25 A phase these read 104% and 0 A. Highest-loaded phase compares unrounded percentages across all installed phases and chooses the first in L1–L3 order on a tie. Missing data makes that comparison unavailable.
 
-Pre-warnings activate at 80% by default and clear strictly below 75%. Configure activation and hysteresis (percentage points) in options. Unknown samples and connection loss reset the affected latch. An overall warning reflects any confirmed active phase. Attributes include activation and reset percentages, and phase warnings include current, limit and load. For a delay, use a Home Assistant state trigger with `for:`. Coarse or delayed measurements cannot guarantee safe additional EV or battery load.
+Pre-warnings activate at 80% by default and clear strictly below 75%. Configure activation and hysteresis (percentage points) in options. Unknown samples, connection loss, and changes to the effective limit or its contributing sources reset the affected latch. An overall warning reflects any confirmed active phase. Attributes include activation and reset percentages, and phase warnings include current, limit and load. For a delay, use a Home Assistant state trigger with `for:`. Coarse or delayed measurements cannot guarantee safe additional EV or battery load.
 
 ## Electricity
 
@@ -111,7 +111,7 @@ assume that every P1 installation has all three types of secondary meter.
 
 ## Overload warnings
 
-Each installed phase compares its native measured current against its live electronic supervision threshold. Equality is within the limit. The overall warning activates on any proven exceedance, even with missing readings elsewhere. Incomplete comparisons otherwise produce unavailable. Attributes report currents and limits in A, exceeded phases and the aggregate comparison. The meter resolution, telegram interval and configured update throttle can delay or miss overloads. These entities are informational and cannot replace electrical protection.
+Each applicable phase compares its native measured RMS current against its effective monitoring limit. Without confirmed physical configuration, the electronic threshold remains the sole source. Equality is within the limit. The overall warning activates on any proven exceedance, even with missing readings elsewhere. Incomplete comparisons otherwise produce unavailable. Attributes report currents and limits in A, exceeded phases and the aggregate comparison. The meter resolution, telegram interval and configured update throttle can delay or miss overloads. These entities are informational and cannot replace electrical protection.
 
 Example automation trigger (replace the entity ID with yours):
 
@@ -123,7 +123,7 @@ triggers:
 actions:
   - action: persistent_notification.create
     data:
-      message: A measured current exceeds the meter supervision threshold.
+      message: A measured current exceeds its applicable monitoring limit.
 ```
 
 ## Diagnostic entities
@@ -362,7 +362,7 @@ These diagnostic entities are enabled by default, associated with the electricit
 
 The diagnostic sensors `effective_current_limit_l1/l2/l3` expose the smaller of the applicable physical rating and the active electronic supervision threshold, in A without rounding. A single valid source is sufficient; neither means unavailable. They have no measurement state class and do not measure actual current.
 
-For example, a confirmed 35 A main fuse with a 25 A electronic setting yields 25 A; if the meter disconnects or omits/deactivates its threshold, the result falls back to 35 A. Electronic-only values become unavailable. Every accepted telegram replaces the previous electronic contribution (subject to the configured update interval); disconnect/reconnect transitions bypass that interval. Explicitly configured phase labels determine applicability when present. Without configuration, a Belgian shared threshold applies only to phases with existing positive-current evidence; Hungarian independent registers provide phase-specific electronic settings without asserting physical topology. Other profiles have no verified electronic threshold.
+For example, a confirmed 35 A main fuse with a 25 A electronic setting yields 25 A; if the meter disconnects or omits/deactivates its threshold, the result falls back to 35 A. Electronic-only values become unavailable. Every accepted telegram replaces the previous electronic contribution (subject to the configured update interval); disconnect/reconnect transitions bypass that interval. Explicitly configured phase labels determine applicability when present. Without configuration, a Belgian shared threshold applies to phases with existing positive-current evidence or a valid idle current and positive voltage; Hungarian independent registers provide phase-specific electronic settings without asserting physical topology. Other profiles have no verified electronic threshold.
 
 Attributes: `source` identifies the participating source(s), `limiting_source` identifies the smaller source (both on exact equality), `physical_rating` and `electronic_threshold` contain the individual values or null, and `physical_source` preserves manual or user-confirmed Liander provenance. Source values are `user_configured`, `mijn_liander_confirmed`, `meter_supervision`, and `both`. Clearing or reducing configuration retains registered entity IDs; availability is recalculated from applicable sources. No rating is inferred from measured current or voltage.
 
@@ -370,4 +370,10 @@ Attributes: `source` identifies the participating source(s), `limiting_source` i
 
 Use the existing DSMR Options Flow to import an eligible local Mijn Liander capacity suggestion. Confirm the correct installation, phase labels and rating before saving. Effective limits then use the saved `mijn_liander_confirmed` physical snapshot exactly like a manually configured rating, retaining its provenance even when Mijn Liander is absent or unavailable. Changes to provider states do not update a confirmed rating automatically; reimport and confirm explicitly to change it. Clearing removes the physical contribution. No second provider integration, API request, dependency or polling is added by the effective limit resolver.
 
-Existing electronic supervision, warning and load entities remain unchanged. Warning/load integration is step 4 of #47. Neither static nor effective limits are certified electrical protection.
+Existing meter-only supervision and total supervision sensors are unchanged. The overload and pre-warning binary sensors, phase load, available current and highest-loaded phase now use the same effective resolver for confirmed phases, including a confirmed Mijn Liander rating. Their existing unique IDs and registry preferences are retained.
+
+**Discovery and completeness.** Explicitly configured phase labels determine the applicable set. Without confirmed labels, a valid idle RMS reading is sufficient for a Belgian phase with positive voltage or a Hungarian phase with an applicable individual threshold; the Belgian ambiguous zero L2 channel remains excluded when voltage is absent/zero. This is channel evidence, not proof of installation topology. Without confirmed labels, aggregate OFF and highest-loaded phase require positive-current evidence for all three phases over the current entry lifecycle. With confirmed labels, complete valid readings for exactly those phases suffice, including single-phase and nonconsecutive connections. Positive-current evidence on an explicitly excluded phase contradicts the saved topology: aggregate OFF and highest-loaded phase remain unavailable; individual configured phases still report valid comparisons. Review the saved labels before relying on aggregate monitoring. Missing readings do not suppress a proven overload on another phase. Profiles without native phase-current registers (2.2, Q3D) can show configured limits but cannot provide live warnings/load/headroom; these states are unavailable. A missing register is never a measured zero.
+
+**Provenance.** Per-phase monitoring attributes contain `current`, `current_limit`, `limit_source`, `limiting_source`, `physical_source`, `physical_rating` and `electronic_threshold`. Aggregate monitoring exposes per-phase source, limiting-source and physical-source maps; its total current and total limit (where applicable) sum only the complete confirmed/evidenced phase set. They are not neutral current or a single fuse rating. During disconnect, live states become unavailable even when a configured limit remains known. Cleared or removed phases retain previously registered identities and unavailable states unless a valid meter-only contribution becomes applicable.
+
+Neither static nor effective limits or warnings are certified electrical protection.

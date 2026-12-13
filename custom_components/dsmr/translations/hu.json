@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Áramhatár túllépve"
+        "name": "Áramhatár túllépve",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Forrás (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Korlátozó forrás (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Főbiztosító névleges árama — Forrás (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Áramhatár túllépve L1"
+        "name": "Áramhatár túllépve L1",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L1"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Áramhatár túllépve L2"
+        "name": "Áramhatár túllépve L2",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L2"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Áramhatár túllépve L3"
+        "name": "Áramhatár túllépve L3",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L3"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Áramhatár-előjelzés"
+        "name": "Áramhatár-előjelzés",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Forrás (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Korlátozó forrás (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Főbiztosító névleges árama — Forrás (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Áramhatár-előjelzés L1"
+        "name": "Áramhatár-előjelzés L1",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L1"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Áramhatár-előjelzés L2"
+        "name": "Áramhatár-előjelzés L2",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L2"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Áramhatár-előjelzés L3"
+        "name": "Áramhatár-előjelzés L3",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L3"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Legterheltebb fázis", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Fázisterhelés L1"},
-      "available_current_l1": {"name": "Rendelkezésre álló áram L1"},
-      "phase_load_l2": {"name": "Fázisterhelés L2"},
-      "available_current_l2": {"name": "Rendelkezésre álló áram L2"},
-      "phase_load_l3": {"name": "Fázisterhelés L3"},
-      "available_current_l3": {"name": "Rendelkezésre álló áram L3"},
+      "highest_loaded_phase": {
+        "name": "Legterheltebb fázis",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Forrás (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Korlátozó forrás (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Főbiztosító névleges árama — Forrás (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Fázisterhelés L1",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L1"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Rendelkezésre álló áram L1",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L1"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Fázisterhelés L2",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L2"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Rendelkezésre álló áram L2",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L2"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Fázisterhelés L3",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L3"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Rendelkezésre álló áram L3",
+        "state_attributes": {
+          "current": {
+            "name": "Áramerősség L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Tényleges felügyeleti határérték L3"
+          },
+          "limit_source": {
+            "name": "Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "limiting_source": {
+            "name": "Korlátozó forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)",
+              "meter_supervision": "Mérő felügyelete",
+              "both": "Mindkét forrás"
+            }
+          },
+          "physical_source": {
+            "name": "Főbiztosító névleges árama — Forrás",
+            "state": {
+              "user_configured": "Felhasználó által beállítva",
+              "mijn_liander_confirmed": "Mijn Liander (felhasználó által megerősítve)"
+            }
+          },
+          "physical_rating": {
+            "name": "Főbiztosító névleges árama"
+          },
+          "electronic_threshold": {
+            "name": "Elektronikus felügyeleti küszöb"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Mért áramú fázisok"},
             "installed_phase_count": {"name": "Telepített fázisok"},
             "supervision_current_total": {"name": "Az elektronikus áramfelügyelet összesített küszöbértéke"},

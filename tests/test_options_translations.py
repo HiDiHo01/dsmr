@@ -77,3 +77,30 @@ def test_effective_limit_translations(locale: Path) -> None:
         target_leaves = _flatten(target["entity"]["sensor"][key])
         assert source_leaves.keys() == target_leaves.keys()
         assert all(value.strip() for value in target_leaves.values())
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_monitoring_source_translations(locale: Path) -> None:
+    """Keep provenance attributes and all source enum labels synchronized."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    keys = [
+        (domain, f"{kind}_l{phase}")
+        for phase in (1, 2, 3)
+        for domain, kind in (
+            ("sensor", "phase_load"),
+            ("sensor", "available_current"),
+            ("binary_sensor", "current_limit_exceeded"),
+            ("binary_sensor", "current_limit_pre_warning"),
+        )
+    ]
+    keys.extend([
+        ("sensor", "highest_loaded_phase"),
+        ("binary_sensor", "current_limit_exceeded"),
+        ("binary_sensor", "current_limit_pre_warning"),
+    ])
+    for domain, key in keys:
+        expected = _flatten(source["entity"][domain][key]["state_attributes"])
+        actual = _flatten(target["entity"][domain][key]["state_attributes"])
+        assert expected.keys() == actual.keys()
+        assert all(value.strip() for value in actual.values())

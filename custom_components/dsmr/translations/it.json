@@ -43,28 +43,284 @@
     "entity": {
     "binary_sensor": {
       "current_limit_exceeded": {
-        "name": "Limite di corrente superato"
+        "name": "Limite di corrente superato",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Fonte (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Fonte limitante (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Corrente nominale del fusibile principale — Fonte (L1–L3)"
+          }
+        }
       },
       "current_limit_exceeded_l1": {
-        "name": "Limite di corrente superato L1"
+        "name": "Limite di corrente superato L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L1"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       },
       "current_limit_exceeded_l2": {
-        "name": "Limite di corrente superato L2"
+        "name": "Limite di corrente superato L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L2"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       },
       "current_limit_exceeded_l3": {
-        "name": "Limite di corrente superato L3"
+        "name": "Limite di corrente superato L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L3"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       },
       "current_limit_pre_warning": {
-        "name": "Preavviso limite di corrente"
+        "name": "Preavviso limite di corrente",
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Fonte (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Fonte limitante (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Corrente nominale del fusibile principale — Fonte (L1–L3)"
+          }
+        }
       },
       "current_limit_pre_warning_l1": {
-        "name": "Preavviso limite di corrente L1"
+        "name": "Preavviso limite di corrente L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L1"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       },
       "current_limit_pre_warning_l2": {
-        "name": "Preavviso limite di corrente L2"
+        "name": "Preavviso limite di corrente L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L2"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       },
       "current_limit_pre_warning_l3": {
-        "name": "Preavviso limite di corrente L3"
+        "name": "Preavviso limite di corrente L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L3"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
       }
     },
         "sensor": {
@@ -248,13 +504,277 @@
           }
         }
       },
-      "highest_loaded_phase": {"name": "Fase con carico maggiore", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
-      "phase_load_l1": {"name": "Carico della fase L1"},
-      "available_current_l1": {"name": "Corrente disponibile L1"},
-      "phase_load_l2": {"name": "Carico della fase L2"},
-      "available_current_l2": {"name": "Corrente disponibile L2"},
-      "phase_load_l3": {"name": "Carico della fase L3"},
-      "available_current_l3": {"name": "Corrente disponibile L3"},
+      "highest_loaded_phase": {
+        "name": "Fase con carico maggiore",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3"
+        },
+        "state_attributes": {
+          "phase_limit_sources": {
+            "name": "Fonte (L1–L3)"
+          },
+          "phase_limiting_sources": {
+            "name": "Fonte limitante (L1–L3)"
+          },
+          "phase_physical_sources": {
+            "name": "Corrente nominale del fusibile principale — Fonte (L1–L3)"
+          }
+        }
+      },
+      "phase_load_l1": {
+        "name": "Carico della fase L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L1"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "available_current_l1": {
+        "name": "Corrente disponibile L1",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L1{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L1"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "phase_load_l2": {
+        "name": "Carico della fase L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L2"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "available_current_l2": {
+        "name": "Corrente disponibile L2",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L2{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L2"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "phase_load_l3": {
+        "name": "Carico della fase L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L3"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
+      "available_current_l3": {
+        "name": "Corrente disponibile L3",
+        "state_attributes": {
+          "current": {
+            "name": "Corrente di fase L3{measurement_type}"
+          },
+          "current_limit": {
+            "name": "Limite effettivo di monitoraggio L3"
+          },
+          "limit_source": {
+            "name": "Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "limiting_source": {
+            "name": "Fonte limitante",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)",
+              "meter_supervision": "Supervisione del contatore",
+              "both": "Entrambe le fonti"
+            }
+          },
+          "physical_source": {
+            "name": "Corrente nominale del fusibile principale — Fonte",
+            "state": {
+              "user_configured": "Configurato dall’utente",
+              "mijn_liander_confirmed": "Mijn Liander (confermato dall’utente)"
+            }
+          },
+          "physical_rating": {
+            "name": "Corrente nominale del fusibile principale"
+          },
+          "electronic_threshold": {
+            "name": "Soglia di supervisione elettronica"
+          }
+        }
+      },
             "current_carrying_phase_count": {"name": "Fasi con corrente misurata"},
             "installed_phase_count": {"name": "Fasi installate"},
             "supervision_current_total": {"name": "Soglia totale di supervisione elettronica della corrente"},
