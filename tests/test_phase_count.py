@@ -2222,14 +2222,31 @@ def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> N
                 assert hass.states.is_state(aggregate, overall_state)
                 assert hass.states.is_state(highest, highest_state)
                 for index, (current, limit) in enumerate(zip(currents, (20, 40, 25), strict=True)):
-                    assert hass.states.get(warnings[index]).attributes["current_limit"] == limit
+                    warning_state = hass.states.get(warnings[index])
+                    assert warning_state is not None
                     if current is None:
+                        assert warning_state.state == STATE_UNAVAILABLE
                         assert hass.states.is_state(load_ids[index], STATE_UNAVAILABLE)
                         assert hass.states.is_state(headroom_ids[index], STATE_UNAVAILABLE)
+                        # HA omits extra state attributes when unavailable. Verify
+                        # the retained limit on the actual live entity instead.
+                        (warning_entity,) = (
+                            platform.entities[warnings[index]]
+                            for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                            if warnings[index] in platform.entities
+                        )
+                        assert not warning_entity.available
+                        attributes = warning_entity.extra_state_attributes
+                        assert attributes is not None
+                        assert attributes["current_limit"] == limit
+                        assert attributes["current"] is None
+                        assert attributes["load"] is None
                     else:
+                        assert warning_state.state != STATE_UNAVAILABLE
+                        assert warning_state.attributes["current_limit"] == limit
                         assert float(hass.states.get(load_ids[index]).state) == pytest.approx(current / limit * 100)
                         assert float(hass.states.get(headroom_ids[index]).state) == max(0, limit - current)
-                        assert hass.states.get(warnings[index]).attributes["load"] == pytest.approx(current / limit * 100)
+                        assert warning_state.attributes["load"] == pytest.approx(current / limit * 100)
 
             # A disconnect resets all latches, including values within the reset band.
             reader.connection_lost(None)
