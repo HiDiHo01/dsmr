@@ -141,11 +141,15 @@ async def _send(
 
 
 async def _send_lines(
-    hass: HomeAssistant, reader: DSMRProtocol, *lines: str
+    hass: HomeAssistant,
+    reader: DSMRProtocol,
+    *lines: str,
+    checksum_support: bool = True,
 ) -> None:
-    """Send only the specified measurement registers through the real reader."""
+    """Send measurement registers with the selected profile's framing."""
     body = "\r\n".join(["/TEST", "", *lines, "!"])
-    reader.data_received(f"{body}{TelegramParser.crc16(body):04X}\r\n".encode())
+    checksum = f"{TelegramParser.crc16(body):04X}" if checksum_support else ""
+    reader.data_received(f"{body}{checksum}\r\n".encode())
     await hass.async_block_till_done()
 
 
@@ -2255,6 +2259,57 @@ def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> N
             await send_currents((15, 30, 19))
             assert all(hass.states.is_state(entity_id, "off") for entity_id in [*warnings, aggregate])
 
+            # Swap import/export on each phase without changing measured RMS.
+            # Both directional registers are present, including explicit zeros.
+            for reverse in (False, True):
+                power_lines = []
+                for phase, watts in enumerate((3680, 7360, 4600), start=1):
+                    exporting = (phase == 2) != reverse
+                    imported = 0 if exporting else watts
+                    exported = watts if exporting else 0
+                    power_lines.extend((
+                        f"1-0:{phase * 20 + 1}.7.0({imported / 1000:06.3f}*kW)",
+                        f"1-0:{phase * 20 + 2}.7.0({exported / 1000:06.3f}*kW)",
+                    ))
+                await _send_lines(
+                    hass, reader, "1-0:31.7.0(016*A)", "1-0:51.7.0(032*A)",
+                    "1-0:71.7.0(020*A)", *power_lines,
+                )
+                telegram = entry.runtime_data.telegram
+                assert telegram is not None
+                for phase, watts in enumerate((3680, 7360, 4600), start=1):
+                    exporting = (phase == 2) != reverse
+                    imported = getattr(
+                        telegram, f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE"
+                    )
+                    exported = getattr(
+                        telegram, f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE"
+                    )
+                    assert float(imported.value) == pytest.approx(
+                        0 if exporting else watts / 1000
+                    )
+                    assert float(exported.value) == pytest.approx(
+                        watts / 1000 if exporting else 0
+                    )
+                assert all(
+                    hass.states.is_state(entity_id, "on")
+                    for entity_id in [*warnings, aggregate]
+                )
+                assert hass.states.is_state(highest, "L1")
+                for index, remaining in enumerate((4, 8, 5)):
+                    assert float(hass.states.get(load_ids[index]).state) == 80
+                    assert float(hass.states.get(headroom_ids[index]).state) == remaining
+                assert hass.states.is_state(
+                    _warning_id(hass, "current_limit_exceeded"), "off"
+                )
+
+            # Establish active latches within the old 75–80% hysteresis band.
+            await send_currents((15, 30, 19))
+            assert all(
+                hass.states.is_state(entity_id, "on")
+                for entity_id in [*warnings, aggregate]
+            )
+
             # Persist a new threshold pair through the actual options flow.
             flow = await hass.config_entries.options.async_init(entry.entry_id)
             result = await hass.config_entries.options.async_configure(
@@ -2265,6 +2320,10 @@ def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> N
             )
             assert result["errors"] == {"pre_warning_hysteresis": "invalid_thresholds"}
             assert "pre_warning_threshold" not in entry.options
+            assert all(
+                hass.states.is_state(entity_id, "on")
+                for entity_id in [*warnings, aggregate]
+            )
             result = await hass.config_entries.options.async_configure(
                 flow["flow_id"], {
                     "connection_action": "keep", "pre_warning_threshold": "90",
@@ -2278,6 +2337,16 @@ def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> N
             assert entry.options["pre_warning_threshold"] == 90
             assert entry.options["pre_warning_hysteresis"] == 0
             assert entry.options["physical_connection"] == options["physical_connection"]
+            assert all(
+                hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                for entity_id in [*warnings, aggregate]
+            )
+            # The same old-band readings must now evaluate as fresh OFF states.
+            await send_currents((15, 30, 19))
+            assert all(
+                hass.states.is_state(entity_id, "off")
+                for entity_id in [*warnings, aggregate]
+            )
             await send_currents((18, 36, 23))
             assert all(hass.states.is_state(entity_id, "on") for entity_id in [*warnings, aggregate])
             await send_currents((17, 35, 22))
@@ -2294,5 +2363,101 @@ def test_pre_warning_independent_latches_and_options_reload(tmp_path: Path) -> N
                 assert registry.async_get(raw_id).disabled_by is er.RegistryEntryDisabler.USER
                 assert hass.states.get(raw_id) is None
             assert len(dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)) == 1
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("version", "has_current"),
+    [
+        ("2.2", False), ("4", True), ("5", True), ("5B", True),
+        ("5L", True), ("5S", True), ("Q3D", False), ("5EONHU", True),
+    ],
+)
+def test_pre_warning_reader_profiles(
+    tmp_path: Path, version: str, has_current: bool
+) -> None:
+    """Exercise all eight released reader maps and real HA warning callbacks."""
+
+    async def scenario() -> None:
+        """Check startup, idle, latch, missing data and reconnect per profile."""
+        specification = PARSER_VERSIONS[version][0]
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25}, "source": "user_configured"
+            }
+        }
+        async with _meter(
+            tmp_path, version=version, physical_options=options
+        ) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            warning = _warning_id(hass, "current_limit_pre_warning_l1")
+            aggregate = _warning_id(hass, "current_limit_pre_warning")
+            load = _entity_id(hass, "phase_load_l1")
+            headroom = _entity_id(hass, "available_current_l1")
+            highest = _entity_id(hass, "highest_loaded_phase")
+            limit = _entity_id(hass, "effective_current_limit_l1")
+            assert load and headroom and highest and limit
+            live_ids = [warning, aggregate, load, headroom, highest]
+            registry = er.async_get(hass)
+            original_ids = {entity_id: registry.async_get(entity_id).id for entity_id in live_ids}
+            assert all(
+                hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                for entity_id in live_ids
+            )
+            assert _entity_id(hass, "phase_load_l2") is None
+            assert registry.async_get_entity_id(
+                "binary_sensor", DOMAIN, f"{METER}_current_limit_pre_warning_l2"
+            ) is None
+
+            async def send_and_assert(current: int | None, expected: str) -> None:
+                """Send an accepted nonempty profile-framed telegram and check HA states."""
+                lines = ["1-0:1.7.0(00.100*kW)"]
+                if current is not None:
+                    lines.append(f"1-0:31.7.0({current:03d}*A)")
+                previous_telegram = entry.runtime_data.telegram
+                await _send_lines(
+                    hass, reader, *lines,
+                    checksum_support=specification["checksum_support"],
+                )
+                telegram = entry.runtime_data.telegram
+                assert telegram is not None and telegram is not previous_telegram
+                # Unsupported profiles must still have accepted a real telegram,
+                # not merely remained unavailable because parsing failed.
+                if not has_current:
+                    assert getattr(telegram, "INSTANTANEOUS_CURRENT_L1", None) is None
+                assert hass.states.is_state(warning, expected)
+                assert hass.states.is_state(aggregate, expected)
+                assert float(hass.states.get(limit).state) == 25
+                if expected == STATE_UNAVAILABLE:
+                    assert all(
+                        hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                        for entity_id in live_ids
+                    )
+                else:
+                    assert current is not None
+                    assert float(hass.states.get(load).state) == current / 25 * 100
+                    assert float(hass.states.get(headroom).state) == max(0, 25 - current)
+                    assert hass.states.is_state(highest, "L1")
+                    assert hass.states.get(warning).attributes["current"] == current
+
+            for current, expected in (
+                (0, "off"), (20, "on"), (19, "on"), (None, STATE_UNAVAILABLE),
+                (19, "off"), (20, "on"),
+            ):
+                await send_and_assert(
+                    current, expected if has_current else STATE_UNAVAILABLE
+                )
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert all(
+                hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+                for entity_id in live_ids
+            )
+            await send_and_assert(19, "off" if has_current else STATE_UNAVAILABLE)
+            assert {
+                entity_id: registry.async_get(entity_id).id for entity_id in live_ids
+            } == original_ids
 
     asyncio.run(scenario())
