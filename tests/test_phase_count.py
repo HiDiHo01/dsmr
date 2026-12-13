@@ -1291,6 +1291,7 @@ def test_static_connection_without_telegram(tmp_path: Path, version: str) -> Non
                 if key == "main_fuse_rating_l3":
                     assert entity.suggested_display_precision == 0
                 if key == "main_fuse_rating_total":
+                    assert entity.icon == "mdi:fuse"
                     assert state.attributes["installed_phase_count"] == 2
                     assert state.attributes["phase_ratings"] == {"L1": 25.125, "L3": 35.0}
             assert _entity_id(hass, "max_current_total") is None
