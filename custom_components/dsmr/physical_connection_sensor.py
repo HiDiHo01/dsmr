@@ -91,6 +91,8 @@ class PhysicalConnectionSensor(SensorEntity):
         if key in _PHASE_KEYS or key == "main_fuse_rating_total":
             self._attr_device_class = SensorDeviceClass.CURRENT
             self._attr_native_unit_of_measurement = UnitOfElectricCurrent.AMPERE
+            if key == "main_fuse_rating_total":
+                self._attr_icon = "mdi:fuse"
             if isinstance(value, float) and value.is_integer():
                 self._attr_suggested_display_precision = 0
         elif key == "configured_phase_count":
