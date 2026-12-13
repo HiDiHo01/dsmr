@@ -337,6 +337,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR პროტოკოლის ვერსია"
+      },
+      "dsmr_configured": {
+        "name": "კონფიგურირებული DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "მონიტორინგის ეფექტური ზღვარი L1",
         "state_attributes": {

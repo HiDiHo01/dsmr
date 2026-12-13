@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR protokol sürümü"
+      },
+      "dsmr_configured": {
+        "name": "Yapılandırılmış DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Etkin izleme sınırı L1",
         "state_attributes": {

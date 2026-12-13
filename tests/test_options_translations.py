@@ -114,3 +114,23 @@ def test_monitoring_source_translations(locale: Path) -> None:
             if name.endswith(".name"):
                 assert not _placeholders(expected[name]), f"strings.json: {key}.{name}"
                 assert not _placeholders(value), f"{locale.name}: {key}.{name}"
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_protocol_version_translations(locale: Path) -> None:
+    """Require distinct static labels for detected and configured versions."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    names = []
+    for key in ("dsmr_version", "dsmr_configured"):
+        expected = source["entity"]["sensor"][key]
+        actual = target["entity"]["sensor"][key]
+        assert expected.keys() == actual.keys()
+        assert actual["name"].strip()
+        assert not _placeholders(actual["name"])
+        names.append(actual["name"])
+    assert names[0] != names[1]
+    if locale.stem == "nl":
+        assert names == ["DSMR-protocolversie", "DSMR geconfigureerd"]
+    elif locale.stem in {"en", "en-GB"}:
+        assert names == ["DSMR protocol version", "DSMR configured"]

@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR 프로토콜 버전"
+      },
+      "dsmr_configured": {
+        "name": "설정된 DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "유효 감시 한계 L1",
         "state_attributes": {

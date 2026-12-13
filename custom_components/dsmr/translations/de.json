@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-Protokollversion"
+      },
+      "dsmr_configured": {
+        "name": "Konfigurierter DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Effektiver Überwachungsgrenzwert L1",
         "state_attributes": {

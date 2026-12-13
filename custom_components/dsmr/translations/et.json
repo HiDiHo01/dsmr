@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-protokolli versioon"
+      },
+      "dsmr_configured": {
+        "name": "Seadistatud DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Tegelik jälgimispiir L1",
         "state_attributes": {

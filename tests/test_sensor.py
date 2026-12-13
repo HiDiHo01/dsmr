@@ -6,8 +6,10 @@ from unittest.mock import MagicMock
 import pytest
 from dsmr import sensor as sensor_module
 from dsmr.sensor import (
+    DSMRConfiguredSensor,
     DSMREntity,
     DSMRSensorEntityDescription,
+    DSMRVersionSensor,
     _get_dsmr_device_model,
 )
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
@@ -782,3 +784,67 @@ def test_diagnostic_sensor_display_precision(
     )
 
     assert description.suggested_display_precision == expected_precision
+
+
+@pytest.mark.parametrize(
+    ("code", "profile", "expected"),
+    [("22", "2.2", "2.2"), ("40", "4", "4.0"), ("42", "5", "4.2"), ("50", "5B", "5.0")],
+)
+def test_protocol_version_diagnostics(code: str, profile: str, expected: str) -> None:
+    """Keep actual protocol state and configured profile independent."""
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": profile})
+    telegram = SimpleNamespace(P1_MESSAGE_HEADER=SimpleNamespace(value=code))
+    detected = DSMRVersionSensor(entry, None)
+    configured = DSMRConfiguredSensor(entry)
+    assert detected.native_value is None and not detected.available
+    assert configured.native_value == profile and configured.available
+    detected.update_data(telegram)
+    assert detected.native_value == expected and detected.available
+    for missing in (None, SimpleNamespace(), SimpleNamespace(P1_MESSAGE_HEADER=None)):
+        detected.update_data(missing)
+        assert detected.native_value is None and not detected.available
+        assert configured.native_value == profile and configured.available
+    detected.update_data(telegram)
+    assert detected.native_value == expected and detected.available
+    assert entry.data["dsmr_version"] == profile
+    for entity, key in ((detected, "dsmr_version"), (configured, "dsmr_configured")):
+        assert entity.unique_id == f"test-meter_{key}"
+        assert entity.translation_key == key
+        assert entity.device_info["identifiers"] == {("dsmr", "test-meter")}
+        assert entity.entity_category is EntityCategory.DIAGNOSTIC
+        assert entity.entity_registry_enabled_default
+        assert not entity.should_poll
+        assert entity.native_unit_of_measurement is None
+        assert entity.device_class is None
+        assert entity.state_class is None
+        assert entity.suggested_display_precision is None
+
+
+@pytest.mark.parametrize("value", [None, "", "5", "500", "5.0", "99", "５０", "50221", 50, True, []])
+def test_unrecognized_protocol_version(value: object) -> None:
+    """Reject malformed or unverified version values without using the profile."""
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": "5B"})
+    telegram = SimpleNamespace(P1_MESSAGE_HEADER=SimpleNamespace(value=value))
+    entity = DSMRVersionSensor(entry, telegram)
+    assert entity.native_value is None
+    assert not entity.available
+
+
+@pytest.mark.parametrize("profile", sorted(sensor_module.DSMR_VERSIONS))
+def test_configured_protocol_profile(profile: str) -> None:
+    """Preserve every supported profile and the existing entry-ID fallback."""
+    entry = SimpleNamespace(data={"serial_id": None, "dsmr_version": profile}, entry_id="test-entry")
+    configured = DSMRConfiguredSensor(entry)
+    detected = DSMRVersionSensor(entry, None)
+    assert configured.native_value == profile and configured.available
+    assert configured.unique_id == "test-entry_dsmr_configured"
+    assert detected.unique_id == "test-entry_dsmr_version"
+    assert configured.device_info == detected.device_info
+
+
+@pytest.mark.parametrize("profile", [None, "", "invalid", 5, True, []])
+def test_invalid_configured_protocol_profile(profile: object) -> None:
+    """An invalid stored value must not be presented as a supported profile."""
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": profile})
+    entity = DSMRConfiguredSensor(entry)
+    assert entity.native_value is None and not entity.available

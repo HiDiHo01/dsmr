@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR protokollverzió"
+      },
+      "dsmr_configured": {
+        "name": "Beállított DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Tényleges felügyeleti határérték L1",
         "state_attributes": {

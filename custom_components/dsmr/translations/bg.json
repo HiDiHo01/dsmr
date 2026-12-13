@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Версия на протокола DSMR"
+      },
+      "dsmr_configured": {
+        "name": "Конфигуриран DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Ефективна граница за наблюдение L1",
         "state_attributes": {

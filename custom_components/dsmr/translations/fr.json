@@ -378,6 +378,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Version du protocole DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR configuré"
+      },
       "effective_current_limit_l1": {
         "name": "Limite effective de surveillance L1",
         "state_attributes": {

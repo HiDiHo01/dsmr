@@ -306,6 +306,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-protokolversion"
+      },
+      "dsmr_configured": {
+        "name": "Konfigureret DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Effektiv overvågningsgrænse L1",
         "state_attributes": {

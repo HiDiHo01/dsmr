@@ -1324,6 +1324,13 @@ def test_static_connection_without_telegram(tmp_path: Path, version: str) -> Non
                     assert state.attributes["phase_ratings"] == {"L1": 25.125, "L3": 35.0}
             assert _entity_id(hass, "max_current_total") is None
             assert _entity_id(hass, "supervision_current_total") is None
+            configured_id = _entity_id(hass, "dsmr_configured")
+            detected_id = _entity_id(hass, "dsmr_version")
+            assert configured_id and detected_id
+            assert hass.states.is_state(configured_id, version)
+            assert hass.states.is_state(detected_id, STATE_UNAVAILABLE)
+            assert registry.async_get(configured_id).device_id == device.id
+            assert registry.async_get(detected_id).device_id == device.id
 
     asyncio.run(scenario())
 
@@ -2987,3 +2994,63 @@ def test_persisted_meter_restart(
 
     saved_entry_id, saved_ids = asyncio.run(first_start())
     asyncio.run(second_start())
+
+
+def test_protocol_version_lifecycle(tmp_path: Path) -> None:
+    """Verify version diagnostics through accepted telegrams, reload and disconnect."""
+
+    async def scenario() -> None:
+        """Use the real DSMR 5 parser and Home Assistant registry."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            detected = _entity_id(hass, "dsmr_version")
+            configured = _entity_id(hass, "dsmr_configured")
+            assert detected and configured
+            assert hass.states.is_state(detected, STATE_UNAVAILABLE)
+            assert hass.states.is_state(configured, "5")
+            registry = er.async_get(hass)
+            original = {key: registry.async_get(key) for key in (detected, configured)}
+            (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+            for registered in original.values():
+                assert registered is not None and registered.device_id == device.id
+            for code, expected in (("42", "4.2"), (None, STATE_UNAVAILABLE), ("50", "5.0")):
+                lines = ["1-0:1.7.0(00.100*kW)"]
+                if code is not None:
+                    lines.append(f"1-3:0.2.8({code})")
+                await _send_lines(hass, reader, *lines)
+                assert hass.states.is_state(detected, expected)
+                assert hass.states.is_state(configured, "5")
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(detected, STATE_UNAVAILABLE)
+            assert hass.states.is_state(configured, "5")
+            await _send_lines(hass, reader, "1-3:0.2.8(50)")
+            assert hass.states.is_state(detected, "5.0")
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(detected, STATE_UNAVAILABLE)
+            assert hass.states.is_state(configured, "5")
+            for key, registered in original.items():
+                assert registry.async_get(key).id == registered.id
+                assert registry.async_get(key).device_id == device.id
+            assert len(dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)) == 1
+            await _send_lines(hass, reader, "1-3:0.2.8(50)")
+            assert hass.states.is_state(detected, "5.0")
+
+            assert hass.config_entries.async_update_entry(
+                entry, data={**entry.data, CONF_DSMR_VERSION: "4"}
+            )
+            await hass.async_block_till_done()
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            assert hass.states.is_state(configured, "4")
+            assert hass.states.is_state(detected, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, "1-3:0.2.8(40)")
+            assert hass.states.is_state(detected, "4.0")
+            for key, registered in original.items():
+                assert registry.async_get(key).id == registered.id
+
+    asyncio.run(scenario())

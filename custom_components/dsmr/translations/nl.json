@@ -324,6 +324,9 @@
       }
     },
         "sensor": {
+      "dsmr_configured": {
+        "name": "DSMR geconfigureerd"
+      },
       "effective_current_limit_l1": {
         "name": "Effectieve bewakingslimiet fase L1",
         "state_attributes": {

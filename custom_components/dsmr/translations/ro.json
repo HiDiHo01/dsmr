@@ -320,6 +320,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Versiunea protocolului DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR configurat"
+      },
       "effective_current_limit_l1": {
         "name": "Limită efectivă de monitorizare L1",
         "state_attributes": {

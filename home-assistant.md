@@ -114,6 +114,8 @@ DSMR-version restrictions.
 
 Static physical-connection diagnostics are created at sensor-platform setup from validated entry options and existing registry identities, independently of the reader and first telegram. Options changes reload the entry; clearing configuration leaves previously registered static entities unavailable. See [physical connection configuration](docs/sensors.md#physical-connection-configuration).
 
+The two protocol diagnostics are registered during sensor setup. The configured profile is static for that setup generation; the detected version follows the same accepted-telegram and disconnect path as other measurements, with no separate listener or polling. See [protocol version diagnostics](docs/sensors.md#protocol-version-diagnostics).
+
 Most live entities are created only when:
 
 - The selected DSMR version is allowed by the description, when a version

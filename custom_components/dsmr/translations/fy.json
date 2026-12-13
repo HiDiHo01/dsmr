@@ -283,6 +283,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-protokolferzje"
+      },
+      "dsmr_configured": {
+        "name": "Konfigurearre DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Effektive tafersjochlimyt L1",
         "state_attributes": {

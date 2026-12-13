@@ -300,6 +300,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR protokola versija"
+      },
+      "dsmr_configured": {
+        "name": "Konfigurētais DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Efektīvā uzraudzības robeža L1",
         "state_attributes": {

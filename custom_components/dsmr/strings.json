@@ -970,6 +970,9 @@
       "dsmr_version": {
         "name": "DSMR protocol version"
       },
+      "dsmr_configured": {
+        "name": "DSMR configured"
+      },
       "calculated_current_l1": {
         "name": "Calculated current phase L1"
       },

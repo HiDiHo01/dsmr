@@ -319,6 +319,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "גרסת פרוטוקול DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR מוגדר"
+      },
       "effective_current_limit_l1": {
         "name": "מגבלת ניטור אפקטיבית L1",
         "state_attributes": {

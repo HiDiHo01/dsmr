@@ -283,6 +283,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Phiên bản giao thức DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR đã cấu hình"
+      },
       "effective_current_limit_l1": {
         "name": "Giới hạn giám sát hiệu dụng L1",
         "state_attributes": {

@@ -342,6 +342,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-Protokollversioun"
+      },
+      "dsmr_configured": {
+        "name": "Configuréierten DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Effektiv Iwwerwaachungsgrenz L1",
         "state_attributes": {

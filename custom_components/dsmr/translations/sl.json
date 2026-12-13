@@ -310,6 +310,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Različica protokola DSMR"
+      },
+      "dsmr_configured": {
+        "name": "Konfigurirani DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Dejanska meja nadzora L1",
         "state_attributes": {
