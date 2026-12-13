@@ -108,7 +108,7 @@ has passed.
 
 ## Change workflow
 
-1. Read `AI_POLICY.md` and `AGENTS.md`.
+1. Read `AI_POLICY.md`, root `AGENTS.md`, and every applicable nested `AGENTS.md` listed in the [directory-specific guidance](../AGENTS.md#directory-specific-guidance).
 2. Inspect the implementation, tests, translations, and relevant workflows.
 3. Identify the affected DSMR variants and the exact parser objects involved.
 4. Make the smallest change that preserves existing entity identity and
