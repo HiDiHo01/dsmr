@@ -696,7 +696,13 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
         received: dict[str, object] = {}
         listener: dict[str, object] = {}
         reader_wait = asyncio.Event()
-        add_entities = MagicMock()
+        batches: list[list[sensor_module.DSMREntity]] = []
+
+        def capture_batch(items: list[sensor_module.DSMREntity]) -> None:
+            """Snapshot submitted entities before the platform mutates its list."""
+            batches.append(list(items))
+
+        add_entities = MagicMock(side_effect=capture_batch)
 
         def listen(_hass: object, _signal: str, handler: object) -> object:
             """Capture first-telegram discovery without a full HA registry."""
@@ -741,7 +747,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
         try:
             # Protocol diagnostics register before the first telegram.
             add_entities.assert_called_once()
-            detected, configured = add_entities.call_args.args[0]
+            detected, configured = batches[-1]
             assert isinstance(detected, sensor_module.DSMRVersionSensor)
             assert isinstance(configured, sensor_module.DSMRConfiguredSensor)
             assert detected.unique_id == "test-meter_dsmr_version"
@@ -767,7 +773,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
                 isinstance(entity, sensor_module.DSMRDerivedCurrentSensor)
                 and entity.entity_description.key
                 in sensor_module.NATIVE_CURRENT_TOTAL_KEYS
-                for entity in add_entities.call_args.args[0]
+                for entity in batches[-1]
             )
 
             # The first later report has no L2 voltage, but supplies the
@@ -786,7 +792,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             assert add_entities.call_count == 3
             native_totals = {
                 entity.entity_description.key: entity
-                for entity in add_entities.call_args.args[0]
+                for entity in batches[-1]
             }
             assert native_totals.keys() == sensor_module.NATIVE_CURRENT_TOTAL_KEYS | {"current_carrying_phase_count"}
             target = native_totals["instantaneous_current_total"]
@@ -799,7 +805,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             callback(_telegram())
             assert target.native_value == 10
             assert add_entities.call_count == 4
-            late_entities = add_entities.call_args.args[0]
+            late_entities = batches[-1]
             assert {item.entity_description.key for item in late_entities} == {
                 "installed_phase_count",
                 "current_activity_phase_count",
@@ -817,15 +823,15 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             assert activity.native_value == 3
             assert sum(
                 isinstance(entity, sensor_module.DSMRCurrentActivityPhaseCount)
-                for call in add_entities.call_args_list
-                for entity in call.args[0]
+                for batch in batches
+                for entity in batch
             ) == 1
 
             # Neither first-telegram discovery nor reconnect may add them again.
             protocol_entities = [
                 entity
-                for call in add_entities.call_args_list
-                for entity in call.args[0]
+                for batch in batches
+                for entity in batch
                 if isinstance(
                     entity,
                     (sensor_module.DSMRVersionSensor, sensor_module.DSMRConfiguredSensor),
