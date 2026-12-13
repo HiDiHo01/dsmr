@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR-protokollan versio"
+      },
+      "dsmr_configured": {
+        "name": "Määritetty DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Tehollinen valvontaraja L1",
         "state_attributes": {

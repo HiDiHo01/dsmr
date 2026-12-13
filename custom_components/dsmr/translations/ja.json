@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMRプロトコルバージョン"
+      },
+      "dsmr_configured": {
+        "name": "設定済みDSMR"
+      },
       "effective_current_limit_l1": {
         "name": "有効な監視上限 L1",
         "state_attributes": {

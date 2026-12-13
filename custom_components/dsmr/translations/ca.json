@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Versió del protocol DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR configurat"
+      },
       "effective_current_limit_l1": {
         "name": "Límit efectiu de supervisió L1",
         "state_attributes": {

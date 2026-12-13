@@ -283,6 +283,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Leagan prótacail DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR cumraithe"
+      },
       "effective_current_limit_l1": {
         "name": "Teorainn éifeachtach monatóireachta L1",
         "state_attributes": {

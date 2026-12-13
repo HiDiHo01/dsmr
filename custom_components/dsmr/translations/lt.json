@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR protokolo versija"
+      },
+      "dsmr_configured": {
+        "name": "Sukonfigūruotas DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Efektyvioji stebėjimo riba L1",
         "state_attributes": {

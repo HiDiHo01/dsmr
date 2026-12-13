@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Versi protokol DSMR"
+      },
+      "dsmr_configured": {
+        "name": "DSMR terkonfigurasi"
+      },
       "effective_current_limit_l1": {
         "name": "Batas pemantauan efektif L1",
         "state_attributes": {

@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Έκδοση πρωτοκόλλου DSMR"
+      },
+      "dsmr_configured": {
+        "name": "Ρυθμισμένο DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Ενεργό όριο επιτήρησης L1",
         "state_attributes": {

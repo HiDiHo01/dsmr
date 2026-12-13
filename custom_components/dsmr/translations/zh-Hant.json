@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "DSMR 協定版本"
+      },
+      "dsmr_configured": {
+        "name": "已設定的 DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "有效監控限值 L1",
         "state_attributes": {

@@ -9,6 +9,7 @@ from dsmr.load_sensor import LoadSensor
 from dsmr.phase_monitoring import complete_topology, phase_samples
 from dsmr.physical_connection import configured_connection
 from dsmr.pre_warning import headroom, phase_load, pre_warning
+from dsmr.sensor import DSMRConfiguredSensor, DSMRVersionSensor
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
 from dsmr_parser.parsers import TelegramParser
 
@@ -154,3 +155,26 @@ def test_confirmed_topology_and_contradiction() -> None:
     assert not complete_topology(entry)
     entry.runtime_data.observed_phases.add(3)
     assert complete_topology(entry)
+
+
+@pytest.mark.parametrize(
+    ("profile", "expected"),
+    [
+        ("2.2", None), ("4", "5.0"), ("5", "5.0"), ("5B", None),
+        ("5L", "5.0"), ("5S", "5.0"), ("Q3D", None), ("5EONHU", None),
+    ],
+)
+def test_protocol_version_parser_profiles(profile: str, expected: str | None) -> None:
+    """Verify which released parser maps expose the recognized version register."""
+    spec = dict(PARSER_VERSIONS[profile][0])
+    if spec.get("general_global_cipher"):
+        spec["general_global_cipher"] = False
+    body = "\r\n".join(["/TEST", "", "1-3:0.2.8(50)", "1-0:1.7.0(00.100*kW)", "!"])
+    checksum = f"{TelegramParser.crc16(body):04X}" if spec["checksum_support"] else ""
+    telegram = TelegramParser(spec).parse(f"{body}{checksum}\r\n")
+    entry = SimpleNamespace(data={"serial_id": "test-meter", "dsmr_version": profile})
+    detected = DSMRVersionSensor(entry, telegram)
+    configured = DSMRConfiguredSensor(entry)
+    assert detected.native_value == expected
+    assert detected.available is (expected is not None)
+    assert configured.native_value == profile and configured.available

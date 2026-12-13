@@ -8,7 +8,12 @@ from unittest.mock import MagicMock
 import pytest
 from dsmr import sensor as sensor_module
 from dsmr.meter_identification import identify_electricity_meter
-from dsmr.sensor import DSMREntity, DSMRSensorEntityDescription, DSMRVersionSensor
+from dsmr.sensor import (
+    DSMRConfiguredSensor,
+    DSMREntity,
+    DSMRSensorEntityDescription,
+    DSMRVersionSensor,
+)
 from dsmr_parser import telegram_specifications
 from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
@@ -349,13 +354,13 @@ def test_protocol_version_remains_on_existing_electricity_device() -> None:
         ("dsmr", "synthetic-config-id")
     }
     assert version_sensor.unique_id == "synthetic-config-id_dsmr_version"
-    assert version_sensor.native_value == (
-        "DSMR 5 (configured; telegram reports 5.0)"
-    )
+    assert version_sensor.native_value == "5.0"
+    configured = DSMRConfiguredSensor(entry)
+    assert configured.native_value == "5"
+    assert configured.device_info == version_sensor.device_info
     version_sensor.update_data(_telegram(version="42"))
-    assert version_sensor.native_value == (
-        "DSMR 5 (configured; telegram reports 4.2)"
-    )
+    assert version_sensor.native_value == "4.2"
+    assert configured.native_value == "5"
 
 
 @pytest.mark.parametrize("meter_type", ["is_gas", "is_water", "is_heat"])
@@ -403,7 +408,7 @@ def test_entity_platform_device_registration_uses_scoped_lookup(
         for description in sensor_module.SENSORS
         if not (description.is_gas or description.is_water or description.is_heat)
     ]
-    entities.append(DSMRVersionSensor(entry, telegram))
+    entities.extend([DSMRVersionSensor(entry, telegram), DSMRConfiguredSensor(entry)])
     assert len(entities) > 1
 
     for entity in entities:

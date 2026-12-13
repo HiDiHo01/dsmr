@@ -324,6 +324,12 @@
       }
     },
         "sensor": {
+      "dsmr_version": {
+        "name": "Verzia protokolu DSMR"
+      },
+      "dsmr_configured": {
+        "name": "Nakonfigurovaný DSMR"
+      },
       "effective_current_limit_l1": {
         "name": "Efektívny limit monitorovania L1",
         "state_attributes": {

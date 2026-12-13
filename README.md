@@ -9,7 +9,7 @@ Physical connection ratings require verified fuse data. See [electronic supervis
 ## Features
 
 - **Serial and network connections** — connect to a local serial/USB P1 interface or to a P1 reader that exposes a TCP endpoint.
-- **Multiple DSMR variants** — select the protocol version used by your meter during setup.
+- **Multiple DSMR variants** — select the parser profile during setup; separate [protocol diagnostics](docs/sensors.md#protocol-version-diagnostics) distinguish the configured profile from the meter-reported version.
 - **Electricity monitoring** — instantaneous import and export power, tariff registers, and cumulative import/export totals when the meter provides the relevant data.
 - **Automatic cumulative totals** — where native total registers are not available, supported DSMR variants get totals calculated from their applicable tariff registers.
 - **M-Bus meters** — discover supported gas, water, and heat meter channels when they are present in the telegram.

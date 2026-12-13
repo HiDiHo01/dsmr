@@ -297,9 +297,28 @@ That identifier can be used to identify an installation, so keep device-info
 screenshots and raw telegrams private. Diagnostics redact the identifier, and
 no lookup or identifier transmission takes place at runtime. A conflicting
 previously registered identification is retained instead of guessing a model.
-The protocol version is exposed by a separate diagnostic sensor on the same
-electricity device; it is never labelled as firmware or hardware. M-Bus devices
-do not use this electricity meter mapping.
+Protocol metadata is exposed by two diagnostic sensors on the same electricity
+device; it is never labelled as firmware or hardware. M-Bus devices do not use
+this electricity meter mapping.
+
+### Protocol version diagnostics
+
+- `dsmr_version` (DSMR protocol version) reports only a recognized
+  `P1_MESSAGE_HEADER` value from the current accepted telegram, not the
+  configured parser profile. Supported codes are `22` → `2.2`, `40` → `4.0`,
+  `42` → `4.2` and `50` → `5.0`. Missing, malformed or unverified regional
+  codes are unavailable, including during connection loss. In parser 1.13.0,
+  profiles 4, 5, 5L and 5S expose this register; 2.2, 5B, Q3D and 5EONHU do not.
+  No version is inferred from a Belgian regional-version register.
+- `dsmr_configured` (DSMR configured) exposes the exact saved profile:
+  `2.2`, `4`, `5`, `5B`, `5L`, `5S`, `Q3D` or `5EONHU`.
+  It remains available before the first telegram and during disconnection.
+
+Both are diagnostic string sensors with stable meter-specific identifiers.
+Existing automations comparing the old combined `dsmr_version` state must
+switch to the plain reported version or use `dsmr_configured` for the
+configured profile. No parser reconfiguration occurs on a mismatch.
+Device model metadata and physical meter identification remain unchanged.
 
 Diagnostics must redact configured meter identifiers and equipment identifiers.
 Do not include real meter identifiers or complete unredacted telegrams in

@@ -67,6 +67,7 @@ from .const import (
     DEVICE_NAME_WATER,
     DOMAIN,
     DSMR_PROTOCOL,
+    DSMR_VERSIONS,
     EVENT_TELEGRAM,
     LOGGER,
 )
@@ -144,16 +145,16 @@ def _has_rms_profile(telegram: Telegram, version: str) -> bool:
     return meter is not None and meter.model == "AM550-TD2.04"
 
 
-def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
-    """Return configured DSMR version and a validated version from the telegram."""
+def _detected_dsmr_version(telegram: Telegram | None) -> str | None:
+    """Return a recognized protocol version from the telegram alone."""
     version_object = getattr(telegram, "P1_MESSAGE_HEADER", None)
     version_value = getattr(version_object, "value", None)
+    return _DSMR_VERSION_CODES.get(version_value) if isinstance(version_value, str) else None
 
-    detected_version = (
-        _DSMR_VERSION_CODES.get(version_value)
-        if isinstance(version_value, str)
-        else None
-    )
+
+def _get_dsmr_device_model(telegram: Telegram | None, configured_version: str) -> str:
+    """Return configured DSMR version and a validated version from the telegram."""
+    detected_version = _detected_dsmr_version(telegram)
     if detected_version is not None:
         return (
             f"DSMR {configured_version} (configured; "
@@ -1409,7 +1410,9 @@ async def async_setup_entry(
 
     setup_physical_connection_sensors(hass, entry, async_add_entities)
     dsmr_version = entry.data[CONF_DSMR_VERSION]
-    entities: list[DSMREntity | DSMRVersionSensor] = []
+    entities: list[DSMREntity] = []
+    detected_version = DSMRVersionSensor(entry, entry.runtime_data.telegram)
+    async_add_entities([detected_version, DSMRConfiguredSensor(entry)])
     initialized: bool = False
     force_next_telegram = False
     voltage_seen = False
@@ -1481,7 +1484,6 @@ async def async_setup_entry(
                 )
             ]
         )
-        entities.append(DSMRVersionSensor(entry, telegram))
         async_add_entities(entities)
 
     add_entities_handler = async_dispatcher_connect(
@@ -1506,6 +1508,7 @@ async def async_setup_entry(
         nonlocal initialized
         current_topology.update(telegram)
         # Make all device entities aware of new telegram
+        detected_version.update_data(telegram)
         for entity in entities:
             entity.update_data(telegram)
 
@@ -1700,39 +1703,65 @@ async def async_setup_entry(
     entry.runtime_data.task = task
 
 
-class DSMRVersionSensor(SensorEntity):
-    """Expose protocol metadata separately from a verified physical model."""
+class _DSMRProtocolSensor(SensorEntity):
+    """Share diagnostic metadata and the existing electricity meter identity."""
 
     _attr_has_entity_name = True
     _attr_should_poll = False
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_translation_key = "dsmr_version"
 
-    def __init__(self, entry: ConfigEntry, telegram: Telegram) -> None:
-        """Associate the protocol version with the existing electricity device."""
-        self._entry = entry
-        self._telegram: Telegram | None = telegram
-        device_serial = entry.data[CONF_SERIAL_ID]
+    def __init__(self, entry: ConfigEntry) -> None:
+        """Associate this diagnostic with the existing electricity device."""
+        device_serial = entry.data.get(CONF_SERIAL_ID)
         if device_serial is None:
             device_serial = entry.entry_id
-        self._attr_unique_id = f"{device_serial}_dsmr_version"
+        self._attr_unique_id = f"{device_serial}_{self.translation_key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_serial)}, name=DEVICE_NAME_ELECTRICITY
         )
 
+
+class DSMRVersionSensor(_DSMRProtocolSensor):
+    """Expose the recognized protocol version reported by the accepted telegram."""
+
+    _attr_translation_key = "dsmr_version"
+
+    def __init__(self, entry: ConfigEntry, telegram: Telegram | None) -> None:
+        """Initialize the detected version without falling back to configuration."""
+        super().__init__(entry)
+        self._telegram = telegram
+
     @property
-    def native_value(self) -> str:
-        """Return the configured and, if valid, reported DSMR version."""
-        return _get_dsmr_device_model(
-            self._telegram, self._entry.data[CONF_DSMR_VERSION]
-        )
+    def native_value(self) -> str | None:
+        """Return the validated telegram version, or no value."""
+        return _detected_dsmr_version(self._telegram)
+
+    @property
+    def available(self) -> bool:
+        """Require a recognized version in the current accepted telegram."""
+        return self.native_value is not None
 
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
-        """Refresh the reported protocol version after each telegram."""
+        """Refresh the reported protocol version after each accepted telegram."""
         self._telegram = telegram
         if self.hass is not None:
             self.async_write_ha_state()
+
+
+class DSMRConfiguredSensor(_DSMRProtocolSensor):
+    """Expose the persisted parser profile for this setup generation."""
+
+    _attr_translation_key = "dsmr_configured"
+
+    def __init__(self, entry: ConfigEntry) -> None:
+        """Capture a valid configured profile independently of the reader."""
+        super().__init__(entry)
+        version = entry.data.get(CONF_DSMR_VERSION)
+        self._attr_native_value = (
+            version if isinstance(version, str) and version in DSMR_VERSIONS else None
+        )
+        self._attr_available = self._attr_native_value is not None
 
 
 class DSMREntity(SensorEntity):
