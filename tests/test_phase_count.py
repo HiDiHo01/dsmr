@@ -2461,3 +2461,232 @@ def test_pre_warning_reader_profiles(
             } == original_ids
 
     asyncio.run(scenario())
+
+async def _register_liander_source(
+    hass: HomeAssistant,
+    label: str,
+    capacity: str,
+    meter_number: str,
+    phase_count: str,
+) -> tuple[ConfigEntry, dict[str, str]]:
+    """Register a synthetic provider entry and real local device/entity states."""
+    provider = ConfigEntry(
+        domain="mijn_liander",
+        title=f"Synthetic provider {label}",
+        version=1,
+        minor_version=1,
+        source=SOURCE_USER,
+        unique_id=f"provider-{label}",
+        discovery_keys=MappingProxyType({}),
+        subentries_data=(),
+        data={},
+        options={},
+    )
+    await hass.config_entries.async_add(provider)
+    assert provider.state is ConfigEntryState.LOADED
+    device = dr.async_get(hass).async_get_or_create(
+        config_entry_id=provider.entry_id,
+        identifiers={("mijn_liander", provider.entry_id)},
+        name=f"Synthetic electricity {label}",
+    )
+    registry = er.async_get(hass)
+    entities = {}
+    for key, value in (
+        ("connection_capacity", capacity),
+        ("meter_number", meter_number),
+        ("number_of_phases", phase_count),
+    ):
+        registered = registry.async_get_or_create(
+            "sensor", "mijn_liander", f"{label}_{key}",
+            config_entry=provider,
+            device_id=device.id,
+            translation_key=key,
+            suggested_object_id=f"synthetic_{label}_{key}",
+        )
+        entities[key] = registered.entity_id
+        hass.states.async_set(registered.entity_id, value)
+    return provider, entities
+
+
+def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
+    """Discover and revalidate real HA registry-backed provider entries."""
+
+    # Only the provider transport/integration is synthetic. The loader, config
+    # entries, device/entity registries, states and DSMR options flow are real.
+    provider_dir = tmp_path / "custom_components" / "mijn_liander"
+    provider_dir.mkdir(parents=True)
+    (provider_dir / "manifest.json").write_text(
+        json.dumps({
+            "domain": "mijn_liander",
+            "name": "Synthetic Mijn Liander",
+            "version": "1.0.0",
+            "documentation": "https://github.com/HiDiHo01/mijn-liander",
+            "codeowners": [],
+            "dependencies": [],
+            "requirements": [],
+            "iot_class": "cloud_polling",
+        }),
+        encoding="utf-8",
+    )
+    (provider_dir / "__init__.py").write_text(
+        "async def async_setup_entry(hass, entry):\n"
+        "    return True\n\n"
+        "async def async_unload_entry(hass, entry):\n"
+        "    return True\n",
+        encoding="utf-8",
+    )
+
+    async def scenario() -> None:
+        """Exercise explicit selection, cancellation, revalidation and persistence."""
+        number_a = "E0001000000000126"
+        number_b = "E0001000000000226"
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await _send_lines(
+                hass, reader, "1-0:1.7.0(00.100*kW)",
+                f"0-0:96.1.1({number_a.encode('ascii').hex()})",
+            )
+            first, first_ids = await _register_liander_source(
+                hass, "a", "3x25A", number_a, "3"
+            )
+            second, second_ids = await _register_liander_source(
+                hass, "b", "1x35A", number_b, "1"
+            )
+            registry = er.async_get(hass)
+            original_capacity = first_ids["connection_capacity"]
+            renamed_capacity = "sensor.custom_grid_capacity"
+            registry.async_update_entity(
+                original_capacity, new_entity_id=renamed_capacity, name="Custom capacity"
+            )
+            hass.states.async_remove(original_capacity)
+            hass.states.async_set(renamed_capacity, "3x25A")
+            capacity_b = second_ids["connection_capacity"]
+            number_b_id = second_ids["meter_number"]
+            assert set(config_flow.async_capacity_suggestions(hass)) == {
+                renamed_capacity, capacity_b
+            }
+
+            # A similarly named unrelated entity is not a provider source.
+            hass.states.async_set("sensor.connection_capacity", "3x80A")
+            assert set(config_flow.async_capacity_suggestions(hass)) == {
+                renamed_capacity, capacity_b
+            }
+            options = hass.config_entries.options
+            initial = dict(entry.options)
+
+            async def select_form() -> tuple[str, dict]:
+                """Open the actual source selector without saving any suggestion."""
+                form = await options.async_init(entry.entry_id)
+                flow_id = form["flow_id"]
+                result = await options.async_configure(
+                    flow_id, {**_form_defaults(form), "connection_action": "liander"}
+                )
+                assert result["step_id"] == "liander_source"
+                return flow_id, result
+
+            # Exact unique match is only a default, not an accepted rating.
+            flow_id, form = await select_form()
+            assert _form_defaults(form) == {"source_entity": renamed_capacity}
+            proposal = await options.async_configure(
+                flow_id, {"source_entity": renamed_capacity}
+            )
+            assert proposal["step_id"] == "liander_confirm"
+            assert not _form_defaults(proposal)["confirm"]
+            options.async_abort(flow_id)
+            assert dict(entry.options) == initial
+
+            # An ambiguous complete match must remove the default.
+            hass.states.async_set(number_b_id, number_a.encode("ascii").hex())
+            flow_id, form = await select_form()
+            with pytest.raises(InvalidData):
+                await options.async_configure(flow_id, {})
+            options.async_abort(flow_id)
+            assert dict(entry.options) == initial
+            hass.states.async_set(number_b_id, number_b)
+
+            # A disabled source and a conflicting same-device count are ineligible.
+            registry.async_update_entity(
+                capacity_b, disabled_by=er.RegistryEntryDisabler.USER
+            )
+            assert set(config_flow.async_capacity_suggestions(hass)) == {renamed_capacity}
+            registry.async_update_entity(capacity_b, disabled_by=None)
+            hass.states.async_set(capacity_b, "1x35A")
+            hass.states.async_set(second_ids["number_of_phases"], "3")
+            assert set(config_flow.async_capacity_suggestions(hass)) == {renamed_capacity}
+            hass.states.async_set(second_ids["number_of_phases"], "1")
+
+            # Explicitly choose the nonmatching second source and require
+            # renewed consent when its capacity changes at confirmation.
+            flow_id, form = await select_form()
+            assert _form_defaults(form)["source_entity"] == renamed_capacity
+            proposal = await options.async_configure(
+                flow_id, {"source_entity": capacity_b}
+            )
+            assert proposal["step_id"] == "liander_confirm"
+            assert proposal["description_placeholders"]["capacity"] == "1x35A"
+            assert _form_defaults(proposal)["phases"] == []
+            hass.states.async_set(capacity_b, "1x40A")
+            refreshed = await options.async_configure(
+                flow_id, {"source_action": "accept", "phases": ["L2"], "confirm": True}
+            )
+            assert refreshed["errors"] == {"base": "source_changed"}
+            assert refreshed["description_placeholders"]["capacity"] == "1x40A"
+            assert not _form_defaults(refreshed)["confirm"]
+            assert dict(entry.options) == initial
+
+            # A changed meter identity requires source reselection, not
+            # acceptance of the former proposal.
+            hass.states.async_set(number_b_id, "E0001000000000326")
+            retry = await options.async_configure(
+                flow_id, {"source_action": "accept", "phases": ["L2"], "confirm": True}
+            )
+            assert retry["step_id"] == "liander_source"
+            assert retry["errors"] == {"source_entity": "source_changed"}
+            with pytest.raises(InvalidData):
+                await options.async_configure(flow_id, {})
+            proposal = await options.async_configure(
+                flow_id, {"source_entity": capacity_b}
+            )
+            assert proposal["step_id"] == "liander_confirm"
+            result = await options.async_configure(
+                flow_id, {"source_action": "accept", "phases": ["L2"], "confirm": True}
+            )
+            assert result["type"] == "create_entry"
+            await hass.async_block_till_done()
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert entry.options["physical_connection"] == {
+                "source": "mijn_liander_confirmed", "ratings": {"L2": 40.0}
+            }
+            assert set(entry.options) == set(initial) | {"physical_connection"}
+            effective = _entity_id(hass, "effective_current_limit_l2")
+            assert effective is not None
+            assert float(hass.states.get(effective).state) == 40
+            assert hass.states.get(effective).attributes["source"] == "mijn_liander_confirmed"
+
+            # Provider changes/unload cannot silently change the saved snapshot.
+            hass.states.async_set(capacity_b, "1x63A")
+            assert await hass.config_entries.async_unload(second.entry_id)
+            assert await hass.config_entries.async_unload(first.entry_id)
+            assert config_flow.async_capacity_suggestions(hass) == {}
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert float(hass.states.get(effective).state) == 40
+            form = await options.async_init(entry.entry_id)
+            action_selector = next(
+                value for marker, value in form["data_schema"].schema.items()
+                if str(marker) == "connection_action"
+            )
+            assert "liander" not in action_selector.config["options"]
+            assert "manual" in action_selector.config["options"]
+            options.async_abort(form["flow_id"])
+
+    # Do not let the temporary custom component remain in the interpreter.
+    import sys
+
+    try:
+        asyncio.run(scenario())
+    finally:
+        sys.modules.pop("custom_components.mijn_liander", None)
+
