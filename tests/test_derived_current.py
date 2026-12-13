@@ -732,6 +732,17 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
         entry.async_on_unload = MagicMock()
         await sensor_module.async_setup_entry(hass, entry, add_entities)
         try:
+            # Protocol diagnostics register before the first telegram.
+            add_entities.assert_called_once()
+            detected, configured = add_entities.call_args.args[0]
+            assert isinstance(detected, sensor_module.DSMRVersionSensor)
+            assert isinstance(configured, sensor_module.DSMRConfiguredSensor)
+            assert detected.unique_id == "test-meter_dsmr_version"
+            assert configured.unique_id == "test-meter_dsmr_configured"
+            assert not detected.available
+            assert configured.available
+            assert configured.native_value == "5"
+
             await asyncio.sleep(0)
             await asyncio.sleep(0)
             callback = received["callback"]
@@ -765,7 +776,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             del later.INSTANTANEOUS_ACTIVE_POWER_L3_POSITIVE
             callback(None)
             callback(later)
-            assert add_entities.call_count == 2
+            assert add_entities.call_count == 3
             native_totals = {
                 entity.entity_description.key: entity
                 for entity in add_entities.call_args.args[0]
@@ -780,7 +791,7 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             callback({})
             callback(_telegram())
             assert target.native_value == 10
-            assert add_entities.call_count == 3
+            assert add_entities.call_count == 4
             late_entities = add_entities.call_args.args[0]
             assert {item.entity_description.key for item in late_entities} == {
                 "installed_phase_count",
@@ -789,7 +800,21 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             }
             callback({})
             callback(_telegram())
-            assert add_entities.call_count == 3
+            assert add_entities.call_count == 4
+
+            # Neither first-telegram discovery nor reconnect may add them again.
+            protocol_entities = [
+                entity
+                for call in add_entities.call_args_list
+                for entity in call.args[0]
+                if isinstance(
+                    entity,
+                    (sensor_module.DSMRVersionSensor, sensor_module.DSMRConfiguredSensor),
+                )
+            ]
+            assert protocol_entities == [detected, configured]
+            assert configured.available
+            assert configured.native_value == "5"
         finally:
             entry.runtime_data.task.cancel()
             await entry.runtime_data.task
