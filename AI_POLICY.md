@@ -32,6 +32,14 @@ conflict and follow this policy.
   Read-only and comment-only tasks do not authorize issue-state changes or unrelated edits.
   All other issue closures require explicit authorization; do not silently waive acceptance,
   close as not planned, reopen issues, or broaden the scope under this standing authorization.
+- Permanent issue overview: maintain [issue #72](https://github.com/HiDiHo01/dsmr/issues/72)
+  as the single open repository-wide issue index. The standing authorization includes updating
+  its overview body after authorized issue/PR maintenance, relevant verified status changes,
+  and related implementation tasks, and reopening this exact tracker if accidentally closed.
+  It is exempt from completion closure. Reading all issue states for its index does not grant
+  authorization to modify unrelated issues. Respect task-specific read-only/comment-only
+  restrictions. Do not create a replacement while the designated issue remains accessible,
+  close it automatically, pin issues, or change settings under this authorization.
 - Creating a branch, committing requested changes, and opening a pull request are permitted when
   explicitly requested.
 - Do not claim that a change, test, review, commit, push, or GitHub operation succeeded unless
