@@ -255,8 +255,31 @@ stopped at discovery. Fixing the import path exposed the missing flow locally.
 [Fix cacabc2](https://github.com/HiDiHo01/dsmr/commit/cacabc2a50ccf2b551c8506b261a172fc5ce8581)
 passed [Ruff and 747 tests](https://github.com/HiDiHo01/dsmr/actions/runs/49087175977/job/150995269549)
 on Python 3.14.10, HA 2026.12.2 and dsmr-parser 1.13.0. This run exercised a
-synthetic provider and an in-memory reload. Live accounts and a fresh HA
-restart with persisted storage require separate verification.
+synthetic provider and an in-memory reload. Verify persistence separately.
+
+### Verify a persisted restart
+
+Run the [restart tests](../../../tests/AGENTS.md#persisted-restart-tests) for
+both confirmation paths on every supported profile.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py::test_persisted_meter_restart
+```
+
+1. Submit the manual or provider form without confirmation first. Verify
+   the error and unchanged options. A new manual rating has no default,
+   so calling every field's default can fail before validation.
+2. Confirm through Options Flow. Remove the synthetic provider entry if
+   used. Enable the normally disabled raw current sensor where supported,
+   disable a static diagnostic and activate warnings before shutdown.
+3. Use `_meter(..., restore=True)` in a fresh loop. Compare registry IDs,
+   preferences and physical limits before the first telegram. Core can
+   mark undiscovered sensors as restored and unavailable. Check that the
+   monitoring entities themselves are present and waiting for data.
+4. Send a sample inside the prior hysteresis band. Verify fresh evaluation,
+   absent stale electronic limits and unavailable load on profiles without
+   native current. This exercises HA storage with a synthetic reader.
+   Hardware and live accounts require separate validation.
 
 ### Validate parser capabilities and monitoring contracts
 
