@@ -127,7 +127,13 @@ has passed.
 8. Run Ruff and the complete pytest suite.
 9. Inspect the final diff for unrelated changes, secrets, identifying meter
    data, generated files, and inconsistent rules, procedures or documentation.
-10. Report knowledge capture, exact-head validation and outstanding gaps.
+10. Reconcile related issues using the
+    [mandatory issue lifecycle](../AGENTS.md#mandatory-issue-updates-and-completion-closure).
+    Close completed issues when the accepted requirements are fully verified
+    and the standing authorization in AI_POLICY.md applies. Leave incomplete
+    issues open with their precise remaining acceptance criteria.
+11. Report knowledge capture, exact-head validation, issue disposition and
+    outstanding gaps.
 
 ## Home Assistant lifecycle
 
@@ -210,5 +216,8 @@ A pull request should describe:
 - Tests and quality checks actually run.
 - Any known limitations or follow-up work.
 
-Keep changes focused. Do not merge a pull request or close an issue unless that
-action was explicitly requested.
+Keep changes focused. Do not merge a pull request without explicit
+authorization. Use non-closing issue references while acceptance may remain
+open after merge. Update and close fully completed related issues under the
+[mandatory issue lifecycle](../AGENTS.md#mandatory-issue-updates-and-completion-closure)
+and the standing authorization in [AI_POLICY.md](../AI_POLICY.md).

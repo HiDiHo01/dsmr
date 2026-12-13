@@ -19,9 +19,19 @@ conflict and follow this policy.
 ## Scope and authorization
 
 - Make only changes necessary for the explicitly requested task.
-- Do not merge pull requests, close issues, delete branches, rewrite shared history, force-push,
+- Do not merge pull requests, delete branches, rewrite shared history, force-push,
   change repository settings, or perform other destructive or administrative actions unless the
   user explicitly authorizes that exact action.
+- Standing issue-maintenance authorization: in this repository, update issues directly related
+  to an authorized implementation or maintenance task and close them as completed when their
+  entire accepted scope is demonstrably complete, following the mandatory issue lifecycle
+  rules in AGENTS.md. No separate closure request is required for this narrow case.
+  Respect any task-specific restriction against writes or closure. Do not treat an unmerged PR,
+  passing CI alone, incomplete review, or unverified required acceptance as completion.
+  Bulk reconciliation of unrelated issues requires an explicit issue-maintenance request.
+  Read-only and comment-only tasks do not authorize issue-state changes or unrelated edits.
+  All other issue closures require explicit authorization; do not silently waive acceptance,
+  close as not planned, reopen issues, or broaden the scope under this standing authorization.
 - Creating a branch, committing requested changes, and opening a pull request are permitted when
   explicitly requested.
 - Do not claim that a change, test, review, commit, push, or GitHub operation succeeded unless

@@ -250,8 +250,10 @@ than silently weakening a requirement.
 - Keep pull requests focused and describe the motivation, behavior changes, compatibility impact,
   and validation performed.
 - Review the complete diff for unintended changes before opening or updating a pull request.
-- Do not merge, close, force-push, or perform destructive repository operations unless explicitly
-  requested. If a force update is explicitly authorized, prefer lease-protected updates.
+- Do not merge, force-push, or perform destructive repository operations unless explicitly
+  requested. Issue closure is permitted only under the narrow standing authorization or an
+  explicit instruction in AI_POLICY.md. If a force update is explicitly authorized, prefer
+  lease-protected updates.
 
 ## Evidence-driven reviews and issue maintenance
 
@@ -275,13 +277,51 @@ than silently weakening a requirement.
   distinguish implementation, automated acceptance, merge, hardware,
   persisted restart, provider and localization verification. Mark superseded
   requirements as historical; preserve original decisions and outstanding
-  acceptance criteria. Do not equate implementation with full acceptance or
-  close an issue without the explicit authorization required by AI_POLICY.md.
+  acceptance criteria. Do not equate implementation with full acceptance.
+  Apply the mandatory issue lifecycle below and AI_POLICY.md authorization.
 - Record confirmed fixes, remaining findings and deprecation status in the
   relevant issue/PR. Do not repeat already merged functionality in another
   PR; identify the smallest remaining verified gap. Store reusable technical
   lessons in the applicable directory guidance and the maintainer skill,
   not in a second competing policy.
+
+## Mandatory issue updates and completion closure
+
+- At the end of every authorized implementation, bug fix, refactor, dependency
+  update, regression investigation or issue/PR maintenance task, reconcile
+  directly related issues against current source, merged/open PRs, review
+  findings, immutable CI evidence and the accepted requirements. Update their
+  current status, checked acceptance criteria, remaining work, blockers,
+  deprecations, relevant commits/PRs/CI links and documentation. Do not
+  leave implemented or verified work reported as pending. Do not invent
+  evidence or rewrite historical decisions.
+- Close a related issue as completed without a separate confirmation only
+  within the standing authorization in AI_POLICY.md and when all applicable
+  accepted requirements are satisfied: implementation is present on the
+  intended target branch (normally merged main), applicable regression tests
+  and quality checks have passed on the relevant revision, required review
+  findings are resolved or explicitly disposed of, documentation is current,
+  and required hardware, provider, restart or localization acceptance is
+  recorded. For documentation-only or non-code issues, verify the actual
+  requested outcome instead of inventing runtime test requirements.
+- Keep an issue open if any required acceptance, review, merge or validation
+  is outstanding, blocked or unverified. A skipped/rate-limited review,
+  green PR-head CI, or a merged PR alone does not establish completion.
+  Report the precise remaining criteria; never mark an unperformed test
+  passed, waive an outstanding requirement, or transfer it to another issue
+  merely to close the original. Existing unrelated upstream blockers need
+  not block closure unless they are part of the accepted scope; record them.
+- Use non-closing issue references (for example `Refs #40`) while acceptance
+  can remain open after merge. Do not use automatic closing keywords to
+  bypass the completion gate. When closure is warranted, record a concise
+  final evidence summary and close with reason `completed`; verify the
+  resulting GitHub state. Recheck state and head before reporting results.
+- Respect read-only/comment-only tasks and explicit user restrictions.
+  Reconcile all open issues only when the user requests repository-wide
+  issue maintenance. Do not automatically merge PRs, reopen issues,
+  or close unrelated, duplicate or not-planned issues under this rule.
+  Report updated, closed and still-open related issues with reasons.
+  If no issue is relevant, state that rather than creating duplicate work.
 
 ## Mandatory knowledge capture and documentation maintenance
 

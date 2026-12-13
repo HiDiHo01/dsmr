@@ -436,6 +436,31 @@ restart, completed subsequent automated review or later commit.
    historical versions or results. Never suppress warnings or override
    Core dependency pins to hide an upstream blocker.
 
+### Update related issues and close completed work
+
+Apply the [mandatory issue lifecycle](../../../AGENTS.md#mandatory-issue-updates-and-completion-closure)
+at task completion within the standing authorization in AI_POLICY.md.
+
+1. Find directly related issues and compare their accepted scope, current
+   state, target-branch implementation, linked PRs, exact-head CI and review
+   findings. Reconcile all issues only during explicitly requested bulk
+   maintenance.
+2. Update the issue's current status and acceptance checklist with verified
+   implementation, test, review, documentation and deprecation evidence.
+   Preserve historical evidence and distinguish required physical/provider/
+   restart/localization acceptance from synthetic tests.
+3. Close as `completed` only when the complete accepted scope is verified,
+   applicable changes are present on the intended target branch, required
+   validation and review are satisfied, and documentation is current.
+   An unmerged PR, incomplete or quota-limited required review, or green CI
+   alone is insufficient. Leave outstanding criteria open with specific
+   next actions; do not waive or transfer them merely to close an issue.
+4. Record the closure evidence, verify the resulting issue state and
+   report updated, closed and still-open issues. Use `Refs #N` rather than
+   auto-closing keywords while acceptance may extend beyond merge.
+   Respect read-only/comment-only requests and explicit user restrictions.
+   No implicit merge, reopen, unrelated closure or not-planned authorization.
+
 ### Capture reusable knowledge and synchronize documentation
 
 Follow the [mandatory knowledge-capture rule](../../../AGENTS.md#mandatory-knowledge-capture-and-documentation-maintenance)
@@ -473,9 +498,10 @@ For issue and pull-request tasks:
   changes or evidence.
 - Use full immutable commit SHAs for GitHub Actions; verify any release tag
   comment before including it.
-- Do not merge PRs, close issues, delete branches, rewrite shared history, or
-  change repository settings unless the user explicitly authorizes that exact
-  action.
+- Do not merge PRs, delete branches, rewrite shared history, or change
+  repository settings unless the user explicitly authorizes that exact action.
+  Issue closure follows the narrow standing authorization and completion
+  criteria in AI_POLICY.md and the mandatory issue lifecycle.
 
 ## Mandatory CodeRabbit review
 
@@ -507,6 +533,8 @@ Report:
 5. Remaining risks or unverified assumptions.
 6. Knowledge capture: updated rules, skills, technical procedures and
    documentation, or the documented reason no change was warranted.
+7. Issue disposition: related issues updated, verified completed issues
+   closed, and remaining open issues with reasons; state when none apply.
 
 Never claim a push, commit, test, review response, or CI result succeeded
 without confirmation from the corresponding tool or command.
