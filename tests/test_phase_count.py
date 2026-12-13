@@ -2043,3 +2043,106 @@ def test_monitoring_configuration_generation(tmp_path: Path, change: str) -> Non
                     assert hass.states.is_state(overall, STATE_UNAVAILABLE)
 
     asyncio.run(scenario())
+
+def test_three_phase_overload_warning_transitions(tmp_path: Path) -> None:
+    """Exercise all warning transitions independently of enabled RMS entities."""
+
+    async def scenario() -> None:
+        """Drive the real DSMR 5 parser, registry and dispatcher."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25, "L2": 25, "L3": 25},
+                "source": "user_configured",
+            }
+        }
+        async with _meter(tmp_path, physical_options=options) as (
+            hass, entry, connections
+        ):
+            reader = await _connect(connections)
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(000*A)", "1-0:51.7.0(000*A)",
+                "1-0:71.7.0(000*A)",
+            )
+            registry = er.async_get(hass)
+            overall_id = _warning_id(hass, "current_limit_exceeded")
+            phase_ids = tuple(
+                _warning_id(hass, f"current_limit_exceeded_l{phase}")
+                for phase in (1, 2, 3)
+            )
+            (device,) = dr.async_entries_for_config_entry(
+                dr.async_get(hass), entry.entry_id
+            )
+            identities = {}
+            for warning_id in (*phase_ids, overall_id):
+                registered = registry.async_get(warning_id)
+                assert registered is not None
+                assert registered.device_id == device.id
+                assert registered.entity_category == EntityCategory.DIAGNOSTIC
+                assert registered.disabled_by is None
+                assert hass.states.get(warning_id).attributes["device_class"] == "problem"
+                assert hass.states.is_state(warning_id, "off")
+                identities[warning_id] = registered.id
+
+            # Registry preferences cannot affect the underlying telegram calculation.
+            for phase in (1, 2, 3):
+                current_id = _entity_id(hass, f"instantaneous_current_l{phase}")
+                assert current_id is not None
+                registry.async_update_entity(
+                    current_id, disabled_by=er.RegistryEntryDisabler.USER
+                )
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            for warning_id in (*phase_ids, overall_id):
+                assert hass.states.is_state(warning_id, STATE_UNAVAILABLE)
+                assert registry.async_get(warning_id).id == identities[warning_id]
+
+            cases = (
+                ((0, 0, 0), ("off", "off", "off"), "off", False),
+                ((25, 25, 25), ("off", "off", "off"), "off", False),
+                ((26, 10, 10), ("on", "off", "off"), "on", False),
+                ((10, 26, 10), ("off", "on", "off"), "on", False),
+                ((10, 10, 26), ("off", "off", "on"), "on", False),
+                ((28, 26, 25), ("on", "on", "off"), "on", True),
+                ((26, None, 10), ("on", STATE_UNAVAILABLE, "off"), "on", None),
+                ((20, None, 10), ("off", STATE_UNAVAILABLE, "off"), STATE_UNAVAILABLE, None),
+                ((0, 0, 0), ("off", "off", "off"), "off", False),
+            )
+            for currents, expected, overall_state, aggregate in cases:
+                lines = [
+                    f"1-0:{obis}.7.0({value:03d}*A)"
+                    for obis, value in zip((31, 51, 71), currents, strict=True)
+                    if value is not None
+                ]
+                # Opposing directional power must never replace native RMS
+                # or cancel it. Alternate cases already exercise each phase.
+                await _send_lines(
+                    hass, reader, *lines, "1-0:21.7.0(00.100*kW)",
+                    "1-0:22.7.0(00.100*kW)", "1-0:32.7.0(230.0*V)",
+                )
+                for warning_id, state in zip(phase_ids, expected, strict=True):
+                    assert hass.states.is_state(warning_id, state)
+                assert hass.states.is_state(overall_id, overall_state)
+                if overall_state != STATE_UNAVAILABLE:
+                    attrs = hass.states.get(overall_id).attributes
+                    assert attrs["aggregate_exceeded"] is aggregate
+                    assert attrs["exceeded_phases"] == [
+                        f"L{phase}" for phase, state in enumerate(expected, 1)
+                        if state == "on"
+                    ]
+                    assert attrs["total_limit"] == 75
+                for phase in (1, 2, 3):
+                    current_id = _entity_id(hass, f"instantaneous_current_l{phase}")
+                    assert hass.states.get(current_id) is None
+
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            for warning_id in (*phase_ids, overall_id):
+                assert hass.states.is_state(warning_id, STATE_UNAVAILABLE)
+            await _send_lines(
+                hass, reader, "1-0:31.7.0(000*A)", "1-0:51.7.0(000*A)",
+                "1-0:71.7.0(000*A)",
+            )
+            assert hass.states.is_state(overall_id, "off")
+
+    asyncio.run(scenario())
