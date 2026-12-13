@@ -53,14 +53,28 @@ those registers. Some variants provide native cumulative total registers.
 
 ### Directional phase power
 
-The per-phase import and export active-power sensors become unavailable when
-the corresponding voltage register in the same measurement snapshot reports
-exactly 0 V. Other phases and the voltage sensor itself remain unaffected.
-Positive voltage with zero power is a valid idle reading. A missing, invalid
-or unsupported voltage is not interpreted as zero; the directional power
-sensors retain their normal behavior. This works even when the voltage
-entities are disabled. Recovery follows the existing measurement interval.
-It does not determine installed phase topology or affect cumulative energy.
+The six per-phase import/export sensors are instantaneous power measurements.
+A valid reported power value, including zero, is preserved independently of
+phase voltage. With an accepted measurement snapshot, missing or invalid
+directional power becomes `unknown`; a disconnect or absence of a current
+telegram is `unavailable`. Power updates follow the normal measurement interval.
+W and kW readings are interpreted in the entity's registered native power unit.
+No missing reading is converted to zero.
+
+Voltage at 0 V is not proof of an absent physical phase. In particular,
+Belgian Fluvius 3×230 V meters can use L2 as a measurement reference with a
+reported 0 V; some models force individual directional power registers to zero.
+See the [Fluvius application note, sections 3.3.1–3.3.2](https://partner.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+The [released parser maps](https://github.com/ndokter/dsmr_parser/blob/2b8bd5143fb6136c0ad0a2c8efa0ad9dd51ddcc8/dsmr_parser/telegram_specifications.py)
+do not expose the grid-configuration register needed to distinguish these
+cases reliably. Reported values are not proof of independent physical phase
+measurements. The integration does not infer a missing channel from zero voltage.
+
+For display, select only the phases confirmed for your installation in the
+dashboard (for example, omit unused L2/L3 cards on a confirmed single-phase
+installation). Do not use a zero-voltage rule to hide a physical phase
+automatically. Source entities and history are retained. The voltage sensor,
+phase topology, cumulative energy and monitoring remain independent.
 
 ### Canonical import and export totals
 
