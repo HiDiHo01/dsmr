@@ -29,20 +29,25 @@ def test_network_meter_load_discovery_and_reconnect(tmp_path):
     """Use the network setup reader and HA dispatcher with a synthetic Belgian meter."""
     import asyncio
     from types import SimpleNamespace
+    from unittest.mock import patch
 
     from dsmr import DsmrState, binary_sensor
     from dsmr.config_flow import DSMRConnection
     from dsmr.const import DSMR_PROTOCOL, EVENT_TELEGRAM
     from dsmr.load_sensor import setup_load_sensors
     from dsmr_parser.parsers import TelegramParser
+    from homeassistant import bootstrap, loader
+    from homeassistant.config_entries import ConfigEntries
     from homeassistant.core import HomeAssistant
-    from homeassistant.helpers import entity_registry as er
     from homeassistant.helpers.dispatcher import async_dispatcher_send
 
     async def scenario():
         hass = HomeAssistant(str(tmp_path))
+        loader.async_setup(hass)
+        hass.config.skip_pip = True
+        hass.config_entries = ConfigEntries(hass, {})
         try:
-            await er.async_load(hass, load_empty=True)
+            assert await bootstrap.async_load_base_functionality(hass)
             body = "\r\n".join(
                 (
                     "/TEST5",
@@ -98,4 +103,8 @@ def test_network_meter_load_discovery_and_reconnect(tmp_path):
         finally:
             await hass.async_stop(force=True)
 
-    asyncio.run(scenario())
+    with (
+        patch("homeassistant.core._hass.hass", None),
+        patch("homeassistant.helpers.frame._hass.hass", None),
+    ):
+        asyncio.run(scenario())
