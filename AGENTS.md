@@ -5,6 +5,28 @@ The policy in `AI_POLICY.md` is authoritative for AI-assisted work and takes pre
 there is any conflict. Home Assistant's official developer documentation and the repository's
 actual compatibility metadata take precedence over assumptions based on version numbers.
 
+## Directory-specific guidance
+
+The root [AI policy](AI_POLICY.md) and this file apply throughout the repository.
+Read every applicable ancestor `AGENTS.md` before editing a file, then the
+instructions in its own directory. For changes spanning multiple directories,
+read the guidance for every affected path. Nested guidance supplements the
+root rules; it cannot relax policy, compatibility requirements or validation.
+
+| Scope | Additional instructions |
+| --- | --- |
+| DSMR integration and source strings | [custom_components/dsmr/AGENTS.md](custom_components/dsmr/AGENTS.md) |
+| Translation catalogs | [custom_components/dsmr/translations/AGENTS.md](custom_components/dsmr/translations/AGENTS.md) |
+| Tests and fixtures | [tests/AGENTS.md](tests/AGENTS.md) |
+| User and developer documentation | [docs/AGENTS.md](docs/AGENTS.md) |
+| GitHub Actions | [.github/workflows/AGENTS.md](.github/workflows/AGENTS.md) |
+
+When changing `strings.json`, also read the translation guidance before
+updating source strings or catalogs. When adding a directory-specific rule,
+keep general requirements here and put only scope-specific constraints in the
+nested file. Resolve conflicts in favor of `AI_POLICY.md`; report them rather
+than silently weakening a requirement.
+
 ## Before making changes
 
 1. Read `AI_POLICY.md` and this file before inspecting or changing code.
