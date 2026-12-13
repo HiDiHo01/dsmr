@@ -149,7 +149,12 @@ DSMR `5` phase current has a second, independent derived path. The first and
 subsequent accepted telegrams discover optional derived entities when their
 input objects appear, without adding duplicate entities. Individual phase
 entities are discovered from object presence even at 0 V; calculation is
-unavailable until positive valid voltage and valid directional power arrive.
+unavailable until positive valid voltage and valid directional power arrive,
+except for the individual corroborated all-zero convention documented in
+[phase current and derived totals](docs/sensors.md#phase-current-and-derived-totals).
+Only verified Dutch DSMR 5 AM550-TD2.04 telegrams with four exact zero
+registers qualify; missing identity or any invalid input does not qualify.
+The exception is isolated from shared P/U arithmetic and aggregate topology.
 This does not change the active phases required for totals.
 Each accepted telegram then updates these entities using parser objects from
 that same telegram; source entities may remain disabled. A complete valid

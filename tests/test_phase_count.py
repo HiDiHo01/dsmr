@@ -3747,3 +3747,101 @@ def test_directional_phase_power_throttling(tmp_path: Path) -> None:
             assert hass.states.is_state(exported, STATE_UNKNOWN)
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("reader_path", ["serial", "tcp"])
+def test_verified_zero_calculated_current_lifecycle(tmp_path: Path, reader_path: str) -> None:
+    """Verify the three published zero estimates, recovery and registry identity."""
+
+    async def scenario() -> None:
+        """Use actual reader framing, while source entities remain disabled."""
+        async with _meter(tmp_path, reader_path=reader_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            registry = er.async_get(hass)
+            originals: dict[int, er.RegistryEntry] = {}
+            meter_code = ("E0054" + "0" * 12).encode("ascii").hex()
+
+            async def send(
+                voltages: tuple[int, int, int], *, missing_current: int | None = None,
+                known: bool = True,
+            ) -> None:
+                """Deliver independent voltage, current and directional power."""
+                lines = [f"0-0:96.1.1({meter_code})"] if known else []
+                for phase, voltage in enumerate(voltages, 1):
+                    lines.append(f"1-0:{20 * phase + 12}.7.0({voltage:03d}.0*V)")
+                    if phase != missing_current:
+                        lines.append(f"1-0:{20 * phase + 11}.7.0({'003' if voltage else '000'}*A)")
+                    power = "00.690" if voltage else "00.000"
+                    lines.extend((
+                        f"1-0:{20 * phase + 1}.7.0({power}*kW)",
+                        f"1-0:{20 * phase + 2}.7.0(00.000*kW)",
+                    ))
+                body = "\r\n".join(["/TEST", "", *lines, "!"])
+                payload = f"{body}{TelegramParser.crc16(body):04X}\r\n".encode()
+                reader.data_received(payload)
+                await hass.async_block_till_done()
+
+            def assert_values(expected: tuple[int | None, int | None, int | None]) -> None:
+                """Assert published state and stable registry identity."""
+                for phase, value in enumerate(expected, 1):
+                    original = originals[phase]
+                    registered = registry.async_get(original.entity_id)
+                    assert registered is not None
+                    assert registered.id == original.id
+                    assert registered.unique_id == original.unique_id
+                    assert registered.device_id == original.device_id
+                    state = hass.states.get(original.entity_id)
+                    assert state is not None
+                    if value is None:
+                        assert state.state == STATE_UNAVAILABLE
+                    else:
+                        assert float(state.state) == pytest.approx(value)
+                        assert state.attributes["unit_of_measurement"] == "A"
+                        assert state.attributes["device_class"] == SensorDeviceClass.CURRENT
+
+            await send((230, 0, 0))
+            for phase in (1, 2, 3):
+                entity_id = _entity_id(hass, f"calculated_current_l{phase}")
+                assert entity_id is not None
+                original = registry.async_get(entity_id)
+                assert original is not None
+                originals[phase] = original
+                assert original.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+                registry.async_update_entity(entity_id, disabled_by=None)
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await send((230, 0, 0))
+            assert_values((3, 0, 0))
+            _assert_voltage_sensors_disabled(hass)
+            await send((230, 230, 0))
+            assert_values((3, 3, 0))
+            await send((230, 230, 230))
+            assert_values((3, 3, 3))
+            for phase in (1, 2, 3):
+                voltages = tuple(0 if index == phase else 230 for index in (1, 2, 3))
+                expected = tuple(0 if index == phase else 3 for index in (1, 2, 3))
+                await send(voltages)
+                assert_values(expected)
+                await send(voltages, missing_current=phase)
+                assert_values(tuple(None if index == phase else 3 for index in (1, 2, 3)))
+                await send(voltages)
+                assert_values(expected)
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert_values((None, None, None))
+            await send((0, 0, 0))
+            assert_values((0, 0, 0))
+            await send((0, 0, 0), known=False)
+            assert_values((None, None, None))
+            await send((0, 0, 0))
+            assert_values((0, 0, 0))
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await send((0, 230, 0))
+            assert_values((0, 3, 0))
+            assert len([
+                item for item in er.async_entries_for_config_entry(registry, entry.entry_id)
+                if item.unique_id in {original.unique_id for original in originals.values()}
+            ]) == 3
+
+    asyncio.run(scenario())

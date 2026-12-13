@@ -160,6 +160,12 @@ valid readings through sensor availability. Belgian 3×230 V meters can report
 a reference-phase zero. See [directional phase power](docs/sensors.md#directional-phase-power)
 for details and limitations.
 
+Individual calculated phase-current sensors normally estimate active current
+using P/U. For verified Dutch DSMR 5 AM550-TD2.04 telegrams, four explicit
+zero registers (V, A and both directional powers) permit a reported 0 A
+convention at zero voltage. Aggregate estimates and other meter profiles
+retain their existing behavior. See [phase current](docs/sensors.md#phase-current-and-derived-totals).
+
 ### Automatic cumulative electricity totals
 
 The integration provides two separate canonical total sensors:

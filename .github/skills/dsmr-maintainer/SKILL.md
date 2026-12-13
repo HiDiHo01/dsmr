@@ -360,6 +360,24 @@ passed [CI run 49161543932](https://github.com/HiDiHo01/dsmr/actions/runs/491615
 job (#43). This is immutable evidence for that revision only; not a claim
 of merge, later-head success, physical meter validation or Platinum status.
 
+### Validate corroborated individual calculated current zero (issue #69)
+
+1. Read the [calculated phase rules](../../../custom_components/dsmr/AGENTS.md#calculated-phase-current-zero-state-convention)
+   and the [regression rules](../../../tests/AGENTS.md#calculated-phase-zero-regression-tests).
+2. Keep the 0/0 exception separate from ordinary P/U and shared aggregate
+   calculations. Require the current telegram's verified Dutch DSMR 5
+   AM550-TD2.04 identification and all four exact zero registers; use
+   native numeric zero predicates before lossy conversion. Unknown models
+   and Fluvius 5B remain unchanged. No physical zero or RMS claim follows
+   from meter quantization.
+3. Exercise individual zero/recovery, required aggregate-phase outage,
+   valid positive-voltage P/U without current, actual parser profiles and
+   real HA state/registry transitions. Record precise evidence and limits.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py -k 'zero_phase or zero_voltage_phase or verified_zero'
+```
+
 ### Maintain issue and review evidence
 
 1. Read the current issue, open/merged related PRs and current main. Compare
