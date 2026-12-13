@@ -454,6 +454,12 @@
       "main_fuse_rating_total": {
         "name": "Suim rátálacha na bpríomhfhiúsanna",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Céimeanna naisc cumraithe"
+          },
+          "phase_ratings": {
+            "name": "Rátálacha na bpríomhfhiúsanna"
+          },
           "source": {
             "name": "Foinse",
             "state": {

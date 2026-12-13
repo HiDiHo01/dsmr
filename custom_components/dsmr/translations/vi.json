@@ -454,6 +454,12 @@
       "main_fuse_rating_total": {
         "name": "Tổng dòng định mức các cầu chì chính",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Các pha kết nối đã cấu hình"
+          },
+          "phase_ratings": {
+            "name": "Dòng điện định mức cầu chì chính"
+          },
           "source": {
             "name": "Nguồn",
             "state": {

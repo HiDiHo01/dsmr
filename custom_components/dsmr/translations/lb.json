@@ -513,6 +513,12 @@
       "main_fuse_rating_total": {
         "name": "Zomm vun den Nennstréim vun den Haaptsécherungen",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Konfiguréiert Uschlossphasen"
+          },
+          "phase_ratings": {
+            "name": "Nennwäerter vun den Haaptsécherungen"
+          },
           "source": {
             "name": "Quell",
             "state": {

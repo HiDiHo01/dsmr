@@ -508,6 +508,12 @@
       "main_fuse_rating_total": {
         "name": "მთავარი მცველების ნომინალური დენების ჯამი",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "კონფიგურირებული მიერთების ფაზები"
+          },
+          "phase_ratings": {
+            "name": "მთავარი დამცველების ნომინალური დენები"
+          },
           "source": {
             "name": "წყარო",
             "state": {

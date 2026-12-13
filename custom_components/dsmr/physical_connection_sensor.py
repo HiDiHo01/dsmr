@@ -100,3 +100,8 @@ class PhysicalConnectionSensor(SensorEntity):
             self._attr_icon = "mdi:current-ac"
         if value is not None and connection is not None:
             self._attr_extra_state_attributes = {"source": connection.source}
+            if key == "main_fuse_rating_total":
+                self._attr_extra_state_attributes.update(
+                    installed_phase_count=len(connection.phases),
+                    phase_ratings=dict(connection.ratings),
+                )

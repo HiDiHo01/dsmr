@@ -454,6 +454,12 @@
       "main_fuse_rating_total": {
         "name": "Збир на номиналните струи на главните осигурувачи",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Конфигурирани фази на приклучокот"
+          },
+          "phase_ratings": {
+            "name": "Номинални струи на главните осигурувачи"
+          },
           "source": {
             "name": "Извор",
             "state": {

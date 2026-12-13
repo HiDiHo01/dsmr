@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Súčet menovitých prúdov hlavných poistiek",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Nakonfigurované fázy prípojky"
+          },
+          "phase_ratings": {
+            "name": "Menovité prúdy hlavných poistiek"
+          },
           "source": {
             "name": "Zdroj",
             "state": {

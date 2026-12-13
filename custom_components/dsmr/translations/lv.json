@@ -471,6 +471,12 @@
       "main_fuse_rating_total": {
         "name": "Galveno drošinātāju nominālo strāvu summa",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Konfigurētās pieslēguma fāzes"
+          },
+          "phase_ratings": {
+            "name": "Galveno drošinātāju nominālās strāvas"
+          },
           "source": {
             "name": "Avots",
             "state": {

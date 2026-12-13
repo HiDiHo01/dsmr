@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "主熔断器额定电流总和",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "已配置的接入相数"
+          },
+          "phase_ratings": {
+            "name": "主熔断器额定电流"
+          },
           "source": {
             "name": "来源",
             "state": {

@@ -481,6 +481,12 @@
       "main_fuse_rating_total": {
         "name": "Vsota nazivnih tokov glavnih varovalk",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Konfigurirane priključne faze"
+          },
+          "phase_ratings": {
+            "name": "Nazivni tokovi glavnih varovalk"
+          },
           "source": {
             "name": "Vir",
             "state": {

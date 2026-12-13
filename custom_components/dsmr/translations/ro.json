@@ -491,6 +491,12 @@
       "main_fuse_rating_total": {
         "name": "Suma curenților nominali ai siguranțelor principale",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Faze de racordare configurate"
+          },
+          "phase_ratings": {
+            "name": "Curenții nominali ai siguranțelor principale"
+          },
           "source": {
             "name": "Sursă",
             "state": {

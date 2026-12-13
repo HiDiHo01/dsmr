@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Suma dels calibres dels fusibles principals",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Fases de connexió configurades"
+          },
+          "phase_ratings": {
+            "name": "Valors nominals dels fusibles principals"
+          },
           "source": {
             "name": "Font",
             "state": {

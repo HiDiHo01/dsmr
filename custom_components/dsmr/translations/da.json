@@ -477,6 +477,12 @@
       "main_fuse_rating_total": {
         "name": "Samlet mærkestrøm for hovedsikringer",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Konfigurerede tilslutningsfaser"
+          },
+          "phase_ratings": {
+            "name": "Hovedsikringernes mærkestrøm"
+          },
           "source": {
             "name": "Kilde",
             "state": {

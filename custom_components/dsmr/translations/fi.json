@@ -495,6 +495,12 @@
       "main_fuse_rating_total": {
         "name": "Pääsulakkeiden nimellisvirtojen summa",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Määritetyt liittymän vaiheet"
+          },
+          "phase_ratings": {
+            "name": "Pääsulakkeiden nimellisvirrat"
+          },
           "source": {
             "name": "Lähde",
             "state": {

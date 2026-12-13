@@ -454,6 +454,12 @@
       "main_fuse_rating_total": {
         "name": "Som fan nominale haadfeiligensstreamen",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Ynstelde oanslutingsfazen"
+          },
+          "phase_ratings": {
+            "name": "Haadsekeringswearden"
+          },
           "source": {
             "name": "Boarne",
             "state": {

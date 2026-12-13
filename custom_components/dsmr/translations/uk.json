@@ -491,6 +491,12 @@
       "main_fuse_rating_total": {
         "name": "Сума номінальних струмів головних запобіжників",
         "state_attributes": {
+          "installed_phase_count": {
+            "name": "Налаштовані фази підключення"
+          },
+          "phase_ratings": {
+            "name": "Номінальні струми головних запобіжників"
+          },
           "source": {
             "name": "Джерело",
             "state": {
