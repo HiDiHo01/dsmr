@@ -24,6 +24,11 @@ implementation relevant to the document.
   Explain dashboard selection separately; do not promise automatic
   suppression of valid readings. Link to the canonical
   [directional phase power reference](sensors.md#directional-phase-power).
+- For capability-dependent precision, distinguish the native value/type,
+  integration suggestion, Core's unit-adjusted stored suggestion and explicit
+  user display preference. Document temporary unknown capability after reload,
+  when re-identification updates the default, and limits of persistence.
+  Do not equate an entity property test with browser or registry validation.
 - Verify current version claims against released metadata and actual CI
   versions. Separate tested versions from minimum supported versions,
   merged main from draft PR behavior, and synthetic tests from hardware.

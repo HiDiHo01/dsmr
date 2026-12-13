@@ -233,10 +233,21 @@ this does not redefine required-input availability for calculated sensors.
 
 Only the three native current totals use the entry-local resolution
 classification described in [phase current](docs/sensors.md#phase-current-and-derived-totals).
-Use Core's registry update hook for adjusted suggested display precision;
-persist only nonidentifying capability evidence in DSMR-scoped options,
-not measurements or the user's sensor display settings. Never change
-P/U estimates or legacy phase sensor presentation.
+Persist only nonidentifying capability markers in DSMR-scoped registry
+options, not measurements or the user's sensor settings. On setup, restore
+negative evidence from the existing three total records, then reconcile
+their marker before first-telegram discovery. Re-establish positive
+capability from accepted telegrams; reconnect retains live evidence
+within the same setup. On a changed classification, publish the current
+telegram and synchronize the marker through the public
+[`EntityRegistry.async_update_entity_options`](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/helpers/entity_registry.py).
+Core's [sensor addition and registry-update hooks](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/sensor/entity.py)
+calculate the unit-adjusted suggestion. Never call private Core precision
+methods or overwrite the user's display precision/units. A matching stale
+marker must not prevent a required refresh after reload. Avoid redundant
+updates once marker and live classification agree. See the
+[development review procedure](docs/development.md#capability-dependent-sensor-metadata-review).
+Never change P/U estimates or legacy phase sensor presentation.
 
 ## Electricity import, export, and Energy Dashboard
 
