@@ -14,7 +14,7 @@ Physical connection ratings require verified fuse data. See [electronic supervis
 - **Automatic cumulative totals** — where native total registers are not available, supported DSMR variants get totals calculated from their applicable tariff registers.
 - **M-Bus meters** — discover supported gas, water, and heat meter channels when they are present in the telegram.
 - **Electricity meter identification** — show a verified Dutch meter's manufacturer and model from a locally documented meter-type code.
-- **P1 connectivity** — [diagnostic binary sensor](docs/sensors.md#p1-connectivity) reports recent valid telegram reception independently of the measurement update interval.
+- **P1 connectivity** — the [diagnostic binary sensor](docs/sensors.md#p1-connectivity) tracks telegrams with at least one populated register, including zero power, independently of the measurement update interval.
 - **Diagnostic measurements** — optional phase, voltage, current, power-quality, and meter diagnostic sensors where supported by the meter.
 - **Home Assistant Energy Dashboard** — separate cumulative electricity import and export sensors with energy metadata.
 - **Configurable update interval** — control the minimum interval between entity updates.

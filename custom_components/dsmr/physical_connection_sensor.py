@@ -8,8 +8,8 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
-from . import DsmrConfigEntry
-from .const import CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN
+from . import DsmrConfigEntry, electricity_meter_id
+from .const import DEVICE_NAME_ELECTRICITY, DOMAIN
 from .physical_connection import PHASES, PhysicalConnection
 
 _PHASE_KEYS = {f"main_fuse_rating_{phase.lower()}": phase for phase in PHASES}
@@ -47,9 +47,7 @@ def setup_physical_connection_sensors(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Discover configured and previously registered static sensors on setup."""
-    serial = entry.data[CONF_SERIAL_ID]
-    if serial is None:
-        serial = entry.entry_id
+    serial = electricity_meter_id(entry)
     connection = entry.runtime_data.physical_connection
     registry = er.async_get(hass)
     registered = {

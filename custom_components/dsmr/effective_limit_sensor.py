@@ -8,8 +8,8 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import DsmrConfigEntry
-from .const import CONF_DSMR_VERSION, CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN
+from . import DsmrConfigEntry, electricity_meter_id
+from .const import CONF_DSMR_VERSION, DEVICE_NAME_ELECTRICITY, DOMAIN
 from .effective_limit import EffectiveLimit, resolve_effective_limit
 
 
@@ -26,9 +26,7 @@ class EffectiveLimitMonitor:
         self._entry = entry
         self._add = add
         self._physical = entry.runtime_data.physical_connection
-        self._serial = entry.data[CONF_SERIAL_ID]
-        if self._serial is None:
-            self._serial = entry.entry_id
+        self._serial = electricity_meter_id(entry)
         self._entities: dict[int, EffectiveLimitSensor] = {}
         registered = {
             item.unique_id

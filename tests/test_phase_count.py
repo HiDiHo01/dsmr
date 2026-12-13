@@ -68,11 +68,12 @@ def _new_meter_entry(
     interval: int,
     physical_options: dict[str, object] | None,
     reader_path: str = "serial",
+    serial_id: str | None = METER,
 ) -> ConfigEntry[DsmrState]:
     """Create the initial meter entry only for a new installation."""
     data: dict[str, object] = {
         CONF_PORT: "synthetic",
-        CONF_SERIAL_ID: METER,
+        CONF_SERIAL_ID: serial_id,
         CONF_DSMR_VERSION: version,
     }
     if reader_path.endswith("tcp"):
@@ -102,6 +103,7 @@ async def _meter(
     physical_options: dict[str, object] | None = None,
     restore: bool = False,
     reader_path: str = "serial",
+    serial_id: str | None = METER,
 ) -> AsyncGenerator[
     tuple[HomeAssistant, ConfigEntry[DsmrState], asyncio.Queue[DSMRProtocol]], None
 ]:
@@ -153,7 +155,7 @@ async def _meter(
                 assert await hass.config_entries.async_setup(entry.entry_id)
             else:
                 entry = _new_meter_entry(
-                    version, interval, physical_options, reader_path
+                    version, interval, physical_options, reader_path, serial_id
                 )
                 await hass.config_entries.async_add(entry)
             assert entry.state is ConfigEntryState.LOADED
@@ -3083,6 +3085,220 @@ def test_protocol_version_lifecycle(tmp_path: Path) -> None:
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("version", sorted(DSMR_VERSIONS))
+def test_p1_requires_a_populated_register(tmp_path: Path, version: str) -> None:
+    """Distinguish a decoded null register from a valid zero in a later field."""
+
+    async def scenario() -> None:
+        """Exercise the real parser and the state published before throttling."""
+        checksum = PARSER_VERSIONS[version][0]["checksum_support"]
+        async with _meter(tmp_path, version=version, interval=300) as (
+            hass,
+            entry,
+            connections,
+        ):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            entity_id = _warning_id(hass, "p1_meter_connected")
+            await _send_lines(hass, reader, "1-0:1.7.0()", checksum_support=checksum)
+            snapshot = entry.runtime_data.telegram
+            assert snapshot is not None
+            assert snapshot.CURRENT_ELECTRICITY_USAGE.value is None
+            assert hass.states.is_state(entity_id, "off")
+            await _send_lines(
+                hass,
+                reader,
+                "1-0:1.7.0()",
+                "1-0:2.7.0(00.000*kW)",
+                checksum_support=checksum,
+            )
+            assert hass.states.is_state(entity_id, "on")
+            assert entry.runtime_data.telegram is snapshot
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("serial_id", [METER, None, ""])
+def test_p1_electricity_device_identity(tmp_path: Path, serial_id: str | None) -> None:
+    """Share one meter across setup, first measurements and reload on DSMR 5S."""
+
+    async def scenario() -> None:
+        """Check the real device and entity registries, including optional limits."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25.0},
+                "source": "user_configured",
+            }
+        }
+        async with _meter(
+            tmp_path, version="5S", serial_id=serial_id, physical_options=options
+        ) as (hass, entry, connections):
+            identity = serial_id or entry.entry_id
+            registry = er.async_get(hass)
+            devices = dr.async_get(hass)
+
+            async def check_meter() -> tuple[str, dict[str, str]]:
+                """Verify one device and return registry IDs for comparison."""
+                reader = await _connect(connections)
+                await hass.async_block_till_done()
+                (meter,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+                assert meter.identifiers == {(DOMAIN, identity)}
+                diagnostic = registry.async_get_entity_id(
+                    "binary_sensor", DOMAIN, f"{identity}_p1_meter_connected"
+                )
+                assert diagnostic and hass.states.is_state(diagnostic, "off")
+                await _send_lines(hass, reader, "1-0:1.7.0(00.000*kW)")
+                assert hass.states.is_state(diagnostic, "on")
+                (updated,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+                assert updated.id == meter.id
+                entities = er.async_entries_for_config_entry(registry, entry.entry_id)
+                assert {item.device_id for item in entities} == {meter.id}
+                ids = {item.unique_id: item.id for item in entities}
+                for key in (
+                    "p1_meter_connected",
+                    "dsmr_configured",
+                    "dsmr_version",
+                    "current_electricity_usage",
+                    "main_fuse_rating_l1",
+                    "effective_current_limit_l1",
+                ):
+                    assert f"{identity}_{key}" in ids
+                return meter.id, ids
+
+            original = await check_meter()
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            assert await check_meter() == original
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("with_diagnostic", [False, True])
+def test_p1_legacy_blank_serial_migration(
+    tmp_path: Path, with_diagnostic: bool
+) -> None:
+    """Keep the original device, custom name and disabled state after migration."""
+
+    async def scenario() -> None:
+        """Recreate the pre-connectivity registry while the platforms are unloaded."""
+        async with _meter(tmp_path, version="5S", serial_id="") as (
+            hass,
+            entry,
+            connections,
+        ):
+            await _send_lines(hass, await _connect(connections), "1-0:1.7.0(00.000*kW)")
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            registry = er.async_get(hass)
+            devices = dr.async_get(hass)
+            (meter,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+            devices.async_update_device(
+                meter.id, new_identifiers={(DOMAIN, "")}, name_by_user="My meter"
+            )
+            if not with_diagnostic:
+                # The original installation predates the connectivity diagnostic.
+                diagnostic = registry.async_get_entity_id(
+                    "binary_sensor", DOMAIN, f"{entry.entry_id}_p1_meter_connected"
+                )
+                assert diagnostic
+                registry.async_remove(diagnostic)
+            original = er.async_entries_for_config_entry(registry, entry.entry_id)
+            for item in original:
+                if item.domain == "sensor":
+                    registry.async_update_entity(
+                        item.entity_id,
+                        new_unique_id=item.unique_id.removeprefix(entry.entry_id),
+                    )
+            power = registry.async_get_entity_id(
+                "sensor", DOMAIN, "_current_electricity_usage"
+            )
+            detected = registry.async_get_entity_id("sensor", DOMAIN, "_dsmr_version")
+            assert power and detected
+            registry.async_update_entity(power, name="Custom power")
+            registry.async_update_entity(
+                detected, disabled_by=er.RegistryEntryDisabler.USER
+            )
+
+            for _ in range(2):
+                assert await hass.config_entries.async_setup(entry.entry_id)
+                await _send_lines(
+                    hass, await _connect(connections), "1-0:1.7.0(00.000*kW)"
+                )
+                (current,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+                assert current.id == meter.id
+                assert current.name_by_user == "My meter"
+                assert current.identifiers == {(DOMAIN, entry.entry_id)}
+                restored = er.async_entries_for_config_entry(registry, entry.entry_id)
+                assert len(restored) == len(original) + int(not with_diagnostic)
+                assert {item.device_id for item in restored} == {meter.id}
+                for item in original:
+                    migrated = registry.async_get(item.entity_id)
+                    assert migrated.id == item.id
+                    assert migrated.device_id == meter.id
+                    assert migrated.unique_id == item.unique_id
+                assert registry.async_get(power).name == "Custom power"
+                assert (
+                    registry.async_get(detected).disabled_by
+                    is er.RegistryEntryDisabler.USER
+                )
+                assert hass.states.get(detected) is None
+                assert await hass.config_entries.async_unload(entry.entry_id)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("legacy_state", ["empty", "shared", "customized"])
+def test_p1_existing_fallback(tmp_path: Path, legacy_state: str) -> None:
+    """Reunite split meters without overwriting existing IDs or M-Bus channels."""
+
+    async def scenario() -> None:
+        """Move a legacy sensor to the meter already hosting P1 connectivity."""
+        async with _meter(tmp_path, serial_id="") as (hass, entry, connections):
+            await _connect(connections)
+            await hass.async_block_till_done()
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            devices = dr.async_get(hass)
+            registry = er.async_get(hass)
+            (meter,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+            legacy = devices.async_get_or_create(
+                config_entry_id=entry.entry_id, identifiers={(DOMAIN, "")}
+            )
+            unique_id = f"{entry.entry_id}_dsmr_version"
+            detected = registry.async_get_entity_id("sensor", DOMAIN, unique_id)
+            assert detected
+            previous = registry.async_update_entity(
+                detected, new_unique_id="_dsmr_version", device_id=legacy.id
+            )
+            retained: list[er.RegistryEntry] = []
+            if legacy_state == "customized":
+                devices.async_update_device(legacy.id, name_by_user="Kept meter")
+            if legacy_state == "shared":
+                for key in ("_1", "_dsmr_configured"):
+                    retained.append(
+                        registry.async_get_or_create(
+                            "sensor",
+                            DOMAIN,
+                            key,
+                            config_entry=entry,
+                            suggested_object_id=f"synthetic{key}",
+                            device_id=legacy.id,
+                        )
+                    )
+
+            assert await hass.config_entries.async_setup(entry.entry_id)
+            await _connect(connections)
+            await hass.async_block_till_done()
+            current = registry.async_get(detected)
+            assert current.id == previous.id
+            assert current.unique_id == unique_id
+            assert current.device_id == meter.id
+            for item in retained:
+                assert registry.async_get(item.entity_id) == item
+            preserved = devices.async_get(legacy.id)
+            assert (preserved is None) == (legacy_state == "empty")
+            if legacy_state == "customized":
+                assert preserved and preserved.name_by_user == "Kept meter"
+
+    asyncio.run(scenario())
+
 
 @pytest.mark.parametrize(
     ("version", "reader_path"),
@@ -3159,6 +3375,9 @@ def test_p1_connectivity_lifecycle(tmp_path: Path, version: str, reader_path: st
                 assert deadline == 220.0
 
                 clock.time.return_value = 200.0
+                # A parsed but missing value must neither reset nor renew the timer.
+                await send_frame(reader, "1-0:1.7.0()")
+                assert hass.states.is_state(entity_id, "on")
                 if checksum_support:
                     await send_frame(reader, "1-0:1.7.0(00.900*kW)", bad_crc=True)
                     assert hass.states.is_state(entity_id, "on")

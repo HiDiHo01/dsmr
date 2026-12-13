@@ -7,10 +7,41 @@ from unittest.mock import Mock
 import pytest
 from dsmr import DsmrState
 from dsmr.binary_sensor import P1ConnectivitySensor
-from dsmr.connectivity import TelegramWatchdog
+from dsmr.connectivity import TelegramWatchdog, has_telegram_data
 from dsmr.const import P1_CONNECTIVITY_TIMEOUT
+from dsmr_parser.clients.protocol import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.const import EntityCategory
+
+
+@pytest.mark.parametrize(
+    ("profile", "line", "expected"),
+    [
+        ("5", "1-0:1.7.0(NaN*kW)", False),
+        ("5", "1-0:1.7.0(Inf*kW)", False),
+        ("5", "0-0:96.13.0()", False),
+        ("5", "1-3:0.2.8(50)", True),
+        ("5", "1-0:99.97.0()", False),
+        ("5", "1-0:99.97.0(0)(0-0:96.7.19)", True),
+        ("5", "0-1:24.2.1(261212000000W)()", False),
+        ("5", "0-1:24.2.1(261212000000W)(00000.000*m3)", True),
+        ("5B", "0-0:98.1.0(0)", False),
+        (
+            "5B",
+            "0-0:98.1.0(1)(1-0:1.6.0)(1-0:1.6.0)"
+            "(261201000000W)(261111000000W)(00.000*kW)",
+            True,
+        ),
+    ],
+)
+def test_p1_decoded_registers(profile: str, line: str, expected: bool) -> None:
+    """Check scalar, event, M-Bus and peak values through the released parser."""
+    parser = TelegramParser(PARSER_VERSIONS[profile][0])
+    body = f"/TST5LOCAL\r\n\r\n{line}\r\n!"
+    telegram = parser.parse(f"{body}{parser.crc16(body):04X}\r\n", throw_ex=True)
+    assert len(list(telegram)) == 1
+    assert has_telegram_data(telegram) is expected
 
 
 def test_watchdog_deadlines_and_cleanup() -> None:

@@ -9,9 +9,9 @@ from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import DsmrConfigEntry
+from . import DsmrConfigEntry, electricity_meter_id
 from .connection import positive_number, supervision_limit
-from .const import CONF_DSMR_VERSION, CONF_SERIAL_ID, DEVICE_NAME_ELECTRICITY, DOMAIN
+from .const import CONF_DSMR_VERSION, DEVICE_NAME_ELECTRICITY, DOMAIN
 
 
 def total_limit(limits: Iterable[float | None]) -> float | None:
@@ -63,7 +63,7 @@ class SupervisionTotal(SensorEntity):
     _attr_suggested_display_precision = 0
 
     def __init__(self, entry: DsmrConfigEntry) -> None:
-        serial = entry.data[CONF_SERIAL_ID] or entry.entry_id
+        serial = electricity_meter_id(entry)
         self._attr_unique_id = f"{serial}_supervision_current_total"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, serial)}, name=DEVICE_NAME_ELECTRICITY
