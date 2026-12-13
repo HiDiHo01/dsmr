@@ -55,6 +55,42 @@ For source strings and translations, also read
   semantics; provenance-only changes must not clear an unchanged numerical
   threshold's valid latch.
 
+## Directional phase power
+
+- For the six existing `instantaneous_active_power_l{1,2,3}_{positive,negative}`
+  entities, use only the corresponding directional power register from the
+  current entry-owned measurement snapshot. A finite, nonnegative valid zero
+  or nonzero power reading remains valid at zero, positive, missing or invalid
+  phase voltage. Do not add a voltage gate, threshold, display rounding test,
+  cross-direction gate or physical phase-count prerequisite.
+- Publish each registered directional phase-power entity on each accepted
+  measurement update, including when its own OBIS object is omitted.
+  Missing, null, malformed, nonfinite, negative or incorrect-unit power
+  becomes `native_value=None` (`unknown`), not stale power or numerical zero.
+  Disconnect, no current telegram and the empty reconnect placeholder remain
+  `unavailable`; an accepted empty Telegram is not the reconnect placeholder.
+  Preserve normal measurement throttling and entry-local lifecycle.
+- Validate W/kW and convert valid readings to the registered native power
+  unit. Preserve the existing power precision and identity; never invent a
+  reading from a unit fallback. Do not fabricate unsupported registers or
+  change unrelated derived-current, RMS, cumulative-energy, topology,
+  supervision or P1-watchdog behavior.
+- For Fluvius 5B 3×230 V (Aron), zero voltage on reference phase L2 and
+  meter-generated zero power are not proof of an absent physical phase.
+  Landis+Gyr E360 3P and Sagemcom (X)T211 have distinct forced-zero contracts.
+  Consult the [Fluvius application note, sections 3.3.1–3.3.2](https://partner.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf).
+  The released dsmr-parser 1.13.0 mapping lacks grid-configuration OBIS
+  1-0:94.32.1; reverify on upgrades. Only authoritative evidence of an
+  unsupported/unusable channel justifies channel suppression. Until then,
+  preserve reported values and document that forced zeros do not prove
+  independent physical measurements. Do not infer topology from voltage,
+  model alone, or a zero placeholder.
+- Separate UI selection from measurement semantics: use confirmed installed
+  phase labels or user-selected dashboard entities, not automatic hiding,
+  deletion, disabling or unavailability based on zero voltage. See
+  [sensor reference](../../docs/sensors.md#directional-phase-power) and
+  [issue #67](https://github.com/HiDiHo01/dsmr/issues/67).
+
 ## Entity identity, metadata and privacy
 
 - Preserve entity keys, unique IDs, translation keys, registry preferences,

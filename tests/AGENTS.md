@@ -83,6 +83,31 @@ Scope: tests and fixtures beneath this directory. Read
   boundary rather than deleting them. Document which later scenarios were
   blocked and rerun after the fix.
 
+## Directional phase power regression tests
+
+- Parameterize all six directional keys and all eight released parser
+  profiles. Verify real parser capability, CRC/framing and unsupported
+  registers; do not manufacture a missing capability.
+- Assert both valid zero and valid nonzero power at zero, positive, absent,
+  invalid and very small positive voltage. Include Fluvius reference-zero
+  cases and do not equate reported placeholders with physical measurements.
+- Starting with a valid published value, send a partial accepted telegram
+  missing one directional register, then null, malformed, nonfinite,
+  negative and wrong-unit samples as applicable. Assert `STATE_UNKNOWN`
+  with an available entity and `native_value is None`; require all other
+  phases/directions to retain their valid readings. Verify valid zero
+  and nonzero recovery and W/kW unit conversion.
+- Distinguish an accepted empty Telegram, a disconnected reader and the
+  empty reconnect placeholder. Assert `STATE_UNAVAILABLE` only at the
+  specified connection boundary for these raw power entities. Use actual HA
+  state/registry and reader fixtures for publication regressions, not only
+  direct property tests. Cover disabled voltage sources, throttle, reconnect,
+  reload, stable registry IDs/metadata and unchanged unrelated entities.
+- Keep cumulative totals and derived-sensor required-input availability
+  assertions intact; this raw power contract is not permission to change
+  their distinct semantics. Record real hardware separately from decoded
+  parser and in-memory reader evidence.
+
 ## Synthetic provider tests
 
 - To test provider discovery end to end, use the real HA loader, config

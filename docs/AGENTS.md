@@ -17,6 +17,13 @@ implementation relevant to the document.
   hardware from a confirmed parser limitation. Cite primary specifications,
   exact sections/tables and released parser mappings for register semantics;
   state any unresolved specification discrepancies.
+- Describe numerical zero, `unknown`, `unavailable` and unsupported
+  channels as different states. A zero voltage does not establish a missing
+  installed phase; document the Fluvius 5B reference-phase/forced-zero
+  limitation and distinguish reported values from physical measurements.
+  Explain dashboard selection separately; do not promise automatic
+  suppression of valid readings. Link to the canonical
+  [directional phase power reference](sensors.md#directional-phase-power).
 - Verify current version claims against released metadata and actual CI
   versions. Separate tested versions from minimum supported versions,
   merged main from draft PR behavior, and synthetic tests from hardware.

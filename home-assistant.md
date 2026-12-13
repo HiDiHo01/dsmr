@@ -218,7 +218,13 @@ which is also three decimal places.
 For `TOTAL_INCREASING` values, preserve valid zero readings and return `None`
 for missing, malformed, or non-finite readings. Do not replace missing or
 invalid data with zero. Keep unavailable entities, absent OBIS objects, invalid
-values, and valid readings distinguishable.
+values, and valid readings distinguishable. For the six raw directional
+power entities, an accepted snapshot with an invalid/missing individual
+sample is `unknown`, while communication loss or no current telegram is
+`unavailable`. Preserve valid zero regardless of voltage. Follow the
+[entity-unavailable quality rule](https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/)
+and [integration instructions](custom_components/dsmr/AGENTS.md#directional-phase-power);
+this does not redefine required-input availability for calculated sensors.
 
 ## Electricity import, export, and Energy Dashboard
 

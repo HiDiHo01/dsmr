@@ -93,8 +93,9 @@ The commands below match `.github/workflows/tests.yml` and
 `pyproject.toml`:
 
 ```bash
+python -m pip check
 ruff check .
-PYTHONPATH=custom_components python -m pytest
+PYTHONPATH=custom_components python -m pytest -W default::DeprecationWarning -W default::PendingDeprecationWarning
 ```
 
 Run the narrowest relevant test module while iterating, for example:
@@ -137,6 +138,24 @@ valid zero, and a valid non-zero measurement.
 Before changing entity keys, unique IDs, or M-Bus device association, read the
 [identity and migration guidance](../home-assistant.md#stable-entity-and-device-identity)
 and add migration tests where required.
+
+## Measurement-state review
+
+For raw directional phase power, follow the
+[Home Assistant availability rule](https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/)
+and the [sensor contract](sensors.md#directional-phase-power).
+Review register capability separately from transport availability and raw
+value validity. A valid zero is numerical; an omitted or invalid individual
+power value in an accepted snapshot is unknown; connection loss is
+unavailable. Never use another register's zero or a rounded display value
+to hide a valid measurement. Required-input contracts for cumulative totals
+and calculated sensors remain distinct.
+
+Use the [regression rules](../tests/AGENTS.md#directional-phase-power-regression-tests)
+and [maintainer procedure](../.github/skills/dsmr-maintainer/SKILL.md#validate-raw-directional-power-availability-issue-67).
+Check the actual released profile maps and regional measurement semantics
+before changing availability. Document protocol limitations and record
+hardware acceptance separately from CI evidence.
 
 ## Tests and fixtures
 

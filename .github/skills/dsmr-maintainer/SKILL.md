@@ -36,7 +36,10 @@ Re-read the relevant files before making a version-dependent decision:
 - Test pin in `requirements_test.txt`: `dsmr-parser==1.13.0`.
 - Forwarded entity platforms: `sensor` and `binary_sensor`.
 - CI currently runs Ruff and pytest on Python 3.14.
-- The manifest does not declare a minimum Home Assistant or Python version.
+- The minimum Home Assistant Core is 2026.12.2, declared by root
+  `hacs.json` and `requirements_test.txt`; CI tests minimum and latest stable.
+- The manifest does not declare a minimum Python version; Python 3.14 is
+  the CI interpreter, not an independently declared minimum.
 
 Do not infer minimum supported versions from the CI interpreter, integration
 version, or parser version.
@@ -312,6 +315,50 @@ PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py::test_pe
    hysteresis band. Check unrelated options, stable registry IDs, disabled
    source entities and custom settings. Use a fresh HA instance and saved
    storage only when claiming full persisted-restart validation.
+
+### Validate raw directional power availability (issue #67)
+
+Read the normative [integration rules](../../../custom_components/dsmr/AGENTS.md#directional-phase-power),
+[test rules](../../../tests/AGENTS.md#directional-phase-power-regression-tests)
+and [Home Assistant entity-unavailable rule](https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/).
+
+1. Inspect the raw power entity descriptions and released profile maps.
+   Separate channel capability, register validity, transport availability
+   and UI presentation. Never derive raw power availability from a voltage
+   value or displayed precision. In dsmr-parser 1.13.0, profile 4 and Q3D
+   have no phase voltage registers (Q3D only has phase import power);
+   5/5B/5L/5S have both directional power and voltage, while 2.2 and 5EONHU
+   lack the six targeted directional registers. Reverify after upgrades.
+2. Check regional measurement semantics before inferring unsupported
+   channels. The Fluvius 3×230 V Aron reference L2 can report 0 V; meter
+   models differ in forced-zero power channels. The parser does not expose
+   grid configuration 1-0:94.32.1 in 1.13.0. Preserve reported values unless
+   authoritative capability evidence supports a different contract.
+3. Validate finite nonnegative directional power in the registered W/kW
+   unit. Keep valid zero and nonzero readings even at zero/missing voltage.
+   For an accepted snapshot with missing or invalid individual power,
+   return None and publish unknown, including when its OBIS is omitted.
+   Check reader disconnect and reconnect placeholder separately: those
+   are unavailable. Keep measurement throttling, identity, other phases
+   and cumulative/derived sensor contracts unchanged.
+4. Use the real HA reader and registry tests; enable the power entities
+   without enabling voltage sources, verify public numeric/unknown/
+   unavailable states, individual direction isolation, recovery, reload
+   and stable IDs. Do not mask failures by changing valid assertions.
+   Dashboard selection of confirmed phases is separate from sensor state.
+5. Run focused tests first, then the required full CI with visible warnings.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_sensor.py tests/test_phase_count.py -k directional
+```
+
+[PR #68](https://github.com/HiDiHo01/dsmr/pull/68) superseded the original
+generic zero-voltage gate. The revised [commit 04901b8](https://github.com/HiDiHo01/dsmr/commit/04901b81d6b52dd7edd5c2a0a04d74756cd15d11)
+passed [CI run 49161543932](https://github.com/HiDiHo01/dsmr/actions/runs/49161543932):
+1090 tests in each minimum/latest job, Ruff and pip check passed, Python
+3.14.10, HA 2026.12.2, dsmr-parser 1.13.0, five upstream deprecations per
+job (#43). This is immutable evidence for that revision only; not a claim
+of merge, later-head success, physical meter validation or Platinum status.
 
 ### Maintain issue and review evidence
 

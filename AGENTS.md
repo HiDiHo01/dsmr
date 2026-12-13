@@ -66,6 +66,16 @@ than silently weakening a requirement.
   deprecated `device_state_attributes`, and follow current recorder conventions.
 - Define sensor device classes, state classes, units, availability, suggested display precision,
   and entity categories according to the actual semantics of the DSMR register.
+- Follow the Home Assistant [entity-unavailable quality rule](https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/).
+  Distinguish device/communication availability from individual measurement
+  validity. Preserve valid numerical zero, publish `None` (`unknown`) for
+  missing/invalid individual raw phase-power data in an accepted snapshot,
+  and publish `unavailable` for loss of communication or no current telegram.
+  Do not retain stale readings or infer unavailable channels from a different
+  register without authoritative capability evidence. Do not hide valid data
+  to simplify dashboard presentation. Preserve the separate required-input
+  availability contracts for derived sensors and cumulative totals.
+  Follow the [phase-power rules](custom_components/dsmr/AGENTS.md#directional-phase-power).
 - Preserve cumulative meter semantics. Do not silently convert missing or invalid register values
   to zero, reset cumulative values, or combine import and export into a single Energy Dashboard
   source.
