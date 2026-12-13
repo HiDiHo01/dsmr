@@ -28,6 +28,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Merilnik P1 povezan"
+      },
       "current_limit_exceeded": {
         "name": "Presežena tokovna meja",
         "state_attributes": {

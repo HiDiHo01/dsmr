@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1-arvesti ühendatud"
+      },
       "current_limit_exceeded": {
         "name": "Voolupiir ületatud",
         "state_attributes": {

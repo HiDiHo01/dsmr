@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 계량기 연결됨"
+      },
       "current_limit_exceeded": {
         "name": "전류 한도 초과",
         "state_attributes": {

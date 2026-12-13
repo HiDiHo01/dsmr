@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Meter P1 terhubung"
+      },
       "current_limit_exceeded": {
         "name": "Batas arus terlampaui",
         "state_attributes": {

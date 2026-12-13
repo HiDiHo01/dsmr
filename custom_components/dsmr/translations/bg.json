@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 електромерът е свързан"
+      },
       "current_limit_exceeded": {
         "name": "Превишена граница на тока",
         "state_attributes": {

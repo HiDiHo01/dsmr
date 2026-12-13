@@ -1,6 +1,9 @@
 {
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Méadar P1 nasctha"
+      },
       "current_limit_exceeded": {
         "name": "Sáraíodh teorainn an tsrutha",
         "state_attributes": {

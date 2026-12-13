@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1-mätare ansluten"
+      },
       "current_limit_exceeded": {
         "name": "Strömgräns överskriden",
         "state_attributes": {

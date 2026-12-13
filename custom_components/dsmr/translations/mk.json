@@ -1,6 +1,9 @@
 {
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 броилото е поврзано"
+      },
       "current_limit_exceeded": {
         "name": "Надмината граница на струја",
         "state_attributes": {

@@ -26,6 +26,7 @@ class DsmrState:
     physical_connection: PhysicalConnection | None = None
     task: Task | None = None
     telegram: Telegram | None = None
+    p1_connected: bool = False
 
 
 type DsmrConfigEntry = ConfigEntry[DsmrState]

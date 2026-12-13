@@ -18,6 +18,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 skaitītājs pievienots"
+      },
       "current_limit_exceeded": {
         "name": "Pārsniegta strāvas robeža",
         "state_attributes": {

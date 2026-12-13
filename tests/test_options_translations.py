@@ -134,3 +134,19 @@ def test_protocol_version_translations(locale: Path) -> None:
         assert names == ["DSMR-protocolversie", "DSMR geconfigureerd"]
     elif locale.stem in {"en", "en-GB"}:
         assert names == ["DSMR protocol version", "DSMR configured"]
+
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_p1_connectivity_translations(locale: Path) -> None:
+    """Require a nonempty static connectivity label in every maintained locale."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    expected = source["entity"]["binary_sensor"]["p1_meter_connected"]
+    actual = target["entity"]["binary_sensor"]["p1_meter_connected"]
+    assert expected.keys() == actual.keys() == {"name"}
+    assert actual["name"].strip() and not _placeholders(actual["name"])
+    if locale.stem == "nl":
+        assert actual["name"] == "P1 meter verbonden"
+    elif locale.stem in {"en", "en-GB"}:
+        assert actual["name"] == "P1 meter connected"

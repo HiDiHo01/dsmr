@@ -38,6 +38,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Contor P1 conectat"
+      },
       "current_limit_exceeded": {
         "name": "Limită de curent depășită",
         "state_attributes": {

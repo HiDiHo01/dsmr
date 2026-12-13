@@ -94,7 +94,9 @@ def test_network_meter_load_discovery_and_reconnect(tmp_path):
             entities = []
             setup_load_sensors(hass, entry, entities.extend)
             await binary_sensor.async_setup_entry(hass, entry, entities.extend)
-            assert not entities
+            (connectivity,) = entities
+            assert connectivity.translation_key == "p1_meter_connected"
+            assert connectivity.available and not connectivity.is_on
             signal = EVENT_TELEGRAM.format(entry.entry_id)
             async_dispatcher_send(hass, signal, meter._telegram)
             by_key = {entity.translation_key: entity for entity in entities}
@@ -104,10 +106,14 @@ def test_network_meter_load_discovery_and_reconnect(tmp_path):
             assert by_key["current_limit_pre_warning"].is_on
             assert not by_key["current_limit_exceeded"].is_on
             async_dispatcher_send(hass, signal, None)
-            assert all(not entity.available for entity in entities)
+            assert all(
+                not entity.available for entity in entities if entity is not connectivity
+            )
+            assert connectivity.available and not connectivity.is_on
             async_dispatcher_send(hass, signal, meter._telegram)
             assert all(entity.available for entity in entities)
             assert len(entities) == len(by_key)
+            assert sum(entity is connectivity for entity in entities) == 1
             assert by_key["phase_load_l1"].native_value == 80
         finally:
             await hass.async_stop(force=True)

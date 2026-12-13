@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "Счётчик P1 подключён"
+      },
       "current_limit_exceeded": {
         "name": "Превышение предела тока",
         "state_attributes": {

@@ -42,6 +42,9 @@
     },
     "entity": {
     "binary_sensor": {
+      "p1_meter_connected": {
+        "name": "P1 电表已连接"
+      },
       "current_limit_exceeded": {
         "name": "电流超限",
         "state_attributes": {

@@ -9,6 +9,23 @@ The authoritative entity keys, OBIS references, metadata, and version
 restrictions are defined in
 [`custom_components/dsmr/sensor.py](../custom_components/dsmr/sensor.py).
 
+## P1 connectivity
+
+The enabled-by-default diagnostic binary sensor `p1_meter_connected` is
+created during setup for the existing electricity device. It is OFF until a
+nonempty parser-accepted telegram arrives, and ON while the most recent
+accepted telegram is less than 120 seconds old. It returns OFF on disconnect,
+connection failure or 120 seconds of silence, even if a transport remains
+open. Zero power is valid. An empty or parser-rejected frame does not renew
+the deadline. The sensor remains available while the entry is active.
+
+The timeout is independent of the measurement update interval and reconnect
+delay. It allows margin over the typical 1–10 second P1 cadence described in
+the [Home Assistant DSMR documentation](https://www.home-assistant.io/integrations/dsmr/).
+It is a reception-freshness policy, not a guarantee of any specific meter or
+gateway cadence. It does not force reconnection or alter measurement states.
+An OFF state cannot identify the cause of the interruption.
+
 ## Phase load and pre-warnings
 
 Load is the native measured RMS current divided by its applicable [effective monitoring limit](#effective-monitoring-limits), as a percentage. Without confirmed physical configuration, it remains relative to the active electronic supervision threshold. Available current is the nonnegative difference in amperes. For 26 A on a 25 A phase these read 104% and 0 A. Highest-loaded phase compares unrounded percentages across all installed phases and chooses the first in L1–L3 order on a tie. Missing data makes that comparison unavailable.
