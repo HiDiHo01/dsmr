@@ -211,9 +211,24 @@ sensors and three optional totals of native phase current. All are disabled by
 default and belong to the existing electricity meter. The existing L1/L2/L3
 current entity keys, IDs, native values and display precision are unchanged;
 A verified Dutch E0054/AM550-TD2.04 or matching Swedish H1 telegram uses the localized RMS phase name. Unknown models use neutral phase names. Qualified scalar totals use Σ RMS to indicate a sum of phase RMS values. Other totals use neutral names.
-The three new native-current totals are diagnostics. All nine new sensors
-suggest three display decimals; this affects presentation only. None of their
-native values is rounded.
+The three native-current totals are diagnostics. The six P/U sensors always
+suggest three display decimals and keep unrounded estimates. For a verified
+Dutch DSMR 5 AM550-TD2.04 (E0054), native current uses the whole-ampere
+F3(0,0) format ([DSMR 5.0.2 §6.12, p. 21](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf#page=21)).
+Only these three native totals may then publish exact integers and suggest
+zero decimals. All other profiles or unidentified meters keep three
+suggested decimals and the existing unrounded calculation. The parser
+decodes current as Decimal, not a capability flag. Fractional values,
+a decimal register format (even an integral decimal), out-of-format
+magnitudes or contradictory meter evidence conservatively retain three
+decimals. The classification is shared per setup entry and negative
+evidence is retained in existing native-total registry entries across
+reload/restart; a newly configured entry starts fresh. Positive capability
+must be re-established after reload, and is retained through missing
+samples and reconnect. If no native total has ever been registered,
+negative evidence cannot yet be persisted across reload.
+User-selected display precision and units remain under HA control; no
+rounding of the underlying current calculation is introduced.
 
 The phase calculation converts each directional power reading from kW to W
 (or accepts W), checks both directions, and uses

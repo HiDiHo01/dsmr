@@ -378,6 +378,21 @@ of merge, later-head success, physical meter validation or Platinum status.
 PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py -k 'zero_phase or zero_voltage_phase or verified_zero'
 ```
 
+### Validate native total resolution (issue #40)
+
+1. Check DSMR 5.0.2 §6.12 p.21, the released Decimal parser, known meter
+   identity and Core's actual registry sensor option lifecycle. Never
+   infer precision from RMS designation or an integral sample.
+2. Keep whole-ampere conversion restricted to the three native totals.
+   Observe contrary evidence before float conversion; persist nonidentifying
+   negative evidence in entry-owned totals, preserve user overrides.
+3. Exercise parser profile, integer/decimal, mixed direction, disconnect,
+   reload and registry metadata regressions; record untested hardware.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py -k 'native_total or current_metadata'
+```
+
 ### Maintain issue and review evidence
 
 1. Read the current issue, open/merged related PRs and current main. Compare

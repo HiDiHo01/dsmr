@@ -106,6 +106,22 @@ For source strings and translations, also read
   and required-input rules, and do not claim physical zero below meter
   resolution. See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals).
 
+## Native current total resolution
+
+- Only the three native total keys may use exact integer representation and
+  zero suggested decimals for verified DSMR 5 E0054 whole-ampere capability
+  (DSMR 5.0.2 §6.12, p. 21, F3(0,0)); never infer from a whole-number sample
+  or RMS designation. Keep every other profile, P/U estimate and legacy
+  phase sensor unchanged.
+- Inspect decoded numeric values before float conversion. Fractional format,
+  out-of-format magnitudes or contradictory identity retain decimal precision.
+  Share evidence per entry, persist negative evidence only in the existing
+  totals' DSMR registry options, and re-establish positive capability on
+  reload. Keep missing live inputs unavailable; no stale measurements.
+- Registry suggestions must follow the actual HA registry lifecycle and unit
+  adjustment. Preserve user display precision and other options; avoid
+  redundant writes. See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals).
+
 ## Entity identity, metadata and privacy
 
 - Preserve entity keys, unique IDs, translation keys, registry preferences,

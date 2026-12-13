@@ -3896,3 +3896,96 @@ def test_verified_zero_calculated_current_throttling(tmp_path: Path) -> None:
             assert float(hass.states.get(entity_id).state) == 0
 
     asyncio.run(scenario())
+
+
+def test_native_total_resolution_registry_lifecycle(tmp_path: Path) -> None:
+    """Keep actual registry suggestions and user preferences through recovery."""
+
+    async def scenario() -> None:
+        """Use the accepted reader snapshots and persisted registry options."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            registry = er.async_get(hass)
+            identifier = f"0-0:96.1.1({('E0054' + '0' * 12).encode('ascii').hex()})"
+            keys = (
+                "instantaneous_current_total",
+                "instantaneous_current_import_total",
+                "instantaneous_current_export_total",
+            )
+
+            async def send(current: str = "003", *, identified: bool = True) -> None:
+                """Send three complete phases with opposite flow on L2."""
+                lines = [identifier] if identified else []
+                for phase, amps in enumerate((current, "005", "002"), 1):
+                    lines.extend((
+                        f"1-0:{20 * phase + 12}.7.0(230.0*V)",
+                        f"1-0:{20 * phase + 11}.7.0({amps}*A)",
+                        f"1-0:{20 * phase + 1}.7.0({'00.000' if phase == 2 else '00.460'}*kW)",
+                        f"1-0:{20 * phase + 2}.7.0({'01.150' if phase == 2 else '00.000'}*kW)",
+                    ))
+                await _send_lines(hass, reader, *lines)
+
+            await send(identified=False)
+            originals = {}
+            for key in keys:
+                entity_id = _entity_id(hass, key)
+                assert entity_id is not None
+                original = registry.async_get(entity_id)
+                assert original is not None
+                originals[key] = original
+                registry.async_update_entity(entity_id, disabled_by=None)
+            custom = originals[keys[1]].entity_id
+            registry.async_update_entity_options(custom, "sensor", {"display_precision": 2})
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+
+            def assert_precision(precision: int, values: tuple[float, ...]) -> None:
+                """Check the actual registered suggestion and unrounded native values."""
+                for key, value in zip(keys, values, strict=True):
+                    original = originals[key]
+                    registered = registry.async_get(original.entity_id)
+                    assert registered is not None
+                    assert registered.id == original.id
+                    assert registered.unique_id == original.unique_id
+                    assert registered.device_id == original.device_id
+                    assert registered.options["sensor"]["suggested_display_precision"] == precision
+                    (entity,) = (
+                        platform.entities[original.entity_id]
+                        for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                        if original.entity_id in platform.entities
+                    )
+                    assert entity.suggested_display_precision == precision
+                    assert type(entity.native_value) is (int if precision == 0 else float)
+                    assert entity.native_value == pytest.approx(value)
+                    assert float(hass.states.get(original.entity_id).state) == pytest.approx(value)
+                assert registry.async_get(custom).options["sensor"]["display_precision"] == 2
+
+            await send(identified=False)
+            assert_precision(3, (10, 5, 5))
+            await send()
+            assert_precision(0, (10, 5, 5))
+            await send(identified=False)
+            assert_precision(0, (10, 5, 5))
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            for original in originals.values():
+                assert hass.states.is_state(original.entity_id, STATE_UNAVAILABLE)
+            await send()
+            assert_precision(0, (10, 5, 5))
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await send()
+            assert_precision(0, (10, 5, 5))
+            await send("003.1254")
+            assert_precision(3, (10.1254, 5.1254, 5))
+            await send()
+            assert_precision(3, (10, 5, 5))
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            reader = await _connect(connections)
+            await send()
+            assert_precision(3, (10, 5, 5))
+            for original in originals.values():
+                registered = registry.async_get(original.entity_id)
+                assert registered.options[DOMAIN]["native_current_resolution"] == "decimal_required"
+
+    asyncio.run(scenario())

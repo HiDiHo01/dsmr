@@ -121,6 +121,15 @@ Scope: tests and fixtures beneath this directory. Read
   lifecycle at the actual reader boundary. Label untested transports or
   physical hardware explicitly.
 
+## Native current resolution regressions
+
+- Verify whole-ampere capability, unknown and fractional values/formats,
+  all eight released maps, entry independence, direction and topology,
+  exact int versus float representation, and all unchanged P/U metadata.
+- At the real HA reader/registry boundary assert default suggestion changes,
+  explicit user overrides, reconnect/reload and retained negative evidence.
+  Do not assert only the entity property; inspect the stored suggestion.
+
 ## Synthetic provider tests
 
 - To test provider discovery end to end, use the real HA loader, config

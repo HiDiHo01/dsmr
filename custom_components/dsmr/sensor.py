@@ -7,7 +7,7 @@ import math
 from asyncio import CancelledError
 from collections.abc import Callable, Generator, Iterable
 from contextlib import suppress
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import timedelta
 from decimal import Decimal
 from enum import IntEnum
@@ -1193,6 +1193,92 @@ def _phase_has_nonzero_or_invalid_reading(
     return False
 
 
+_NATIVE_RESOLUTION_OPTION = "native_current_resolution"
+_DECIMAL_REQUIRED = "decimal_required"
+
+
+def _contradicts_whole_ampere(telegram: Telegram, phase: int) -> bool:
+    """Check original numeric format before any lossy float conversion."""
+    register = get_dsmr_object(telegram, 0, f"INSTANTANEOUS_CURRENT_L{phase}")
+    if getattr(register, "unit", None) != "A":
+        return False
+    value = getattr(register, "value", None)
+    if isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
+        return False
+    number = Decimal.from_float(value) if isinstance(value, float) else Decimal(value)
+    if not number.is_finite() or number < 0:
+        return False
+    # DSMR 5.0.2 section 6.12, p. 21 specifies F3(0,0), in amperes.
+    # A decoded decimal format, even if currently integral, is not that format.
+    return (
+        number != number.to_integral_value()
+        or number > 999
+        or (isinstance(value, Decimal) and value.as_tuple().exponent < 0)
+    )
+
+
+@dataclass
+class _NativeCurrentResolution:
+    """Retain meter-specific resolution evidence, never old live measurements."""
+
+    verified_identifier: str | None = None
+    decimal_required: bool = False
+
+    @property
+    def state(self) -> str:
+        """Return the conservative resolution classification."""
+        if self.decimal_required:
+            return _DECIMAL_REQUIRED
+        return "whole" if self.verified_identifier is not None else "unknown"
+
+    def update(self, telegram: Telegram | None, version: str) -> None:
+        """Establish whole-ampere capability or retain contrary evidence."""
+        if not telegram or version != "5" or self.decimal_required:
+            return
+        meter = identify_electricity_meter(telegram)
+        if meter is not None:
+            if (
+                self.verified_identifier is not None
+                and self.verified_identifier != meter.equipment_identifier
+            ):
+                self.decimal_required = True
+                return
+            if meter.model == "AM550-TD2.04":
+                self.verified_identifier = meter.equipment_identifier
+        detected = _detected_dsmr_version(telegram)
+        if (detected is not None and detected != "5.0") or any(
+            _contradicts_whole_ampere(telegram, phase) for phase in CURRENT_PHASES
+        ):
+            self.decimal_required = True
+
+
+def _native_total_registry_entries(
+    registry: er.EntityRegistry, entry: ConfigEntry
+) -> Generator[er.RegistryEntry]:
+    """Limit capability metadata to the three existing entry-owned totals."""
+    prefix = electricity_meter_id(entry)
+    unique_ids = {f"{prefix}_{key}" for key in NATIVE_CURRENT_TOTAL_KEYS}
+    for item in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if item.domain == SENSOR_DOMAIN and item.platform == DOMAIN and item.unique_id in unique_ids:
+            yield item
+
+
+@callback
+def _sync_native_current_resolution(
+    registry: er.EntityRegistry, entry: ConfigEntry, resolution: _NativeCurrentResolution
+) -> None:
+    """Persist classification and let Core refresh its suggested precision."""
+    for item in _native_total_registry_entries(registry, entry):
+        options = dict(item.options.get(DOMAIN, {}))
+        if options.get(_NATIVE_RESOLUTION_OPTION) == resolution.state:
+            continue
+        options[_NATIVE_RESOLUTION_OPTION] = resolution.state
+        # A domain-scoped registry update invokes Core's sensor registry hook,
+        # including unit-adjusted suggestion calculation, without writing the
+        # user's sensor.display_precision or other sensor options.
+        registry.async_update_entity_options(item.entity_id, DOMAIN, options)
+
+
 @dataclass
 class _CurrentTopology:
     """Track confirmed phases and usable topology for the current meter report."""
@@ -1201,6 +1287,7 @@ class _CurrentTopology:
     phases: tuple[int, ...] | None = None
     unresolved_phase_evidence: bool = False
     three_current_channels_proven: bool = False
+    native_resolution: _NativeCurrentResolution = field(default_factory=_NativeCurrentResolution)
 
     def update(self, telegram: Telegram | None) -> None:
         """Retain unresolved phase evidence until a complete consistent report."""
@@ -1456,6 +1543,11 @@ async def async_setup_entry(
     force_next_telegram = False
     voltage_seen = False
     current_topology = _CurrentTopology()
+    registry = er.async_get(hass)
+    current_topology.native_resolution.decimal_required = any(
+        item.options.get(DOMAIN, {}).get(_NATIVE_RESOLUTION_OPTION) == _DECIMAL_REQUIRED
+        for item in _native_total_registry_entries(registry, entry)
+    )
     add_entities_handler: Callable[[], None] | None
 
     count_keys: set[str] = set()
@@ -1546,10 +1638,15 @@ async def async_setup_entry(
         """Apply an accepted telegram or connection transition immediately."""
         nonlocal initialized
         current_topology.update(telegram)
+        resolution = current_topology.native_resolution
+        previous_resolution = resolution.state
+        resolution.update(telegram, dsmr_version)
         # Make all device entities aware of new telegram
         detected_version.update_data(telegram)
         for entity in entities:
             entity.update_data(telegram)
+        if resolution.state != previous_resolution:
+            _sync_native_current_resolution(registry, entry, resolution)
 
         if telegram is not None:
             for i in CURRENT_PHASES:
@@ -2324,12 +2421,36 @@ class DSMRDerivedCurrentSensor(DSMREntity):
         self._topology = topology if topology is not None else _CurrentTopology()
         if self._owns_topology:
             self._topology.update(telegram)
+            self._topology.native_resolution.update(telegram, entry.data[CONF_DSMR_VERSION])
+
+    @property
+    def suggested_display_precision(self) -> int:
+        """Suggest whole amperes only for established native-total capability."""
+        if (
+            self.entity_description.key in NATIVE_CURRENT_TOTAL_KEYS
+            and self._topology.native_resolution.state == "whole"
+        ):
+            return 0
+        return 3
+
+    def get_initial_entity_options(self) -> er.EntityOptionsType | None:
+        """Store only nonidentifying resolution evidence on native totals."""
+        options = super().get_initial_entity_options()
+        if self.entity_description.key not in NATIVE_CURRENT_TOTAL_KEYS:
+            return options
+        return {
+            **(options or {}),
+            DOMAIN: {_NATIVE_RESOLUTION_OPTION: self._topology.native_resolution.state},
+        }
 
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
         """Update standalone topology and publish the current telegram."""
         if self._owns_topology:
             self._topology.update(telegram)
+            self._topology.native_resolution.update(
+                telegram, self._entry.data[CONF_DSMR_VERSION]
+            )
         super().update_data(telegram)
 
     @property
@@ -2348,6 +2469,13 @@ class DSMRDerivedCurrentSensor(DSMREntity):
             and _has_verified_zero_phase(self.telegram, version, int(key[-1]))
         ):
             return 0.0
+        if (
+            result is not None
+            and key in NATIVE_CURRENT_TOTAL_KEYS
+            and self._topology.native_resolution.state == "whole"
+            and result.is_integer()
+        ):
+            return int(result)
         return result
 
     @property
