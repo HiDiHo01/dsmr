@@ -283,6 +283,42 @@ than silently weakening a requirement.
   lessons in the applicable directory guidance and the maintainer skill,
   not in a second competing policy.
 
+## Mandatory knowledge capture and documentation maintenance
+
+- Before completing any implementation, bug fix, refactor, dependency update,
+  review, regression investigation or issue/PR maintenance task, explicitly
+  assess what verified reusable knowledge was learned and whether existing
+  rules, skills, procedures and documentation remain accurate.
+- Record new, verified lessons: root cause and prevention, relevant API or
+  protocol contracts, architectural decisions, diagnostic methods, regression
+  scenarios, reproducible commands, validation evidence and known limitations.
+  Store general engineering rules in root `AGENTS.md`, scoped rules in the
+  applicable nested `AGENTS.md`, reusable methods and technical procedures in
+  the [DSMR maintainer skill](.github/skills/dsmr-maintainer/SKILL.md), and
+  user/developer behavior in the canonical README, architecture and reference
+  documentation. Link to existing guidance instead of creating competing
+  rules or duplicating long explanations.
+- Update affected documentation together with the corresponding code, tests
+  or verified decisions in the authorized change. Reconcile obsolete advice;
+  distinguish historical evidence, proposed work, verified behavior and
+  outstanding acceptance. Include exact versions, sources and commit/CI
+  evidence where material. Never turn unverified review suggestions, guesses
+  or sensitive data into permanent rules.
+- Follow `AI_POLICY.md`: knowledge capture does not grant authorization for
+  unrelated repository writes, new PRs, merges, issue closure, settings
+  changes or policy changes. For read-only or comment-only requests, assess
+  lessons and record any relevant follow-up in the authorized report/comment;
+  defer repository edits unless authorized. If no reusable lesson or
+  documentation change is warranted, state that briefly instead of producing
+  redundant commits. If access or validation is blocked, report the gap.
+- Before submission, inspect the documentation/rule/skill diff, check links
+  and consistency against code and tests, and run applicable quality checks.
+  Include a knowledge-capture entry in the completion report identifying
+  updated files or the reason no update was needed, and remaining gaps.
+  Every new PR commit still requires the CodeRabbit review procedure below;
+  do not generate a documentation or review-request loop for status-only
+  updates.
+
 ## Mandatory CodeRabbit review
 
 - After opening or modifying any pull request, including documentation-only changes and

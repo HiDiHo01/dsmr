@@ -119,11 +119,15 @@ has passed.
    telegram values as applicable.
 6. Update `strings.json` and every maintained translation when user-facing
    names or config-flow text changes.
-7. Update the root README or the relevant document in `docs/` when behavior
-   or configuration changes.
+7. Apply [mandatory knowledge capture](../AGENTS.md#mandatory-knowledge-capture-and-documentation-maintenance):
+   preserve verified lessons, update applicable engineering rules and the
+   maintainer skill, and synchronize relevant user/developer documentation.
+   If no update is warranted or edits are outside the authorized scope,
+   record that disposition.
 8. Run Ruff and the complete pytest suite.
 9. Inspect the final diff for unrelated changes, secrets, identifying meter
-   data, and generated files.
+   data, generated files, and inconsistent rules, procedures or documentation.
+10. Report knowledge capture, exact-head validation and outstanding gaps.
 
 ## Home Assistant lifecycle
 
