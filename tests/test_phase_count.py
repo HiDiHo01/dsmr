@@ -34,6 +34,7 @@ from homeassistant.const import (
     CONF_PORT,
     CONF_PROTOCOL,
     STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
     EntityCategory,
     EntityStateAttribute,
     UnitOfElectricCurrent,
@@ -3582,10 +3583,10 @@ def test_p1_connectivity_lifecycle(tmp_path: Path, version: str, reader_path: st
 
 @pytest.mark.parametrize("reader_path", ["serial", "tcp", "rfxtrx_serial", "rfxtrx_tcp"])
 def test_directional_phase_power_lifecycle(tmp_path: Path, reader_path: str) -> None:
-    """Publish phase-local availability and preserve existing registry identities."""
+    """Publish numeric, unknown and unavailable states with stable identities."""
 
     async def scenario() -> None:
-        """Exercise actual parser delivery, omitted power, reconnect and reload."""
+        """Exercise actual parser delivery, partial snapshots, reconnect and reload."""
         async with _meter(tmp_path, reader_path=reader_path) as (hass, entry, connections):
             reader = await _connect(connections)
             registry = er.async_get(hass)
@@ -3599,22 +3600,27 @@ def test_directional_phase_power_lifecycle(tmp_path: Path, reader_path: str) -> 
             async def send(
                 voltages: tuple[int | None, int | None, int | None],
                 *,
-                include_power: bool = True,
+                missing: set[tuple[int, str]] | None = None,
                 idle: bool = False,
+                invalid: tuple[int, str] | None = None,
+                invalid_sample: str = "NaN*kW",
             ) -> None:
-                """Deliver one CRC-valid snapshot through the configured transport."""
+                """Deliver one CRC-valid snapshot through the selected reader."""
                 lines = [
                     f"1-0:{20 * phase + 12}.7.0({voltage:03d}.0*V)"
                     for phase, voltage in enumerate(voltages, start=1)
                     if voltage is not None
                 ]
-                if include_power:
-                    reading = "00.000" if idle else "00.123"
-                    lines.extend(
-                        f"1-0:{20 * phase + offset}.7.0({reading}*kW)"
-                        for phase in (1, 2, 3)
-                        for offset in (1, 2)
+                for phase, direction in keys:
+                    if missing and (phase, direction) in missing:
+                        continue
+                    offset = 1 if direction == "positive" else 2
+                    sample = (
+                        "00.000*kW" if idle or direction == "negative" else "00.123*kW"
                     )
+                    if invalid == (phase, direction):
+                        sample = invalid_sample
+                    lines.append(f"1-0:{20 * phase + offset}.7.0({sample})")
                 body = "\r\n".join(["/TEST", "", *lines, "!"])
                 payload = f"{body}{TelegramParser.crc16(body):04X}\r\n".encode()
                 if reader_path.startswith("rfxtrx"):
@@ -3623,65 +3629,71 @@ def test_directional_phase_power_lifecycle(tmp_path: Path, reader_path: str) -> 
                 await hass.async_block_till_done()
 
             def assert_states(
-                unavailable_phases: set[int], expected_power: float = 0.123
+                *, unknown: set[tuple[int, str]] | None = None,
+                disconnected: bool = False, idle: bool = False,
             ) -> None:
-                """Check the six real HA states and unchanged registry metadata."""
-                for (phase, direction), original in originals.items():
+                """Verify real HA states and unchanged registry identity."""
+                for identity, original in originals.items():
                     current = registry.async_get(original.entity_id)
                     assert current is not None
                     assert current.id == original.id
                     assert current.device_id == original.device_id
                     assert current.unique_id == original.unique_id
-                    assert current.name == f"Custom {keys[phase, direction]}"
+                    assert current.name == f"Custom {keys[identity]}"
                     state = hass.states.get(original.entity_id)
                     assert state is not None
-                    if phase in unavailable_phases:
+                    if disconnected:
                         assert state.state == STATE_UNAVAILABLE
+                    elif unknown and identity in unknown:
+                        assert state.state == STATE_UNKNOWN
                     else:
-                        assert float(state.state) == pytest.approx(expected_power)
+                        expected = 0 if idle or identity[1] == "negative" else 0.123
+                        assert float(state.state) == pytest.approx(expected)
                         assert state.attributes["device_class"] == SensorDeviceClass.POWER
                         assert state.attributes["state_class"] == SensorStateClass.MEASUREMENT
 
-            # Discover at zero voltage; enable only the power sensors.
-            await send((230, 0, 0))
-            for phase_direction, key in keys.items():
+            await send((230, 0, 0), idle=True)
+            for identity, key in keys.items():
                 entity_id = _entity_id(hass, key)
                 assert entity_id is not None
                 original = registry.async_get(entity_id)
                 assert original is not None
                 assert original.disabled_by is er.RegistryEntryDisabler.INTEGRATION
-                originals[phase_direction] = original
+                originals[identity] = original
                 registry.async_update_entity(entity_id, disabled_by=None, name=f"Custom {key}")
 
             assert await hass.config_entries.async_reload(entry.entry_id)
             reader = await _connect(connections)
-            await send((230, 0, 0))
-            assert_states({2, 3})
+            await send((230, 0, 0), idle=True)
+            assert_states(idle=True)
             _assert_voltage_sensors_disabled(hass)
-            await send((230, 231, 229))
-            assert_states(set())
-            # Voltage alone must invalidate power even when its OBIS is omitted.
-            await send((0, 0, 0), include_power=False)
-            assert_states({1, 2, 3})
+            await send((0, 0, 0))
+            assert_states()
+            await send((230, 231, 229), missing=set(keys))
+            assert_states(unknown=set(keys))
             await send((230, 231, 229), idle=True)
-            assert_states(set(), 0)
-            for phase in (1, 2, 3):
-                voltages = tuple(0 if index == phase else 230 for index in (1, 2, 3))
-                await send(voltages)
-                assert_states({phase})
-                voltages = tuple(None if index == phase else 230 for index in (1, 2, 3))
-                await send(voltages)
-                assert_states(set())
+            assert_states(idle=True)
+            for identity in keys:
+                await send((230, 0, None), missing={identity})
+                assert_states(unknown={identity})
+                await send((230, 0, None))
+                assert_states()
+                await send((230, 0, None), invalid=identity)
+                assert_states(unknown={identity})
+                await send((230, 0, None), invalid=identity, invalid_sample="00.000*A")
+                assert_states(unknown={identity})
+                await send((230, 0, None))
+                assert_states()
 
             reader.connection_lost(None)
             reader = await _connect(connections)
-            assert_states({1, 2, 3})
-            await send((230, 231, 0))
-            assert_states({3})
+            assert_states(disconnected=True)
+            await send((230, 231, 0), idle=True)
+            assert_states(idle=True)
             assert await hass.config_entries.async_reload(entry.entry_id)
             reader = await _connect(connections)
             await send((230, 231, 229))
-            assert_states(set())
+            assert_states()
             assert len([
                 item for item in er.async_entries_for_config_entry(registry, entry.entry_id)
                 if item.unique_id in {original.unique_id for original in originals.values()}
@@ -3691,10 +3703,10 @@ def test_directional_phase_power_lifecycle(tmp_path: Path, reader_path: str) -> 
 
 
 def test_directional_phase_power_throttling(tmp_path: Path) -> None:
-    """Retain the measurement interval and publish the voltage sensor's zero."""
+    """Preserve the measurement interval and the voltage sensor's zero."""
 
     async def scenario() -> None:
-        """Check a suppressed zero report and an accepted report after reconnect."""
+        """Verify missing values after reconnect and valid zero power at 0 V."""
         async with _meter(tmp_path, interval=3600) as (hass, entry, connections):
             reader = await _connect(connections)
             registry = er.async_get(hass)
@@ -3717,7 +3729,7 @@ def test_directional_phase_power_throttling(tmp_path: Path) -> None:
             await _send_lines(hass, reader, "1-0:72.7.0(230.0*V)", *power_lines)
             assert float(hass.states.get(imported).state) == pytest.approx(0.123)
             assert float(hass.states.get(exported).state) == 0
-            await _send_lines(hass, reader, "1-0:72.7.0(000.0*V)", *power_lines)
+            await _send_lines(hass, reader, "1-0:72.7.0(000.0*V)")
             assert float(hass.states.get(voltage).state) == 230
             assert float(hass.states.get(imported).state) == pytest.approx(0.123)
 
@@ -3725,14 +3737,13 @@ def test_directional_phase_power_throttling(tmp_path: Path) -> None:
             reader = await _connect(connections)
             await _send_lines(hass, reader, "1-0:72.7.0(000.0*V)", *power_lines)
             assert float(hass.states.get(voltage).state) == 0
-            assert hass.states.is_state(imported, STATE_UNAVAILABLE)
-            assert hass.states.is_state(exported, STATE_UNAVAILABLE)
+            assert float(hass.states.get(imported).state) == pytest.approx(0.123)
+            assert float(hass.states.get(exported).state) == 0
 
             reader.connection_lost(None)
             reader = await _connect(connections)
-            await _send_lines(hass, reader, "1-0:72.7.0(230.0*V)", *power_lines)
-            assert float(hass.states.get(voltage).state) == 230
-            assert float(hass.states.get(imported).state) == pytest.approx(0.123)
-            assert float(hass.states.get(exported).state) == 0
+            await _send_lines(hass, reader, "1-0:72.7.0(230.0*V)")
+            assert hass.states.is_state(imported, STATE_UNKNOWN)
+            assert hass.states.is_state(exported, STATE_UNKNOWN)
 
     asyncio.run(scenario())

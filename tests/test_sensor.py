@@ -14,6 +14,7 @@ from dsmr.sensor import (
     _get_dsmr_device_model,
 )
 from dsmr_parser.dsmr_versions import DSMR_VERSIONS as PARSER_VERSIONS
+from dsmr_parser.objects import Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory
@@ -853,60 +854,93 @@ def test_invalid_configured_protocol_profile(profile: object) -> None:
     assert entity.native_value is None and not entity.available
 
 
-@pytest.mark.parametrize("phase", [1, 2, 3])
-@pytest.mark.parametrize("direction", ["positive", "negative"])
-@pytest.mark.parametrize(
-    ("voltage", "unit", "available"),
-    [
-        (Decimal("0.000"), "V", False),
-        (0, "V", False),
-        (-0.0, "V", False),
-        ("0.0", "V", False),
-        (Decimal("230.1"), "V", True),
-        (Decimal("0.00001"), "V", True),
-        (Decimal("1e-1000"), "V", True),
-        (None, "V", True),
-        (False, "V", True),
-        ("invalid", "V", True),
-        (Decimal("-1"), "V", True),
-        (Decimal("NaN"), "V", True),
-        (Decimal("sNaN"), "V", True),
-        (float("inf"), "V", True),
-        (0, "A", True),
-        (0, None, True),
-    ],
-)
-def test_directional_phase_power_zero_voltage(
-    phase: int, direction: str, voltage: object, unit: str | None, available: bool
-) -> None:
-    """Only explicit native zero disables the corresponding directional entity."""
+def _phase_power_entity(
+    phase: int, direction: str, telegram: SimpleNamespace | Telegram, version: str = "5"
+) -> DSMREntity:
+    """Instantiate an existing power description without voltage entity dependencies."""
     key = f"instantaneous_active_power_l{phase}_{direction}"
     description = next(item for item in sensor_module.SENSORS if item.key == key)
     entry = SimpleNamespace(
-        data={"serial_id": "test-meter", "dsmr_version": "5"},
+        data={"serial_id": "test-meter", "dsmr_version": version},
         entry_id="test-entry",
     )
-    telegram = SimpleNamespace(
-        **{
-            description.obis_reference: SimpleNamespace(value=Decimal("0.123"), unit="kW"),
-            f"INSTANTANEOUS_VOLTAGE_L{phase}": SimpleNamespace(value=voltage, unit=unit),
-        }
-    )
-    entity = DSMREntity(description, entry, telegram, SensorDeviceClass.POWER, "kW")
-    assert entity.available is available
-    assert entity.native_value == pytest.approx(0.123)
-    assert entity.unique_id == f"test-meter_{key}"
+    return DSMREntity(description, entry, telegram, SensorDeviceClass.POWER, "kW")
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+@pytest.mark.parametrize("voltage", [0, 230, None, "invalid", Decimal("0.00001")])
+@pytest.mark.parametrize("power", [0, Decimal("0.123")])
+def test_directional_phase_power_preserves_valid_values(
+    phase: int, direction: str, voltage: object, power: int | Decimal
+) -> None:
+    """Preserve measured power irrespective of the corresponding voltage."""
+    reference = f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_{direction.upper()}"
+    readings = {reference: SimpleNamespace(value=power, unit="kW")}
+    if voltage is not None:
+        readings[f"INSTANTANEOUS_VOLTAGE_L{phase}"] = SimpleNamespace(
+            value=voltage, unit="V"
+        )
+    entity = _phase_power_entity(phase, direction, SimpleNamespace(**readings))
+    assert entity.available
+    assert entity.native_value == float(power)
+    assert entity.unique_id == f"test-meter_instantaneous_active_power_l{phase}_{direction}"
     assert entity.device_class is SensorDeviceClass.POWER
     assert entity.state_class is SensorStateClass.MEASUREMENT
+    assert entity.native_unit_of_measurement == "kW"
 
-    # A missing voltage is not a stale zero; positive voltage preserves idle power.
-    setattr(telegram, description.obis_reference, SimpleNamespace(value=0, unit="kW"))
-    delattr(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}")
-    entity.update_data(telegram)
+
+@pytest.mark.parametrize("phase", [1, 2, 3])
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+@pytest.mark.parametrize(
+    ("power", "unit", "expected"),
+    [
+        (None, "kW", None),
+        (False, "kW", None),
+        ("invalid", "kW", None),
+        (Decimal("-1"), "kW", None),
+        (Decimal("NaN"), "kW", None),
+        (Decimal("sNaN"), "kW", None),
+        (float("inf"), "kW", None),
+        (0, "A", None),
+        (0, None, None),
+        (123, "W", 0.123),
+        (0, "W", 0),
+    ],
+)
+def test_directional_phase_power_unknown_and_recovery(
+    phase: int, direction: str, power: object, unit: str | None,
+    expected: float | None,
+) -> None:
+    """Replace invalid samples with unknown and recover without a voltage gate."""
+    reference = f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_{direction.upper()}"
+    original = SimpleNamespace(**{reference: SimpleNamespace(value=1, unit="kW")})
+    entity = _phase_power_entity(phase, direction, original)
+    assert entity.available and entity.native_value == 1
+    entity.update_data(SimpleNamespace(**{reference: SimpleNamespace(value=power, unit=unit)}))
     assert entity.available
-    assert entity.native_value == 0
+    assert entity.native_value == expected
+    entity.update_data(Telegram())
+    assert entity.available and entity.native_value is None
     entity.update_data(None)
-    assert not entity.available
+    assert not entity.available and entity.native_value is None
+    entity.update_data({})
+    assert not entity.available and entity.native_value is None
+    entity.update_data(SimpleNamespace(**{reference: SimpleNamespace(value=0, unit="kW")}))
+    assert entity.available and entity.native_value == 0
+
+
+@pytest.mark.parametrize("unit", ["W", "kW", "A", None])
+def test_phase_power_initial_unit(unit: str | None) -> None:
+    """Use a valid power unit at discovery even when the first unit is invalid."""
+    key = "instantaneous_active_power_l1_positive"
+    description = next(item for item in sensor_module.SENSORS if item.key == key)
+    telegram = SimpleNamespace(
+        INSTANTANEOUS_ACTIVE_POWER_L1_POSITIVE=SimpleNamespace(value=1, unit=unit)
+    )
+    device_class, native_unit = sensor_module.device_class_and_uom(telegram, description)
+    assert device_class is SensorDeviceClass.POWER
+    assert native_unit == ("W" if unit == "W" else "kW")
 
 
 @pytest.mark.parametrize(
@@ -926,15 +960,11 @@ def test_directional_phase_power_zero_voltage(
 def test_directional_power_parser_profiles(
     version: str, has_voltage: bool, directions: tuple[str, ...], phase: int
 ) -> None:
-    """Exercise only registers actually supported by the released parser map."""
+    """Respect actual parser capabilities and keep reported zeros for every profile."""
     specification = PARSER_VERSIONS[version][0]
     names = {item["value_name"] for item in specification["objects"]}
     voltage_ref = f"INSTANTANEOUS_VOLTAGE_L{phase}"
     assert (voltage_ref in names) is has_voltage
-    entry = SimpleNamespace(
-        data={"serial_id": "test-meter", "dsmr_version": version},
-        entry_id="test-entry",
-    )
     for voltage in ("000.0", "230.0", None):
         lines = []
         if has_voltage and voltage is not None:
@@ -954,8 +984,6 @@ def test_directional_power_parser_profiles(
             supported = sensor_module.is_supported_description(telegram, description, version)
             assert supported is (direction in directions)
             if supported:
-                entity = DSMREntity(
-                    description, entry, telegram, SensorDeviceClass.POWER, "kW"
-                )
-                assert entity.available is not (has_voltage and voltage == "000.0")
+                entity = _phase_power_entity(phase, direction, telegram, version)
+                assert entity.available
                 assert entity.native_value == 0

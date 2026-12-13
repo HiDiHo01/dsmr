@@ -9,7 +9,6 @@ from collections.abc import Callable, Generator, Iterable
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from datetime import timedelta
-from decimal import Decimal, InvalidOperation
 from enum import IntEnum
 from functools import partial
 
@@ -120,10 +119,14 @@ ELECTRICITY_TARIFF_COUNT_BY_DSMR_VERSION: dict[str, int] = {
 ELECTRICITY_TOTAL_KEYS = frozenset(ELECTRICITY_TOTAL_TARIFF_REFERENCES)
 
 CURRENT_PHASES = (1, 2, 3)
-_PHASE_POWER_VOLTAGE_REFERENCES = {
-    f"instantaneous_active_power_l{phase}_{direction}": f"INSTANTANEOUS_VOLTAGE_L{phase}"
+_PHASE_POWER_KEYS = frozenset(
+    f"instantaneous_active_power_l{phase}_{direction}"
     for phase in CURRENT_PHASES
     for direction in ("positive", "negative")
+)
+_PHASE_POWER_UNITS: dict[str, dict[str, float]] = {
+    "W": {"W": 1, "kW": 1000},
+    "kW": {"W": 0.001, "kW": 1},
 }
 NATIVE_PHASE_KEYS = frozenset(f"instantaneous_current_l{i}" for i in CURRENT_PHASES)
 CALCULATED_CURRENT_KEYS = frozenset(
@@ -773,6 +776,9 @@ def device_class_and_uom(
     """Get native unit of measurement from telegram,."""
     dsmr_object = getattr(data, entity_description.obis_reference)
     uom: str | None = dsmr_object.unit or None
+    if entity_description.key in _PHASE_POWER_KEYS:
+        # Keep a supported native power unit even on an invalid first sample.
+        return (entity_description.device_class, uom if uom in _PHASE_POWER_UNITS else "kW")
     with suppress(ValueError):
         if entity_description.device_class == SensorDeviceClass.GAS and (
             enery_uom := UnitOfEnergy(str(uom))
@@ -1104,26 +1110,6 @@ def get_dsmr_object(
             return None
 
     return getattr(telegram_or_device, obis_reference, None)
-
-
-def _has_zero_phase_voltage(telegram: Telegram | None, key: str) -> bool:
-    """Check exact decoded zero voltage for directional phase power only."""
-    reference = _PHASE_POWER_VOLTAGE_REFERENCES.get(key)
-    if reference is None:
-        return False
-
-    register = get_dsmr_object(telegram, 0, reference)
-    if getattr(register, "unit", None) != "V":
-        return False
-    value = getattr(register, "value", None)
-    if isinstance(value, bool) or not isinstance(value, (Decimal, int, float, str)):
-        return False
-
-    # Decimal preserves the parser's precision and avoids float underflow.
-    try:
-        return Decimal(str(value)).is_zero()
-    except (InvalidOperation, ValueError):
-        return False
 
 
 def _current_reading(
@@ -2000,8 +1986,6 @@ class DSMREntity(SensorEntity):
     @callback
     def update_data(self, telegram: Telegram | None) -> None:
         """Refresh version and verified meter metadata without redundant writes."""
-        key = self.entity_description.key
-        was_zero_voltage = _has_zero_phase_voltage(self.telegram, key)
         self.telegram = telegram
         if telegram is not None and self._device_model is not None:
             self._device_model = _get_dsmr_device_model(
@@ -2036,9 +2020,8 @@ class DSMREntity(SensorEntity):
             telegram is None
             or self.entity_description.key in ELECTRICITY_TOTAL_KEYS
             or self._publish_every_telegram
-            # Publish voltage-driven availability even if power is omitted.
-            or was_zero_voltage
-            or _has_zero_phase_voltage(telegram, key)
+            # A missing phase power sample must replace the previous state.
+            or self.entity_description.key in _PHASE_POWER_KEYS
             or self._bound_gas_serial
             or self.entity_description.key in DERIVED_CURRENT_KEYS
             or self.entity_description.key == "net_electricity_balance"
@@ -2135,8 +2118,10 @@ class DSMREntity(SensorEntity):
         """Return whether the entity has usable data."""
         if self.telegram is None or not self._matches_bound_gas_meter():
             return False
-        if _has_zero_phase_voltage(self.telegram, self.entity_description.key):
-            return False
+        if self.entity_description.key in _PHASE_POWER_KEYS:
+            # Distinguish an accepted (possibly empty) telegram from the
+            # reader's empty reconnect placeholder.
+            return isinstance(self.telegram, Telegram) or bool(self.telegram)
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value() is not None
         if self.entity_description.key == "net_electricity_balance":
@@ -2157,6 +2142,8 @@ class DSMREntity(SensorEntity):
     @property
     def native_value(self) -> StateType:
         """Return the state of sensor, if available, translate if needed."""
+        if self.entity_description.key in _PHASE_POWER_KEYS:
+            return self._directional_power_value()
         if self.entity_description.key in ELECTRICITY_TOTAL_KEYS:
             return self._electricity_total_value()
         if self.entity_description.key == "net_electricity_balance":
@@ -2186,6 +2173,18 @@ class DSMREntity(SensorEntity):
                 return None
 
         return value
+
+    def _directional_power_value(self) -> float | None:
+        """Read the current directional register in its registered power unit."""
+        unit = self.native_unit_of_measurement
+        if unit is None or unit not in _PHASE_POWER_UNITS:
+            return None
+        value = _current_reading(
+            self.telegram,
+            self.entity_description.obis_reference,
+            _PHASE_POWER_UNITS[unit],
+        )
+        return round(value, DEFAULT_PRECISION) if value is not None else None
 
     @staticmethod
     def translate_tariff(value: str, dsmr_version: str) -> str | None:
