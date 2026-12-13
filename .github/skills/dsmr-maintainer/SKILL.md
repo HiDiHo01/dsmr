@@ -436,6 +436,30 @@ restart, completed subsequent automated review or later commit.
    historical versions or results. Never suppress warnings or override
    Core dependency pins to hide an upstream blocker.
 
+### Capture reusable knowledge and synchronize documentation
+
+Follow the [mandatory knowledge-capture rule](../../../AGENTS.md#mandatory-knowledge-capture-and-documentation-maintenance)
+before completing any engineering, review or maintenance task.
+
+1. Extract verified root causes, prevention rules, relevant API/protocol
+   constraints, diagnostic steps, regression scenarios, reproducible
+   commands and evidence. Separate observations from hypotheses and
+   unresolved limitations.
+2. Check existing guidance first. Place general rules in root AGENTS.md,
+   scoped rules in nested AGENTS.md, reusable procedures in this skill,
+   and behavior/architecture/development explanations in the appropriate
+   canonical documentation. Update obsolete guidance instead of adding
+   contradictory or redundant copies.
+3. Include authorized knowledge/documentation edits with the related
+   change. Check source and tests, links, version claims and exact-head
+   evidence; preserve privacy and AI_POLICY.md authorization boundaries.
+   For read-only or comment-only tasks, report relevant follow-up without
+   silently committing files.
+4. Report which rules, skills, procedures and documents were updated, or
+   why no update was needed. Report inaccessible or unverified material
+   explicitly. Run applicable checks; request a fresh CodeRabbit review
+   after any new PR commit, not after a status-only comment.
+
 ## GitHub workflow boundaries
 
 For issue and pull-request tasks:
@@ -481,6 +505,8 @@ Report:
 3. Tests and quality checks with exact results.
 4. GitHub commit/PR/issue state when applicable.
 5. Remaining risks or unverified assumptions.
+6. Knowledge capture: updated rules, skills, technical procedures and
+   documentation, or the documented reason no change was warranted.
 
 Never claim a push, commit, test, review response, or CI result succeeded
 without confirmation from the corresponding tool or command.

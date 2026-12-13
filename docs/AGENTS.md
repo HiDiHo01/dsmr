@@ -32,6 +32,11 @@ implementation relevant to the document.
 - Verify current version claims against released metadata and actual CI
   versions. Separate tested versions from minimum supported versions,
   merged main from draft PR behavior, and synthetic tests from hardware.
+- Apply the root [mandatory knowledge-capture rule](../AGENTS.md#mandatory-knowledge-capture-and-documentation-maintenance).
+  Review documentation after every completed engineering/review task; update
+  the relevant canonical user/developer material when verified behavior,
+  procedures, limitations or guidance change. Record the disposition even
+  when no update is necessary. Preserve task authorization boundaries.
 - Update related README/architecture/reference sections when behavior changes.
   Check relative links, headings, examples and code fences against current
   repository paths. Keep examples synthetic and free of private meter or
