@@ -63,6 +63,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "מופעי חיבור מוגדרים",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "זרם נקוב של נתיך ראשי L1",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "זרם נקוב של נתיך ראשי L2",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "זרם נקוב של נתיך ראשי L3",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "תצורת נתיכים ראשיים",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "סכום הזרמים הנקובים של הנתיכים הראשיים",
+        "state_attributes": {
+          "source": {
+            "name": "מקור",
+            "state": {
+              "user_configured": "הוגדר על ידי המשתמש",
+              "mijn_liander_confirmed": "Mijn Liander (אושר על ידי המשתמש)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "הפאזה העמוסה ביותר", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "עומס פאזה L1"},
       "available_current_l1": {"name": "זרם זמין L1"},

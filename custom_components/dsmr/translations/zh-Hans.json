@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "已配置的接入相数",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "主熔断器额定电流 L1",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "主熔断器额定电流 L2",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "主熔断器额定电流 L3",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "主熔断器配置",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "主熔断器额定电流总和",
+        "state_attributes": {
+          "source": {
+            "name": "来源",
+            "state": {
+              "user_configured": "用户配置",
+              "mijn_liander_confirmed": "Mijn Liander（用户确认）"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "负载率最高的相", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "相负载率 L1"},
       "available_current_l1": {"name": "可用电流 L1"},

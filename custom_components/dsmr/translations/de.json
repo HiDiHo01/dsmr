@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Konfigurierte Anschlussphasen",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Nennstrom der Hauptsicherung L1",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Nennstrom der Hauptsicherung L2",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Nennstrom der Hauptsicherung L3",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Hauptsicherungskonfiguration",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Summe der Hauptsicherungsnennströme",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "user_configured": "Vom Benutzer konfiguriert",
+              "mijn_liander_confirmed": "Mijn Liander (vom Benutzer bestätigt)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Am stärksten belastete Phase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Phasenauslastung L1"},
       "available_current_l1": {"name": "Verfügbarer Strom L1"},

@@ -60,6 +60,78 @@
       }
     },
     "sensor": {
+      "configured_phase_count": {
+        "name": "Configured connection phases",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Main fuse rating L1",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Main fuse rating L2",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Main fuse rating L3",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Main fuse configuration",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Total main fuse ratings",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "User configured",
+              "mijn_liander_confirmed": "Mijn Liander (user confirmed)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Highest-loaded phase", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Phase load L1"},
       "available_current_l1": {"name": "Available current L1"},

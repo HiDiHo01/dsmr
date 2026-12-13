@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Sukonfigūruotos prijungimo fazės",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Pagrindinio saugiklio vardinė srovė L1",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Pagrindinio saugiklio vardinė srovė L2",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Pagrindinio saugiklio vardinė srovė L3",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Pagrindinių saugiklių konfigūracija",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Pagrindinių saugiklių vardinių srovių suma",
+        "state_attributes": {
+          "source": {
+            "name": "Šaltinis",
+            "state": {
+              "user_configured": "Sukonfigūruota naudotojo",
+              "mijn_liander_confirmed": "Mijn Liander (patvirtinta naudotojo)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Labiausiai apkrauta fazė", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fazės apkrova L1"},
       "available_current_l1": {"name": "Galima srovė L1"},

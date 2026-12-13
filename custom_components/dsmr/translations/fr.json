@@ -122,6 +122,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Phases de raccordement configurées",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Calibre du fusible principal L1",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Calibre du fusible principal L2",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Calibre du fusible principal L3",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Configuration des fusibles principaux",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Somme des calibres des fusibles principaux",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "user_configured": "Configuré par l’utilisateur",
+              "mijn_liander_confirmed": "Mijn Liander (confirmé par l’utilisateur)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Phase la plus chargée", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Charge de la phase L1"},
       "available_current_l1": {"name": "Courant disponible L1"},

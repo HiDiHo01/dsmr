@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "설정된 연결 위상",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "주 퓨즈 정격 전류 L1",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "주 퓨즈 정격 전류 L2",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "주 퓨즈 정격 전류 L3",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "주 퓨즈 구성",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "주 퓨즈 정격 전류 합계",
+        "state_attributes": {
+          "source": {
+            "name": "출처",
+            "state": {
+              "user_configured": "사용자 설정",
+              "mijn_liander_confirmed": "Mijn Liander (사용자 확인)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "부하율이 가장 높은 상", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "상 부하율 L1"},
       "available_current_l1": {"name": "사용 가능한 전류 L1"},

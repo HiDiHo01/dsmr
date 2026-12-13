@@ -64,6 +64,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Faze de racordare configurate",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Curent nominal al siguranței principale L1",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Curent nominal al siguranței principale L2",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Curent nominal al siguranței principale L3",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Configurarea siguranțelor principale",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Suma curenților nominali ai siguranțelor principale",
+        "state_attributes": {
+          "source": {
+            "name": "Sursă",
+            "state": {
+              "user_configured": "Configurat de utilizator",
+              "mijn_liander_confirmed": "Mijn Liander (confirmat de utilizator)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Faza cu sarcina maximă", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Încărcarea fazei L1"},
       "available_current_l1": {"name": "Curent disponibil L1"},

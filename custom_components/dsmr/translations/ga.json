@@ -27,6 +27,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Céimeanna naisc cumraithe",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Rátáil an phríomhfhiúis L1",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Rátáil an phríomhfhiúis L2",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Rátáil an phríomhfhiúis L3",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Cumraíocht na bpríomhfhiúsanna",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Suim rátálacha na bpríomhfhiúsanna",
+        "state_attributes": {
+          "source": {
+            "name": "Foinse",
+            "state": {
+              "user_configured": "Cumraithe ag an úsáideoir",
+              "mijn_liander_confirmed": "Mijn Liander (deimhnithe ag an úsáideoir)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "An phas is mó ualach", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Ualach na pas L1"},
       "available_current_l1": {"name": "Sruth atá ar fáil L1"},

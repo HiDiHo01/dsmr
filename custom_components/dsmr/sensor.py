@@ -74,6 +74,7 @@ from .meter_identification import (
     ElectricityMeterIdentification,
     identify_electricity_meter,
 )
+from .physical_connection_sensor import setup_physical_connection_sensors
 from .supervision_total import SupervisionMonitor
 
 EVENT_FIRST_TELEGRAM = "dsmr_first_telegram_{}"
@@ -1403,6 +1404,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the DSMR sensor."""
+    setup_physical_connection_sensors(hass, entry, async_add_entities)
     dsmr_version = entry.data[CONF_DSMR_VERSION]
     entities: list[DSMREntity | DSMRVersionSensor] = []
     initialized: bool = False

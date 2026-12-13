@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Konfigurerade anslutningsfaser",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Huvudsäkringens märkström L1",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Huvudsäkringens märkström L2",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Huvudsäkringens märkström L3",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Huvudsäkringskonfiguration",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Summan av huvudsäkringarnas märkströmmar",
+        "state_attributes": {
+          "source": {
+            "name": "Källa",
+            "state": {
+              "user_configured": "Konfigurerad av användaren",
+              "mijn_liander_confirmed": "Mijn Liander (bekräftad av användaren)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Högst belastade fas", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Fasbelastning L1"},
       "available_current_l1": {"name": "Tillgänglig ström L1"},

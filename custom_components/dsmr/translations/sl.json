@@ -54,6 +54,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Konfigurirane priključne faze",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Nazivni tok glavne varovalke L1",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Nazivni tok glavne varovalke L2",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Nazivni tok glavne varovalke L3",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfiguracija glavnih varovalk",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Vsota nazivnih tokov glavnih varovalk",
+        "state_attributes": {
+          "source": {
+            "name": "Vir",
+            "state": {
+              "user_configured": "Konfiguriral uporabnik",
+              "mijn_liander_confirmed": "Mijn Liander (potrdil uporabnik)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Najbolj obremenjena faza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Obremenitev faze L1"},
       "available_current_l1": {"name": "Razpoložljivi tok L1"},

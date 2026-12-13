@@ -347,4 +347,15 @@ Mijn Liander suggestions use the local registered electricity capacity sensor an
 
 If a rating fails validation or you forget to confirm, the form keeps your entered values for correction. Check the values and confirm again. If Mijn Liander becomes unavailable, your pending general settings remain on the options form until you save or cancel. Declining a suggestion keeps the latest saved connection, including a change or removal in another session.
 
-This first implementation stores configuration only. Static diagnostic sensors, effective monitoring limits and warning/load integration are subsequent implementation steps in #47. Existing electronic supervision and warning semantics remain unchanged.
+### Static physical connection diagnostics
+
+| Entity key | Meaning |
+| --- | --- |
+| `configured_phase_count` | Number of explicitly confirmed phase labels |
+| `main_fuse_rating_l1/l2/l3` | Configured physical fuse rating (A) for each selected phase |
+| `main_fuse_configuration` | Explicit phase labels and ratings, for example `L1 25 A, L2 35 A, L3 40 A` |
+| `main_fuse_rating_total` | Sum of all configured phase ratings (A), not a single fuse rating or neutral current |
+
+These diagnostic entities are enabled by default, associated with the electricity meter, and have no measurement state class. The native numeric values are not rounded; whole amperes have suggested display precision zero. The `source` attribute distinguishes `user_configured` from `mijn_liander_confirmed`; neither represents independently verified hardware. Static values are independent of telegram availability, load, voltage and supported protocol. New entities are created only for configured values. Clearing configuration or removing a phase retains previously registered entities and makes their inapplicable values unavailable. Reconfiguring restores the same registry identities.
+
+Effective monitoring limits and warning/load integration remain subsequent steps in #47. Existing electronic supervision and warning semantics remain unchanged; these static sensors cannot replace electrical protection.

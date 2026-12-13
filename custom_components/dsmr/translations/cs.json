@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Nakonfigurované fáze přípojky",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Jmenovitý proud hlavní pojistky L1",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Jmenovitý proud hlavní pojistky L2",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Jmenovitý proud hlavní pojistky L3",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfigurace hlavních pojistek",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Součet jmenovitých proudů hlavních pojistek",
+        "state_attributes": {
+          "source": {
+            "name": "Zdroj",
+            "state": {
+              "user_configured": "Nastaveno uživatelem",
+              "mijn_liander_confirmed": "Mijn Liander (potvrzeno uživatelem)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Nejvíce zatížená fáze", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Zatížení fáze L1"},
       "available_current_l1": {"name": "Dostupný proud L1"},

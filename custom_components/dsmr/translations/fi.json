@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Määritetyt liittymän vaiheet",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Pääsulakkeen nimellisvirta L1",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Pääsulakkeen nimellisvirta L2",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Pääsulakkeen nimellisvirta L3",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Pääsulakkeiden määritys",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Pääsulakkeiden nimellisvirtojen summa",
+        "state_attributes": {
+          "source": {
+            "name": "Lähde",
+            "state": {
+              "user_configured": "Käyttäjän määrittämä",
+              "mijn_liander_confirmed": "Mijn Liander (käyttäjän vahvistama)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Kuormitetuin vaihe", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Vaiheen kuormitus L1"},
       "available_current_l1": {"name": "Käytettävissä oleva virta L1"},

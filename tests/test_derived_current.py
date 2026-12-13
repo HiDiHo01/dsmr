@@ -705,6 +705,15 @@ def test_disconnect_and_first_reconnected_telegram_bypass_throttle(
             received["callback"] = args[3]
             await reader_wait.wait()
 
+        # The isolated reader fixture has no Home Assistant registry.
+        # Static diagnostics are covered separately through real HA entries.
+        monkeypatch.setattr(
+            "dsmr.physical_connection_sensor.er.async_get", MagicMock()
+        )
+        monkeypatch.setattr(
+            "dsmr.physical_connection_sensor.er.async_entries_for_config_entry",
+            MagicMock(return_value=[]),
+        )
         monkeypatch.setattr("dsmr.load_sensor.async_dispatcher_connect", listen)
         monkeypatch.setattr(sensor_module, "async_dispatcher_connect", listen)
         monkeypatch.setattr(sensor_module, "async_dispatcher_send", send)

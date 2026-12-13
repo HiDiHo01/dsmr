@@ -68,6 +68,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Skonfigurowane fazy przyłącza",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Prąd znamionowy bezpiecznika głównego L1",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Prąd znamionowy bezpiecznika głównego L2",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Prąd znamionowy bezpiecznika głównego L3",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Konfiguracja bezpieczników głównych",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Suma prądów znamionowych bezpieczników głównych",
+        "state_attributes": {
+          "source": {
+            "name": "Źródło",
+            "state": {
+              "user_configured": "Skonfigurowane przez użytkownika",
+              "mijn_liander_confirmed": "Mijn Liander (potwierdzone przez użytkownika)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Najbardziej obciążona faza", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Obciążenie fazy L1"},
       "available_current_l1": {"name": "Dostępny prąd L1"},

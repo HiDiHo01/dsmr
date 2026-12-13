@@ -81,6 +81,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "კონფიგურირებული მიერთების ფაზები",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "მთავარი მცველის ნომინალური დენი L1",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "მთავარი მცველის ნომინალური დენი L2",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "მთავარი მცველის ნომინალური დენი L3",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "მთავარი მცველების კონფიგურაცია",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "მთავარი მცველების ნომინალური დენების ჯამი",
+        "state_attributes": {
+          "source": {
+            "name": "წყარო",
+            "state": {
+              "user_configured": "მომხმარებლის მიერ დაყენებული",
+              "mijn_liander_confirmed": "Mijn Liander (მომხმარებლის მიერ დადასტურებული)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "ყველაზე დატვირთული ფაზა", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "ფაზის დატვირთვა L1"},
       "available_current_l1": {"name": "ხელმისაწვდომი დენი L1"},

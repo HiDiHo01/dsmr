@@ -27,6 +27,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Các pha kết nối đã cấu hình",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Dòng định mức cầu chì chính L1",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Dòng định mức cầu chì chính L2",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Dòng định mức cầu chì chính L3",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Cấu hình cầu chì chính",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Tổng dòng định mức các cầu chì chính",
+        "state_attributes": {
+          "source": {
+            "name": "Nguồn",
+            "state": {
+              "user_configured": "Do người dùng cấu hình",
+              "mijn_liander_confirmed": "Mijn Liander (người dùng xác nhận)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Pha có tải cao nhất", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Tải pha L1"},
       "available_current_l1": {"name": "Dòng điện khả dụng L1"},

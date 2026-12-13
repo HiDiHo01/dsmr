@@ -91,6 +91,78 @@
       }
     },
         "sensor": {
+      "configured_phase_count": {
+        "name": "Fases de conexión configuradas",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l1": {
+        "name": "Corriente nominal del fusible principal L1",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l2": {
+        "name": "Corriente nominal del fusible principal L2",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_l3": {
+        "name": "Corriente nominal del fusible principal L3",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
+      "main_fuse_configuration": {
+        "name": "Configuración de fusibles principales",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
+      "main_fuse_rating_total": {
+        "name": "Suma de corrientes nominales de fusibles principales",
+        "state_attributes": {
+          "source": {
+            "name": "Fuente",
+            "state": {
+              "user_configured": "Configurado por el usuario",
+              "mijn_liander_confirmed": "Mijn Liander (confirmado por el usuario)"
+            }
+          }
+        }
+      },
       "highest_loaded_phase": {"name": "Fase con mayor carga", "state": {"L1": "L1", "L2": "L2", "L3": "L3"}},
       "phase_load_l1": {"name": "Carga de fase L1"},
       "available_current_l1": {"name": "Corriente disponible L1"},

@@ -44,3 +44,23 @@ def test_physical_connection_translations(locale: Path) -> None:
         assert _placeholders(text) == _placeholders(target_leaves[key]), (
             f"{locale.name}: placeholder mismatch for {key}"
         )
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_static_connection_sensor_translations(locale: Path) -> None:
+    """Ensure every static sensor and provenance label is translated."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    for key in (
+        "configured_phase_count",
+        "main_fuse_rating_l1",
+        "main_fuse_rating_l2",
+        "main_fuse_rating_l3",
+        "main_fuse_configuration",
+        "main_fuse_rating_total",
+    ):
+        source_leaves = _flatten(source["entity"]["sensor"][key])
+        target_leaves = _flatten(target["entity"]["sensor"][key])
+        assert source_leaves.keys() == target_leaves.keys()
+        for name, value in target_leaves.items():
+            assert value.strip(), f"{locale.name}: empty {key}.{name}"
