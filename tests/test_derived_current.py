@@ -1209,3 +1209,133 @@ def test_verified_phase_zero_rejects_nonzero_measurements(
     _identify_am550(telegram)
     getattr(telegram, reference.format(phase)).value = Decimal("1")
     assert _sensor(f"calculated_current_l{phase}", telegram).native_value is None
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("instantaneous_current_total", 10),
+        ("instantaneous_current_import_total", 5),
+        ("instantaneous_current_export_total", 5),
+    ],
+)
+def test_whole_ampere_native_total(key: str, expected: int) -> None:
+    """Only verified whole-ampere sources get integer totals and zero decimals."""
+    telegram = _telegram()
+    _identify_am550(telegram)
+    entity = _sensor(key, telegram)
+    assert type(entity.native_value) is int
+    assert entity.native_value == expected
+    assert entity.suggested_display_precision == 0
+    entity.update_data(None)
+    assert not entity.available
+    assert entity.suggested_display_precision == 0
+    entity.update_data(_telegram())
+    assert type(entity.native_value) is int
+    assert entity.native_value == expected
+    assert entity.suggested_display_precision == 0
+
+
+@pytest.mark.parametrize("version", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+@pytest.mark.parametrize("identified", [False, True])
+def test_native_total_precision_requires_verified_profile(
+    version: str, identified: bool
+) -> None:
+    """Integral observations alone do not establish whole-ampere capability."""
+    telegram = _telegram()
+    if identified:
+        _identify_am550(telegram)
+    for key in sensor_module.NATIVE_CURRENT_TOTAL_KEYS:
+        entity = _sensor(key, telegram, version)
+        assert entity.suggested_display_precision == (0 if version == "5" and identified else 3)
+        if entity.native_value is not None:
+            assert type(entity.native_value) is (int if version == "5" and identified else float)
+    for key in sensor_module.CALCULATED_CURRENT_KEYS:
+        assert _sensor(key, telegram, version).suggested_display_precision == 3
+
+
+@pytest.mark.parametrize(
+    "sample",
+    [Decimal("3.1254"), Decimal("3.000"), Decimal("3.00000000000000000001"),
+     Decimal("1e-1000"), 3.1254, 1000],
+)
+def test_native_total_resolution_contradiction_is_sticky(sample: object) -> None:
+    """Never infer precision from a float-rounded or a later integral sample."""
+    initial = _telegram()
+    _identify_am550(initial)
+    entities = [_sensor(key, initial) for key in sensor_module.NATIVE_CURRENT_TOTAL_KEYS]
+    contradictory = _telegram(currents=(sample, 5, 2))
+    _identify_am550(contradictory)
+    for entity in entities:
+        entity.update_data(contradictory)
+        assert entity.suggested_display_precision == 3
+        assert type(entity.native_value) is float
+        reference = _sensor(entity.entity_description.key, contradictory)
+        assert entity.native_value == reference.native_value
+        entity.update_data(None)
+        assert entity.native_value is None
+        entity.update_data(initial)
+        assert type(entity.native_value) is float
+        assert entity.suggested_display_precision == 3
+
+
+def test_native_total_fractional_values_and_independent_meter() -> None:
+    """Preserve fractional sums and do not share evidence between meters."""
+    initial = _telegram()
+    _identify_am550(initial)
+    first = _sensor("instantaneous_current_total", initial)
+    second = _sensor("instantaneous_current_total", initial)
+    decimal = _telegram(currents=(Decimal("3.1254"), Decimal("0.2507"), 2))
+    _identify_am550(decimal)
+    expected = {
+        "instantaneous_current_total": 5.3761,
+        "instantaneous_current_import_total": 5.1254,
+        "instantaneous_current_export_total": 0.2507,
+    }
+    for key, value in expected.items():
+        entity = _sensor(key, decimal)
+        assert entity.native_value == pytest.approx(value)
+        assert entity.suggested_display_precision == 3
+    first.update_data(decimal)
+    assert first.suggested_display_precision == 3
+    assert second.suggested_display_precision == 0
+
+
+@pytest.mark.parametrize("version", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+@pytest.mark.parametrize("decimal_format", [False, True])
+def test_native_total_resolution_released_parser(version: str, decimal_format: bool) -> None:
+    """Inspect actual decoded Decimal values, not fabricated unsupported OBIS fields."""
+    spec = PARSER_VERSIONS[version][0]
+    names = {item["value_name"] for item in spec["objects"]}
+    lines = []
+    if "EQUIPMENT_IDENTIFIER" in names:
+        lines.append(f"0-0:96.1.1({('E0054' + '0' * 12).encode('ascii').hex()})")
+    for phase in (1, 2, 3):
+        current = "003.000*A" if decimal_format else "003*A"
+        for reference, offset, reading in (
+            (f"INSTANTANEOUS_VOLTAGE_L{phase}", 12, "230.0*V"),
+            (f"INSTANTANEOUS_CURRENT_L{phase}", 11, current),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_POSITIVE", 1, "00.690*kW"),
+            (f"INSTANTANEOUS_ACTIVE_POWER_L{phase}_NEGATIVE", 2, "00.000*kW"),
+        ):
+            if reference in names:
+                lines.append(f"1-0:{20 * phase + offset}.7.0({reading})")
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    parser = TelegramParser(spec)
+    checksum = f"{parser.crc16(body):04X}" if spec["checksum_support"] else ""
+    telegram = parser.parse(f"{body}{checksum}\r\n")
+    entities = {
+        entity.entity_description.key: entity
+        for entity in sensor_module.create_derived_current_entities(
+            telegram, _entry(version), version
+        )
+    }
+    if version in ("2.2", "Q3D"):
+        assert not sensor_module.NATIVE_CURRENT_TOTAL_KEYS.intersection(entities)
+    else:
+        entity = entities["instantaneous_current_total"]
+        assert isinstance(telegram.INSTANTANEOUS_CURRENT_L1.value, Decimal)
+        whole = version == "5" and not decimal_format
+        assert entity.native_value == 9
+        assert type(entity.native_value) is (int if whole else float)
+        assert entity.suggested_display_precision == (0 if whole else 3)

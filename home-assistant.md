@@ -231,6 +231,13 @@ sample is `unknown`, while communication loss or no current telegram is
 and [integration instructions](custom_components/dsmr/AGENTS.md#directional-phase-power);
 this does not redefine required-input availability for calculated sensors.
 
+Only the three native current totals use the entry-local resolution
+classification described in [phase current](docs/sensors.md#phase-current-and-derived-totals).
+Use Core's registry update hook for adjusted suggested display precision;
+persist only nonidentifying capability evidence in DSMR-scoped options,
+not measurements or the user's sensor display settings. Never change
+P/U estimates or legacy phase sensor presentation.
+
 ## Electricity import, export, and Energy Dashboard
 
 Import and export are separate cumulative quantities. They must remain separate
