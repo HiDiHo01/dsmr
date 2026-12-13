@@ -3,8 +3,9 @@
 import asyncio
 import json
 import logging
-from collections.abc import AsyncGenerator, Callable
-from contextlib import asynccontextmanager
+import sys
+from collections.abc import AsyncGenerator, Callable, Iterator
+from contextlib import ExitStack, asynccontextmanager
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -18,10 +19,12 @@ from dsmr_parser.parsers import TelegramParser
 from homeassistant import bootstrap, loader
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.config_entries import (
+    HANDLERS,
     SOURCE_USER,
     ConfigEntries,
     ConfigEntry,
     ConfigEntryState,
+    ConfigFlowResult,
 )
 from homeassistant.const import (
     CONF_PORT,
@@ -35,6 +38,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers import entity_registry as er
 
+import custom_components
 from custom_components.dsmr import DsmrState, config_flow, sensor
 from custom_components.dsmr.const import (
     CONF_DSMR_VERSION,
@@ -2462,6 +2466,7 @@ def test_pre_warning_reader_profiles(
 
     asyncio.run(scenario())
 
+
 async def _register_liander_source(
     hass: HomeAssistant,
     label: str,
@@ -2490,7 +2495,7 @@ async def _register_liander_source(
         name=f"Synthetic electricity {label}",
     )
     registry = er.async_get(hass)
-    entities = {}
+    entities: dict[str, str] = {}
     for key, value in (
         ("connection_capacity", capacity),
         ("meter_number", meter_number),
@@ -2508,11 +2513,11 @@ async def _register_liander_source(
     return provider, entities
 
 
-def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
-    """Discover and revalidate real HA registry-backed provider entries."""
-
-    # Only the provider transport/integration is synthetic. The loader, config
-    # entries, device/entity registries, states and DSMR options flow are real.
+@pytest.fixture(name="liander_config_dir")
+def _liander_config_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[Path]:
+    """Expose a synthetic provider to the real HA loader for one test."""
     provider_dir = tmp_path / "custom_components" / "mijn_liander"
     provider_dir.mkdir(parents=True)
     (provider_dir / "manifest.json").write_text(
@@ -2520,6 +2525,7 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
             "domain": "mijn_liander",
             "name": "Synthetic Mijn Liander",
             "version": "1.0.0",
+            "config_flow": True,
             "documentation": "https://github.com/HiDiHo01/mijn-liander",
             "codeowners": [],
             "dependencies": [],
@@ -2529,18 +2535,52 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     (provider_dir / "__init__.py").write_text(
-        "async def async_setup_entry(hass, entry):\n"
-        "    return True\n\n"
-        "async def async_unload_entry(hass, entry):\n"
+        '"""Synthetic Mijn Liander provider without network access."""\n\n'
+        "from homeassistant.config_entries import ConfigEntry\n"
+        "from homeassistant.core import HomeAssistant\n\n\n"
+        "async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:\n"
+        '    """Load a synthetic provider entry."""\n'
+        "    return True\n\n\n"
+        "async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:\n"
+        '    """Unload a synthetic provider entry."""\n'
         "    return True\n",
         encoding="utf-8",
     )
+    # Core imports the config flow and checks its version even for prebuilt entries.
+    (provider_dir / "config_flow.py").write_text(
+        '"""Register the synthetic provider configuration version."""\n\n'
+        "from homeassistant.config_entries import ConfigFlow\n\n\n"
+        'class SyntheticLianderFlow(ConfigFlow, domain="mijn_liander"):\n'
+        '    """Match the version of the synthetic entries."""\n',
+        encoding="utf-8",
+    )
+
+    # HA scans the already imported custom_components namespace after mounting.
+    monkeypatch.syspath_prepend(str(tmp_path))
+    with ExitStack() as cleanup:
+        # Remove new bindings before monkeypatch restores any previous provider.
+        for namespace, key in (
+            (sys.path_importer_cache, str(tmp_path)),
+            (sys.path_importer_cache, str(provider_dir.parent)),
+            (sys.path_importer_cache, str(provider_dir)),
+            (sys.modules, "custom_components.mijn_liander"),
+            (sys.modules, "custom_components.mijn_liander.config_flow"),
+            (vars(custom_components), "mijn_liander"),
+            (HANDLERS, "mijn_liander"),
+        ):
+            monkeypatch.delitem(namespace, key, raising=False)
+            cleanup.callback(namespace.pop, key, None)
+        yield tmp_path
+
+
+def test_liander_registry_selection_and_confirmation(liander_config_dir: Path) -> None:
+    """Discover and revalidate real HA registry-backed provider entries."""
 
     async def scenario() -> None:
         """Exercise explicit selection, cancellation, revalidation and persistence."""
         number_a = "E0001000000000126"
         number_b = "E0001000000000226"
-        async with _meter(tmp_path) as (hass, entry, connections):
+        async with _meter(liander_config_dir) as (hass, entry, connections):
             reader = await _connect(connections)
             await _send_lines(
                 hass, reader, "1-0:1.7.0(00.100*kW)",
@@ -2574,15 +2614,15 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
             options = hass.config_entries.options
             initial = dict(entry.options)
 
-            async def select_form() -> tuple[str, dict]:
+            async def select_form() -> tuple[str, ConfigFlowResult]:
                 """Open the actual source selector without saving any suggestion."""
-                form = await options.async_init(entry.entry_id)
-                flow_id = form["flow_id"]
-                result = await options.async_configure(
-                    flow_id, {**_form_defaults(form), "connection_action": "liander"}
+                settings = await options.async_init(entry.entry_id)
+                selection = await options.async_configure(
+                    settings["flow_id"],
+                    {**_form_defaults(settings), "connection_action": "liander"},
                 )
-                assert result["step_id"] == "liander_source"
-                return flow_id, result
+                assert selection["step_id"] == "liander_source"
+                return settings["flow_id"], selection
 
             # Exact unique match is only a default, not an accepted rating.
             flow_id, form = await select_form()
@@ -2648,6 +2688,9 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
                 flow_id, {"source_entity": capacity_b}
             )
             assert proposal["step_id"] == "liander_confirm"
+            assert proposal["description_placeholders"]["capacity"] == "1x40A"
+            assert _form_defaults(proposal)["confirm"] is False
+            assert dict(entry.options) == initial
             result = await options.async_configure(
                 flow_id, {"source_action": "accept", "phases": ["L2"], "confirm": True}
             )
@@ -2655,9 +2698,11 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
             await hass.async_block_till_done()
             await _connect(connections)
             await hass.async_block_till_done()
-            assert entry.options["physical_connection"] == {
-                "source": "mijn_liander_confirmed", "ratings": {"L2": 40.0}
+            confirmed = {
+                "source": "mijn_liander_confirmed",
+                "ratings": {"L2": 40.0},
             }
+            assert entry.options["physical_connection"] == confirmed
             assert set(entry.options) == set(initial) | {"physical_connection"}
             effective = _entity_id(hass, "effective_current_limit_l2")
             assert effective is not None
@@ -2666,6 +2711,10 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
 
             # Provider changes/unload cannot silently change the saved snapshot.
             hass.states.async_set(capacity_b, "1x63A")
+            await hass.async_block_till_done()
+            updated = config_flow.async_capacity_suggestions(hass)[capacity_b]
+            assert updated.raw == "1x63A"
+            assert float(hass.states.get(effective).state) == 40
             assert await hass.config_entries.async_unload(second.entry_id)
             assert await hass.config_entries.async_unload(first.entry_id)
             assert config_flow.async_capacity_suggestions(hass) == {}
@@ -2673,6 +2722,7 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
             await _connect(connections)
             await hass.async_block_till_done()
             assert float(hass.states.get(effective).state) == 40
+            assert dict(entry.options) == {**initial, "physical_connection": confirmed}
             form = await options.async_init(entry.entry_id)
             action_selector = next(
                 value for marker, value in form["data_schema"].schema.items()
@@ -2682,11 +2732,4 @@ def test_liander_registry_selection_and_confirmation(tmp_path: Path) -> None:
             assert "manual" in action_selector.config["options"]
             options.async_abort(form["flow_id"])
 
-    # Do not let the temporary custom component remain in the interpreter.
-    import sys
-
-    try:
-        asyncio.run(scenario())
-    finally:
-        sys.modules.pop("custom_components.mijn_liander", None)
-
+    asyncio.run(scenario())
