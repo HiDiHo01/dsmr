@@ -30,6 +30,7 @@ from homeassistant.const import (
     CONF_PORT,
     STATE_UNAVAILABLE,
     EntityCategory,
+    EntityStateAttribute,
     UnitOfElectricCurrent,
 )
 from homeassistant.core import HomeAssistant
@@ -45,6 +46,7 @@ from custom_components.dsmr.const import (
     CONF_SERIAL_ID,
     CONF_TIME_BETWEEN_UPDATE,
     DOMAIN,
+    DSMR_VERSIONS,
 )
 from custom_components.dsmr.liander_suggestion import CapacitySuggestion
 from custom_components.dsmr.physical_connection_sensor import PhysicalConnectionSensor
@@ -54,6 +56,28 @@ REPORTED_KEY = "reported_phase_count"
 METER = "test-meter"
 
 
+def _new_meter_entry(
+    version: str, interval: int, physical_options: dict[str, object] | None
+) -> ConfigEntry[DsmrState]:
+    """Create the initial meter entry only for a new installation."""
+    return ConfigEntry(
+        domain=DOMAIN,
+        title="Synthetic meter",
+        version=1,
+        minor_version=1,
+        source=SOURCE_USER,
+        unique_id=None,
+        discovery_keys=MappingProxyType({}),
+        subentries_data=(),
+        data={
+            CONF_PORT: "synthetic",
+            CONF_SERIAL_ID: METER,
+            CONF_DSMR_VERSION: version,
+        },
+        options={CONF_TIME_BETWEEN_UPDATE: interval, **(physical_options or {})},
+    )
+
+
 @asynccontextmanager
 async def _meter(
     config_dir: Path,
@@ -61,10 +85,11 @@ async def _meter(
     version: str = "5",
     interval: int = 0,
     physical_options: dict[str, object] | None = None,
+    restore: bool = False,
 ) -> AsyncGenerator[
     tuple[HomeAssistant, ConfigEntry[DsmrState], asyncio.Queue[DSMRProtocol]], None
 ]:
-    """Load the custom integration with a real parser and an in-memory serial port."""
+    """Load a new or persisted DSMR entry with a real parser and in-memory port."""
     connections: asyncio.Queue[DSMRProtocol] = asyncio.Queue()
 
     async def open_reader(
@@ -83,22 +108,6 @@ async def _meter(
         connections.put_nowait(protocol)
         return transport, protocol
 
-    entry: ConfigEntry[DsmrState] = ConfigEntry(
-        domain=DOMAIN,
-        title="Synthetic meter",
-        version=1,
-        minor_version=1,
-        source=SOURCE_USER,
-        unique_id=None,
-        discovery_keys=MappingProxyType({}),
-        subentries_data=(),
-        data={
-            CONF_PORT: "synthetic",
-            CONF_SERIAL_ID: METER,
-            CONF_DSMR_VERSION: version,
-        },
-        options={CONF_TIME_BETWEEN_UPDATE: interval, **(physical_options or {})},
-    )
     # Bootstrap binds both references to the running instance. Restore their
     # previous values before asyncio.run closes this test's event loop.
     with (
@@ -111,14 +120,25 @@ async def _meter(
         loader.async_setup(hass)
         hass.config.skip_pip = True
         hass.config_entries = ConfigEntries(hass, {})
+        entry: ConfigEntry[DsmrState] | None = None
         try:
             assert await bootstrap.async_load_base_functionality(hass)
-            await hass.config_entries.async_add(entry)
+            if restore:
+                (entry,) = hass.config_entries.async_entries(DOMAIN)
+                assert await hass.config_entries.async_setup(entry.entry_id)
+            else:
+                entry = _new_meter_entry(version, interval, physical_options)
+                await hass.config_entries.async_add(entry)
             assert entry.state is ConfigEntryState.LOADED
             yield hass, entry, connections
         finally:
             try:
-                if entry.state is ConfigEntryState.LOADED:
+                # Running instances exercise DSMR's normal HA stop listeners.
+                if (
+                    not hass.is_running
+                    and entry is not None
+                    and entry.state is ConfigEntryState.LOADED
+                ):
                     assert await hass.config_entries.async_unload(entry.entry_id)
             finally:
                 await hass.async_stop(force=True)
@@ -2733,3 +2753,237 @@ def test_liander_registry_selection_and_confirmation(liander_config_dir: Path) -
             options.async_abort(form["flow_id"])
 
     asyncio.run(scenario())
+
+
+async def _configure_restart_meter(
+    hass: HomeAssistant, entry: ConfigEntry[DsmrState], action: str
+) -> None:
+    """Confirm a fractional rating through the real flow, then remove the source."""
+    if action == "liander":
+        provider, sources = await _register_liander_source(
+            hass, "restart", "1x25,125A", "E0001000000000126", "1"
+        )
+    else:
+        provider, sources = None, {}
+    options = hass.config_entries.options
+    flow = await options.async_init(entry.entry_id)
+    flow_id = flow["flow_id"]
+    form = await options.async_configure(
+        flow_id,
+        {
+            "connection_action": action,
+            "pre_warning_threshold": "90",
+            "pre_warning_hysteresis": "10",
+            CONF_TIME_BETWEEN_UPDATE: 7,
+        },
+    )
+    if provider is not None:
+        assert form["step_id"] == "liander_source"
+        proposal = await options.async_configure(
+            flow_id, {"source_entity": sources["connection_capacity"]}
+        )
+        assert proposal["step_id"] == "liander_confirm"
+        choice = {"source_action": "accept", "phases": ["L1"]}
+    else:
+        assert form["step_id"] == "physical_phases"
+        proposal = await options.async_configure(
+            flow_id, {"phases": ["L1"], "rating_mode": "common"}
+        )
+        assert proposal["step_id"] == "physical_ratings"
+        choice = {"rating": "25.125"}
+    unconfirmed = await options.async_configure(flow_id, choice)
+    assert unconfirmed["errors"] == {"confirm": "confirmation_required"}
+    assert dict(entry.options) == {CONF_TIME_BETWEEN_UPDATE: 0}
+    result = await options.async_configure(flow_id, {**choice, "confirm": True})
+    assert result["type"] == "create_entry"
+    await hass.async_block_till_done()
+    if provider is not None:
+        removed = await hass.config_entries.async_remove(provider.entry_id)
+        assert not removed["require_restart"]
+
+
+type _MeterIdentities = dict[str, tuple[str, str, str | None]]
+
+
+def _registry_ids(hass: HomeAssistant, entry_id: str) -> _MeterIdentities:
+    """Capture only scalar identities so no HA object crosses the restart."""
+    return {
+        item.id: (item.unique_id, item.entity_id, item.device_id)
+        for item in er.async_entries_for_config_entry(er.async_get(hass), entry_id)
+    }
+
+
+def _assert_restored_meter(hass: HomeAssistant, entry_id: str, source: str) -> None:
+    """Check user preferences and physical-only limits without provider data."""
+    (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry_id)
+    assert device.name_by_user == "Custom meter"
+    registry = er.async_get(hass)
+    limit = _entity_id(hass, "effective_current_limit_l1")
+    total = _entity_id(hass, "main_fuse_rating_total")
+    rating = _entity_id(hass, "main_fuse_rating_l1")
+    assert limit == "sensor.user_l1_limit"
+    assert total and rating
+    registered = registry.async_get(limit)
+    assert registered is not None and registered.device_id == device.id
+    assert registered.name == "Custom L1 limit"
+    assert registered.options["sensor"]["display_precision"] == 2
+    disabled = registry.async_get(total)
+    assert (
+        disabled is not None and disabled.disabled_by is er.RegistryEntryDisabler.USER
+    )
+    assert hass.states.get(total) is None
+    for entity_id in (limit, rating):
+        state = hass.states.get(entity_id)
+        assert state is not None and float(state.state) == 25.125
+        assert state.attributes["source"] == source
+    assert hass.states.get(limit).attributes["electronic_threshold"] is None
+
+
+@pytest.mark.parametrize("version", sorted(DSMR_VERSIONS))
+@pytest.mark.parametrize(
+    ("action", "source"),
+    [("manual", "user_configured"), ("liander", "mijn_liander_confirmed")],
+)
+def test_persisted_meter_restart(
+    liander_config_dir: Path, version: str, action: str, source: str
+) -> None:
+    """Restore a confirmed limit from disk before any new meter or provider data."""
+    has_current = version not in {"2.2", "Q3D"}
+    has_threshold = version in {"5B", "5EONHU"}
+    checksum = PARSER_VERSIONS[version][0]["checksum_support"]
+    expected_options = {
+        CONF_TIME_BETWEEN_UPDATE: 7,
+        "pre_warning_threshold": 90.0,
+        "pre_warning_hysteresis": 10.0,
+        "physical_connection": {"source": source, "ratings": {"L1": 25.125}},
+    }
+
+    async def first_start() -> tuple[str, _MeterIdentities]:
+        """Customize the meter and shut down while live warnings are active."""
+        async with _meter(liander_config_dir, version=version) as (
+            hass,
+            entry,
+            connections,
+        ):
+            await _connect(connections)
+            await hass.async_start()
+            await _configure_restart_meter(hass, entry, action)
+            reader = await _connect(connections)
+            assert dict(entry.options) == expected_options
+            lines = ["1-0:1.7.0(00.100*kW)", "1-0:31.7.0(026*A)"]
+            if has_threshold:
+                lines.append("1-0:31.4.0(020*A)")
+            await _send_lines(hass, reader, *lines, checksum_support=checksum)
+            power = _entity_id(hass, "current_electricity_usage")
+            limit = _entity_id(hass, "effective_current_limit_l1")
+            total = _entity_id(hass, "main_fuse_rating_total")
+            assert power and limit and total
+            assert float(hass.states.get(power).state) == pytest.approx(0.1)
+            assert float(hass.states.get(limit).state) == (
+                20 if has_threshold else 25.125
+            )
+            for key in ("current_limit_exceeded_l1", "current_limit_pre_warning_l1"):
+                assert hass.states.is_state(
+                    _warning_id(hass, key), "on" if has_current else STATE_UNAVAILABLE
+                )
+
+            devices = dr.async_get(hass)
+            (device,) = dr.async_entries_for_config_entry(devices, entry.entry_id)
+            devices.async_update_device(device.id, name_by_user="Custom meter")
+            registry = er.async_get(hass)
+            renamed = registry.async_update_entity(
+                limit, new_entity_id="sensor.user_l1_limit", name="Custom L1 limit"
+            )
+            registry.async_update_entity_options(
+                renamed.entity_id, "sensor", {"display_precision": 2}
+            )
+            registry.async_update_entity(
+                total, disabled_by=er.RegistryEntryDisabler.USER
+            )
+            if has_current:
+                current = _entity_id(hass, "instantaneous_current_l1")
+                assert current is not None
+                raw = registry.async_get(current)
+                assert (
+                    raw is not None
+                    and raw.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+                )
+                registry.async_update_entity(current, disabled_by=None)
+            await hass.async_block_till_done()
+            return entry.entry_id, _registry_ids(hass, entry.entry_id)
+
+    async def second_start() -> None:
+        """Check storage before the first telegram and reevaluate the old warning band."""
+        async with _meter(liander_config_dir, restore=True) as (
+            hass,
+            entry,
+            connections,
+        ):
+            reader = await _connect(connections)
+            await hass.async_start()
+            await hass.async_block_till_done()
+            assert entry.entry_id == saved_entry_id
+            assert dict(entry.data) == {
+                CONF_PORT: "synthetic",
+                CONF_SERIAL_ID: METER,
+                CONF_DSMR_VERSION: version,
+            }
+            assert dict(entry.options) == expected_options
+            assert not hass.config_entries.async_entries("mijn_liander")
+            assert _registry_ids(hass, entry.entry_id) == saved_ids
+            _assert_restored_meter(hass, entry.entry_id, source)
+            power = _entity_id(hass, "current_electricity_usage")
+            assert power and hass.states.is_state(power, STATE_UNAVAILABLE)
+            current = _entity_id(hass, "instantaneous_current_l1")
+            if has_current:
+                assert current and hass.states.is_state(current, STATE_UNAVAILABLE)
+            else:
+                assert current is None
+            assert not entry.runtime_data.telegram
+            assert not entry.runtime_data.observed_phases
+            load = _entity_id(hass, "phase_load_l1")
+            headroom = _entity_id(hass, "available_current_l1")
+            highest = _entity_id(hass, "highest_loaded_phase")
+            assert load and headroom and highest
+            warnings = [
+                _warning_id(hass, key)
+                for key in (
+                    "current_limit_exceeded_l1",
+                    "current_limit_exceeded",
+                    "current_limit_pre_warning_l1",
+                    "current_limit_pre_warning",
+                )
+            ]
+            live = [load, headroom, highest, *warnings]
+            for entity_id in live:
+                state = hass.states.get(entity_id)
+                assert state is not None and state.state == STATE_UNAVAILABLE
+                assert not state.attributes.get(EntityStateAttribute.RESTORED)
+
+            # 21 A lies between the 80% reset and 90% activation thresholds.
+            await _send_lines(
+                hass,
+                reader,
+                "1-0:1.7.0(00.200*kW)",
+                "1-0:31.7.0(021*A)",
+                checksum_support=checksum,
+            )
+            assert float(hass.states.get(power).state) == pytest.approx(0.2)
+            assert _registry_ids(hass, entry.entry_id) == saved_ids
+            _assert_restored_meter(hass, entry.entry_id, source)
+            if has_current:
+                assert current and float(hass.states.get(current).state) == 21
+                assert all(hass.states.is_state(item, "off") for item in warnings)
+                assert float(hass.states.get(load).state) == pytest.approx(
+                    21 / 25.125 * 100
+                )
+                assert float(hass.states.get(headroom).state) == 4.125
+                assert hass.states.is_state(highest, "L1")
+            else:
+                assert _entity_id(hass, "instantaneous_current_l1") is None
+                assert all(
+                    hass.states.is_state(item, STATE_UNAVAILABLE) for item in live
+                )
+
+    saved_entry_id, saved_ids = asyncio.run(first_start())
+    asyncio.run(second_start())

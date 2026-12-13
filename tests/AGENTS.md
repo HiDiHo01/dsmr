@@ -109,6 +109,17 @@ Scope: tests and fixtures beneath this directory. Read
   Check that no provider identifiers were saved and manual setup remains
   available.
 
+## Persisted restart tests
+
+- Start and stop two HA instances in separate event loops with the same
+  temporary config directory. Let Core write and load the config entry and
+  registries. Pass only scalar identities across boots for comparison.
+- Check the confirmed options and registry preferences before sending data.
+  Distinguish disabled entities with no state, HA's unavailable placeholders
+  for undiscovered sensors and active monitoring entities waiting for data.
+  Verify that a fresh reading replaces old measurements and warning history.
+  See the [restart procedure](../.github/skills/dsmr-maintainer/SKILL.md#verify-a-persisted-restart).
+
 ## Required checks
 
 Run a targeted test module first, then the existing full CI commands from
