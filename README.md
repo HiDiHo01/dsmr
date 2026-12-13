@@ -149,6 +149,17 @@ identifier to a third party. See [supported code and sources](docs/sensors.md#el
 
 Tariff 3 and tariff 4 are only applicable to variants that provide those registers. Some meters provide native cumulative import/export total registers instead of separate tariff registers.
 
+### Directional phase power
+
+The per-phase import/export sensors measure instantaneous power, not
+cumulative energy. Valid zero power remains a numerical reading, even at 0 V.
+A missing/invalid directional reading in an accepted telegram is `unknown`;
+loss of communication or no current telegram is `unavailable`.
+Choose only confirmed installed phases for your dashboard instead of hiding
+valid readings through sensor availability. Belgian 3×230 V meters can report
+a reference-phase zero. See [directional phase power](docs/sensors.md#directional-phase-power)
+for details and limitations.
+
 ### Automatic cumulative electricity totals
 
 The integration provides two separate canonical total sensors:

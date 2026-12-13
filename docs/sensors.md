@@ -59,7 +59,19 @@ phase voltage. With an accepted measurement snapshot, missing or invalid
 directional power becomes `unknown`; a disconnect or absence of a current
 telegram is `unavailable`. Power updates follow the normal measurement interval.
 W and kW readings are interpreted in the entity's registered native power unit.
-No missing reading is converted to zero.
+No missing reading is converted to zero. This follows the Home Assistant
+[entity-unavailable quality rule](https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/).
+
+| Current directional power sample | Published state |
+| --- | --- |
+| Valid zero, regardless of voltage | Numerical zero |
+| Valid nonzero, regardless of voltage | Numerical power |
+| Missing or invalid in accepted measurement snapshot | `unknown` |
+| Disconnect or no current telegram | `unavailable` |
+| Register not provided by the supported profile | No invented entity |
+
+This contract concerns the six raw directional power sensors, not the
+required-input availability of derived currents or cumulative totals.
 
 Voltage at 0 V is not proof of an absent physical phase. In particular,
 Belgian Fluvius 3×230 V meters can use L2 as a measurement reference with a
