@@ -92,6 +92,8 @@ def test_configured_profile(
         expected_current = 0 if phase == 1 else 26
         assert load.native_value == (expected_current / limit * 100 if has_current else None)
         assert remaining.native_value == (max(0, limit - expected_current) if has_current else None)
+        assert remaining.suggested_display_precision == 0
+        assert load.suggested_display_precision == 1
         assert pre_warning(phase_load(samples[phase]), None, 80, 5) is expected_states[phase]
         assert early.is_on is expected_states[phase]
         assert early.available is load.available is remaining.available is has_current

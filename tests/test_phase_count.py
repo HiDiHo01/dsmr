@@ -19,7 +19,11 @@ from dsmr_parser.objects import CosemObject, Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant import bootstrap, loader
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
-from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorStateClass,
+    async_rounded_state,
+)
 from homeassistant.config_entries import (
     HANDLERS,
     SOURCE_USER,
@@ -2212,6 +2216,108 @@ def test_three_phase_overload_warning_transitions(tmp_path: Path) -> None:
                 "1-0:71.7.0(000*A)",
             )
             assert hass.states.is_state(overall_id, "off")
+
+    asyncio.run(scenario())
+
+
+def test_available_current_display_precision(tmp_path: Path) -> None:
+    """Refresh old suggestions without rounding headroom or changing user options."""
+
+    async def scenario() -> None:
+        """Check new and restored registrations for all three phases."""
+        options = {
+            "physical_connection": {
+                "ratings": {"L1": 25.125, "L2": 25.25, "L3": 25.375},
+                "source": "user_configured",
+            },
+        }
+        async with _meter(tmp_path, physical_options=options) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            registry = er.async_get(hass)
+            (device,) = dr.async_entries_for_config_entry(
+                dr.async_get(hass), entry.entry_id
+            )
+            originals: list[er.RegistryEntry] = []
+            for phase in (1, 2, 3):
+                key = f"available_current_l{phase}"
+                entity_id = _entity_id(hass, key)
+                assert entity_id is not None
+                original = registry.async_get(entity_id)
+                assert original is not None
+                assert original.device_id == device.id
+                assert original.config_entry_id == entry.entry_id
+                assert original.unique_id == f"{METER}_{key}"
+                assert original.entity_category == EntityCategory.DIAGNOSTIC
+                assert original.disabled_by is None
+                originals.append(original)
+            lines = (
+                "1-0:31.7.0(021*A)",
+                "1-0:51.7.0(022*A)",
+                "1-0:71.7.0(023*A)",
+            )
+
+            def assert_values(displays: tuple[str, str, str]) -> None:
+                """Compare unrounded live values and Core's presentation separately."""
+                for original, value, display in zip(
+                    originals, (4.125, 3.25, 2.375), displays, strict=True
+                ):
+                    entity_id = original.entity_id
+                    registered = registry.async_get(entity_id)
+                    assert registered is not None
+                    assert registered.id == original.id
+                    assert registered.unique_id == original.unique_id
+                    assert registered.device_id == original.device_id
+                    assert registered.options["sensor"]["suggested_display_precision"] == 0
+                    (entity,) = (
+                        platform.entities[entity_id]
+                        for platform in entity_platform.async_get_platforms(hass, DOMAIN)
+                        if entity_id in platform.entities
+                    )
+                    assert entity.suggested_display_precision == 0
+                    assert entity.native_value == value
+                    assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
+                    state = hass.states.get(entity_id)
+                    assert state is not None and float(state.state) == value
+                    assert async_rounded_state(hass, entity_id, state) == display
+
+            await _send_lines(hass, reader, *lines)
+            assert_values(("4", "3", "2"))
+
+            # Simulate the previous integration's stored suggestion while
+            # unloaded so a running sensor cannot immediately refresh it.
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            custom = originals[1].entity_id
+            for original in originals:
+                sensor_options = {"suggested_display_precision": 3}
+                if original.entity_id == custom:
+                    sensor_options["display_precision"] = 2
+                registry.async_update_entity_options(
+                    original.entity_id, "sensor", sensor_options
+                )
+            registry.async_update_entity(custom, name="Custom headroom")
+            registry.async_update_entity_options(custom, DOMAIN, {"unrelated": "keep"})
+
+            assert await hass.config_entries.async_setup(entry.entry_id)
+            reader = await _connect(connections)
+            await hass.async_block_till_done()
+            for original in originals:
+                assert hass.states.is_state(original.entity_id, STATE_UNAVAILABLE)
+                assert registry.async_get(original.entity_id).options["sensor"]["suggested_display_precision"] == 0
+            await _send_lines(hass, reader, *lines)
+            assert_values(("4", "3.25", "2"))
+            updated = registry.async_get(custom)
+            assert updated is not None and updated.name == "Custom headroom"
+            assert updated.options["sensor"]["display_precision"] == 2
+            assert updated.options[DOMAIN]["unrelated"] == "keep"
+            for phase in (1, 2, 3):
+                load_id = _entity_id(hass, f"phase_load_l{phase}")
+                assert load_id is not None
+                assert registry.async_get(load_id).options["sensor"]["suggested_display_precision"] == 1
+            stable = [registry.async_get(item.entity_id) for item in originals]
+            await _send_lines(hass, reader, *lines)
+            for original, registered in zip(originals, stable, strict=True):
+                assert registry.async_get(original.entity_id) is registered
 
     asyncio.run(scenario())
 

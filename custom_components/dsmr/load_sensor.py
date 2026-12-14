@@ -70,6 +70,7 @@ class LoadSensor(SensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, entry: DsmrConfigEntry, kind: str, phase: int | None) -> None:
+        """Set stable identity and presentation metadata for a load diagnostic."""
         self._kind = kind
         self._phase = phase
         self._attr_translation_key = kind if phase is None else f"{kind}_l{phase}"
@@ -86,7 +87,7 @@ class LoadSensor(SensorEntity):
             if kind == "available_current":
                 self._attr_device_class = SensorDeviceClass.CURRENT
                 self._attr_native_unit_of_measurement = UnitOfElectricCurrent.AMPERE
-                self._attr_suggested_display_precision = 3
+                self._attr_suggested_display_precision = 0
             else:
                 self._attr_native_unit_of_measurement = "%"
                 self._attr_suggested_display_precision = 1
