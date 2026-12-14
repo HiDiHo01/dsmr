@@ -231,6 +231,30 @@ than silently weakening a requirement.
 
 ## Tests and quality checks
 
+### Mandatory pre-PR quality gate
+
+- Before editing, search the entire tracked repository for affected symbols,
+  entity keys, metadata properties, old expectations, fixtures, and consumers.
+  Include every relevant test module, not only the nearest or newly added tests.
+  Record searched identifiers and affected paths; if repository-wide access is
+  incomplete, disclose that blocker. A search result is not a test result.
+- Reconcile intentional contract changes with all existing test expectations.
+  Preserve independent assertions for native values, availability, identity,
+  arithmetic and lifecycle; never weaken them to obtain a passing suite.
+- Use the repository's supported Python and resolved dependencies. Run affected
+  tests first, then full pytest, Ruff and pip check with warnings visible. Inspect
+  the complete diff and exact results before opening or marking a PR ready.
+- If local validation is unavailable or required checks fail, open new PRs as
+  drafts and keep them draft until required CI for the exact current head passes.
+  Return an existing PR to draft when supported and authorized; otherwise
+  explicitly report that it is not review-ready. Do not waive failed or missing
+  checks. Preserve the mandatory fresh CodeRabbit request after every push;
+  review limits and incomplete reviews remain acceptance blockers.
+- Record the current head, actual dependency versions, commands, results and
+  outstanding validation. After any fix, rerun affected tests and full checks.
+  Do not claim a green baseline or a prior head validates the current revision.
+
+
 - Inspect the repository for its actual test, lint, formatting, typing, and CI configuration
   before choosing commands. Do not invent test commands or claim checks that were not run.
 - Add or update tests for behavior changes, especially register parsing, supported DSMR versions,

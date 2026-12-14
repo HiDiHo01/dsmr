@@ -179,7 +179,7 @@ def test_load_metadata_and_unrounded_ranking(
     for phase, sample in samples.items():
         for key, unit, device_class, precision in (
             ("phase_load", "%", None, 1),
-            ("available_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, 3),
+            ("available_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, 0),
         ):
             entity = LoadSensor(entry, key, phase)
             entity.update_samples(samples, complete)

@@ -155,12 +155,24 @@ Follow `AGENTS.md` and the existing project style:
 
 ## Validation
 
+Apply the [mandatory pre-PR quality gate](../../../AGENTS.md#mandatory-pre-pr-quality-gate).
+For contract or metadata changes, search the entire tracked tree before editing;
+inspect each affected test, parameter table, fixture and consumer. Record search
+terms and paths. For headroom precision, search `available_current`, `LoadSensor`,
+`headroom` and `suggested_display_precision` across all tests. PR #76 missed the
+old precision expectation in `tests/test_pre_warning.py`, yielding seven
+failures per matrix job despite the new registry regression passing. Update the
+intended expectation only; preserve all other assertions. If local tests cannot
+run, keep the PR draft until exact-head CI succeeds, and report incomplete review
+separately. Do not skip the mandatory fresh CodeRabbit request.
+
 Inspect `pyproject.toml`, `requirements_test.txt`, and workflow files before
 selecting commands. The currently configured checks are:
 
 ```bash
 ruff check .
-PYTHONPATH=custom_components python -m pytest
+python -m pip check
+PYTHONPATH=custom_components python -m pytest -W default::DeprecationWarning -W default::PendingDeprecationWarning
 ```
 
 Run targeted tests first, then the complete suite and Ruff. Validate JSON and
