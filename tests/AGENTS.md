@@ -221,13 +221,23 @@ Scope: tests and fixtures beneath this directory. Read
 
 ## Required checks
 
+Before editing, apply the root [pre-PR quality gate](../AGENTS.md#mandatory-pre-pr-quality-gate).
+Search all test modules for the changed entity keys, class/helper names,
+metadata properties and old expected values, including parameter tables and
+indirect consumers. PR #76 demonstrated that a correct zero-decimal headroom
+suggestion still failed seven cases in `test_pre_warning.py` because its
+parameter table expected three decimals. Change only that intended metadata
+expectation; retain ranking, native value, availability and identity checks.
+
+
 Run a targeted test module first, then the existing full CI commands from
 the repository root using the configured test environment:
 
 ```bash
 PYTHONPATH=custom_components python -m pytest tests/test_connection.py
 ruff check .
-PYTHONPATH=custom_components python -m pytest
+python -m pip check
+PYTHONPATH=custom_components python -m pytest -W default::DeprecationWarning -W default::PendingDeprecationWarning
 ```
 
 The targeted module is an example; choose the affected tests. Verify actual
