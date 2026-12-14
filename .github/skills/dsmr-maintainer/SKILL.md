@@ -599,20 +599,28 @@ For issue and pull-request tasks:
 During PR maintenance, follow the [ready-for-review rule](../../../AGENTS.md#mandatory-ready-for-review-transition).
 Verify all required checks for the exact current head, paginate review threads,
 and require zero unresolved threads (including outdated ones). Recheck the
-head, promote an eligible draft, confirm the transition and immediately post
-`@coderabbitai review` as a new top-level comment. A review request before
-promotion does not satisfy this transition requirement. Do not trigger another
-request merely by inspecting an already-ready PR. Report review limits or
+head, promote an eligible draft, confirm the transition and apply the
+mandatory duplicate-request guard before posting `@coderabbitai review`.
+An active review for the exact head satisfies the transition requirement,
+including a review requested while draft. Do not trigger another request
+merely by inspecting an already-ready PR. Report review limits or
 pending reviews separately from readiness; never equate readiness with merge
 approval. Do not configure background monitoring implicitly.
 
 
 Follow the mandatory CodeRabbit review rules in [AGENTS.md](../../../AGENTS.md#mandatory-coderabbit-review).
 
-1. After creating or modifying a PR, including every new commit or push and
-   documentation-only changes, post `@coderabbitai review` as a top-level PR comment.
-2. Confirm that GitHub accepted the comment and check the review status for the
-   current head commit. Do not rely on an earlier or automatic review.
+1. After opening or modifying a PR, including every push, documentation-only
+   change or Ready-for-review transition, inspect the exact head, CodeRabbit
+   check runs/statuses, bot comments and recent request history first.
+2. If a review is queued, pending, requested, running or otherwise active,
+   do not post a duplicate request. A running review for the current head
+   satisfies the request obligation. Defer when a different head is still
+   under review or the status is uncertain; recheck on the next maintenance
+   run. Account for requests posted before a check appears and rate limits.
+   Only post `@coderabbitai review` if no review is active and a valid request
+   is still needed. Confirm the comment and current-head status. Do not
+   re-request solely because the prior active review finished.
 3. Verify CodeRabbit findings against the actual code and repository policy.
    Fix confirmed in-scope findings, reply with evidence in relevant threads,
    and request another review after subsequent changes.
