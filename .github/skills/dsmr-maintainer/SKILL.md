@@ -596,6 +596,17 @@ For issue and pull-request tasks:
 
 ## Mandatory CodeRabbit review
 
+During PR maintenance, follow the [ready-for-review rule](../../../AGENTS.md#mandatory-ready-for-review-transition).
+Verify all required checks for the exact current head, paginate review threads,
+and require zero unresolved threads (including outdated ones). Recheck the
+head, promote an eligible draft, confirm the transition and immediately post
+`@coderabbitai review` as a new top-level comment. A review request before
+promotion does not satisfy this transition requirement. Do not trigger another
+request merely by inspecting an already-ready PR. Report review limits or
+pending reviews separately from readiness; never equate readiness with merge
+approval. Do not configure background monitoring implicitly.
+
+
 Follow the mandatory CodeRabbit review rules in [AGENTS.md](../../../AGENTS.md#mandatory-coderabbit-review).
 
 1. After creating or modifying a PR, including every new commit or push and

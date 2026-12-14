@@ -268,6 +268,25 @@ than silently weakening a requirement.
 
 ## GitHub Actions and pull requests
 
+### Mandatory ready-for-review transition
+
+- During authorized PR maintenance, promote an open draft PR to Ready for
+  review when all required CI checks succeed for its exact current head and
+  every review thread is resolved, including outdated threads. Retrieve all
+  review-thread pages and check the current head again before promotion.
+  Missing, pending, failed or inaccessible required checks block promotion.
+- Confirm GitHub reports the PR as ready, then immediately post a fresh
+  top-level `@coderabbitai review` comment, even if the same commit was
+  previously reviewed or a review was requested while the PR was draft.
+  Verify the comment and current review status. An already-ready PR does not
+  trigger this rule again merely because its status was inspected.
+- A ready PR is not necessarily merge-ready. Review quotas, pending reviews,
+  unverified acceptance and other required checks remain merge blockers.
+  Do not auto-resolve findings or merge without authorization. If a new commit
+  invalidates CI, apply the pre-PR quality gate again. This rule applies during
+  active maintenance; it does not itself configure background monitoring.
+
+
 - Pin GitHub Actions to full immutable commit SHAs. A version tag may be included as a comment
   only after verifying that the SHA corresponds to that release.
 - Keep workflow permissions minimal and avoid exposing secrets in logs or artifacts.
@@ -418,6 +437,8 @@ than silently weakening a requirement.
   every new commit or push to its branch, explicitly request a fresh CodeRabbit review by
   posting `@coderabbitai review` as a top-level pull request comment. Do not rely on automatic
   review or an earlier review of a different revision.
+- Also request a fresh review immediately after every confirmed transition
+  from draft to Ready for review, following the [ready-for-review rule](#mandatory-ready-for-review-transition).
 - Verify that the request was posted successfully and check the review status for the current
   head revision. Report pending, skipped, failed or unavailable reviews accurately; never
   claim a completed review without evidence.
