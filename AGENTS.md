@@ -275,11 +275,12 @@ than silently weakening a requirement.
   every review thread is resolved, including outdated threads. Retrieve all
   review-thread pages and check the current head again before promotion.
   Missing, pending, failed or inaccessible required checks block promotion.
-- Confirm GitHub reports the PR as ready, then immediately post a fresh
-  top-level `@coderabbitai review` comment, even if the same commit was
-  previously reviewed or a review was requested while the PR was draft.
-  Verify the comment and current review status. An already-ready PR does not
-  trigger this rule again merely because its status was inspected.
+- Confirm GitHub reports the PR as ready, then apply the mandatory CodeRabbit
+  review guard below. Request a fresh review immediately only if no review is
+  active and no valid request already covers this transition. A review already
+  running for the current head satisfies this requirement; do not request
+  another review when it finishes. An already-ready PR does not trigger a
+  new request merely because its status was inspected.
 - A ready PR is not necessarily merge-ready. Review quotas, pending reviews,
   unverified acceptance and other required checks remain merge blockers.
   Do not auto-resolve findings or merge without authorization. If a new commit
@@ -437,8 +438,20 @@ than silently weakening a requirement.
   every new commit or push to its branch, explicitly request a fresh CodeRabbit review by
   posting `@coderabbitai review` as a top-level pull request comment. Do not rely on automatic
   review or an earlier review of a different revision.
-- Also request a fresh review immediately after every confirmed transition
+- Also apply the review-request guard immediately after every confirmed transition
   from draft to Ready for review, following the [ready-for-review rule](#mandatory-ready-for-review-transition).
+- **Mandatory duplicate-request guard:** before every review request, inspect the
+  exact current head, CodeRabbit check runs/statuses, bot comments and recent
+  request history. Never post another request while a CodeRabbit review is
+  queued, pending, requested, running or otherwise active, including the gap
+  after a request is posted but before its check appears. An active review for
+  the exact head satisfies the request obligation, including after promotion.
+  If a review of another head is still active, or status is uncertain, defer
+  and recheck during the next authorized maintenance run. Once inactive, request
+  only if the current head or transition still lacks a valid request; do not
+  request another review solely because a running review completed. Respect
+  rate limits. This guard takes precedence over every fresh-review instruction,
+  including requests after pushes, opening a PR and promotion.
 - Verify that the request was posted successfully and check the review status for the current
   head revision. Report pending, skipped, failed or unavailable reviews accurately; never
   claim a completed review without evidence.
