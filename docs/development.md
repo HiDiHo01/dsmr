@@ -225,3 +225,8 @@ authorization. Use non-closing issue references while acceptance may remain
 open after merge. Update and close fully completed related issues under the
 [mandatory issue lifecycle](../AGENTS.md#mandatory-issue-updates-and-completion-closure)
 and the standing authorization in [AI_POLICY.md](../AI_POLICY.md).
+
+
+### Structured P1 manufacturer identification (issue #77)
+
+The optional parser 1.13.0 `Telegram.p1_identification` provides a manufacturer code independently of the equipment serial. The [DLMS UA FLAG ID rules](https://www.dlms.com/flag-id/) define case-insensitive manufacturer codes; the [AM550 certificate](https://www.dlms.com/DataExchange/certificate/pdf/DLMS-UA-2642-Product-Certificate-AM550-TDy.2.pdf) documents ISK as Iskraemeco. Only this verified code is mapped. Unknown codes and opaque identification suffixes are not interpreted as model names, serials or firmware. Existing equipment-type recognition and registry conflicts take precedence; no changes to measurement calculations or M-Bus identity. Raw headers and suffixes are not persisted or logged. The maintainer's reported physical parser test covered 32/32 OBIS registers, P1 identification and CRC, not the registry lifecycle.

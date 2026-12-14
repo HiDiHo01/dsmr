@@ -15,7 +15,7 @@ from dsmr.sensor import (
     DSMRVersionSensor,
 )
 from dsmr_parser import telegram_specifications
-from dsmr_parser.objects import Telegram
+from dsmr_parser.objects import P1Identification, Telegram
 from dsmr_parser.parsers import TelegramParser
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
@@ -685,3 +685,49 @@ def test_existing_gas_target_with_fallback(
     registry.async_remove.assert_not_called()
     devices.async_update_device.assert_not_called()
     devices.async_remove_device.assert_not_called()
+
+
+@pytest.mark.parametrize("profile", ["2.2", "4", "5", "5B", "5L", "5S", "Q3D", "5EONHU"])
+@pytest.mark.parametrize("code", ["ISK", "ISk", "XYZ", "", "ISK "])
+def test_p1_manufacturer_without_serial(profile: str, code: str) -> None:
+    """Resolve only documented manufacturer codes without inventing model or serial."""
+    telegram = _telegram()
+    telegram.p1_identification = P1Identification(code, "5", "opaque", "/synthetic")
+    entity = _electricity_sensor(telegram, profile)
+    info = entity.device_info
+    assert info.get("manufacturer") == (
+        "Iskraemeco" if code in ("ISK", "ISk") else None
+    )
+    assert info["model"].startswith(f"DSMR {profile} ")
+    assert "serial_number" not in info
+    assert entity.unique_id == "synthetic-config-id_electricity_used_tariff_1"
+
+
+@pytest.mark.parametrize("existing", [None, "Other maker"])
+def test_late_p1_manufacturer_registry(monkeypatch: pytest.MonkeyPatch, existing: str | None) -> None:
+    """Apply late manufacturer evidence once and preserve conflicting metadata."""
+    registry = _DeviceRegistry(
+        model="DSMR 5 (configured; telegram reports 5.0)", manufacturer=existing
+    )
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    entity = _electricity_sensor(_telegram())
+    entity.hass = SimpleNamespace()
+    entity.async_write_ha_state = MagicMock()
+    telegram = _telegram()
+    telegram.p1_identification = P1Identification("ISK", "5", "opaque", "/synthetic")
+    entity.update_data(telegram)
+    entity.update_data(telegram)
+    entity.update_data(_telegram())
+    assert registry.updates == ([{"manufacturer": "Iskraemeco"}] if existing is None else [])
+    assert entity.device_info.get("manufacturer") == (existing or "Iskraemeco")
+    assert registry.device.serial_number is None
+
+
+def test_p1_manufacturer_does_not_replace_verified_model() -> None:
+    """Keep the equipment-type mapping independent of the opaque header."""
+    telegram = _telegram(_SYNTHETIC_HEX)
+    telegram.p1_identification = P1Identification("XYZ", "5", "opaque", "/synthetic")
+    info = _electricity_sensor(telegram).device_info
+    assert info["manufacturer"] == "Iskraemeco"
+    assert info["model"] == "AM550-TD2.04"
+    assert info["serial_number"] == _SYNTHETIC_NUMBER
