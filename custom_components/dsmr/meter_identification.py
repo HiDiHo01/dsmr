@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Final
 
-from dsmr_parser.objects import Telegram
+from dsmr_parser.objects import P1Identification, Telegram
 
 # DSMR equipment ID: five-character type, ten-character serial, two-digit year.
 # https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_v4.2.3_final_main.pdf
@@ -67,3 +67,17 @@ def identify_electricity_meter(telegram: Telegram | None) -> ElectricityMeterIde
         return None
     manufacturer, model = _DUTCH_METER_TYPES.get(decoded[:5], (None, None))
     return ElectricityMeterIdentification(manufacturer, model, decoded)
+
+
+def identify_p1_manufacturer(telegram: Telegram | None) -> str | None:
+    """Resolve a documented P1 manufacturer code without interpreting its suffix."""
+    header = getattr(telegram, "p1_identification", None)
+    if not isinstance(header, P1Identification):
+        return None
+    code = header.manufacturer_code
+    # DLMS UA FLAG IDs are case insensitive:
+    # https://www.dlms.com/flag-id/
+    # ISK: https://www.dlms.com/DataExchange/certificate/pdf/DLMS-UA-2642-Product-Certificate-AM550-TDy.2.pdf
+    if isinstance(code, str) and code.isascii() and code.upper() == "ISK":
+        return "Iskraemeco"
+    return None

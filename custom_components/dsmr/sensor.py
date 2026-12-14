@@ -83,6 +83,7 @@ from .effective_limit_sensor import EffectiveLimitMonitor
 from .meter_identification import (
     ElectricityMeterIdentification,
     identify_electricity_meter,
+    identify_p1_manufacturer,
 )
 from .physical_connection_sensor import setup_physical_connection_sensors
 from .supervision_total import SupervisionMonitor
@@ -2066,6 +2067,9 @@ class DSMREntity(SensorEntity):
             if self._dutch_electricity_meter
             else None
         )
+        self._p1_manufacturer = (
+            identify_p1_manufacturer(telegram) if self._device_model is not None else None
+        )
         self._attr_device_info = self._build_device_info()
         self._device_info_needs_sync = False
         self._mbus_id = mbus_id
@@ -2113,6 +2117,22 @@ class DSMREntity(SensorEntity):
 
     @property
     def device_info(self) -> DeviceInfo:
+        """Add documented header manufacturer only to unambiguous metadata."""
+        info = self._verified_device_info()
+        if (
+            self._p1_manufacturer is None
+            or info.get("manufacturer") is not None
+            or not (info.get("model") or "").startswith("DSMR ")
+        ):
+            return info
+        candidate = self._identified_meter
+        if candidate is not None and info.get("serial_number") != candidate.equipment_identifier:
+            return info
+        fields = info.as_dict()
+        fields["manufacturer"] = self._p1_manufacturer
+        return DeviceInfo(**fields)
+
+    def _verified_device_info(self) -> DeviceInfo:
         """Preserve verified registry metadata across reloads or conflicting data."""
         if self._device_model is None or self.hass is None:
             return self._attr_device_info
@@ -2204,6 +2224,10 @@ class DSMREntity(SensorEntity):
                 elif previous.model is None and identification.model is not None:
                     self._superseded_serial = previous.equipment_identifier
                     self._identified_meter = identification
+            manufacturer = identify_p1_manufacturer(telegram)
+            if self._p1_manufacturer is None and manufacturer is not None:
+                self._p1_manufacturer = manufacturer
+                self._device_info_needs_sync = True
             new_device_info = self._build_device_info()
             if new_device_info != self._attr_device_info:
                 self._attr_device_info = new_device_info
