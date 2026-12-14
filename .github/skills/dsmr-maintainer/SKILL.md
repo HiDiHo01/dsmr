@@ -423,6 +423,21 @@ tracked by #43. This covers the extended in-memory reload scenario, not
 a physical meter, converted-unit test, browser test, separate process
 restart, completed subsequent automated review or later commit.
 
+### Validate available current display precision
+
+1. Set the constant headroom suggestion to zero in `LoadSensor`; leave
+   `headroom()` arithmetic and relative-load precision untouched.
+2. Inspect Core's sensor add lifecycle before introducing registry migration.
+   Core 2026.12.2 refreshes its adjusted suggestion on add and preserves
+   explicit user display/unit options; static suggestions need no marker.
+3. Test all three phases, old suggestions seeded while unloaded, fresh
+   registration, fractional native and state values, Core presentation,
+   custom precision and all eight parser profiles.
+
+```bash
+PYTHONPATH=custom_components python -m pytest tests/test_phase_monitoring.py tests/test_phase_count.py -k 'configured_profile or available_current_display_precision'
+```
+
 ### Validate phase voltage display precision (issue #42)
 
 1. Check actual released voltage maps and use the exact-zero raw-register

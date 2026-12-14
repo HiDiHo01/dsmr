@@ -144,6 +144,16 @@ Scope: tests and fixtures beneath this directory. Read
   from untested converted-unit behavior, and reload from a true persisted
   process restart. See the [maintainer procedure](../.github/skills/dsmr-maintainer/SKILL.md#validate-native-total-resolution-issue-40).
 
+## Available current display precision regressions
+
+- Cover every supported parser profile, including unavailable headroom, and
+  all three phase entities. Assert unrounded fractional headroom and the
+  one-decimal load suggestion remain unchanged.
+- At the real HA reader/registry boundary, test fresh registration and seed
+  the previous suggestion while unloaded. After setup, compare the effective
+  registered suggestion, actual rounded presentation and unrounded state;
+  preserve explicit user precision, identity and unrelated options.
+
 ## Phase voltage precision regressions
 
 - Verify all three phases, exact signed zero, nonzero integral/decimal,

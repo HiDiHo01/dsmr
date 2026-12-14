@@ -138,6 +138,15 @@ For source strings and translations, also read
   See [sensor reference](../../docs/sensors.md#phase-current-and-derived-totals)
   and [review regression in PR #71](https://github.com/HiDiHo01/dsmr/pull/71#discussion_r4906557421).
 
+## Available current display precision
+
+- All three `available_current_l*` sensors suggest zero decimals in A.
+  Preserve unrounded headroom, load, warnings, availability and identities.
+- Static suggestions are refreshed by Core when an entity is added, including
+  reload and restart. Do not write sensor registry options or add dynamic
+  markers for a constant suggestion. Core preserves explicit display and unit
+  preferences. Verify both registered suggestions and native values.
+
 ## Phase voltage display precision
 
 - Only the existing L1/L2/L3 voltage entities suggest zero decimals for a
