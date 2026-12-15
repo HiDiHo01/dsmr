@@ -16,6 +16,9 @@ Scope: workflows in this directory. Read the root
   validation policy and Home Assistant dependency constraints. Use the
   configured interpreter; a CI version is not a minimum support claim.
   Do not bypass dependency resolution or hide incompatible releases.
+- Run the [DSMR smoke test](../../docs/development.md#dsmr-smoke-test) on
+  pull requests and pushes to `main` for both Core targets. Keep its failure
+  visible and preserve the separate Ruff and full-suite results.
 - Preserve Ruff and full pytest execution and visible warnings. Inspect
   resolved dependency versions, actual job logs and step conclusions.
   Do not weaken assertions, permissions, checks or warning reporting to

@@ -175,6 +175,10 @@ python -m pip check
 PYTHONPATH=custom_components python -m pytest -W default::DeprecationWarning -W default::PendingDeprecationWarning
 ```
 
+For lifecycle changes, run the [DSMR smoke test](../../../docs/development.md#dsmr-smoke-test)
+and inspect Core logs as well as task and transport cleanup. Verify the named
+step in both matrix jobs for the current PR head.
+
 Run targeted tests first, then the complete suite and Ruff. Validate JSON and
 translations when changed. Report exact commands and outcomes, separating
 local checks from GitHub Actions. If a check cannot run, say why.
