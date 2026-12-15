@@ -302,6 +302,15 @@ PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py::test_pe
    native current. This exercises HA storage with a synthetic reader.
    Hardware and live accounts require separate validation.
 
+### Verify P1 registry upgrades (issue #77)
+
+Run `PYTHONPATH=custom_components python -m pytest tests/test_meter_identification.py tests/test_phase_count.py -k 'isk or late_electricity_identification or serial_only or p1_manufacturer' --log-cli-level=WARNING`.
+Use checksummed synthetic telegrams with and without an ISK header. Send
+the version register late and separately upgrade a provisional serial to
+E0054. Re-read the same registry device after repeated frames and reload.
+Check Core logs for deprecated `DeviceInfo` mapping use even if the Python
+warnings summary is clean.
+
 ### Validate parser capabilities and monitoring contracts
 
 1. Inspect the released parser profile mapping and supported DSMR set, not

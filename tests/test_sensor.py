@@ -164,7 +164,7 @@ def test_electricity_device_info_shows_configured_dsmr_version() -> None:
     """Expose the configured DSMR version as electricity meter metadata."""
     sensor = create_sensor(SensorStateClass.TOTAL_INCREASING)
 
-    assert sensor.device_info["model"] == "DSMR 5 (configured)"
+    assert sensor.device_info.model == "DSMR 5 (configured)"
 
 
 def test_device_model_updates_when_new_telegram_version_arrives() -> None:
@@ -176,7 +176,7 @@ def test_device_model_updates_when_new_telegram_version_arrives() -> None:
 
     sensor.update_data(telegram)
 
-    assert sensor.device_info["model"] == (
+    assert sensor.device_info.model == (
         "DSMR 5 (configured; telegram reports 5.0)"
     )
 
@@ -814,7 +814,7 @@ def test_protocol_version_diagnostics(code: str, profile: str, expected: str) ->
     for entity, key in ((detected, "dsmr_version"), (configured, "dsmr_configured")):
         assert entity.unique_id == f"test-meter_{key}"
         assert entity.translation_key == key
-        assert entity.device_info["identifiers"] == {("dsmr", "test-meter")}
+        assert entity.device_info.identifiers == {("dsmr", "test-meter")}
         assert entity.entity_category is EntityCategory.DIAGNOSTIC
         assert entity.entity_registry_enabled_default
         assert not entity.should_poll

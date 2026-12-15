@@ -108,7 +108,7 @@ def test_connectivity_metadata_and_late_setup(serial: str | None) -> None:
     entity = P1ConnectivitySensor(entry)
     identity = serial or entry.entry_id
     assert entity.unique_id == f"{identity}_p1_meter_connected"
-    assert entity.device_info["identifiers"] == {("dsmr", identity)}
+    assert entity.device_info.identifiers == {("dsmr", identity)}
     assert entity.device_class is BinarySensorDeviceClass.CONNECTIVITY
     assert entity.entity_category is EntityCategory.DIAGNOSTIC
     assert entity.available and entity.entity_registry_enabled_default

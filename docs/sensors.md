@@ -484,7 +484,9 @@ DSMR 4 has no phase-voltage register in the supported parser map. Native totals 
 
 For Dutch DSMR 2.2, 4 and 5, the complete validated ASCII equipment number can populate the electricity device serial even when the type code is unknown. The existing protocol-model fallback and verified registry metadata are preserved. The E0054 mapping remains the only physical model mapping.
 
-The parser's P1_MESSAGE_HEADER object carries a protocol version. Its public Telegram and MbusDevice register mappings do not expose structured manufacturer or model fields for the P1 identification line or the supported gas, heat and water channels. Medium, channel and equipment numbers do not establish a model. Extending direct identification requires an upstream parser interface with documented field semantics and synthetic fixtures for each supported format. Track this dependency in issue #15.
+The supported gas, heat and water registers do not provide a verified
+manufacturer or model. Medium, channel and equipment numbers alone cannot
+identify an M-Bus model. See [issue #15](https://github.com/HiDiHo01/dsmr/issues/15).
 
 Missing or empty M-Bus equipment identifiers must not prevent discovery of
 otherwise valid readings. A legacy gas config entry without a saved gas serial
@@ -516,12 +518,19 @@ unsupported headers. The optional structure exposes `manufacturer_code`,
 identification line is a separate concept. The new property is omitted from
 register iteration, dictionary access, string representation and `to_json()`.
 
-The integration does not yet consume this metadata. Adoption requires separate
-validation of identification semantics and privacy. The opaque header text
-is not proof of the physical meter model, the connection capacity or the
-identity of any M-Bus device. Do not log or publish raw identifiers. Existing
-entity/device identities and diagnostics remain unchanged by the dependency
-upgrade.
+The integration uses only `manufacturer_code` from this structure.
+The documented [ISK code](development.md#structured-p1-manufacturer-identification-issue-77)
+can fill a missing electricity device manufacturer with **Iskraemeco**, even
+without a serial. Unknown or missing codes supply no manufacturer. The raw
+header and opaque suffix stay private. They do not establish a model, serial,
+firmware, connection capacity or M-Bus identity.
+
+A later version register can update the protocol model. If the reader first
+observed a provisional Dutch serial and then recognizes an E0054 meter, it
+can upgrade that same device to the recognized serial and **AM550-TD2.04**.
+The stored serial must still match the provisional one. An unrelated
+manufacturer, a conflicting physical model or a different serial blocks
+replacement. Existing entity and device identifiers stay unchanged.
 
 ## Physical connection configuration
 

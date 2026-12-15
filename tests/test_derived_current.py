@@ -80,7 +80,7 @@ def test_current_metadata_and_existing_identity() -> None:
     for description in sensor_module.DERIVED_CURRENT_SENSORS:
         entity = _sensor(description.key, telegram)
         assert entity.unique_id == f"test-meter_{description.key}"
-        assert entity.device_info["identifiers"] == {("dsmr", "test-meter")}
+        assert entity.device_info.identifiers == {("dsmr", "test-meter")}
         assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
         assert description.device_class == SensorDeviceClass.CURRENT
         assert description.state_class == SensorStateClass.MEASUREMENT

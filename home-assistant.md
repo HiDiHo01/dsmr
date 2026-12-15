@@ -25,11 +25,13 @@ The current manifest declares:
 - Sensor and binary sensor platforms share the sensor-owned reader
 - Parser dependency: `dsmr-parser>=1.13.0` (test pin `==1.13.0`)
 
-Parser 1.13.0 adds optional structured `Telegram.p1_identification`, separate
-from the protocol-version register. It does not change the supported integration
-profiles or register maps. The integration does not consume the new property;
-existing diagnostics serialize registered objects only. See
-[device identity](docs/sensors.md#device-identity) for the privacy contract.
+The integration reads the optional `Telegram.p1_identification.manufacturer_code`
+from parser 1.13.0. The documented `ISK` code can fill a missing electricity
+device manufacturer independently of the serial. The protocol version comes
+from its own register. A matching header allows later protocol updates and
+the verified E0054 upgrade of an observed provisional serial. Conflicting
+registry metadata remains protected. Raw headers and opaque suffixes stay
+out of the registry and diagnostics. See [device identity](docs/sensors.md#device-identity).
 
 Do not infer supported Home Assistant or Python versions from the integration
 version. Use the repository metadata and the CI matrix when available.
