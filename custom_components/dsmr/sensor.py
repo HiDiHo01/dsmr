@@ -1824,12 +1824,39 @@ async def async_setup_entry(
             loop=hass.loop,
         )
 
+    async def read_connection() -> None:
+        """Scope the transport and stop subscription to one connection."""
+        transport, reader = await hass.loop.create_task(reader_factory())
+        if not transport:
+            return
+
+        @callback
+        def close_transport(_event: Event) -> None:
+            """Core has already removed the one-time listener before calling us."""
+            nonlocal unsubscribe
+            unsubscribe = None
+            transport.close()
+
+        unsubscribe: Callable[[], None] | None = hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STOP, close_transport
+        )
+        try:
+            await reader.wait_closed()
+        except CancelledError:
+            if unsubscribe is not None:
+                # Unload must detach the listener before yielding to shutdown.
+                unsubscribe()
+                unsubscribe = None
+                transport.close()
+            await reader.wait_closed()
+            raise
+        finally:
+            if unsubscribe is not None:
+                unsubscribe()
+                unsubscribe = None
+
     async def connect_and_reconnect() -> None:
         """Connect to DSMR and keep reconnecting until Home Assistant stops."""
-        stop_listener = None
-        transport = None
-        protocol = None
-
         while hass.state is CoreState.not_running or hass.is_running:
             # Start DSMR asyncio.Protocol reader
 
@@ -1838,30 +1865,7 @@ async def async_setup_entry(
             update_entities_telegram({})
 
             try:
-                transport, protocol = await hass.loop.create_task(reader_factory())
-
-                if transport:
-                    # Register listener to close transport on HA shutdown
-                    @callback
-                    def close_transport(_event: Event) -> None:
-                        """Close the transport on HA shutdown."""
-                        if not transport:  # noqa: B023
-                            return
-                        transport.close()  # noqa: B023
-
-                    stop_listener = hass.bus.async_listen_once(
-                        EVENT_HOMEASSISTANT_STOP, close_transport
-                    )
-
-                    # Wait for reader to close
-                    await protocol.wait_closed()
-
-                    # Unexpected disconnect
-                    if hass.state is CoreState.not_running or hass.is_running:
-                        stop_listener()
-
-                transport = None
-                protocol = None
+                await read_connection()
 
                 # Reflect disconnect state in devices state by setting an
                 # None telegram resulting in `unavailable` states
@@ -1874,9 +1878,6 @@ async def async_setup_entry(
                 # Log any error while establishing connection and drop to retry
                 # connection wait
                 LOGGER.exception("Error connecting to DSMR")
-                transport = None
-                protocol = None
-
                 # Reflect disconnect state in devices state by setting an
                 # None telegram resulting in `unavailable` states
                 update_entities_telegram(None)
@@ -1887,17 +1888,6 @@ async def async_setup_entry(
                 # Reflect disconnect state in devices state by setting an
                 # None telegram resulting in `unavailable` states
                 update_entities_telegram(None)
-
-                if stop_listener and (
-                    hass.state is CoreState.not_running or hass.is_running
-                ):
-                    stop_listener()
-
-                if transport:
-                    transport.close()
-
-                if protocol:
-                    await protocol.wait_closed()
 
                 return
 

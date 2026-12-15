@@ -191,6 +191,16 @@ The normative rules are in [AGENTS.md](../../../AGENTS.md) and
 [tests/AGENTS.md](../../../tests/AGENTS.md). Use these procedures as execution
 guidance, not as permission to alter unrelated production behavior.
 
+### Verify reader cancellation during reconnect (issue #80)
+
+Run `PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py -k 'reader_stop_listener or p1_connectivity_lifecycle'`.
+Use a running Core instance and restore the normal retry delay for the last
+disconnect. Wait for the connectivity transition, then reload while the task
+is still pending. A zero-delay retry can hide the stale unsubscribe callback.
+Check both the stop-listener count and Core logs because Core logs a second
+removal without failing the unload. Verify one close on active unload and
+one on actual shutdown using separate entries.
+
 ### Diagnose failing HA lifecycle assertions
 
 1. Retrieve the exact PR head, CI job log, failing file/line, traceback and

@@ -37,6 +37,7 @@ from homeassistant.const import (
     CONF_HOST,
     CONF_PORT,
     CONF_PROTOCOL,
+    EVENT_HOMEASSISTANT_STOP,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     EntityCategory,
@@ -58,6 +59,7 @@ from custom_components.dsmr.const import (
     CONF_DSMR_VERSION,
     CONF_SERIAL_ID,
     CONF_TIME_BETWEEN_UPDATE,
+    DEFAULT_RECONNECT_INTERVAL,
     DOMAIN,
     DSMR_VERSIONS,
     P1_CONNECTIVITY_TIMEOUT,
@@ -3133,6 +3135,74 @@ def test_persisted_meter_restart(
 
     saved_entry_id, saved_ids = asyncio.run(first_start())
     asyncio.run(second_start())
+
+
+def test_reader_stop_listener_during_retry(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Reload a disconnected entry while its reader is waiting to retry."""
+
+    async def scenario() -> None:
+        """Observe real Core listeners across reconnect, reload and shutdown."""
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            await hass.async_start()
+            other = _new_meter_entry("5", 0, None, serial_id="other-synthetic")
+            await hass.config_entries.async_add(other)
+            other_reader = await _connect(connections)
+            await _send(hass, other_reader, 230)
+            await _send(hass, reader, 230)
+
+            def stop_count() -> int:
+                """Count stop subscriptions without inspecting Core internals."""
+                return hass.bus.async_listeners().get(EVENT_HOMEASSISTANT_STOP, 0)
+
+            power = _entity_id(hass, "current_electricity_usage")
+            assert power and float(hass.states.get(power).state) == 0
+            connected = stop_count()
+            for _ in range(2):
+                reader.connection_lost(None)
+                reader = await _connect(connections)
+                await _send(hass, reader, 230)
+                assert stop_count() == connected
+
+            task = entry.runtime_data.task
+            assert task and entry.runtime_data.p1_connected
+            # Restore the real delay for the final disconnect only.
+            with patch.object(
+                sensor, "DEFAULT_RECONNECT_INTERVAL", DEFAULT_RECONNECT_INTERVAL
+            ):
+                reader.connection_lost(None)
+                async with asyncio.timeout(5):
+                    while entry.runtime_data.p1_connected:
+                        await asyncio.sleep(0)
+                await hass.async_block_till_done()
+                assert hass.states.is_state(power, STATE_UNAVAILABLE)
+                assert stop_count() == connected - 1
+                assert not task.done() and connections.empty()
+                assert await hass.config_entries.async_reload(entry.entry_id)
+
+            assert task.done()
+            assert "Unable to remove unknown job listener" not in caplog.text
+            restored = await _connect(connections)
+            await _send(hass, restored, 230)
+            assert entry.runtime_data.p1_connected
+            assert float(hass.states.get(power).state) == 0
+            assert stop_count() == connected
+            assert other.runtime_data.p1_connected
+            other_reader.transport.close.assert_not_called()
+
+            # Unload one active reader and let Core stop the other.
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            restored.transport.close.assert_called_once_with()
+            other_task = other.runtime_data.task
+            assert other_task and not other_task.done()
+
+        assert other_task.done()
+        other_reader.transport.close.assert_called_once_with()
+        assert "Unable to remove unknown job listener" not in caplog.text
+
+    asyncio.run(scenario())
 
 
 def test_protocol_version_lifecycle(tmp_path: Path) -> None:
