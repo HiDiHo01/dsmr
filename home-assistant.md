@@ -64,6 +64,13 @@ unexpected disconnect, entities are marked unavailable and the reader retries
 after the configured reconnect delay. Preserve cancellation handling: unloading
 or stopping Home Assistant must not leave a reader task or transport running.
 
+Each connection owns its transport and one-time stop listener. A disconnect
+removes that listener before the 30-second retry delay. During the delay only
+the entry-level stop handler needs to cancel the reader. On active unload,
+the reader detaches its listener, closes the transport and waits for closure.
+On Core shutdown the one-time callback handles closure and the cancelled
+reader waits for it without closing the transport again.
+
 The sensor update throttle is configured by the `time_between_update` option.
 Its default is 30 seconds. A value of zero disables the minimum interval; do not
 silently replace a user-selected value with another interval.
