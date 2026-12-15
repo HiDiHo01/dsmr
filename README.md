@@ -345,15 +345,17 @@ Please avoid posting complete unredacted DSMR telegrams.
 
 The repository includes tests for config flow, integration setup, and sensor behavior.
 
-The configured quality workflow runs on Python 3.14 and performs:
+On pull requests and pushes to `main`, the Python 3.14 workflow runs a
+[DSMR smoke test](docs/development.md#dsmr-smoke-test) before Ruff and the
+full test suite. It starts Home Assistant, loads DSMR, processes a telegram,
+reloads the entry, verifies a new reading and shuts down without hardware.
 
-- Ruff lint checks: `ruff check .`
-- Tests: `python -m pytest`
-
-To run the checks locally:
+Run the checks locally with the test dependencies installed.
 
 ```bash
 python -m pip install -r requirements_test.txt
+python -m pip check
+PYTHONPATH=custom_components python -m pytest tests/test_phase_count.py::test_dsmr_smoke
 ruff check .
 PYTHONPATH=custom_components python -m pytest
 ```

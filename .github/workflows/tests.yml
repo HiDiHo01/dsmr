@@ -29,6 +29,7 @@ jobs:
           cache-dependency-path: requirements_test.txt
 
       - name: Install test dependencies
+        id: dependencies
         run: |
           if [ "${{ matrix.core }}" = "minimum" ]; then
             python -m pip install --disable-pip-version-check -r requirements_test.txt 'homeassistant==2026.12.2'
@@ -38,10 +39,22 @@ jobs:
           python -m pip show homeassistant dsmr-parser
           python -m pip check
 
+      - name: DSMR smoke test
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: ${{ github.workspace }}/custom_components
+        run: >-
+          python -m pytest -v
+          -W default::DeprecationWarning -W default::PendingDeprecationWarning
+          tests/test_phase_count.py::test_dsmr_smoke
+
+      # Keep the full diagnostics even when the smoke test fails.
       - name: Run Ruff
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: ruff check .
 
       - name: Run pytest
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
           PYTHONPATH: ${{ github.workspace }}/custom_components
         run: python -m pytest -W default::DeprecationWarning -W default::PendingDeprecationWarning

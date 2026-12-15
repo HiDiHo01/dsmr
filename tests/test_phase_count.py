@@ -44,7 +44,7 @@ from homeassistant.const import (
     EntityStateAttribute,
     UnitOfElectricCurrent,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.data_entry_flow import InvalidData
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
@@ -112,6 +112,7 @@ async def _meter(
     interval: int = 0,
     physical_options: dict[str, object] | None = None,
     restore: bool = False,
+    start_before_setup: bool = False,
     reader_path: str = "serial",
     serial_id: str | None = METER,
 ) -> AsyncGenerator[
@@ -160,6 +161,9 @@ async def _meter(
         entry: ConfigEntry[DsmrState] | None = None
         try:
             assert await bootstrap.async_load_base_functionality(hass)
+            if start_before_setup:
+                await hass.async_start()
+                assert hass.state is CoreState.running
             if restore:
                 (entry,) = hass.config_entries.async_entries(DOMAIN)
                 assert await hass.config_entries.async_setup(entry.entry_id)
@@ -265,6 +269,68 @@ def _assert_voltage_sensors_disabled(hass: HomeAssistant) -> None:
         assert voltage is not None
         assert voltage.disabled_by is er.RegistryEntryDisabler.INTEGRATION
         assert hass.states.get(voltage_id) is None
+
+
+@pytest.mark.parametrize("version", sorted(DSMR_VERSIONS))
+@pytest.mark.parametrize("reader_path", ["serial", "tcp"])
+def test_dsmr_smoke(
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    version: str,
+    reader_path: str,
+) -> None:
+    """Start Core, load DSMR, read power, reload, read again and stop cleanly."""
+
+    async def scenario() -> None:
+        """Exercise real registries and parser callbacks on an in-memory port."""
+        checksum = PARSER_VERSIONS[version][0]["checksum_support"]
+        async with (
+            asyncio.timeout(30),
+            _meter(
+                tmp_path,
+                version=version,
+                reader_path=reader_path,
+                start_before_setup=True,
+            ) as (hass, entry, connections),
+        ):
+            reader = await _connect(connections)
+            task = entry.runtime_data.task
+            assert task is not None and not task.done()
+            await _send_lines(
+                hass, reader, "1-0:1.7.0(00.100*kW)", checksum_support=checksum
+            )
+            power = _entity_id(hass, "current_electricity_usage")
+            assert power is not None and entry.runtime_data.p1_connected
+            assert float(hass.states.get(power).state) == pytest.approx(0.1)
+            registry = er.async_get(hass)
+            original = registry.async_get(power)
+            assert original is not None and original.device_id is not None
+
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            assert entry.state is ConfigEntryState.LOADED
+            assert task.done() and (task.cancelled() or task.exception() is None)
+            reader.transport.close.assert_called_once_with()
+            reloaded = await _connect(connections)
+            new_task = entry.runtime_data.task
+            assert new_task is not None and not new_task.done()
+            assert not entry.runtime_data.p1_connected
+            await _send_lines(
+                hass, reloaded, "1-0:1.7.0(00.250*kW)", checksum_support=checksum
+            )
+            assert entry.runtime_data.p1_connected
+            assert float(hass.states.get(power).state) == pytest.approx(0.25)
+            current = registry.async_get(power)
+            assert current is not None and current.id == original.id
+            assert current.device_id == original.device_id
+
+        # The running Core instance dispatches its real stop event on context exit.
+        assert hass.state is CoreState.stopped
+        assert new_task.done()
+        assert new_task.cancelled() or new_task.exception() is None
+        reloaded.transport.close.assert_called_once_with()
+
+    asyncio.run(scenario())
+    assert not [record for record in caplog.records if record.levelno >= logging.ERROR]
 
 
 def test_phase_count_lifecycle(

@@ -87,6 +87,30 @@ The CI workflow currently runs on Python 3.14. That is the CI interpreter
 version, not a declaration of the integration's minimum supported Python
 version.
 
+## DSMR smoke test
+
+GitHub Actions runs **DSMR smoke test** when a pull request opens, reopens
+or receives new commits, and on pushes to `main`. Both Core targets use the
+same test. Run it locally from the repository root with the following command.
+
+```bash
+PYTHONPATH=custom_components python -m pytest -v -W default::DeprecationWarning -W default::PendingDeprecationWarning tests/test_phase_count.py::test_dsmr_smoke
+```
+
+Each of the eight configured DSMR profiles runs over in-memory serial and
+TCP readers. Core starts before entry setup. A synthetic telegram publishes
+0.100 kW. Reload must close the original reader once, reset connectivity
+and accept 0.250 kW on the same entity and device. Core shutdown must finish
+the second reader and close its transport once. Errors logged during the
+scenario fail the test, including errors that Core catches internally.
+
+The parser uses each profile's checksum setting. These tests exercise decoded
+input without physical hardware or encrypted transport. The full suite retains
+the smoke cases and separate RFXTRX coverage. Each scenario has a 30-second
+timeout and the Actions step has a two-minute limit. A failed smoke step
+fails its job. After successful dependency installation, Ruff and the full
+suite still run unless the job is cancelled.
+
 ## Run quality checks
 
 The commands below match `.github/workflows/tests.yml` and
