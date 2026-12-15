@@ -12,6 +12,9 @@ For source strings and translations, also read
   the correct config entry. Initialize runtime data before forwarding platforms.
   Cancel and await the reader on unload; preserve cancellation, reconnect and
   cleanup of listeners. Do not mix data across entries.
+- Scope the transport stop listener to one reader connection. Release it before
+  retry sleep. Core removes a one-time listener before calling it, so shutdown
+  and cancellation must not both unsubscribe or close the same transport.
 - Use supported Home Assistant async APIs and avoid blocking I/O in the event
   loop. Make setup, reload, clear and unload safe for existing entries.
 - Validate options before saving, preserve unrelated options and require

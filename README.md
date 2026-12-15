@@ -287,6 +287,11 @@ Changing an option reloads the config entry so that the new setting is applied.
 
 ### The integration cannot connect
 
+After a connection drops, DSMR waits 30 seconds before retrying. Reloading
+the entry during this delay cancels the pending retry and starts a new reader.
+See [P1 connectivity](docs/sensors.md#p1-connectivity) for the separate
+telegram timeout.
+
 - Confirm that the selected serial device or network host is correct.
 - For a network connection, verify the reader's IP address, TCP port, and network reachability.
 - For a serial connection, verify that the adapter is connected and that Home Assistant can access the device.
