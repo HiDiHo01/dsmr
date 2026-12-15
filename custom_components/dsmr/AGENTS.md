@@ -186,6 +186,12 @@ For source strings and translations, also read
 
 ## Entity identity, metadata and privacy
 
+- Read `DeviceInfo` attributes directly or call `as_dict()` once when checking
+  for unset fields. Mapping methods, indexing and membership on the dataclass
+  are deprecated in Core 2026.12.2 and scheduled to break in 2027.12.
+- Keep P1 manufacturer evidence separate from protocol and physical model
+  evidence. Preserve registry conflicts when upgrading provisional serials.
+  See [identification fields](../../docs/sensors.md#identification-fields-available-to-the-integration).
 - Preserve entity keys, unique IDs, translation keys, registry preferences,
   device associations and existing statistics metadata. Use explicit,
   idempotent migrations and regressions for necessary identity changes.

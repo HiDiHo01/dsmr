@@ -153,7 +153,7 @@ def test_full_synthetic_iskra_telegram_is_identified() -> None:
 def test_known_meter_populates_device_info_without_changing_identity() -> None:
     """Expose the verified physical model and complete meter number locally."""
     sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX))
-    metadata = sensor.device_info
+    metadata = sensor.device_info.as_dict()
 
     assert metadata["identifiers"] == {("dsmr", "synthetic-config-id")}
     assert sensor.unique_id == "synthetic-config-id_electricity_used_tariff_1"
@@ -168,9 +168,10 @@ def test_non_dutch_variants_do_not_use_the_mapping(dsmr_version: str) -> None:
     """Reject an E0054-shaped value in a non-Dutch configuration."""
     sensor = _electricity_sensor(_telegram(_SYNTHETIC_HEX), dsmr_version)
 
-    assert sensor.device_info["model"].startswith(f"DSMR {dsmr_version} ")
-    assert "manufacturer" not in sensor.device_info
-    assert "serial_number" not in sensor.device_info
+    assert sensor.device_info.model.startswith(f"DSMR {dsmr_version} ")
+    fields = sensor.device_info.as_dict()
+    assert "manufacturer" not in fields
+    assert "serial_number" not in fields
 
 
 @pytest.mark.parametrize(
@@ -193,11 +194,12 @@ def test_unrecognized_or_invalid_identifiers_keep_protocol_fallback(
     telegram = _telegram(encoded)
     assert identify_electricity_meter(telegram) is None
     sensor = _electricity_sensor(telegram)
-    assert sensor.device_info["model"] == (
+    assert sensor.device_info.model == (
         "DSMR 5 (configured; telegram reports 5.0)"
     )
-    assert "manufacturer" not in sensor.device_info
-    assert "serial_number" not in sensor.device_info
+    fields = sensor.device_info.as_dict()
+    assert "manufacturer" not in fields
+    assert "serial_number" not in fields
 
 
 def test_missing_telegram_has_no_identification() -> None:
@@ -226,7 +228,7 @@ def test_late_identification_updates_registry_only_once(
         "manufacturer": "Iskraemeco", "model": "AM550-TD2.04",
         "serial_number": _SYNTHETIC_NUMBER,
     }]
-    assert first_sensor.device_info["model"] == "AM550-TD2.04"
+    assert first_sensor.device_info.model == "AM550-TD2.04"
 
 
 def test_device_info_serialization_updates_registry(
@@ -245,7 +247,7 @@ def test_device_info_serialization_updates_registry(
         "manufacturer": "Iskraemeco", "model": "AM550-TD2.04",
         "serial_number": _SYNTHETIC_NUMBER,
     }]
-    assert sensor.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
+    assert sensor.device_info.identifiers == {("dsmr", "synthetic-config-id")}
 
 
 def test_registry_update_retries_after_a_failure(
@@ -285,11 +287,11 @@ def test_missing_identifier_does_not_clear_verified_metadata(
     sensor.hass = SimpleNamespace()
     sensor.async_write_ha_state = MagicMock()
 
-    assert sensor.device_info["model"] == "AM550-TD2.04"
+    assert sensor.device_info.model == "AM550-TD2.04"
     sensor.update_data(_telegram())
 
     assert registry.updates == []
-    assert sensor.device_info["serial_number"] == _SYNTHETIC_NUMBER
+    assert sensor.device_info.serial_number == _SYNTHETIC_NUMBER
 
 
 @pytest.mark.parametrize(
@@ -315,7 +317,7 @@ def test_conflicting_registered_identification_takes_precedence(
     sensor.hass = SimpleNamespace()
     sensor.async_write_ha_state = MagicMock()
 
-    assert sensor.device_info["model"] == model
+    assert sensor.device_info.model == model
     sensor.update_data(_telegram(_SYNTHETIC_HEX))
     assert registry.updates == []
 
@@ -337,7 +339,7 @@ def test_conflicting_later_identifier_is_ignored(
     sensor.update_data(_telegram(different_number))
 
     assert registry.updates == []
-    assert sensor.device_info["serial_number"] == _SYNTHETIC_NUMBER
+    assert sensor.device_info.serial_number == _SYNTHETIC_NUMBER
 
 
 def test_protocol_version_remains_on_existing_electricity_device() -> None:
@@ -349,7 +351,7 @@ def test_protocol_version_remains_on_existing_electricity_device() -> None:
     version_sensor = DSMRVersionSensor(entry, _telegram(_SYNTHETIC_HEX))
 
     assert version_sensor.entity_category == EntityCategory.DIAGNOSTIC
-    assert version_sensor.device_info["identifiers"] == {
+    assert version_sensor.device_info.identifiers == {
         ("dsmr", "synthetic-config-id")
     }
     assert version_sensor.unique_id == "synthetic-config-id_dsmr_version"
@@ -381,10 +383,11 @@ def test_mbus_devices_are_untouched_by_electricity_mapping(meter_type: str) -> N
     )
 
     assert sensor.unique_id == "synthetic-mbus-id"
-    assert sensor.device_info["identifiers"] == {("dsmr", "synthetic-mbus-id")}
-    assert "manufacturer" not in sensor.device_info
-    assert "model" not in sensor.device_info
-    assert "serial_number" not in sensor.device_info
+    assert sensor.device_info.identifiers == {("dsmr", "synthetic-mbus-id")}
+    fields = sensor.device_info.as_dict()
+    assert "manufacturer" not in fields
+    assert "model" not in fields
+    assert "serial_number" not in fields
 
 
 def test_entity_platform_device_registration_uses_scoped_lookup(
@@ -416,7 +419,7 @@ def test_entity_platform_device_registration_uses_scoped_lookup(
             platform, entity, entry.entry_id, None
         )
         assert device is registry.device
-        assert entity.device_info["identifiers"] == {("dsmr", "synthetic-config-id")}
+        assert entity.device_info.identifiers == {("dsmr", "synthetic-config-id")}
         assert entity.unique_id.startswith("synthetic-config-id_")
 
     assert register_device.call_count == len(entities)
@@ -471,25 +474,31 @@ def test_mbus_migration_uses_entry_scoped_lookup(
     ]
     registry.async_get_device.assert_not_called()
 
-def test_unknown_dutch_meter_exposes_serial_independently(monkeypatch: pytest.MonkeyPatch) -> None:
+
+def test_unknown_dutch_meter_exposes_serial_independently(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """A validated unknown type supplies a serial without guessing a model."""
     number = "E9999" + "0" * 12
     telegram = _telegram(number.encode("ascii").hex())
     sensor = _electricity_sensor(_telegram())
     sensor.update_data(telegram)
-    assert sensor.device_info["serial_number"] == number
-    assert "manufacturer" not in sensor.device_info
-    assert sensor.device_info["model"] == "DSMR 5 (configured; telegram reports 5.0)"
+    assert sensor.device_info.serial_number == number
+    assert "manufacturer" not in sensor.device_info.as_dict()
+    assert sensor.device_info.model == "DSMR 5 (configured; telegram reports 5.0)"
     registry = _DeviceRegistry(model="Previously verified", manufacturer="Example")
     sensor.hass = object()
     monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
-    assert sensor.device_info["model"] == "Previously verified"
-    assert sensor.device_info["manufacturer"] == "Example"
-    assert sensor.device_info["serial_number"] == number
+    assert sensor.device_info.model == "Previously verified"
+    assert sensor.device_info.manufacturer == "Example"
+    assert sensor.device_info.serial_number == number
 
 
+@pytest.mark.parametrize("with_header", [False, True])
 @pytest.mark.parametrize("verified", [False, True])
-def test_serial_only_then_recognized_meter(monkeypatch, verified):
+def test_serial_only_then_recognized_meter(
+    monkeypatch: pytest.MonkeyPatch, verified: bool, with_header: bool
+) -> None:
     """Replace our observed provisional serial only on a protocol-only device."""
     number = "E9999" + "1" * 12
     registry = _DeviceRegistry()
@@ -497,9 +506,14 @@ def test_serial_only_then_recognized_meter(monkeypatch, verified):
     entity = _electricity_sensor(_telegram())
     entity.hass = SimpleNamespace()
     entity.async_write_ha_state = MagicMock()
-    entity.update_data(_telegram(number.encode().hex()))
+    provisional = _telegram(number.encode().hex())
+    if with_header:
+        provisional.p1_identification = P1Identification(
+            "ISK", "5", "opaque", "/synthetic"
+        )
+    entity.update_data(provisional)
     assert registry.device.serial_number == number
-    assert registry.device.manufacturer is None
+    assert registry.device.manufacturer == ("Iskraemeco" if with_header else None)
     if verified:
         registry.device.manufacturer = "Synthetic maker"
         registry.device.model = "Verified device"
@@ -512,6 +526,43 @@ def test_serial_only_then_recognized_meter(monkeypatch, verified):
         assert registry.device.serial_number == _SYNTHETIC_NUMBER
         assert registry.device.manufacturer == "Iskraemeco"
         assert registry.device.model == "AM550-TD2.04"
+
+    writes = len(registry.updates)
+    entity.update_data(_telegram(_SYNTHETIC_HEX))
+    assert len(registry.updates) == writes
+
+
+@pytest.mark.parametrize(
+    ("with_header", "field", "value"),
+    [
+        (True, "manufacturer", "Unrelated maker"),
+        (True, "model", "Verified physical model"),
+        (True, "serial_number", "another-meter"),
+        (False, "manufacturer", "Iskraemeco"),
+    ],
+)
+def test_isk_provisional_conflict(
+    monkeypatch: pytest.MonkeyPatch, with_header: bool, field: str, value: str
+) -> None:
+    """Require matching header evidence and protect each registry conflict."""
+    registry = _DeviceRegistry()
+    monkeypatch.setattr(sensor_module.dr, "async_get", lambda _: registry)
+    entity = _electricity_sensor(_telegram())
+    entity.hass = SimpleNamespace()
+    entity.async_write_ha_state = MagicMock()
+    provisional = _telegram(("E9999" + "0" * 12).encode().hex())
+    if with_header:
+        provisional.p1_identification = P1Identification(
+            "ISK", "5", "opaque", "/synthetic"
+        )
+    entity.update_data(provisional)
+    assert registry.device.manufacturer == ("Iskraemeco" if with_header else None)
+    setattr(registry.device, field, value)
+    registry.updates.clear()
+    entity.update_data(_telegram(_SYNTHETIC_HEX))
+    assert registry.updates == []
+    assert getattr(registry.device, field) == value
+
 
 @pytest.mark.parametrize("medium", [3, 4, 7])
 @pytest.mark.parametrize("identifier", [None, "", " ", 123, "SYNTHETIC"])
@@ -550,9 +601,11 @@ def test_mbus_identification_is_optional(
         fallback = entry.entry_id if medium == 3 else entry.data["serial_id"]
         assert entity.unique_id == f"{fallback}_1"
 
-    assert "manufacturer" not in entity.device_info
-    assert "model" not in entity.device_info
-    assert "serial_number" not in entity.device_info
+    fields = entity.device_info.as_dict()
+    assert "manufacturer" not in fields
+    assert "model" not in fields
+    assert "serial_number" not in fields
+
 
 @pytest.mark.parametrize(
     ("owner", "medium", "previous"),
@@ -694,7 +747,7 @@ def test_p1_manufacturer_without_serial(profile: str, code: str) -> None:
     telegram = _telegram()
     telegram.p1_identification = P1Identification(code, "5", "opaque", "/synthetic")
     entity = _electricity_sensor(telegram, profile)
-    info = entity.device_info
+    info = entity.device_info.as_dict()
     assert info.get("manufacturer") == (
         "Iskraemeco" if code in ("ISK", "ISk") else None
     )
@@ -704,7 +757,9 @@ def test_p1_manufacturer_without_serial(profile: str, code: str) -> None:
 
 
 @pytest.mark.parametrize("existing", [None, "Other maker"])
-def test_late_p1_manufacturer_registry(monkeypatch: pytest.MonkeyPatch, existing: str | None) -> None:
+def test_late_p1_manufacturer_registry(
+    monkeypatch: pytest.MonkeyPatch, existing: str | None
+) -> None:
     """Apply late manufacturer evidence once and preserve conflicting metadata."""
     registry = _DeviceRegistry(
         model="DSMR 5 (configured; telegram reports 5.0)", manufacturer=existing
@@ -718,8 +773,9 @@ def test_late_p1_manufacturer_registry(monkeypatch: pytest.MonkeyPatch, existing
     entity.update_data(telegram)
     entity.update_data(telegram)
     entity.update_data(_telegram())
-    assert registry.updates == ([{"manufacturer": "Iskraemeco"}] if existing is None else [])
-    assert entity.device_info.get("manufacturer") == (existing or "Iskraemeco")
+    expected = [{"manufacturer": "Iskraemeco"}] if existing is None else []
+    assert registry.updates == expected
+    assert entity.device_info.manufacturer == (existing or "Iskraemeco")
     assert registry.device.serial_number is None
 
 
@@ -727,7 +783,7 @@ def test_p1_manufacturer_does_not_replace_verified_model() -> None:
     """Keep the equipment-type mapping independent of the opaque header."""
     telegram = _telegram(_SYNTHETIC_HEX)
     telegram.p1_identification = P1Identification("XYZ", "5", "opaque", "/synthetic")
-    info = _electricity_sensor(telegram).device_info
+    info = _electricity_sensor(telegram).device_info.as_dict()
     assert info["manufacturer"] == "Iskraemeco"
     assert info["model"] == "AM550-TD2.04"
     assert info["serial_number"] == _SYNTHETIC_NUMBER

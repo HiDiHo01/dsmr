@@ -123,11 +123,15 @@ The integration creates entities from the OBIS objects available in the telegram
 When a complete Dutch electricity equipment identifier contains the supported
 meter code `E0054`, the electricity device shows **Iskraemeco** as manufacturer,
 **AM550-TD2.04** as model and the complete decoded meter number as its serial
-number. Other valid Dutch codes supply the device serial; their manufacturer and physical model remain unknown. Invalid formats supply no serial. Without verified
-identification, the device retains the DSMR protocol information in its model
-field, as before. The configured and validated telegram-reported DSMR protocol
-versions remain visible on the electricity device through the new **DSMR protocol
-version** diagnostic sensor. No firmware or hardware version is inferred.
+number. Other valid Dutch codes supply only a serial. Invalid formats supply
+no serial.
+
+A supported P1 header with manufacturer code `ISK` can also identify
+**Iskraemeco** when the equipment number is missing or its type is unknown.
+The device keeps the DSMR protocol information as its model until the meter
+type is recognized. The **DSMR protocol version** diagnostic sensor continues
+to report the protocol independently of the physical model. The integration
+does not infer firmware or hardware versions from the header.
 
 The decoded equipment identifier is private: it contains the serial portion of
 the meter number. Do not share screenshots of device details or unredacted

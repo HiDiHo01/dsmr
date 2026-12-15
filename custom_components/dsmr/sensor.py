@@ -2109,18 +2109,41 @@ class DSMREntity(SensorEntity):
     def device_info(self) -> DeviceInfo:
         """Add documented header manufacturer only to unambiguous metadata."""
         info = self._verified_device_info()
-        if (
-            self._p1_manufacturer is None
-            or info.get("manufacturer") is not None
-            or not (info.get("model") or "").startswith("DSMR ")
-        ):
-            return info
-        candidate = self._identified_meter
-        if candidate is not None and info.get("serial_number") != candidate.equipment_identifier:
+        if self._p1_manufacturer is None:
             return info
         fields = info.as_dict()
+        model = fields.get("model") or ""
+        if fields.get("manufacturer") is not None or not model.startswith("DSMR "):
+            return info
+        candidate = self._identified_meter
+        if (
+            candidate is not None
+            and fields.get("serial_number") != candidate.equipment_identifier
+        ):
+            return info
         fields["manufacturer"] = self._p1_manufacturer
         return DeviceInfo(**fields)
+
+    def _can_apply_meter(
+        self,
+        existing: dr.DeviceEntry,
+        candidate: ElectricityMeterIdentification,
+    ) -> bool:
+        """Allow a serial change only for this reader's provisional identity."""
+        if existing.manufacturer not in (None, candidate.manufacturer):
+            return False
+        model = existing.model
+        physical_model = model is not None and not model.startswith("DSMR ")
+        if physical_model and model != candidate.model:
+            return False
+        if existing.serial_number in (None, candidate.equipment_identifier):
+            return True
+        return (
+            candidate.model is not None
+            and not physical_model
+            and existing.serial_number == self._superseded_serial
+            and existing.manufacturer in (None, self._p1_manufacturer)
+        )
 
     def _verified_device_info(self) -> DeviceInfo:
         """Preserve verified registry metadata across reloads or conflicting data."""
@@ -2133,37 +2156,25 @@ class DSMREntity(SensorEntity):
             return self._attr_device_info
 
         candidate = self._identified_meter
-        if candidate is not None:
-            if candidate.model is None and existing.serial_number in (None, candidate.equipment_identifier):
-                info = self._attr_device_info.as_dict()
-                if existing.manufacturer:
-                    info["manufacturer"] = existing.manufacturer
-                if existing.model and not existing.model.startswith("DSMR "):
-                    info["model"] = existing.model
-                return DeviceInfo(**info)
-            replaces_provisional = (
-                candidate.model is not None
-                and self._superseded_serial is not None
-                and existing.serial_number == self._superseded_serial
-                and existing.manufacturer is None
+        if candidate is None:
+            # A matching header alone must not freeze the protocol model.
+            if (
+                existing.serial_number is None
+                and existing.manufacturer in (None, self._p1_manufacturer)
                 and (existing.model is None or existing.model.startswith("DSMR "))
-            )
-            conflicts = (
-                (existing.manufacturer not in (None, candidate.manufacturer))
-                or (
-                    existing.model is not None
-                    and not existing.model.startswith("DSMR ")
-                    and existing.model != candidate.model
-                )
-                or (existing.serial_number not in (None, candidate.equipment_identifier) and not replaces_provisional)
-            )
-            if not conflicts:
+            ):
                 return self._attr_device_info
-        elif (
-            existing.manufacturer is None
-            and existing.serial_number is None
-            and (existing.model is None or existing.model.startswith("DSMR "))
+        elif candidate.model is None and existing.serial_number in (
+            None,
+            candidate.equipment_identifier,
         ):
+            info = self._attr_device_info.as_dict()
+            if existing.manufacturer:
+                info["manufacturer"] = existing.manufacturer
+            if existing.model and not existing.model.startswith("DSMR "):
+                info["model"] = existing.model
+            return DeviceInfo(**info)
+        elif self._can_apply_meter(existing, candidate):
             return self._attr_device_info
 
         return DeviceInfo(

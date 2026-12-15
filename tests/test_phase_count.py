@@ -208,9 +208,10 @@ async def _send_lines(
     reader: DSMRProtocol,
     *lines: str,
     checksum_support: bool = True,
+    header: str = "/TEST",
 ) -> None:
     """Send measurement registers with the selected profile's framing."""
-    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    body = "\r\n".join([header, "", *lines, "!"])
     checksum = f"{TelegramParser.crc16(body):04X}" if checksum_support else ""
     reader.data_received(f"{body}{checksum}\r\n".encode())
     await hass.async_block_till_done()
@@ -771,7 +772,51 @@ def test_gas_discovery_without_identification(
     asyncio.run(scenario())
 
 
-def test_late_electricity_identification_lifecycle(tmp_path: Path) -> None:
+def test_isk_header_before_protocol_version(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Refresh the protocol model after a manufacturer-only header."""
+
+    async def scenario() -> None:
+        """Observe the same registered device before and after the late register."""
+        async with _meter(tmp_path) as (hass, _entry, connections):
+            reader = await _connect(connections)
+            power = "1-0:1.7.0(00.100*kW)"
+            await _send_lines(hass, reader, power, header="/ISK5synthetic")
+            entity_id = _entity_id(hass, "current_electricity_usage")
+            assert entity_id is not None
+            entities = er.async_get(hass)
+            original = entities.async_get(entity_id)
+            assert original is not None and original.device_id is not None
+            devices = dr.async_get(hass)
+            first = devices.async_get(original.device_id)
+            assert first is not None and first.manufacturer == "Iskraemeco"
+            assert first.model == "DSMR 5 (configured)"
+            assert first.serial_number is None
+
+            registers = ("1-3:0.2.8(50)", power)
+            await _send_lines(hass, reader, *registers, header="/ISK5synthetic")
+            updated = devices.async_get(original.device_id)
+            assert updated is not None and updated.manufacturer == "Iskraemeco"
+            assert updated.model == "DSMR 5 (configured; telegram reports 5.0)"
+            assert updated.serial_number is None
+            await _send_lines(hass, reader, *registers, header="/ISK5synthetic")
+            assert devices.async_get(original.device_id) is updated
+            assert entities.async_get(entity_id).device_id == original.device_id
+            assert "DeviceInfo.get(" not in caplog.text
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("header", "manufacturer"), [("/TEST", None), ("/ISK5synthetic", "Iskraemeco")]
+)
+def test_late_electricity_identification_lifecycle(
+    tmp_path: Path,
+    header: str,
+    manufacturer: str | None,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     """Retain actual meter metadata, entity identity and measurements on reload."""
 
     async def scenario() -> None:
@@ -779,7 +824,7 @@ def test_late_electricity_identification_lifecycle(tmp_path: Path) -> None:
         async with _meter(tmp_path) as (hass, entry, connections):
             reader = await _connect(connections)
             registers = ("1-3:0.2.8(50)", "1-0:1.7.0(00.100*kW)")
-            await _send_lines(hass, reader, *registers)
+            await _send_lines(hass, reader, *registers, header=header)
             registry = er.async_get(hass)
             devices = dr.async_get(hass)
             entity_id = _entity_id(hass, "current_electricity_usage")
@@ -789,28 +834,30 @@ def test_late_electricity_identification_lifecycle(tmp_path: Path) -> None:
             meter = devices.async_get(original.device_id)
             assert meter is not None
             assert meter.serial_number is None
-            assert meter.manufacturer is None
+            assert meter.manufacturer == manufacturer
 
             unknown = "E9999" + "0" * 12
             await _send_lines(
-                hass, reader, *registers, f"0-0:96.1.1({unknown.encode('ascii').hex()})"
+                hass, reader, *registers, f"0-0:96.1.1({unknown.encode('ascii').hex()})",
+                header=header,
             )
             meter = devices.async_get(original.device_id)
             assert meter is not None
             assert meter.serial_number == unknown
-            assert meter.manufacturer is None
+            assert meter.manufacturer == manufacturer
             assert meter.model == "DSMR 5 (configured; telegram reports 5.0)"
 
             known = "E0054" + "0" * 12
-            await _send_lines(
-                hass, reader, *registers, f"0-0:96.1.1({known.encode('ascii').hex()})"
-            )
+            identified = (*registers, f"0-0:96.1.1({known.encode('ascii').hex()})")
+            await _send_lines(hass, reader, *identified, header=header)
             meter = devices.async_get(original.device_id)
             assert meter is not None
             assert meter.serial_number == known
             assert meter.manufacturer == "Iskraemeco"
             assert meter.model == "AM550-TD2.04"
 
+            await _send_lines(hass, reader, *identified, header=header)
+            assert devices.async_get(original.device_id) is meter
             await _send_lines(hass, reader, *registers)
             assert await hass.config_entries.async_reload(entry.entry_id)
             await _send_lines(hass, await _connect(connections), *registers)
@@ -827,6 +874,7 @@ def test_late_electricity_identification_lifecycle(tmp_path: Path) -> None:
             assert state is not None and float(state.state) == pytest.approx(0.1)
 
     asyncio.run(scenario())
+    assert "DeviceInfo.get(" not in caplog.text
 
 def test_gas_fallback_migration_lifecycle(tmp_path: Path) -> None:
     """Migrate a late gas identifier without losing the entity or changing its history."""

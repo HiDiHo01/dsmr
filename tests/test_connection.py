@@ -105,7 +105,7 @@ def test_supervision_parser_profiles(
     for entity in entities:
         key = entity.entity_description.key
         assert entity.unique_id == f"synthetic-meter_{key}"
-        assert entity.device_info["identifiers"] == {("dsmr", "synthetic-meter")}
+        assert entity.device_info.identifiers == {("dsmr", "synthetic-meter")}
         assert entity.available
         assert entity.device_class is SensorDeviceClass.CURRENT
         assert entity.native_unit_of_measurement == UnitOfElectricCurrent.AMPERE
