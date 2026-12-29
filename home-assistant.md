@@ -154,6 +154,10 @@ and empty reconnect placeholder are unavailable. The regular measurement
 throttle and stable identities are retained. See
 [directional phase power](docs/sensors.md#directional-phase-power).
 
+A separate [apparent-power path](docs/sensors.md#apparent-power) discovers VA
+entities from valid documented RMS voltage/current pairs on accepted telegrams.
+It does not change current topology or reuse previous readings.
+
 DSMR `5` phase current has a second, independent derived path. The first and
 subsequent accepted telegrams discover optional derived entities when their
 input objects appear, without adding duplicate entities. Individual phase

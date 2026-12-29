@@ -906,6 +906,10 @@
             "water_meter_reading": {
                 "name": "Vedenkulutus"
             },
+            "apparent_power_l1": {"name": "Näennäisteho vaiheessa L1"},
+            "apparent_power_l2": {"name": "Näennäisteho vaiheessa L2"},
+            "apparent_power_l3": {"name": "Näennäisteho vaiheessa L3"},
+            "apparent_power_total": {"name": "Näennäisteho yhteensä"},
             "calculated_current_l1": {
                 "name": "Laskettu virta vaiheessa L1"
             },

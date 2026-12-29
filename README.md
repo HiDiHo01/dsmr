@@ -223,6 +223,8 @@ Where supported by the meter, additional entities can expose information such as
 - [Phases with current activity](docs/sensors.md#current-activity-phase-count):
   valid positive measured or calculated evidence, separate from the RMS-only count.
 - Per-phase instantaneous power consumption and delivery.
+- [Apparent power (VA)](docs/sensors.md#apparent-power) per phase and total
+  for documented independent RMS voltage/current channels.
 - Optional calculated phase, import, export, and combined current for DSMR 5
   telegrams with the required voltage and directional power registers.
   Individual phase entities are discovered even at 0 V and remain unavailable

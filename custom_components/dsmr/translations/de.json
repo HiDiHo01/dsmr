@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Wasserverbrauch"
             },
+            "apparent_power_l1": {"name": "Scheinleistung Phase L1"},
+            "apparent_power_l2": {"name": "Scheinleistung Phase L2"},
+            "apparent_power_l3": {"name": "Scheinleistung Phase L3"},
+            "apparent_power_total": {"name": "Scheinleistung gesamt"},
             "calculated_current_l1": {
                 "name": "Berechnete Stromst\u00e4rke Phase L1"
             },

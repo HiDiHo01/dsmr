@@ -763,6 +763,10 @@
                     "normal": "B\u00ecnh th\u01b0\u1eddng"
                 }
             },
+            "apparent_power_l1": {"name": "Công suất biểu kiến pha L1"},
+            "apparent_power_l2": {"name": "Công suất biểu kiến pha L2"},
+            "apparent_power_l3": {"name": "Công suất biểu kiến pha L3"},
+            "apparent_power_total": {"name": "Tổng công suất biểu kiến"},
             "calculated_current_l1": {
                 "name": "D\u00f2ng \u0111i\u1ec7n t\u00ednh to\u00e1n pha L1"
             },

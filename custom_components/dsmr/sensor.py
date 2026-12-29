@@ -36,6 +36,7 @@ from homeassistant.const import (
     CONF_PROTOCOL,
     EVENT_HOMEASSISTANT_STOP,
     EntityCategory,
+    UnitOfApparentPower,
     UnitOfElectricCurrent,
     UnitOfEnergy,
     UnitOfVolume,
@@ -739,6 +740,19 @@ DERIVED_CURRENT_SENSORS: tuple[DSMRSensorEntityDescription, ...] = (
         "instantaneous_current_export_total", diagnostic=True
     ),
 )
+
+APPARENT_POWER_SENSORS: tuple[DSMRSensorEntityDescription, ...] = tuple(
+    DSMRSensorEntityDescription(
+        key=f"apparent_power_{suffix}",
+        translation_key=f"apparent_power_{suffix}",
+        obis_reference="",
+        device_class=SensorDeviceClass.APPARENT_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=2,
+    )
+    for suffix in ("l1", "l2", "l3", "total")
+)
+
 
 SENSORS_MBUS_DEVICE_TYPE: dict[int, tuple[DSMRSensorEntityDescription, ...]] = {
     MbusDeviceType.GAS: (
@@ -1574,6 +1588,63 @@ def create_derived_current_entities(
             )
 
 
+def _phase_apparent_power(
+    telegram: Telegram | None, version: str, phase: int
+) -> float | None:
+    """Multiply independent reported RMS magnitudes, never P/U current."""
+    voltage = _current_reading(telegram, f"INSTANTANEOUS_VOLTAGE_L{phase}", {"V": 1})
+    current = _native_phase_current(telegram, phase)
+    if voltage is None or current is None:
+        return None
+    if voltage == 0:
+        return 0.0 if _has_verified_zero_phase(telegram, version, phase) else None
+    if current == 0 and not _is_exact_zero_register(
+        telegram, f"INSTANTANEOUS_CURRENT_L{phase}", ("A",)
+    ):
+        return None
+    result = voltage * current
+    if not math.isfinite(result) or (result == 0 and current != 0):
+        return None
+    return result
+
+
+def _apparent_power_value(
+    telegram: Telegram | None, version: str, key: str
+) -> float | None:
+    """Compute VA only on a documented RMS voltage/current profile."""
+    # AM550 manual §7.2 and Swedish H1 recommendation Annex 3.
+    # DSMR 4's supported parser has no voltage objects; other profiles lack
+    # verified independent RMS phase-pair semantics (notably Belgian Aron).
+    if telegram is None or version not in {"5", "5S"}:
+        return None
+    if not _has_rms_profile(telegram, version):
+        return None
+    if key != "apparent_power_total":
+        return _phase_apparent_power(telegram, version, int(key[-1]))
+    # An explicit, corroborated zero can contribute zero, but a missing phase
+    # cannot. Do not infer the physical connection from momentary readings.
+    values: list[float] = []
+    for phase in CURRENT_PHASES:
+        value = _phase_apparent_power(telegram, version, phase)
+        if value is None:
+            return None
+        values.append(value)
+    return _current_sum(values)
+
+
+def create_apparent_power_entities(
+    telegram: Telegram, entry: DsmrConfigEntry, known_keys: set[str]
+) -> Generator[DSMRApparentPowerSensor]:
+    """Discover VA only on the first usable value of each independent sensor."""
+    for description in APPARENT_POWER_SENSORS:
+        if description.key in known_keys:
+            continue
+        if _apparent_power_value(
+            telegram, entry.data[CONF_DSMR_VERSION], description.key
+        ) is not None:
+            yield DSMRApparentPowerSensor(description, entry, telegram)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: DsmrConfigEntry,
@@ -1603,6 +1674,15 @@ async def async_setup_entry(
     add_entities_handler: Callable[[], None] | None
 
     count_keys: set[str] = set()
+    apparent_power_keys: set[str] = set()
+
+    def discover_apparent_power(telegram: Telegram) -> list[DSMREntity]:
+        """Discover supported VA entities once per entry setup generation."""
+        discovered = list(
+            create_apparent_power_entities(telegram, entry, apparent_power_keys)
+        )
+        apparent_power_keys.update(entity.entity_description.key for entity in discovered)
+        return discovered
 
     def discover_phase_count(telegram: Telegram) -> list[DSMREntity]:
         """Register each diagnostic once the meter demonstrates its capability."""
@@ -1638,6 +1718,7 @@ async def async_setup_entry(
 
         entities.extend(create_limit_entities(entry, telegram))
         entities.extend(discover_phase_count(telegram))
+        entities.extend(discover_apparent_power(telegram))
         entities.extend(create_mbus_entities(hass, telegram, entry, dsmr_version))
         entities.extend(create_electricity_total_entities(telegram, entry, dsmr_version))
         entities.extend(
@@ -1741,6 +1822,7 @@ async def async_setup_entry(
                 )
             )
             discovered.extend(discover_phase_count(telegram))
+            discovered.extend(discover_apparent_power(telegram))
             limit_keys = {e.entity_description.key for e in entities if isinstance(e, DSMRLimitSensor)}
             discovered.extend(create_limit_entities(entry, telegram, limit_keys))
             if discovered:
@@ -2500,6 +2582,33 @@ class DSMRLimitSensor(DSMREntity):
     def extra_state_attributes(self) -> dict[str, str | None]:
         """Expose supervision provenance only while the threshold is valid."""
         return {"limit_source": self._limit[1]}
+
+
+class DSMRApparentPowerSensor(DSMREntity):
+    """Expose apparent power derived from one accepted meter telegram."""
+
+    _publish_every_telegram = True
+
+    def __init__(
+        self, description: DSMRSensorEntityDescription, entry: ConfigEntry, telegram: Telegram
+    ) -> None:
+        """Keep the new VA sensors on the existing electricity meter device."""
+        super().__init__(
+            description, entry, telegram, SensorDeviceClass.APPARENT_POWER,
+            UnitOfApparentPower.VOLT_AMPERE,
+        )
+
+    @property
+    def native_value(self) -> StateType:
+        """Return the unrounded VA magnitude or withhold invalid data."""
+        return _apparent_power_value(
+            self.telegram, self._entry.data[CONF_DSMR_VERSION], self.entity_description.key
+        )
+
+    @property
+    def available(self) -> bool:
+        """Require usable contemporaneous source data."""
+        return self.native_value is not None
 
 
 class DSMRDerivedCurrentSensor(DSMREntity):

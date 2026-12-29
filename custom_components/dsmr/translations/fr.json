@@ -852,6 +852,10 @@
               "name": "Nombre de phases en service"
             },
       "reported_phase_count": {"name":"Nombre de phases présentes"},
+            "apparent_power_l1": {"name": "Puissance apparente de la phase L1"},
+            "apparent_power_l2": {"name": "Puissance apparente de la phase L2"},
+            "apparent_power_l3": {"name": "Puissance apparente de la phase L3"},
+            "apparent_power_total": {"name": "Puissance apparente totale"},
             "calculated_current_l1": {
                 "name": "Courant calcul\u00e9 de la phase L1"
             },

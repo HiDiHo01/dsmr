@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Vattenf\u00f6rbrukning"
             },
+            "apparent_power_l1": {"name": "Skenbar effekt fas L1"},
+            "apparent_power_l2": {"name": "Skenbar effekt fas L2"},
+            "apparent_power_l3": {"name": "Skenbar effekt fas L3"},
+            "apparent_power_total": {"name": "Total skenbar effekt"},
             "calculated_current_l1": {
                 "name": "Ber\u00e4knad str\u00f6m fas L1"
             },

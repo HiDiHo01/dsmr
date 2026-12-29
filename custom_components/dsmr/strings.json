@@ -977,6 +977,10 @@
       "dsmr_configured": {
         "name": "DSMR configured"
       },
+      "apparent_power_l1": {"name": "Apparent power phase L1"},
+      "apparent_power_l2": {"name": "Apparent power phase L2"},
+      "apparent_power_l3": {"name": "Apparent power phase L3"},
+      "apparent_power_total": {"name": "Total apparent power"},
       "calculated_current_l1": {
         "name": "Calculated current phase L1"
       },

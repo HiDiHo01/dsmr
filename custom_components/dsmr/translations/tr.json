@@ -969,6 +969,10 @@
             "water_meter_reading": {
                 "name": "Su t\u00fcketimi"
             },
+            "apparent_power_l1": {"name": "L1 fazı görünür güç"},
+            "apparent_power_l2": {"name": "L2 fazı görünür güç"},
+            "apparent_power_l3": {"name": "L3 fazı görünür güç"},
+            "apparent_power_total": {"name": "Toplam görünür güç"},
             "calculated_current_l1": {
                 "name": "Hesaplanan L1 faz ak\u0131m\u0131"
             },

@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Vandens suvartojimas"
             },
+            "apparent_power_l1": {"name": "L1 fazės pilnutinė galia"},
+            "apparent_power_l2": {"name": "L2 fazės pilnutinė galia"},
+            "apparent_power_l3": {"name": "L3 fazės pilnutinė galia"},
+            "apparent_power_total": {"name": "Bendra pilnutinė galia"},
             "calculated_current_l1": {
                 "name": "Apskai\u010diuota L1 faz\u0117s srov\u0117"
             },

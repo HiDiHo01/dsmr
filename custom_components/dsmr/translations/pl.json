@@ -897,6 +897,10 @@
             "voltage_swell_l3_count": {
                 "name": "Napi\u0119cie ro\u015bnie w fazie L3"
             },
+            "apparent_power_l1": {"name": "Moc pozorna fazy L1"},
+            "apparent_power_l2": {"name": "Moc pozorna fazy L2"},
+            "apparent_power_l3": {"name": "Moc pozorna fazy L3"},
+            "apparent_power_total": {"name": "Całkowita moc pozorna"},
             "calculated_current_l1": {
                 "name": "Obliczone nat\u0119\u017cenie pr\u0105du fazy L1"
             },

@@ -802,6 +802,10 @@
             "instantaneous_active_power_l3_positive": {
                 "name": "\u041f\u043e\u0442\u0440\u043e\u0448\u0443\u0432\u0430\u0447\u043a\u0430 \u043d\u0430 \u0435\u043d\u0435\u0440\u0433\u0438\u0458\u0430 \u0444\u0430\u0437\u0430 L3"
             },
+            "apparent_power_l1": {"name": "Привидна моќност на фаза L1"},
+            "apparent_power_l2": {"name": "Привидна моќност на фаза L2"},
+            "apparent_power_l3": {"name": "Привидна моќност на фаза L3"},
+            "apparent_power_total": {"name": "Вкупна привидна моќност"},
             "calculated_current_l1": {
                 "name": "\u041f\u0440\u0435\u0441\u043c\u0435\u0442\u0430\u043d\u0430 \u0441\u0442\u0440\u0443\u0458\u0430 \u043d\u0430 \u0444\u0430\u0437\u0430 L1"
             },

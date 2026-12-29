@@ -893,6 +893,10 @@
             "voltage_swell_l3_count": {
                 "name": "\u041d\u0430\u043f\u0440\u0443\u0433\u0430 \u0437\u0440\u043e\u0441\u0442\u0430\u0454 \u043d\u0430 \u0444\u0430\u0437\u0456 L3"
             },
+            "apparent_power_l1": {"name": "Повна потужність фази L1"},
+            "apparent_power_l2": {"name": "Повна потужність фази L2"},
+            "apparent_power_l3": {"name": "Повна потужність фази L3"},
+            "apparent_power_total": {"name": "Сумарна повна потужність"},
             "calculated_current_l1": {
                 "name": "\u0420\u043e\u0437\u0440\u0430\u0445\u0443\u043d\u043a\u043e\u0432\u0438\u0439 \u0441\u0442\u0440\u0443\u043c \u0444\u0430\u0437\u0438 L1"
             },

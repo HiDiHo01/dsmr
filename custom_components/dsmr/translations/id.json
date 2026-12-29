@@ -904,6 +904,10 @@
             "water_meter_reading": {
                 "name": "Konsumsi air"
             },
+            "apparent_power_l1": {"name": "Daya semu fase L1"},
+            "apparent_power_l2": {"name": "Daya semu fase L2"},
+            "apparent_power_l3": {"name": "Daya semu fase L3"},
+            "apparent_power_total": {"name": "Daya semu total"},
             "calculated_current_l1": {
                 "name": "Arus terhitung fase L1"
             },
