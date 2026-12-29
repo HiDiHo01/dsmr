@@ -763,6 +763,10 @@
             "maximum_demand_current_month": {
                 "name": "Demanda m\u00e1xima do mes actual"
             },
+            "apparent_power_l1": {"name": "Potencia aparente da fase L1"},
+            "apparent_power_l2": {"name": "Potencia aparente da fase L2"},
+            "apparent_power_l3": {"name": "Potencia aparente da fase L3"},
+            "apparent_power_total": {"name": "Potencia aparente total"},
             "calculated_current_l1": {
                 "name": "Corrente calculada da fase L1"
             },

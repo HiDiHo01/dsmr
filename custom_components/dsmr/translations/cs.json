@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Spot\u0159eba vody"
             },
+            "apparent_power_l1": {"name": "Zdánlivý výkon fáze L1"},
+            "apparent_power_l2": {"name": "Zdánlivý výkon fáze L2"},
+            "apparent_power_l3": {"name": "Zdánlivý výkon fáze L3"},
+            "apparent_power_total": {"name": "Celkový zdánlivý výkon"},
             "calculated_current_l1": {
                 "name": "Vypo\u010dten\u00fd proud f\u00e1ze L1"
             },

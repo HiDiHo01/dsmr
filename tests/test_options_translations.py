@@ -167,3 +167,25 @@ def test_current_activity_phase_count_translations(locale: Path) -> None:
         assert actual["name"] == "Fasen met stroomactiviteit"
     elif locale.stem in {"en", "en-GB"}:
         assert actual["name"] == "Phases with current activity"
+
+
+@pytest.mark.parametrize("locale", _LOCALES, ids=lambda path: path.stem)
+def test_apparent_power_translations(locale: Path) -> None:
+    """Require four distinct, translated VA entity names in each catalog."""
+    source = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))
+    target = json.loads(locale.read_text(encoding="utf-8"))
+    names = set()
+    for suffix in ("l1", "l2", "l3", "total"):
+        key = f"apparent_power_{suffix}"
+        expected = source["entity"]["sensor"][key]
+        actual = target["entity"]["sensor"][key]
+        assert expected.keys() == actual.keys() == {"name"}
+        assert actual["name"].strip() and not _placeholders(actual["name"])
+        if suffix != "total":
+            assert suffix.upper() in actual["name"]
+        names.add(actual["name"])
+    assert len(names) == 4
+    if locale.stem == "nl":
+        assert target["entity"]["sensor"]["apparent_power_total"]["name"] == (
+            "Schijnbaar vermogen totaal"
+        )

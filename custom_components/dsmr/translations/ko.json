@@ -906,6 +906,10 @@
             "water_meter_reading": {
                 "name": "\ubb3c \uc18c\ube44\ub7c9"
             },
+            "apparent_power_l1": {"name": "L1상 피상 전력"},
+            "apparent_power_l2": {"name": "L2상 피상 전력"},
+            "apparent_power_l3": {"name": "L3상 피상 전력"},
+            "apparent_power_total": {"name": "총 피상 전력"},
             "calculated_current_l1": {
                 "name": "L1\uc0c1 \uacc4\uc0b0 \uc804\ub958"
             },

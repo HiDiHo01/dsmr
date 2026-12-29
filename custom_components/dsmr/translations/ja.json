@@ -969,6 +969,10 @@
             "water_meter_reading": {
                 "name": "\u6c34\u306e\u4f7f\u7528\u91cf"
             },
+            "apparent_power_l1": {"name": "L1 相の皮相電力"},
+            "apparent_power_l2": {"name": "L2 相の皮相電力"},
+            "apparent_power_l3": {"name": "L3 相の皮相電力"},
+            "apparent_power_total": {"name": "皮相電力（合計）"},
             "calculated_current_l1": {
                 "name": "L1 \u76f8\u306e\u8a08\u7b97\u96fb\u6d41"
             },

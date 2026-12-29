@@ -873,6 +873,10 @@
             "voltage_swell_l3_count": {
                 "name": "Sprieguma palielin\u0101\u0161an\u0101s f\u0101ze L3"
             },
+            "apparent_power_l1": {"name": "Pilnā jauda L1 fāzē"},
+            "apparent_power_l2": {"name": "Pilnā jauda L2 fāzē"},
+            "apparent_power_l3": {"name": "Pilnā jauda L3 fāzē"},
+            "apparent_power_total": {"name": "Kopējā pilnā jauda"},
             "calculated_current_l1": {
                 "name": "Apr\u0113\u0137in\u0101t\u0101 str\u0101va L1 f\u0101z\u0113"
             },

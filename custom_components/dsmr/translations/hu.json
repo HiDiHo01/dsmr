@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "V\u00edzhaszn\u00e1lat"
             },
+            "apparent_power_l1": {"name": "L1 fázis látszólagos teljesítménye"},
+            "apparent_power_l2": {"name": "L2 fázis látszólagos teljesítménye"},
+            "apparent_power_l3": {"name": "L3 fázis látszólagos teljesítménye"},
+            "apparent_power_total": {"name": "Összes látszólagos teljesítmény"},
             "calculated_current_l1": {
                 "name": "Sz\u00e1m\u00edtott \u00e1ramer\u0151ss\u00e9g L1 f\u00e1zis"
             },

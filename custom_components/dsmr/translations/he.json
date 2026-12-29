@@ -799,6 +799,10 @@
                     "normal": "\u05e8\u05d2\u05d9\u05dc"
                 }
             },
+            "apparent_power_l1": {"name": "הספק מדומה בפאזה L1"},
+            "apparent_power_l2": {"name": "הספק מדומה בפאזה L2"},
+            "apparent_power_l3": {"name": "הספק מדומה בפאזה L3"},
+            "apparent_power_total": {"name": "הספק מדומה כולל"},
             "calculated_current_l1": {
                 "name": "\u05d6\u05e8\u05dd \u05de\u05d7\u05d5\u05e9\u05d1 \u05d1\u05e4\u05d0\u05d6\u05d4 L1"
             },

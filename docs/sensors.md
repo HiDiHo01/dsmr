@@ -359,6 +359,40 @@ uses active power and assumes unity power factor; it is **not** a measurement
 of RMS current. Scalar totals are not neutral current, a single conductor's
 current, a fuse rating or suitable for safety-critical overload monitoring.
 
+## Apparent power
+
+The L1/L2/L3 and total apparent-power entities use the same accepted telegram:
+`S = U_rms × I_rms` in VA. The total is the arithmetic sum of the three
+independently validated channels, not a vector total or a neutral current.
+For example, 230 V × 2 A = 460 VA even if active power is only 250 W.
+No P/U-derived current, manual voltage, active-power sign or inferred power
+factor enters the calculation. The native value is unrounded, with a default
+two-decimal display suggestion. Whole-ampere quantization may hide small loads;
+a zero reported current is not proof of no load. VA is not energy or protection.
+
+| Integration parser profile (1.13.0) | VA support and evidence |
+| --- | --- |
+| 2.2, Q3D | No native phase voltage/current pair in the released map. |
+| 4 | Native phase current, no phase voltage in the supported map (4+ is not an integration option). |
+| 5 | Recognized E0054/AM550-TD2.04 only; [AM550 manual §7.2](https://pdfcoffee.com/am550-um-v300-eng-pdf-free.html) documents phase RMS current and voltage. Other models require evidence. |
+| 5S | Matching Swedish H1 telegram; [Swedish industry recommendation v2, Annex 3 pp.22–23](https://www.vbenergi.se/globalassets/webben/elnat/smarta-elmatare/branschrekommendation-lokalt-granssnitt-v2_0-201912.pdf) defines both phase RMS registers. |
+| 5B | [eMUCS P1](https://partner.fluvius.be/sites/fluvius/files/2025-09/digital-metering-system-emucs-p1-v2-1.pdf) exposes current/voltage; the [Fluvius wiring note](https://partner.fluvius.be/sites/fluvius/files/2025-12/grid-connections-3-phase-meters-behavior-of-p1values.pdf) documents ambiguous 3×230 V Aron wiring, so independent RMS pairs cannot be assumed. |
+| 5L, 5EONHU | [Luxmetering P1](https://www.luxmetering.lu/pdf/SPEC%20-%20E-Meter_P1_specification_20210308.pdf) and [E.ON P1](https://www.eon.hu/content/dam/eon/eon-hungary/documents/Lakossagi/aram/muszaki-ugyek/P1_por_felhasznaloi_interface_felhasznaloi_tajekoztato_2023_10_03.pdf) list current/voltage, but independent RMS semantics are not yet established. |
+
+No supported map includes a native instantaneous apparent-power register;
+MSn and 5ESOLT have directional apparent-power mappings but are outside the
+integration's supported profiles. See [released parser maps](https://github.com/ndokter/dsmr_parser/blob/v1.13.0/dsmr_parser/telegram_specifications.py).
+In a supported profile, each sensor is discovered on its first valid value.
+Idle positive-voltage phases can report 0 VA. At 0 V only a verified AM550
+all-four-zero phase (voltage, current and both active-power directions) can
+contribute 0 VA. Total discovery and updates require all three channel results,
+including explicit verified zeroes for a one-phase/nonconsecutive connection;
+an omitted phase never becomes zero. This does not prove installed topology.
+Missing/invalid source data, ambiguous profile or disconnect make affected
+discovered sensors unavailable. Recovery uses only fresh telegrams; raw source
+entities need not be enabled. Meter/wiring breadth and physical accuracy
+remain subject to hardware acceptance.
+
 ## Maximum current (total)
 
 Two distinct diagnostics cover [issue #27](https://github.com/HiDiHo01/dsmr/issues/27):

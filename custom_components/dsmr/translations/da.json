@@ -849,6 +849,10 @@
             "instantaneous_voltage_l3": {
                 "name": "Sp\u00e6nding fase L3"
             },
+            "apparent_power_l1": {"name": "Tilsyneladende effekt fase L1"},
+            "apparent_power_l2": {"name": "Tilsyneladende effekt fase L2"},
+            "apparent_power_l3": {"name": "Tilsyneladende effekt fase L3"},
+            "apparent_power_total": {"name": "Samlet tilsyneladende effekt"},
             "calculated_current_l1": {
                 "name": "Beregnet str\u00f8m fase L1"
             },

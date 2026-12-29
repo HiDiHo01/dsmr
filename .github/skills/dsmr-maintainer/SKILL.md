@@ -510,6 +510,14 @@ PYTHONPATH=custom_components python -m pytest tests/test_sensor.py tests/test_ph
 PYTHONPATH=custom_components python -m pytest tests/test_derived_current.py tests/test_phase_count.py tests/test_options_translations.py -k current_activity
 ```
 
+### Validate apparent power (VA)
+
+Use same-telegram RMS voltage/current only with evidence for both phase
+registers. Reuse verified zero-channel semantics; do not treat phase absence
+as zero or P/U current as RMS. Validate independent phase and complete scalar
+sum, unsupported profiles, partial snapshots, discovery, recovery and registry
+identity. See [sensor reference](../../../docs/sensors.md#apparent-power).
+
 ### Maintain issue and review evidence
 
 1. Read the current issue, open/merged related PRs and current main. Compare

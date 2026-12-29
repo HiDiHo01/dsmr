@@ -893,6 +893,10 @@
             "voltage_swell_l3_count": {
                 "name": "Cre\u0219teri de tensiune pe faza L3"
             },
+            "apparent_power_l1": {"name": "Putere aparentă pe faza L1"},
+            "apparent_power_l2": {"name": "Putere aparentă pe faza L2"},
+            "apparent_power_l3": {"name": "Putere aparentă pe faza L3"},
+            "apparent_power_total": {"name": "Putere aparentă totală"},
             "calculated_current_l1": {
                 "name": "Curent calculat pe faza L1"
             },

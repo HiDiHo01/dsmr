@@ -816,6 +816,10 @@
               "name": "Zuel vun de benotzte Phasen"
             },
       "reported_phase_count": {"name":"Zuel vun de gemellte Phasen"},
+            "apparent_power_l1": {"name": "Scheinleeschtung Phas L1"},
+            "apparent_power_l2": {"name": "Scheinleeschtung Phas L2"},
+            "apparent_power_l3": {"name": "Scheinleeschtung Phas L3"},
+            "apparent_power_total": {"name": "Scheinleeschtung gesamt"},
             "calculated_current_l1": {
                 "name": "Berechente Stroum Phas L1"
             },

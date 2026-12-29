@@ -957,6 +957,10 @@
             "water_meter_reading": {
                 "name": "Consum d'aigua"
             },
+            "apparent_power_l1": {"name": "Potència aparent de la fase L1"},
+            "apparent_power_l2": {"name": "Potència aparent de la fase L2"},
+            "apparent_power_l3": {"name": "Potència aparent de la fase L3"},
+            "apparent_power_total": {"name": "Potència aparent total"},
             "calculated_current_l1": {
                 "name": "Corrent calculat de la fase L1"
             },

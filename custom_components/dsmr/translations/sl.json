@@ -784,6 +784,10 @@
               "name": "Število faz v uporabi"
             },
       "reported_phase_count": {"name":"Število sporočenih faz"},
+            "apparent_power_l1": {"name": "Navidezna moč faze L1"},
+            "apparent_power_l2": {"name": "Navidezna moč faze L2"},
+            "apparent_power_l3": {"name": "Navidezna moč faze L3"},
+            "apparent_power_total": {"name": "Skupna navidezna moč"},
             "calculated_current_l1": {
                 "name": "Izra\u010dunani tok faze L1"
             },

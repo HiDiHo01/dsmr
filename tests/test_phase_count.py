@@ -4560,3 +4560,56 @@ def test_current_activity_phase_count_entry_isolation(tmp_path: Path) -> None:
                     assert await hass.config_entries.async_unload(second.entry_id)
 
     asyncio.run(scenario())
+
+
+def test_apparent_power_entry_lifecycle(tmp_path: Path) -> None:
+    """Discover VA late, update despite disabled sources, recover and retain identity."""
+    async def scenario() -> None:
+        async with _meter(tmp_path) as (hass, entry, connections):
+            reader = await _connect(connections)
+            key = "apparent_power_total"
+            await _send_lines(hass, reader, "1-0:31.7.0(001*A)", "1-0:32.7.0(230.0*V)")
+            assert _entity_id(hass, key) is None
+            await _send_lines(hass, reader, *_activity_lines())
+            registry = er.async_get(hass)
+            entity_id = _entity_id(hass, key)
+            assert entity_id is not None
+            original = registry.async_get(entity_id)
+            assert original is not None
+            assert original.unique_id == f"{METER}_{key}"
+            assert float(hass.states.get(entity_id).state) == 230
+            for source in ("instantaneous_current_l1", "instantaneous_voltage_l1"):
+                assert registry.async_get(_entity_id(hass, source)).disabled_by is not None
+            registry.async_update_entity(entity_id, name="Custom VA")
+            await _send_lines(hass, reader, "1-0:31.7.0(001*A)")
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, *_activity_lines(idle=True))
+            assert float(hass.states.get(entity_id).state) == 0
+            reader.connection_lost(None)
+            reader = await _connect(connections)
+            assert hass.states.is_state(entity_id, STATE_UNAVAILABLE)
+            await _send_lines(hass, reader, *_activity_lines())
+            assert float(hass.states.get(entity_id).state) == 230
+            old_task = entry.runtime_data.task
+            assert await hass.config_entries.async_reload(entry.entry_id)
+            assert old_task is not None and old_task.done()
+            reader = await _connect(connections)
+            await _send_lines(hass, reader, *_activity_lines())
+            current = registry.async_get(entity_id)
+            assert current.id == original.id and current.device_id == original.device_id
+            assert current.name == "Custom VA"
+            assert float(hass.states.get(entity_id).state) == 230
+            # An independently configured meter must not borrow this one's evidence.
+            second = _new_meter_entry("5", 0, None, serial_id="test-meter-va-second")
+            await hass.config_entries.async_add(second)
+            try:
+                second_reader = await _connect(connections)
+                await _send_lines(hass, second_reader, "1-0:31.7.0(002*A)")
+                assert registry.async_get_entity_id(
+                    "sensor", DOMAIN, f"test-meter-va-second_{key}"
+                ) is None
+                assert float(hass.states.get(entity_id).state) == 230
+            finally:
+                await hass.config_entries.async_remove(second.entry_id)
+
+    asyncio.run(scenario())

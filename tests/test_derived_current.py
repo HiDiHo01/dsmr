@@ -1550,3 +1550,104 @@ def test_current_activity_belgian_ambiguity() -> None:
     assert sensor_module._current_activity_phase_count(telegram, "5B") is None
     telegram.INSTANTANEOUS_VOLTAGE_L2.value = 230
     assert sensor_module._current_activity_phase_count(telegram, "5B") == 2
+
+
+def _va_entities(
+    telegram: SimpleNamespace | Telegram, version: str = "5"
+) -> dict[str, sensor_module.DSMRApparentPowerSensor]:
+    """Build a snapshot's newly supported apparent power entities."""
+    return {
+        item.entity_description.key: item
+        for item in sensor_module.create_apparent_power_entities(
+            telegram, _entry(version), set()
+        )
+    }
+
+
+@pytest.mark.parametrize("version", sorted(sensor_module.DSMR_VERSIONS))
+def test_apparent_power_released_parser(version: str) -> None:
+    """Use real parser objects; unknown and unsupported profiles discover no VA."""
+    spec = PARSER_VERSIONS[version][0]
+    names = {item["value_name"] for item in spec["objects"]}
+    identifier = ("E0054" + "0" * 12).encode("ascii").hex()
+    lines = [f"0-0:96.1.1({identifier})"]
+    if version == "5S":
+        lines.extend((
+            "0-0:1.0.0(261229120000W)",
+            "1-0:3.8.0(000001.000*kvarh)",
+            "1-0:4.8.0(000001.000*kvarh)",
+        ))
+    for phase, volts, amps in ((1, 230, 2), (2, 232, 1), (3, 228, 3)):
+        for name, offset, reading in (
+            ("VOLTAGE", 12, f"{volts}.0*V"), ("CURRENT", 11, f"{amps:03d}*A"),
+        ):
+            if f"INSTANTANEOUS_{name}_L{phase}" in names:
+                lines.append(f"1-0:{20 * phase + offset}.7.0({reading})")
+    body = "\r\n".join(["/TEST", "", *lines, "!"])
+    parser = TelegramParser(spec)
+    checksum = f"{parser.crc16(body):04X}" if spec["checksum_support"] else ""
+    telegram = parser.parse(f"{body}{checksum}\r\n")
+    entities = _va_entities(telegram, version)
+    if version not in {"5", "5S"}:
+        assert not entities
+        return
+    assert {key: item.native_value for key, item in entities.items()} == {
+        "apparent_power_l1": 460, "apparent_power_l2": 232,
+        "apparent_power_l3": 684, "apparent_power_total": 1376,
+    }
+    for key, item in entities.items():
+        assert item.unique_id == f"test-meter_{key}"
+        assert item.device_info.identifiers == {("dsmr", "test-meter")}
+        assert item.native_unit_of_measurement == "VA"
+        assert item.device_class == SensorDeviceClass.APPARENT_POWER
+        assert item.state_class == SensorStateClass.MEASUREMENT
+
+
+@pytest.mark.parametrize("volts,amps,total", [
+    ((230, 0, 0), (2, 0, 0), 460),
+    ((230, 0, 228), (2, 0, 3), 1144),
+    ((230, 232, 228), (0, 0, 0), 0),
+    ((230, 232, 228), (Decimal("0.293"), 1, 3), 983.39),
+])
+def test_apparent_power_complete_and_verified_zero(
+    volts: tuple[int, int, int], amps: tuple[int | Decimal, int, int], total: float
+) -> None:
+    """Sum only complete independent phase magnitudes without P/U fallback."""
+    telegram = _telegram(voltages=volts, currents=amps, imported=(0, 0, 0), exported=(0, 0, 0))
+    _identify_am550(telegram)
+    entities = _va_entities(telegram)
+    assert entities["apparent_power_total"].native_value == pytest.approx(total)
+    assert entities["apparent_power_l1"].native_value == pytest.approx(float(volts[0] * amps[0]))
+    assert not list(sensor_module.create_apparent_power_entities(telegram, _entry(), set(entities)))
+    del telegram.INSTANTANEOUS_VOLTAGE_L2
+    for entity in entities.values():
+        entity.update_data(telegram)
+    assert entities["apparent_power_l1"].available
+    assert not entities["apparent_power_l2"].available
+    assert not entities["apparent_power_total"].available
+    entities["apparent_power_l1"].update_data(None)
+    assert not entities["apparent_power_l1"].available
+
+
+@pytest.mark.parametrize("reference", ["VOLTAGE", "CURRENT"])
+@pytest.mark.parametrize("value", [None, True, "bad", -1, math.inf, math.nan, Decimal("-1e-999")])
+def test_apparent_power_rejects_bad_inputs(reference: str, value: object) -> None:
+    """Invalid source values neither become zero nor poison independent phases."""
+    telegram = _telegram()
+    _identify_am550(telegram)
+    getattr(telegram, f"INSTANTANEOUS_{reference}_L2").value = value
+    assert set(_va_entities(telegram)) == {"apparent_power_l1", "apparent_power_l3"}
+
+
+def test_apparent_power_unqualified_and_conflicting_data() -> None:
+    """Don't infer RMS from protocol number or accept contradictory zero/wrong units."""
+    telegram = _telegram(voltages=(230, 0, 228), currents=(3, 1, 2))
+    assert not _va_entities(telegram)
+    _identify_am550(telegram)
+    assert set(_va_entities(telegram)) == {"apparent_power_l1", "apparent_power_l3"}
+    telegram.INSTANTANEOUS_VOLTAGE_L1.unit = "kV"
+    assert set(_va_entities(telegram)) == {"apparent_power_l3"}
+    telegram.INSTANTANEOUS_CURRENT_L3.value = 1e308
+    assert not _va_entities(telegram)
+    _identify_am550(telegram)
+    assert not _va_entities(telegram, "5B")

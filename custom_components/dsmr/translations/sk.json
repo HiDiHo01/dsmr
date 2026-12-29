@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Spotreba vody"
             },
+            "apparent_power_l1": {"name": "Zdanlivý výkon fázy L1"},
+            "apparent_power_l2": {"name": "Zdanlivý výkon fázy L2"},
+            "apparent_power_l3": {"name": "Zdanlivý výkon fázy L3"},
+            "apparent_power_total": {"name": "Celkový zdanlivý výkon"},
             "calculated_current_l1": {
                 "name": "Vypo\u010d\u00edtan\u00fd pr\u00fad f\u00e1zy L1"
             },

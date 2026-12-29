@@ -820,6 +820,10 @@
             "text_message": {
                 "name": "Teachtaireacht t\u00e9acs"
             },
+            "apparent_power_l1": {"name": "Cumhacht dhealraitheach chéim L1"},
+            "apparent_power_l2": {"name": "Cumhacht dhealraitheach chéim L2"},
+            "apparent_power_l3": {"name": "Cumhacht dhealraitheach chéim L3"},
+            "apparent_power_total": {"name": "Cumhacht dhealraitheach iomlán"},
             "calculated_current_l1": {
                 "name": "Sruth r\u00edofa ch\u00e9im L1"
             },

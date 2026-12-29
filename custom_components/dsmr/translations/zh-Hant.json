@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "\u81ea\u4f86\u6c34\u7528\u91cf"
             },
+            "apparent_power_l1": {"name": "L1 相視在功率"},
+            "apparent_power_l2": {"name": "L2 相視在功率"},
+            "apparent_power_l3": {"name": "L3 相視在功率"},
+            "apparent_power_total": {"name": "總視在功率"},
             "calculated_current_l1": {
                 "name": "L1 \u76f8\u8a08\u7b97\u96fb\u6d41"
             },

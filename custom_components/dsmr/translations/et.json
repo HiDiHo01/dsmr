@@ -973,6 +973,10 @@
             "water_meter_reading": {
                 "name": "Veetarbimine"
             },
+            "apparent_power_l1": {"name": "Näivvõimsus faasis L1"},
+            "apparent_power_l2": {"name": "Näivvõimsus faasis L2"},
+            "apparent_power_l3": {"name": "Näivvõimsus faasis L3"},
+            "apparent_power_total": {"name": "Näivvõimsus kokku"},
             "calculated_current_l1": {
                 "name": "Arvutatud vool faasis L1"
             },
